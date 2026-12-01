@@ -4,6 +4,7 @@ import { api, User } from "./api";
 import Login from "./pages/Login";
 import Projects from "./pages/Projects";
 import ProjectPage from "./pages/ProjectPage";
+import Settings from "./pages/Settings";
 
 export default function App() {
   const [user, setUser] = useState<User | null | undefined>(undefined);
@@ -19,6 +20,7 @@ export default function App() {
       <header className="topbar">
         <Link to="/" className="brand"><span className="logo">⟐</span> MultiRepo Interdependency</Link>
         <div className="spacer" />
+        <Link to="/settings" className="small">Settings</Link>
         <span className="muted small">{user.username}</span>
         <button className="ghost small" onClick={logout}>Sign out</button>
       </header>
@@ -26,6 +28,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Projects />} />
           <Route path="/projects/:pid" element={<ProjectPage />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </main>

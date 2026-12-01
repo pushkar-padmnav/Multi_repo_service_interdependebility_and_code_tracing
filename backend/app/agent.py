@@ -35,19 +35,26 @@ class ModelError(RuntimeError):
     """The model provider refused the run (bad key, no credit, rate limit)."""
 
 
-def model_label() -> str:
-    return f"{LLM_PROVIDER}:{LLM_MODEL}"
+def model_label(llm: dict | None = None) -> str:
+    llm = llm or {}
+    return f"{llm.get('provider') or LLM_PROVIDER}:{llm.get('model') or LLM_MODEL}"
 
 
-def make_model():
+def make_model(llm: dict | None = None):
+    """llm (from llm_settings.resolve) picks the provider/model and may carry the user's own API key.
+    The key is passed to this model object only, never put in os.environ, so parallel runs stay separate."""
     from langchain.chat_models import init_chat_model
-    provider = LC_PROVIDER.get(LLM_PROVIDER, LLM_PROVIDER)
+    llm = llm or {}
+    name, model = llm.get("provider") or LLM_PROVIDER, llm.get("model") or LLM_MODEL
+    provider = LC_PROVIDER.get(name, name)
     kw = {"max_tokens": LLM_MAX_TOKENS} if LLM_MAX_TOKENS else {}
-    if LLM_PROVIDER == "openai-compatible":
+    if llm.get("api_key"):
+        kw["api_key"] = llm["api_key"]
+    if name == "openai-compatible":
         import os
         kw["base_url"] = os.getenv("OPENAI_COMPATIBLE_BASE_URL") or os.getenv("OPENAI_BASE_URL")
         kw["api_key"] = os.getenv("OPENAI_COMPATIBLE_API_KEY") or os.getenv("OPENAI_API_KEY")
-    return init_chat_model(LLM_MODEL, model_provider=provider, **kw)
+    return init_chat_model(model, model_provider=provider, **kw)
 
 
 def _script_tool(workdir: Path, skills_root: Path, logf):
@@ -92,20 +99,20 @@ the script name and the arguments instead; give paths relative to the working fo
 Write every output file the skill asks for before you finish."""
 
 
-def run_skill(prompt: str, workdir: Path, logfile: Path, *, step: str, trace_id: int) -> None:
+def run_skill(prompt: str, workdir: Path, logfile: Path, *, step: str, trace_id: int, llm: dict | None = None) -> None:
     """Run one skill step. Skills must already be in <workdir>/skills/<name>/."""
     from deepagents import create_deep_agent
     from deepagents.backends import CompositeBackend, FilesystemBackend, StateBackend
 
     logfile.parent.mkdir(parents=True, exist_ok=True)
     with open(logfile, "a", encoding="utf-8") as logf:
-        logf.write(f"\n=== {step} with Deep Agents, model {model_label()} ===\n{prompt}\n"); logf.flush()
+        logf.write(f"\n=== {step} with Deep Agents, model {model_label(llm)} ===\n{prompt}\n"); logf.flush()
         fs = FilesystemBackend(root_dir=str(workdir.resolve()), virtual_mode=True)
         # keep Deep Agents' own scratch data (large tool results, history offload) out of the working folder
         backend = CompositeBackend(default=fs, routes={"/large_tool_results/": StateBackend(),
                                                        "/conversation_history/": StateBackend()})
         agent = create_deep_agent(
-            model=make_model(),
+            model=make_model(llm),
             tools=[_script_tool(workdir, workdir / "skills", logf)],
             system_prompt=SYSTEM,
             skills=["/skills/"],
@@ -116,7 +123,7 @@ def run_skill(prompt: str, workdir: Path, logfile: Path, *, step: str, trace_id:
             "recursion_limit": LLM_RECURSION_LIMIT,
             "run_name": f"trace {trace_id} · {step}",
             "tags": ["multirepo", f"trace-{trace_id}", step],
-            "metadata": {"trace_id": trace_id, "step": step, "model": model_label()},
+            "metadata": {"trace_id": trace_id, "step": step, "model": model_label(llm)},
         }
         try:
             for update in agent.stream({"messages": [{"role": "user", "content": prompt}]}, config=config,
@@ -125,8 +132,8 @@ def run_skill(prompt: str, workdir: Path, logfile: Path, *, step: str, trace_id:
         except Exception as e:  # provider errors come through as many exception types
             msg = str(e)
             if any(h in msg.lower() for h in MODEL_ERROR_HINTS):
-                raise ModelError(f"The model provider ({model_label()}) refused the run: {msg[:300]}. "
-                                 "Check the API key, credit and rate limits in .env, then run the trace again; "
+                raise ModelError(f"The model provider ({model_label(llm)}) refused the run: {msg[:300]}. "
+                                 "Check the API key (Settings, or .env), credit and rate limits, then run the trace again; "
                                  "existing wikis are reused.") from e
             raise
 

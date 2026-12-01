@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { api, TraceInfo } from "../api";
-
-type RunSettings = { provider: string; model: string; framework: string; api_key_set: boolean | null; langsmith: boolean; langsmith_project: string };
+import { Link } from "react-router-dom";
+import { api, Settings as RunSettings, TraceInfo } from "../api";
 import { StatusPill } from "./bits";
 
-const STEPS = ["Fetch repos", "OpenWiki per repo", "Workspace", "Skill 1: services & URLs", "Skill 2: payload samples", "Skill 3: service map", "Skill 4: verification", "Save"];
+const STEPS = ["Fetch repos", "OpenWiki per repo", "Workspace", "Find services & URLs", "Sample payloads", "Map services", "Verify map", "Save"];
 
-export default function TracePanel({ pid, trace, hasRepos, onFinished, onOpen }:
-  { pid: number; trace: TraceInfo | null; hasRepos: boolean; onFinished: () => void; onOpen: () => void }) {
+export default function TracePanel({ pid, trace, hasRepos, hasDemoRepos = false, onFinished, onOpen }:
+  { pid: number; trace: TraceInfo | null; hasRepos: boolean; hasDemoRepos?: boolean; onFinished: () => void; onOpen: () => void }) {
   const [t, setT] = useState<TraceInfo | null>(trace);
   const [mode, setMode] = useState<"real" | "demo">("real");
   const [reuse, setReuse] = useState(true);
@@ -41,15 +40,23 @@ export default function TracePanel({ pid, trace, hasRepos, onFinished, onOpen }:
         <button className="primary big" disabled={!!running || (mode === "real" && !hasRepos)} onClick={start}>
           {running ? "Tracing…" : "Trace project"}
         </button>
-        <label className="inline"><input type="radio" checked={mode === "real"} onChange={() => setMode("real")} /> Full run (OpenWiki + 4 skills)</label>
+        <label className="inline"><input type="radio" checked={mode === "real"} onChange={() => setMode("real")} /> Full run (OpenWiki + interdependency service)</label>
         <label className="inline"><input type="radio" checked={mode === "demo"} onChange={() => setMode("demo")} /> Demo data (instant, no model calls)</label>
         {mode === "real" && <label className="inline"><input type="checkbox" checked={reuse} onChange={(e) => setReuse(e.target.checked)} /> Reuse existing wikis</label>}
       </div>
       {cfg && mode === "real" && (
         <div className="muted small run-cfg">
           Runs with {cfg.framework} · model <b>{cfg.provider}:{cfg.model}</b>
-          {cfg.api_key_set === false && <span className="warn-text"> · no API key set in .env</span>}
+          {cfg.key_source === "yours" ? " · your API key" : cfg.key_source === "server" ? " · server API key" : <span className="warn-text"> · no API key</span>}
+          {" · "}<Link to="/settings">change model or key</Link>
           {" · "}LangSmith tracing {cfg.langsmith ? <b>on ({cfg.langsmith_project})</b> : "off"}
+        </div>
+      )}
+      {mode === "real" && hasDemoRepos && (
+        <div className={reuse ? "muted small" : "warn-text small"}>
+          {reuse
+            ? "Built-in demo repos have no source code: their stored wikis are reused and the interdependency service runs with your model."
+            : "Built-in demo repos have no source code, so their wikis cannot be regenerated. Tick 'Reuse existing wikis' or they will fail."}
         </div>
       )}
       {err && <div className="error">{err}</div>}

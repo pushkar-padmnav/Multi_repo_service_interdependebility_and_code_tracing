@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import ForeignKey, Integer, String, Text, DateTime, UniqueConstraint
+from sqlalchemy import Boolean, ForeignKey, Integer, String, Text, DateTime, UniqueConstraint, false
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -16,6 +16,9 @@ class User(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     username: Mapped[str] = mapped_column(String(64), unique=True, index=True)
     password_hash: Mapped[str] = mapped_column(String(128))
+    demo_seeded: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())   # built-in demo project given once
+    llm_model: Mapped[str | None] = mapped_column(String(64), nullable=True)      # chosen Claude model (None = server default)
+    llm_key_enc: Mapped[str | None] = mapped_column(Text, nullable=True)          # Anthropic API key, Fernet-encrypted
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
@@ -34,7 +37,7 @@ class Repo(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
     name: Mapped[str] = mapped_column(String(120))
-    source_type: Mapped[str] = mapped_column(String(16))      # upload | github
+    source_type: Mapped[str] = mapped_column(String(16))      # upload | github | demo (built-in: stored wiki, no source code)
     source: Mapped[str] = mapped_column(Text)                  # original file name or URL
     status: Mapped[str] = mapped_column(String(32), default="added")
     error: Mapped[str | None] = mapped_column(Text, nullable=True)

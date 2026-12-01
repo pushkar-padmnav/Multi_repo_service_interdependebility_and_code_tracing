@@ -58,11 +58,12 @@ if os.getenv("LANGSMITH_API_KEY"):
 TRACING_ON = bool(os.getenv("LANGSMITH_API_KEY")) and os.getenv("LANGSMITH_TRACING", "true").lower() == "true"
 
 
-def OPENWIKI_ENV() -> dict:
-    """Environment for a headless `openwiki --init -p` run: provider, model and tracing from our settings."""
+def OPENWIKI_ENV(llm: dict | None = None) -> dict:
+    """Environment for a headless `openwiki --init -p` run: provider, model and tracing from our settings.
+    llm (from llm_settings.resolve) overrides provider/model and supplies the user's own API key for this run only."""
     env = {
-        "OPENWIKI_PROVIDER": LLM_PROVIDER,
-        "OPENWIKI_MODEL_ID": LLM_MODEL,
+        "OPENWIKI_PROVIDER": (llm or {}).get("provider") or LLM_PROVIDER,
+        "OPENWIKI_MODEL_ID": (llm or {}).get("model") or LLM_MODEL,
         "OPENWIKI_PAGE_CONCURRENCY": OPENWIKI_PAGE_CONCURRENCY,
         "OPENWIKI_CONFIG_DIR": str(DATA_DIR / "openwiki-config"),
         "OPENWIKI_TELEMETRY_DISABLED": "1",
@@ -72,6 +73,8 @@ def OPENWIKI_ENV() -> dict:
         env.update({"LANGCHAIN_TRACING_V2": "true", "LANGCHAIN_PROJECT": LANGSMITH_PROJECT})
     else:
         env.update({"LANGCHAIN_TRACING_V2": "false"})
+    if llm and llm.get("api_key") and env["OPENWIKI_PROVIDER"] == "anthropic":
+        env["ANTHROPIC_API_KEY"] = llm["api_key"]
     return env
 
 

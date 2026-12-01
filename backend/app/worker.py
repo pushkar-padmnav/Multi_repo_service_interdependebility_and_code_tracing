@@ -9,10 +9,10 @@ import logging
 import socket
 import time
 
-from sqlalchemy import select, text
+from sqlalchemy import select
 
 from . import pipeline
-from .db import Base, SessionLocal, engine
+from .db import SessionLocal, init_schema
 from .models import Trace
 
 POLL_SEC = 3
@@ -44,9 +44,7 @@ def recover():
 
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
-    Base.metadata.create_all(engine)
-    with engine.begin() as conn:
-        conn.execute(text("ALTER TABLE traces ADD COLUMN IF NOT EXISTS options JSONB DEFAULT '{}'::jsonb"))
+    init_schema()
     recover()
     log.info("worker ready, polling every %ss", POLL_SEC)
     while True:

@@ -93,8 +93,25 @@ UsageLimit = agent.ModelError
 OPENWIKI_REFUSED = re.compile(r"(authentication_error|invalid x-api-key|rejected the credentials|credit balance|rate.?limit|429|quota)[^\n]*", re.I)
 
 
+_LLM: dict[int, dict] = {}   # trace id -> model settings for that run (from llm_settings.resolve); never put in os.environ
+
+
 def skill(prompt, cwd, logfile, step, tid):
-    agent.run_skill(prompt, cwd, logfile, step=step, trace_id=tid)
+    agent.run_skill(prompt, cwd, logfile, step=step, trace_id=tid, llm=_LLM.get(tid))
+
+
+def _resolve_llm(tid, pid):
+    from . import llm_settings
+    from .models import Project, User
+    with SessionLocal() as db:
+        p = db.get(Project, pid)
+        u = db.get(User, p.owner_id) if p else None
+        llm = llm_settings.resolve(u)
+    _LLM[tid] = llm
+    who = {"yours": "your API key", "server": "the server's API key", "none": "no API key"}[llm["key_source"]]
+    log(tid, f"model: {llm['provider']}:{llm['model']} with {who}")
+    if llm["key_source"] == "none":
+        raise UsageLimit("No API key: add your Anthropic API key under Settings, then run the trace again.")
 
 
 # ---------------------------------------------------------------- steps
@@ -111,6 +128,10 @@ def fetch(tid, pid, repos):
                 rc = _run([GIT_BIN, "clone", "--depth", "1", r["source"], str(src)], src.parent,
                           trace_dir(tid) / "logs" / f"fetch-{r['name']}.log", 900)
                 if rc != 0: raise RuntimeError(f"git clone failed for {r['source']}")
+        elif r["source_type"] == "demo":
+            if not (src / "openwiki" / "index.md").exists():
+                raise RuntimeError(f"{r['name']}: the stored demo wiki is missing; run a 'Demo data' trace or delete this project")
+            log(tid, f"{r['name']}: built-in demo repo (stored wiki, no source code)")
         elif not src.exists():
             raise RuntimeError(f"{r['name']}: uploaded source is missing; upload it again")
         _set_repo(pid, r["name"], status="fetched", error=None)
@@ -126,25 +147,29 @@ def _ensure_git(src: Path, logfile: Path):
         _run([GIT_BIN, "commit", "-q", "-m", "snapshot for OpenWiki"], src, logfile, 600, env)
 
 
-def openwiki_one(tid, pid, name, reuse):
+def openwiki_one(tid, pid, name, reuse, demo=False):
     src = repo_src(pid, name)
     lf = trace_dir(tid) / "logs" / f"openwiki-{name}.log"
     if reuse and (src / "openwiki" / "index.md").exists():
         log(tid, f"{name}: existing OpenWiki wiki found, reusing it")
         _set_repo(pid, name, status="wiki ready")
         return
+    if demo:   # built-in demo repos ship only their wiki, so there is no source code to regenerate it from
+        _set_repo(pid, name, error="Built-in demo repo: no source code, so its wiki cannot be regenerated. "
+                                   "Tick 'Reuse existing wikis' to trace it.")
+        raise RuntimeError(f"{name}: built-in demo repo has no source code; tick 'Reuse existing wikis' to use its stored wiki")
     _set_repo(pid, name, status="generating wiki")
     log(tid, f"{name}: generating OpenWiki wiki")
     _ensure_git(src, lf)
     # OpenWiki's own engine (built on LangChain Deep Agents), headless, with our model and API key
     start = lf.stat().st_size if lf.exists() else 0
-    env = {**OPENWIKI_ENV(), "OPENWIKI_TRACE_THREAD_ID": f"mri-trace-{tid}-{name}"}
+    env = {**OPENWIKI_ENV(_LLM.get(tid)), "OPENWIKI_TRACE_THREAD_ID": f"mri-trace-{tid}-{name}"}
     rc = _run([OPENWIKI_BIN, "--init", "-p"], src, lf, env=env)
     out = lf.read_bytes()[start:].decode(errors="replace")
     m = OPENWIKI_REFUSED.search(out[-4000:]) if rc != 0 else None
     if m:
         raise UsageLimit(f"OpenWiki could not run on {name}: the model provider refused it ({m.group(0).strip()[:200]}). "
-                         "Check the API key, credit and rate limits in .env, then run the trace again.")
+                         "Check the API key (Settings, or .env), credit and rate limits, then run the trace again.")
     if not (src / "openwiki" / "index.md").exists():
         _set_repo(pid, name, status="wiki failed", error=f"OpenWiki did not produce a wiki (exit {rc}); see {lf}")
         raise RuntimeError(f"{name}: OpenWiki failed (exit {rc})\n{_tail(lf)}")
@@ -282,13 +307,15 @@ def run_trace(tid: int, pid: int, repos: list[dict], mode: str, reuse_wikis: boo
             _update(tid, repos=sorted(p.name for p in ws.iterdir() if (p / "openwiki").is_dir()))
         else:
             if not repos: raise RuntimeError("Add at least one repo before tracing")
+            _resolve_llm(tid, pid)
             _update(tid, step="1/8 Fetching repos", progress=3)
             fetch(tid, pid, repos)
 
             _update(tid, step="2/8 OpenWiki per repo", progress=8)
             errs = []
             with ThreadPoolExecutor(max_workers=max(1, PARALLEL_REPOS)) as ex:
-                futs = {ex.submit(openwiki_one, tid, pid, n, reuse_wikis): n for n in names}
+                demo = {r["name"] for r in repos if r["source_type"] == "demo"}
+                futs = {ex.submit(openwiki_one, tid, pid, n, reuse_wikis, n in demo): n for n in names}
                 for f in as_completed(futs):
                     try: f.result()
                     except UsageLimit: raise
@@ -300,20 +327,20 @@ def run_trace(tid: int, pid: int, repos: list[dict], mode: str, reuse_wikis: boo
             _update(tid, step="3/8 Building workspace", progress=40)
             ws = build_workspace(tid, pid, ok)
 
-            _update(tid, step="4/8 Skill 1: service inventory", progress=45)
-            log(tid, "skill 1: listing services, hostnames, endpoints, calls and queues")
+            _update(tid, step="4/8 Find services & URLs", progress=45)
+            log(tid, "interdependency service: listing services, hostnames, endpoints, calls and queues")
             skill_inventory(tid, ws)
 
-            _update(tid, step="5/8 Skill 2: payload samples", progress=60)
-            log(tid, "skill 2: generating sample payloads, one isolated run per repo")
+            _update(tid, step="5/8 Sample payloads", progress=60)
+            log(tid, "interdependency service: generating sample payloads, one isolated run per repo")
             skill_payloads(tid, ws, ok)
 
-            _update(tid, step="6/8 Skill 3: service map", progress=75)
-            log(tid, "skill 3: matching calls to services across repos")
+            _update(tid, step="6/8 Map services", progress=75)
+            log(tid, "interdependency service: matching calls to services across repos")
             skill_map(tid, ws)
 
-            _update(tid, step="7/8 Skill 4: verification", progress=88)
-            log(tid, "skill 4: checking the map against the payloads")
+            _update(tid, step="7/8 Verify map", progress=88)
+            log(tid, "interdependency service: checking the map against the payloads")
             skill_verify(tid, ws)
             _update(tid, repos=ok)
 
@@ -326,6 +353,8 @@ def run_trace(tid: int, pid: int, repos: list[dict], mode: str, reuse_wikis: boo
         if not isinstance(e, UsageLimit):
             log(tid, traceback.format_exc(limit=3))
         _update(tid, status="failed", finished_at=datetime.now(timezone.utc))
+    finally:
+        _LLM.pop(tid, None)
 
 
 def start_trace(tid, pid, repos, mode, reuse_wikis):

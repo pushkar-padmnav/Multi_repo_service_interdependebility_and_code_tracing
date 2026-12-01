@@ -23,6 +23,7 @@ export const api = {
   get: <T,>(u: string) => req<T>("GET", u),
   post: <T,>(u: string, b?: unknown) => req<T>("POST", u, b ?? {}),
   patch: <T,>(u: string, b: unknown) => req<T>("PATCH", u, b),
+  put: <T,>(u: string, b: unknown) => req<T>("PUT", u, b),
   del: <T,>(u: string) => req<T>("DELETE", u),
 };
 
@@ -35,7 +36,7 @@ export type Project = {
   id: number; name: string; created_at: string; repo_count: number; last_trace: TraceInfo | null;
   repos?: Repo[];
 };
-export type Repo = { id: number; name: string; source_type: "upload" | "github"; source: string; status: string; error: string | null };
+export type Repo = { id: number; name: string; source_type: "upload" | "github" | "demo"; source: string; status: string; error: string | null };
 
 export type Evidence = { page: string; code?: string; repo?: string };
 export type Payload = { status: string; content_type?: string; type_name?: string; body?: unknown; fields?: { path: string; type: string; source: string }[]; notes?: string[]; evidence?: Evidence[] } | null | undefined;
@@ -59,10 +60,24 @@ export type ReviewItem = {
   options: { service: string; endpoint?: string; fit?: number | null; why?: string }[];
   decided?: { service?: string; endpoint?: string; none?: boolean; note?: string } | null;
 };
+export type RelationState = "confirmed" | "needs_review" | "confirmed_by_you" | "changed" | "removed";
+export type Relation = {
+  key: string; from: string; type: string; method?: string; target?: string; path?: string;
+  original_to: string; original_endpoint?: string; to: string | null; endpoint?: string;
+  status?: string; verification?: string; reason?: string; question_reason?: string; evidence: Evidence[];
+  decided?: { service?: string; endpoint?: string; none?: boolean; note?: string } | null;
+  options: { service: string; endpoint?: string; fit?: number | null; why?: string }[]; state: RelationState;
+};
 export type View = {
-  nodes: ServiceNode[]; edges: Edge[]; review: ReviewItem[]; open_questions: string[]; repos: string[];
+  nodes: ServiceNode[]; edges: Edge[]; review: ReviewItem[]; relations: Relation[]; questions: ReviewItem[]; repos: string[];
   flows: { name: string; entry?: string; steps: string[] }[];
-  summary: { services: number; edges: number; review: number; review_open: number };
+  summary: { services: number; edges: number; review: number; relations: number; review_open: number };
   reports: { service_map_md?: string; verification_md?: string };
 };
 export type WikiNode = { type: "page" | "folder"; path: string; title: string; children?: WikiNode[] };
+export type ModelChoice = { id: string; label: string; note: string };
+export type Settings = {
+  provider: string; model: string; framework: string; api_key_set: boolean; key_source: "yours" | "server" | "none";
+  own_key_last4: string | null; own_model: string | null; models: ModelChoice[]; default_model: string;
+  langsmith: boolean; langsmith_project: string; warning?: string | null;
+};

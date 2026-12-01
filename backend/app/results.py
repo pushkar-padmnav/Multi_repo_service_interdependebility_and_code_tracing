@@ -11,6 +11,9 @@ def call_key(caller, method, target, path):
     return f"{caller}|{(method or '').upper()}|{target or ''}|{path or ''}"
 
 
+rank = {"proven": 3, "verified": 3, "corrected": 2, "likely": 2, "inferred": 1, "candidate": 1}
+
+
 def build_view(res: dict, decisions: dict) -> dict:
     inv = res.get("services") or {}
     graph = res.get("graph") or {"nodes": [], "edges": []}
@@ -51,8 +54,9 @@ def build_view(res: dict, decisions: dict) -> dict:
     for v in ver.get("mapped", []):
         ver_by_key[call_key(v.get("caller"), v.get("method"), v.get("target"), v.get("path"))] = v
 
-    # ---- edges (apply human decisions)
+    # ---- edges (apply human decisions); every call is also listed as a relation for the review page
     edges = {}
+    relations = []
     for e in graph.get("edges", []):
         for c in e.get("calls", []):
             key = call_key(e["from"], c.get("method"), c.get("caller_target"), c.get("caller_path"))
@@ -60,10 +64,17 @@ def build_view(res: dict, decisions: dict) -> dict:
             d = decisions.get(key)
             decided = None
             if d:
-                if d.get("none"):
-                    continue
-                if d.get("service"):
-                    to, endpoint, decided = d["service"], d.get("endpoint") or endpoint, d
+                decided = d
+                if not d.get("none"):
+                    to, endpoint = d.get("service") or to, d.get("endpoint") or endpoint
+            relations.append({"key": key, "from": e["from"], "type": e.get("type", "http"), "method": c.get("method"),
+                              "target": c.get("caller_target"), "path": c.get("caller_path"),
+                              "original_to": e["to"], "original_endpoint": c.get("endpoint"),
+                              "to": None if d and d.get("none") else to, "endpoint": endpoint,
+                              "status": c.get("status"), "verification": c.get("verification"),
+                              "reason": c.get("reason"), "evidence": c.get("evidence", []), "decided": decided})
+            if d and d.get("none"):
+                continue
             ek = (e["from"], to, e.get("type", "http"))
             edge = edges.setdefault(ek, {"id": f"{e['from']}->{to}:{e.get('type','http')}", "from": e["from"], "to": to,
                                          "type": e.get("type", "http"), "calls": []})
@@ -88,7 +99,6 @@ def build_view(res: dict, decisions: dict) -> dict:
                 "callee_evidence": ev_of(to, "serves", (endpoint or " ").split(" ")[0], (endpoint or " ").partition(" ")[2]),
                 "decided": decided, "payload": payload,
             })
-    rank = {"proven": 3, "verified": 3, "corrected": 2, "likely": 2, "inferred": 1, "candidate": 1}
     for edge in edges.values():
         edge["status"] = max((c.get("status") or "candidate" for c in edge["calls"]), key=lambda s: rank.get(s, 0))
         if any(c.get("decided") for c in edge["calls"]): edge["status"] = "confirmed"
@@ -149,8 +159,25 @@ def build_view(res: dict, decisions: dict) -> dict:
             nodes.append({"id": n["id"], "repo": n.get("repo"), "name": n["id"].split("/")[-1], "kind": n.get("kind", "external"),
                           "hostnames": n.get("hostnames", []), "ports": [], "serves": [], "messaging": [], "infra": [], "evidence": [], "notes": []})
 
-    return {"nodes": nodes, "edges": list(edges.values()), "review": review,
-            "open_questions": (graph.get("open_questions") or []) + (inv.get("open_questions") or []),
+    # ---- relation states: confirmed (automatically) | needs_review | confirmed_by_you | changed (by you) | removed
+    review_by_key = {r["key"]: r for r in review}
+    for r in relations:
+        d, ri = r["decided"], review_by_key.get(r["key"])
+        r["options"] = (ri or {}).get("options") or []
+        r["question_reason"] = (ri or {}).get("reason")
+        if d:
+            if d.get("none"): r["state"] = "removed"
+            elif r["to"] != r["original_to"] or (r["endpoint"] or "") != (r["original_endpoint"] or ""): r["state"] = "changed"
+            else: r["state"] = "confirmed_by_you"
+        elif ri or r["verification"] == "needs-human" or rank.get(r["status"] or "", 0) < 3:
+            r["state"] = "needs_review"
+        else:
+            r["state"] = "confirmed"
+    rel_keys = {r["key"] for r in relations}
+    questions = [r for r in review if r["key"] not in rel_keys]   # review items that are not one mapped call
+
+    return {"nodes": nodes, "edges": list(edges.values()), "review": review, "relations": relations, "questions": questions,
             "flows": graph.get("flows", []),
-            "summary": {"services": len(nodes), "edges": len(edges), "review": len(review),
-                        "review_open": sum(1 for r in review if not r.get("decided"))}}
+            "summary": {"services": len(nodes), "edges": len(edges), "review": len(review), "relations": len(relations),
+                        "review_open": sum(1 for r in relations if r["state"] == "needs_review")
+                                       + sum(1 for q in questions if not q.get("decided"))}}

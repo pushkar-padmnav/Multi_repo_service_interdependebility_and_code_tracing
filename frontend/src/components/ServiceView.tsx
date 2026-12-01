@@ -1,38 +1,11 @@
 import { useMemo, useState } from "react";
-import { Background, Controls, Edge as RFEdge, MarkerType, Node as RFNode, ReactFlow, Handle, Position, NodeProps } from "@xyflow/react";
-import dagre from "@dagrejs/dagre";
 import { Edge, EdgeCall, Evidence, ServiceNode, View } from "../api";
 import { PayloadBox, StatusPill, shortId } from "./bits";
+import ServiceGraph from "./ServiceGraph";
 import WikiBrowser from "./WikiBrowser";
 
 type Sel = { kind: "node"; id: string } | { kind: "edge"; id: string } | null;
 type WikiTarget = { repo: string; page: string } | null;
-
-const W = 210, H = 74;
-
-function layout(view: View) {
-  const g = new dagre.graphlib.Graph();
-  g.setGraph({ rankdir: "TB", nodesep: 50, ranksep: 90 });
-  g.setDefaultEdgeLabel(() => ({}));
-  view.nodes.forEach((n) => g.setNode(n.id, { width: W, height: H }));
-  view.edges.forEach((e) => g.setEdge(e.from, e.to));
-  dagre.layout(g);
-  return (id: string) => { const p = g.node(id); return p ? { x: p.x - W / 2, y: p.y - H / 2 } : { x: 0, y: 0 }; };
-}
-
-function ServiceCard({ data }: NodeProps) {
-  const d = data as { n: ServiceNode; selected: boolean; review: boolean };
-  return (
-    <div className={"svc" + (d.selected ? " sel" : "") + (d.n.kind === "external" ? " ext" : "")}>
-      <Handle type="target" position={Position.Top} />
-      <div className="svc-name">{d.n.name}{d.review && <span className="dot-review" title="Needs confirmation" />}</div>
-      <div className="svc-sub">{d.n.repo}{d.n.kind ? ` · ${d.n.kind}` : ""}</div>
-      <div className="svc-host">{d.n.hostnames.length ? d.n.hostnames.map((h) => <code key={h}>{h}</code>) : <span className="muted">no hostname stated</span>}</div>
-      <Handle type="source" position={Position.Bottom} />
-    </div>
-  );
-}
-const nodeTypes = { svc: ServiceCard };
 
 function evPage(ev: Evidence[] | undefined) { return ev && ev.length ? ev[0].page : undefined; }
 
@@ -41,24 +14,6 @@ export default function ServiceView({ traceId, view, onOpenRepo, onReview }:
   const [sel, setSel] = useState<Sel>(null);
   const [wiki, setWiki] = useState<WikiTarget>(null);
   const byId = useMemo(() => Object.fromEntries(view.nodes.map((n) => [n.id, n])), [view]);
-  const reviewSvcs = useMemo(() => new Set(view.review.filter((r) => !r.decided).map((r) => r.caller)), [view]);
-
-  const { nodes, edges } = useMemo(() => {
-    const pos = layout(view);
-    const nodes: RFNode[] = view.nodes.map((n) => ({ id: n.id, type: "svc", position: pos(n.id),
-      data: { n, selected: sel?.kind === "node" && sel.id === n.id, review: reviewSvcs.has(n.id) } }));
-    const edges: RFEdge[] = view.edges.map((e) => {
-      const queue = e.type === "queue";
-      const dash = e.status === "likely" || e.status === "inferred" ? "6 4" : e.status === "candidate" ? "2 4" : undefined;
-      const color = e.needs_review ? "var(--bad)" : queue ? "var(--queue)" : e.status === "confirmed" ? "var(--good)" : "var(--edge)";
-      const label = queue ? `queue: ${e.calls[0]?.endpoint?.replace(/^queue /, "").split(" ")[0] || ""}` : `${e.calls.length} call${e.calls.length > 1 ? "s" : ""}`;
-      return { id: e.id, source: e.from, target: e.to, label, animated: queue,
-        style: { stroke: color, strokeWidth: sel?.kind === "edge" && sel.id === e.id ? 3.5 : 2, strokeDasharray: dash },
-        labelStyle: { fontSize: 11 }, labelBgPadding: [4, 2] as [number, number], labelBgBorderRadius: 4,
-        markerEnd: { type: MarkerType.ArrowClosed, color } };
-    });
-    return { nodes, edges };
-  }, [view, sel, reviewSvcs]);
 
   const openWiki = (repo: string | undefined, page: string | undefined) => { if (repo) setWiki({ repo, page: (page || "index.md").replace(/^openwiki\//, "") }); };
   const selectedEdge = sel?.kind === "edge" ? view.edges.find((e) => e.id === sel.id) : undefined;
@@ -70,15 +25,15 @@ export default function ServiceView({ traceId, view, onOpenRepo, onReview }:
         <span><b>{view.summary.services}</b> services</span><span><b>{view.summary.edges}</b> links</span>
         {view.summary.review_open > 0 && <button className="pill s-review clickable" onClick={onReview}>{view.summary.review_open} need confirmation</button>}
         <div className="spacer" />
+        <a className="button small" href={`/api/traces/${traceId}/export`} download
+          title="A zip with llm-context.md (services, every relation with payload samples, flows; your review decisions applied), the graph, raw outputs and the wikis">⇩ Download for LLM</a>
         <span className="legend"><i className="l-solid" /> proven <i className="l-dash" /> likely / inferred <i className="l-dot" /> candidate <i className="l-queue" /> queue <i className="l-good" /> confirmed by you</span>
       </div>
       <div className="sv-body">
         <div className="graph">
-          <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} fitView minZoom={0.2}
-            onNodeClick={(_, n) => setSel({ kind: "node", id: n.id })} onEdgeClick={(_, e) => setSel({ kind: "edge", id: e.id })}
-            onPaneClick={() => setSel(null)} proOptions={{ hideAttribution: true }}>
-            <Background gap={20} /><Controls showInteractive={false} />
-          </ReactFlow>
+          <ServiceGraph view={view} selectedNode={sel?.kind === "node" ? sel.id : null}
+            highlight={sel?.kind === "edge" ? { edgeId: sel.id } : null}
+            onNodeClick={(id) => setSel({ kind: "node", id })} onEdgeClick={(id) => setSel({ kind: "edge", id })} onPaneClick={() => setSel(null)} />
         </div>
         <aside className="panel">
           {!sel && <Intro view={view} />}

@@ -52,7 +52,7 @@ export default function Sources({ project, onChange, onTrace }: { project: Proje
         <table className="list"><tbody>
           {repos.map((r) => (
             <tr key={r.id}>
-              <td><b>{r.name}</b><div className="muted small">{r.source_type === "github" ? r.source : `uploaded ${r.source}`}</div>
+              <td><b>{r.name}</b><div className="muted small">{r.source_type === "upload" ? `uploaded ${r.source}` : r.source}</div>
                 {r.error && <div className="error small">{r.error}</div>}</td>
               <td><StatusPill status={r.status} /></td>
               <td><button className="ghost small danger" onClick={() => remove(r.id)}>Remove</button></td>

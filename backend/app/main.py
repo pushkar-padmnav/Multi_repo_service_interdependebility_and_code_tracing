@@ -10,13 +10,13 @@ from fastapi import Depends, FastAPI, File, HTTPException, Response, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from sqlalchemy import select, text
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import pipeline, wiki
+from . import export, llm_settings, pipeline, wiki
 from .auth import COOKIE, check_password, current_user, hash_password, make_token
 from .config import WORKER_MODE, TRACING_ON, LLM_MODEL, LLM_PROVIDER, ADMIN_PASSWORD, ADMIN_USER, ALLOW_SIGNUP, COOKIE_SECURE, DEMO_DIR, FRONTEND_DIST, SESSION_HOURS
-from .db import Base, SessionLocal, engine, get_db
+from .db import SessionLocal, get_db, init_schema
 from .models import Decision, Project, Repo, Trace, TraceResult, User
 from .results import build_view
 
@@ -24,11 +24,35 @@ app = FastAPI(title="MultiRepoInterdependency")
 DEFAULT_PROJECT = "My Project"
 
 
+DEMO_PROJECT = "Sock Shop demo (8 repos)"
+
+
+def seed_demo_project(db: Session, user: User):
+    """Give a user the built-in 8-repo demo once: a project whose repos carry the stored OpenWiki wikis
+    and a finished trace loaded from demo/ws (no model calls). user.demo_seeded stops it coming back after a delete."""
+    demo_ws = DEMO_DIR / "ws"
+    if user.demo_seeded or not demo_ws.exists(): return
+    names = sorted(d.name for d in demo_ws.iterdir() if (d / "openwiki" / "index.md").exists())
+    p = Project(owner_id=user.id, name=DEMO_PROJECT)
+    db.add(p); db.flush()
+    for n in names:
+        dest = pipeline.repo_src(p.id, n) / "openwiki"
+        if dest.exists(): shutil.rmtree(dest)
+        shutil.copytree(demo_ws / n / "openwiki", dest)
+        db.add(Repo(project_id=p.id, name=n, source_type="demo", source="built-in demo (stored wiki, no source code)",
+                    status="wiki ready"))
+    # "running" with a non-worker owner so neither the worker's queue nor its restart recovery touches it
+    t = Trace(project_id=p.id, mode="demo", status="running", step="Seeding", repos=names,
+              options={"reuse_wikis": True, "sources": [], "worker": "seed"})
+    db.add(t)
+    user.demo_seeded = True
+    db.commit()
+    pipeline.run_trace(t.id, p.id, [], "demo", True)   # copies demo/ws into the trace workspace and loads the results
+
+
 @app.on_event("startup")
 def startup():
-    Base.metadata.create_all(engine)
-    with engine.begin() as conn:   # small in-place migration for databases created by the first version
-        conn.execute(text("ALTER TABLE traces ADD COLUMN IF NOT EXISTS options JSONB DEFAULT '{}'::jsonb"))
+    init_schema()
     with SessionLocal() as db:
         # in embedded mode, traces cut off by a restart are marked failed; the external worker does this itself
         if WORKER_MODE == "embedded" and os.getenv("RECOVER_TRACES", "true") != "false":
@@ -39,6 +63,8 @@ def startup():
             db.add(u); db.flush()
             db.add(Project(owner_id=u.id, name=DEFAULT_PROJECT))
         db.commit()
+        for u in db.scalars(select(User).where(User.demo_seeded.is_(False))).all():   # also backfills existing accounts
+            seed_demo_project(db, u)
 
 
 # ------------------------------------------------------------------ auth
@@ -62,6 +88,7 @@ def register(c: Creds, resp: Response, db: Session = Depends(get_db)):
     db.add(u); db.flush()
     db.add(Project(owner_id=u.id, name=DEFAULT_PROJECT))
     db.commit()
+    seed_demo_project(db, u)
     return _login_response(resp, u)
 
 
@@ -89,15 +116,54 @@ def auth_config():
     return {"allow_signup": ALLOW_SIGNUP}
 
 
+def _settings_out(user: User, warning: str | None = None):
+    """What a trace will run with (Settings page and Trace tab). Never returns the key itself."""
+    llm = llm_settings.resolve(user)
+    own = llm_settings.decrypt(user.llm_key_enc)
+    return {"provider": llm["provider"], "model": llm["model"], "framework": "LangChain Deep Agents",
+            "api_key_set": llm["key_source"] != "none", "key_source": llm["key_source"],
+            "own_key_last4": own[-4:] if own else None, "own_model": user.llm_model,
+            "models": llm_settings.CLAUDE_MODELS, "default_model": llm_settings.DEFAULT_MODEL,
+            "langsmith": TRACING_ON, "langsmith_project": os.getenv("LANGSMITH_PROJECT", "") if TRACING_ON else "",
+            "warning": warning}
+
+
 @app.get("/api/settings")
 def settings(user: User = Depends(current_user)):
-    """What the trace will run with (shown on the Trace tab). Never returns keys."""
-    import os
-    key_env = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "gemini": "GEMINI_API_KEY",
-               "openrouter": "OPENROUTER_API_KEY", "mistral": "MISTRAL_API_KEY"}.get(LLM_PROVIDER)
-    return {"provider": LLM_PROVIDER, "model": LLM_MODEL, "framework": "LangChain Deep Agents",
-            "api_key_set": bool(os.getenv(key_env)) if key_env else None, "langsmith": TRACING_ON,
-            "langsmith_project": os.getenv("LANGSMITH_PROJECT", "") if TRACING_ON else ""}
+    return _settings_out(user)
+
+
+class LlmIn(BaseModel):
+    model: str | None = None
+    api_key: str | None = Field(default=None, max_length=500)
+
+
+@app.put("/api/settings/llm")
+def save_llm(body: LlmIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    model = body.model or user.llm_model or llm_settings.DEFAULT_MODEL
+    if model not in llm_settings.MODEL_IDS:
+        raise HTTPException(400, "Pick one of the listed Claude models")
+    warning = None
+    key = (body.api_key or "").strip()
+    if key:
+        if not key.startswith("sk-ant-"):
+            raise HTTPException(400, "That does not look like an Anthropic API key (they start with sk-ant-)")
+        err = llm_settings.check_key(key, model)
+        if err: raise HTTPException(400, err)
+        user.llm_key_enc = llm_settings.encrypt(key)
+    elif body.model and llm_settings.decrypt(user.llm_key_enc):
+        err = llm_settings.check_key(llm_settings.decrypt(user.llm_key_enc), model)
+        if err: warning = err
+    user.llm_model = model
+    db.commit()
+    return _settings_out(user, warning)
+
+
+@app.delete("/api/settings/llm/key")
+def remove_llm_key(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    user.llm_key_enc = None
+    db.commit()
+    return _settings_out(user)
 
 
 # ------------------------------------------------------------------ projects
@@ -135,7 +201,11 @@ def list_projects(user: User = Depends(current_user), db: Session = Depends(get_
     if not ps:
         db.add(Project(owner_id=user.id, name=DEFAULT_PROJECT)); db.commit()
         ps = db.scalars(select(Project).where(Project.owner_id == user.id)).all()
-    return [_project_out(db, p) for p in ps]
+    # the built-in demo first, then "My Project", then the user's other projects, oldest first
+    def order(p):
+        is_demo = any(r.source_type == "demo" for r in p.repos) or p.name == DEMO_PROJECT
+        return (0 if is_demo else 1 if p.name == DEFAULT_PROJECT else 2, p.id)
+    return [_project_out(db, p) for p in sorted(ps, key=order)]
 
 
 @app.post("/api/projects")
@@ -263,9 +333,14 @@ def start_trace(pid: int, body: TraceIn, user: User = Depends(current_user), db:
         raise HTTPException(400, "Demo data is not installed")
     if body.mode != "demo" and not p.repos:
         raise HTTPException(400, "Add at least one repo first")
+    llm = llm_settings.resolve(user)
+    if body.mode != "demo" and llm["key_source"] == "none":
+        raise HTTPException(400, "No API key: add your Anthropic API key under Settings first")
     repos = [{"name": r.name, "source_type": r.source_type, "source": r.source} for r in p.repos]
     t = Trace(project_id=pid, mode=body.mode, status="queued", step="Queued", repos=[r["name"] for r in repos],
-              options={"reuse_wikis": body.reuse_wikis, "sources": repos})
+              options={"reuse_wikis": body.reuse_wikis, "sources": repos,
+                       "llm": None if body.mode == "demo" else {"provider": llm["provider"], "model": llm["model"],
+                                                                "key_source": llm["key_source"]}})
     db.add(t); db.commit()
     if WORKER_MODE == "embedded":
         pipeline.start_trace(t.id, pid, repos, body.mode, body.reuse_wikis)
@@ -337,6 +412,20 @@ def undo_decision(tid: int, key: str, user: User = Depends(current_user), db: Se
     d = db.scalar(select(Decision).where(Decision.trace_id == tid, Decision.item_key == key))
     if d: db.delete(d); db.commit()
     return {"ok": True}
+
+
+@app.get("/api/traces/{tid}/export")
+def trace_export(tid: int, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """Download for LLM: a zip with llm-context.md, the reviewed graph, the raw outputs and the wikis."""
+    t = _trace(db, tid, user)
+    if t.status != "done": raise HTTPException(409, "This trace has not finished")
+    res = _results(db, tid)
+    view = build_view(res, _decisions(db, tid))
+    view["repos"] = t.repos
+    p = db.get(Project, t.project_id)
+    data = export.build_zip(view, pipeline.workspace(tid), p.name, tid)
+    fname = re.sub(r"[^A-Za-z0-9_.-]+", "-", f"{p.name}-trace-{tid}-llm").strip("-") + ".zip"
+    return Response(data, media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{fname}"'})
 
 
 # ------------------------------------------------------------------ wiki
