@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d148f0eb94bf50b3f115f6968e27372a8336c775ce369ec2ec0d141b3f1c3656",
+  "claims": [
+    {
+      "id": "claim_240717787859445f99d382b9f6e31c2d",
+      "statement": "make test builds the images with scripts/build.sh and then runs the unit.py and container.py suites through test/test.sh.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile",
+          "version": "repo-file-v1:sha256:072a49b3fdc9ab2d72606019dd49851a5b48bdabe93c6ab4dde3e4c561dd3bd8"
+        }
+      ]
+    },
+    {
+      "id": "claim_26128791d1014f118a6d89aee4c27515",
+      "statement": "scripts/build.sh requires GROUP and COMMIT, builds a payment-dev image, extracts /app from it, and builds the release image tagged ${GROUP}/payment:${COMMIT}.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build.sh",
+          "version": "repo-file-v1:sha256:a9851a74046662231e6c8a2356409166430b892b4f2a560acc315c0e95b77ceb"
+        }
+      ]
+    },
+    {
+      "id": "claim_a70cb051f32e4543a0568ed5af9f9e49",
+      "statement": "test/unit.py runs go test with count coverage writing coverage.out inside a golang:1.7 container.",
+      "evidence": [
+        {
+          "resource": "repo://test/unit.py",
+          "version": "repo-file-v1:sha256:f99a5e81bff0cb3aeb9dc2bc682411771e683c361f0de4a9eeceb6c6236cfc4f"
+        }
+      ]
+    },
+    {
+      "id": "claim_fc04ce63f2e84b57ac7f9475c6c812d9",
+      "statement": "TestComponent wires the full HTTP handler with a 99.99 decline limit and asserts that POSTing amount 9.99 to /paymentAuth is authorised.",
+      "evidence": [
+        {
+          "resource": "repo://component_test.go",
+          "version": "repo-file-v1:sha256:1f94f067c68b838f71bd98109b1258ea23784576f3988f043819509d65a46ebe"
+        }
+      ]
+    },
+    {
+      "id": "claim_43945aafa9774a339578e9fcffeb53df",
+      "statement": "The container test starts the payment-dev image, waits for any HTTP response, runs Dredd against api-spec/payment.json with hooks.js, and passes only if output reports 0 failing and 0 errors.",
+      "evidence": [
+        {
+          "resource": "repo://test/container.py",
+          "version": "repo-file-v1:sha256:f1eab2351bb874b0d2df34cbbcee5c74e0553c80716579f89efa35709a9e2298"
+        },
+        {
+          "resource": "repo://test/util/Api.py",
+          "version": "repo-file-v1:sha256:977c3d554eafb41c64f4f7289e6e6584614a70d0c3e857fba80f8e24af32421a"
+        },
+        {
+          "resource": "repo://test/util/Dredd.py",
+          "version": "repo-file-v1:sha256:2b90017519ce065c7d81044e8fd9fac44af66db65ad5fa48326f3fe857b15144"
+        }
+      ]
+    },
+    {
+      "id": "claim_b24e5454838b452db4432246cd455f32",
+      "statement": "GitHub Actions builds and tests on every push and pull request and pushes the Docker image only for master or v* tags.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/main.yml",
+          "version": "repo-file-v1:sha256:0a30f7602bd6271af392b8d36bfdbd3a0a70d15345b4f7700a06bb4acd725ef8"
+        }
+      ]
+    },
+    {
+      "id": "claim_250df12e76f7423cb3d96538c52c4f49",
+      "statement": "scripts/push.sh pushes master-<short commit> tags for Travis master builds and the tag name plus latest for Travis tag builds, retrying docker push until success.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/push.sh",
+          "version": "repo-file-v1:sha256:e427822acea7a4f282f2cef51ee7588b7d61d47bebf8dfa7484d1175d5960976"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:30.975Z"
+  }
+}

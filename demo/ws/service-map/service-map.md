@@ -1,175 +1,171 @@
 # Service Map
 
-Generated from OpenWiki wikis by openwiki-service-map on 2026-11-30 (wiki files only; no OpenWiki MCP server and no source code used).
-Legend: solid arrow = proven, dashed = likely, dotted = candidate. Thick arrow = queue.
+Generated from OpenWiki wikis by openwiki-service-map on 2026-12-01. The sources are the 8 repo wikis on disk (no MCP server), `service-inventory/services.json` and `payloads/*/payloads.json`. Every repo is marked **deprecated** in its README.
 
-**Totals:** 8 services in 8 repos, 9 edges (7 proven, 2 likely, 0 candidate), 37 calls (31 proven, 6 likely), 1 async link, 0 unmatched publishers.
+Legend: solid arrow = proven, dashed = likely, dotted = candidate. After review, every edge is **proven**.
+
+Machine-readable form: [`graph.json`](graph.json). The audit trail is in [`_candidates.json`](_candidates.json), [`_aliases.json`](_aliases.json) and [`_notes/`](_notes/).
 
 ## Services Overview
 
-| Service | Repo | Hostnames | Port | Kind | Owns data |
+| Service | Repo | Hostnames | Port (listen) | Kind | Owns data |
 |---|---|---|---|---|---|
-| front-end | storefront | `front-end` (dev only) | 8079 (image), 8080 (`make server`) | web-frontend / BFF | session-db (Redis, optional) |
-| orders | orders | `orders` | 8082 default; image 80 | http-api | orders-db (MongoDB) |
-| user | identity | `user` | 8084 binary/dev; 8080 release image; compose maps to 80 ⚠ | http-api | user-db (MongoDB `users`) |
-| baskets | basket-svc | `baskets` (alias, from storefront compose) | 8081 default; image 80 | http-api | baskets-db (MongoDB) |
-| inventory | inventory-svc | `inventory` | 80 binary; 8080 image ⚠ | http-api | inventory-db (MySQL `lampsdb`) |
-| billing | billing-svc | `billing` | 8080 binary; 80 in compose (inferred) ⚠ | http-api | none (stateless) |
-| dispatch | dispatch-svc | `dispatch` | 8080 default; image 80 | http-api | none; publishes to RabbitMQ |
-| fulfil-worker | fulfil-worker | `fulfil-worker` (alias, from storefront compose) | 8080 default; image 80 (health/metrics only) | worker | none |
+| front-end | front-end | `front-end` (dev/e2e container) | 8079 (`PORT`); dev 8080 | web-frontend: storefront + API proxy/BFF | HTTP sessions (memory or Redis `session-db`) |
+| catalogue | catalogue | `catalogue` | flag 80; image 8080 ⚠ | http-api: product catalogue (read-only) | MySQL `catalogue-db/socksdb` |
+| carts | carts | `carts` | 8081; image 80 | http-api: shopping cart | MongoDB `carts-db/data` |
+| orders | orders | *not stated* (callers use `orders`) | 8082; image 80 | http-api: order orchestration | MongoDB `orders-db` (`CustomerOrder`) |
+| payment | payment | `payment` | 8080; compose 8082:80 ⚠ | http-api: payment authorisation | none |
+| shipping | shipping | *not stated* (callers use `shipping`) | 8080; image 80 | http-api: shipping (queue producer) | none (publishes to RabbitMQ) |
+| queue-master | queue-master | *not stated* | 8080; image 80 | worker: queue consumer | none |
+| user | user | `user` (compose, `HATEAOS`, Swagger) | 8084; release image 8080 ⚠ | http-api: customer accounts (HAL) | MongoDB `user-db/users` |
+| external:rabbitmq | — | `rabbitmq` | default | broker | queue `shipping-task` |
+| external:edge-router | — | `edge-router` | ? | gateway (e2e compose only; routes undocumented) | — |
+| external:zipkin | — | `zipkin` | 9411 | optional tracing collector | — |
 
-External nodes (no repo in the workspace builds them): `rabbitmq`, `edge-router` (named only in storefront's `test/docker-compose.yml`), `zipkin`, and the databases above.
+⚠ The listen port does not match the port callers use (80). See the open questions.
 
 ## Dependency Graph
 
 ```mermaid
 flowchart LR
-  browser(["Browser"]) --> front_end["front-end<br/>(storefront)"]
-  edge_router{{"edge-router<br/>(external, role unknown)"}}
-  front_end -->|"HTTP 4 calls"| inventory["inventory<br/>(inventory-svc)"]
-  front_end -->|"HTTP 6 calls"| baskets["baskets<br/>(basket-svc)"]
-  front_end -->|"HTTP 3 calls"| orders["orders<br/>(orders)"]
-  front_end -->|"HTTP 15 calls"| user["user<br/>(identity)"]
-  front_end -.->|"HTTP runtime HAL links (2)"| user
-  orders -->|"POST /billingAuth"| billing["billing<br/>(billing-svc)"]
-  orders -->|"POST /dispatch"| dispatch["dispatch<br/>(dispatch-svc)"]
-  orders -.->|"HTTP runtime URLs: customer/address/card"| user
-  orders -.->|"HTTP runtime URL: items"| baskets
-  dispatch ==>|"queue: dispatch-task"| rabbitmq[("rabbitmq")]
-  rabbitmq ==>|"queue: dispatch-task"| fulfil_worker["fulfil-worker"]
-  front_end --- session_db[("session-db Redis")]
-  orders --- orders_db[("orders-db Mongo")]
-  user --- user_db[("user-db Mongo")]
-  baskets --- baskets_db[("baskets-db Mongo")]
-  inventory --- inventory_db[("inventory-db MySQL")]
-```
+  browser(["Browser / storefront"]) --> alpha
+  alpha["front-end<br/>(storefront + BFF)"]
+  bravo["catalogue<br/>catalogue"]
+  charlie["carts<br/>cart"]
+  delta["orders<br/>orders"]
+  echo["payment<br/>payment auth"]
+  foxtrot["shipping<br/>shipping"]
+  golf["queue-master<br/>worker"]
+  hotel["user<br/>accounts"]
+  mq[("rabbitmq")]
 
-The front-end → user pair has both a proven edge (15 literal-URL calls) and 2 likely calls (runtime HAL links). In graph.json they are one edge with status `proven`.
+  alpha -->|HTTP catalogue, images, price| bravo
+  alpha -->|HTTP cart CRUD + merge| charlie
+  alpha -->|HTTP login, register, customers, addresses, cards| hotel
+  alpha -->|HTTP runtime HAL links| hotel
+  alpha -->|HTTP place / list orders| delta
+  delta -->|HTTP runtime URL: customer, address, card| hotel
+  delta -->|HTTP runtime URL: items| charlie
+  delta -->|HTTP POST /paymentAuth| echo
+  delta -->|HTTP POST /shipping| foxtrot
+  foxtrot -->|queue: shipping-task| mq
+  mq -->|queue: shipping-task| golf
+```
 
 ## Synchronous Calls
 
-Evidence shows wiki pages (repo: page); the full list with `repo://` code references is in `graph.json`.
+Checks: `host` = the caller's hostname matches a service hostname or name. `path:*` = path match. `payload` = field fit. `runtime-url-in-payload` = the URL was found inside a documented payload. `wiki-review` = settled by reading the wikis.
 
-| Caller | Callee | Method and path (caller → callee) | Status | Checks | Payload | Evidence |
+| Caller | Callee | Method and path | Status | Checks | Payload | Evidence |
 |---|---|---|---|---|---|---|
-| front-end | inventory | `GET /inventory/images/{path}` → `GET /inventory/images/{file}` | proven | host, path:exact | not comparable | storefront: `api/catalogue-and-basket.md`<br>inventory-svc: `reference/http-api.md#get-inventoryimagesfile--static-images`<br>storefront: `architecture/backend-service-endpoints.md` |
-| front-end | inventory | `GET /inventory/{path}` → `GET /inventory/size` | proven | host, path:exact | not comparable | storefront: `api/catalogue-and-basket.md`<br>inventory-svc: `reference/http-api.md#get-inventorysize--count-lamps`<br>storefront: `frontend/static-storefront-ui.md` |
-| front-end | inventory | `GET /inventory/{id}` → `GET /inventory/{id}` | proven | host, path:exact, payload | confirms | storefront: `api/catalogue-and-basket.md`<br>inventory-svc: `reference/http-api.md#get-inventoryid--one-lamp` |
-| front-end | inventory | `GET /tags` → `GET /tags` | proven | host, path:exact | not comparable | storefront: `architecture/backend-service-endpoints.md`<br>inventory-svc: `reference/http-api.md#get-tags--all-tag-names`<br>storefront: `api/catalogue-and-basket.md` |
-| front-end | baskets | `GET /baskets/{custId}/items` → `GET /baskets/{customerId}/items` | proven | host, alias, path:exact | not comparable | storefront: `api/catalogue-and-basket.md`<br>basket-svc: `api/rest-endpoints.md#get-basketscustomeriditems`<br>storefront: `concepts/customer-identity-and-sessions.md` |
-| front-end | baskets | `DELETE /baskets/{custId}` → `DELETE /baskets/{customerId}` | proven | host, alias, path:exact | not comparable | storefront: `api/catalogue-and-basket.md`<br>basket-svc: `api/rest-endpoints.md#delete-basketscustomerid` |
-| front-end | baskets | `DELETE /baskets/{custId}/items/{id}` → `DELETE /baskets/{customerId}/items/{itemId}` | proven | host, alias, path:exact | not comparable | storefront: `api/catalogue-and-basket.md`<br>basket-svc: `api/rest-endpoints.md#delete-basketscustomeriditemsitemid` |
-| front-end | baskets | `POST /baskets/{custId}/items` → `POST /baskets/{customerId}/items` | proven | host, alias, path:exact, payload | confirms | storefront: `api/catalogue-and-basket.md`<br>basket-svc: `api/rest-endpoints.md#post-basketscustomeriditems` |
-| front-end | baskets | `PATCH /baskets/{custId}/items` → `PATCH /baskets/{customerId}/items` | proven | host, alias, path:exact, payload | confirms | storefront: `api/catalogue-and-basket.md`<br>basket-svc: `api/rest-endpoints.md#patch-basketscustomeriditems` |
-| front-end | baskets | `GET /baskets/{custId}/merge?sessionId={sessionId}` → `GET /baskets/{customerId}/merge` | proven | host, alias, path:exact | not comparable | storefront: `api/user-accounts-and-auth.md`<br>basket-svc: `api/rest-endpoints.md#get-basketscustomeridmergesessionidsessionid` |
-| front-end | orders | `POST /orders` → `POST /orders` | proven | host, path:exact, payload | confirms | storefront: `api/orders-and-checkout.md`<br>orders: `architecture/service-overview.md#http-surface`<br>orders: `workflows/order-placement.md` |
-| front-end | orders | `GET /orders/search/customerId?sort=date&custId={custId}` → `GET /orders/search/customerId` | proven | host, path:exact, payload | confirms | storefront: `api/orders-and-checkout.md`<br>orders: `architecture/service-overview.md#http-surface` |
-| front-end | orders | `GET /orders/{path}` → `GET /orders/{id}` | proven | host, path:exact | not comparable | storefront: `api/orders-and-checkout.md`<br>orders: `architecture/service-overview.md#http-surface` |
-| front-end | user | `GET /login` → `GET /login` | proven | host, path:exact, payload | confirms | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#route-table`<br>identity: `concepts/authentication.md` |
-| front-end | user | `POST /register` → `POST /register` | proven | host, path:exact, payload | confirms | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#route-table` |
-| front-end | user | `GET /customers/{custId}` → `GET /customers/{id}` | proven | host, path:exact, wiki-review | confirms | storefront: `api/orders-and-checkout.md`<br>identity: `architecture/http-api.md#endpoint-response-shaping`<br>storefront: `api/user-accounts-and-auth.md` |
-| front-end | user | `GET /customers/{custId}/cards` → `GET /customers/{id}/cards` | proven | host, path:exact, wiki-review | weak ⚠ Field naming not confirmed: identity cards carry longNum, the front-end output is 'number'. If the front-end reads a 'number' field from identity the result is empty. | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#endpoint-response-shaping` |
-| front-end | user | `GET /customers/{custId}/addresses` → `GET /customers/{id}/addresses` | proven | host, path:exact, payload | confirms | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#endpoint-response-shaping` |
-| front-end | user | `GET /customers` → `GET /customers` | proven | host, path:exact | not comparable | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#route-table` |
-| front-end | user | `POST /customers` → `POST /customers` | proven | host, path:exact | not comparable | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#route-table` |
-| front-end | user | `DELETE /customers/{id}` → `DELETE /{entity}/{id}` | proven | host, path:generic, wiki-review | not comparable | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#request-decoding`<br>identity: `architecture/persistence.md` |
-| front-end | user | `GET /addresses` → `GET /addresses` | proven | host, path:exact | not comparable | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#route-table` |
-| front-end | user | `POST /addresses` → `POST /addresses` | proven | host, path:exact, payload | confirms | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#route-table` |
-| front-end | user | `DELETE /addresses/{id}` → `DELETE /{entity}/{id}` | proven | host, path:generic, wiki-review | not comparable | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#request-decoding`<br>identity: `architecture/persistence.md` |
-| front-end | user | `GET /cards` → `GET /cards` | proven | host, path:exact | not comparable | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#route-table` |
-| front-end | user | `GET /cards/{id}` → `GET /cards/{id}` | proven | host, path:exact | not comparable | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#route-table` |
-| front-end | user | `POST /cards` → `POST /cards` | proven | host, path:exact, payload | confirms | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#route-table` |
-| front-end | user | `DELETE /cards/{id}` → `DELETE /{entity}/{id}` | proven | host, path:generic, wiki-review | not comparable | storefront: `api/user-accounts-and-auth.md`<br>identity: `architecture/http-api.md#request-decoding`<br>identity: `architecture/persistence.md` |
-| front-end | user | `GET /customers/{custId}/addresses` → `GET /customers/{id}/addresses` | likely | runtime-url-in-payload, path:exact, wiki-review | not comparable | storefront: `api/orders-and-checkout.md`<br>identity: `architecture/http-api.md#endpoint-response-shaping`<br>identity: `concepts/domain-model-and-hateoas.md#hateoas-links` |
-| front-end | user | `GET /customers/{custId}/cards` → `GET /customers/{id}/cards` | likely | runtime-url-in-payload, path:exact, wiki-review | not comparable | storefront: `api/orders-and-checkout.md`<br>identity: `architecture/http-api.md#endpoint-response-shaping`<br>identity: `concepts/domain-model-and-hateoas.md#hateoas-links` |
-| orders | billing | `POST /billingAuth` → `POST /billingAuth` | proven | host, path:exact, payload | confirms ⚠ Orders sends the whole BillingRequest (address, full card number + CCV, customer, amount); billing reads only 'amount'. Handling of the extra keys is not stated; card data is logged at INFO by orders. | orders: `concepts/order-data-model.md#request-and-billing-value-objects`<br>billing-svc: `architecture/request-pipeline.md#routes`<br>orders: `workflows/order-placement.md#step-by-step`<br>(+3 more in graph.json) |
-| orders | dispatch | `POST /dispatch` → `POST /dispatch` | proven | host, path:exact, payload | confirms | orders: `workflows/order-placement.md#step-by-step`<br>dispatch-svc: `api/http-endpoints.md#post-dispatch--enqueue-a-shipment`<br>orders: `concepts/order-data-model.md#embedded--supporting-entities`<br>(+2 more in graph.json) |
-| orders | user | `GET /customers/{id}` → `GET /customers/{id}` | likely | runtime-url-in-payload, path:exact, wiki-review | weak ⚠ Orders' Customer model expects addresses/cards arrays; identity does not serialise them on User (sub-resource links only), so orders stores empty lists. Required _links.self.href is present. | orders: `integrations/downstream-services.md#asyncgetservice`<br>identity: `architecture/http-api.md#endpoint-response-shaping`<br>storefront: `api/orders-and-checkout.md`<br>(+3 more in graph.json) |
-| orders | user | `GET /addresses/{id}` → `GET /addresses/{id}` | likely | runtime-url-in-payload, path:exact, payload, wiki-review | confirms | orders: `integrations/downstream-services.md#asyncgetservice`<br>identity: `architecture/http-api.md#route-table`<br>storefront: `api/orders-and-checkout.md`<br>(+3 more in graph.json) |
-| orders | user | `GET /cards/{id}` → `GET /cards/{id}` | likely | runtime-url-in-payload, path:exact, payload, wiki-review | confirms | orders: `integrations/downstream-services.md#asyncgetservice`<br>identity: `architecture/http-api.md#route-table`<br>storefront: `api/orders-and-checkout.md`<br>(+3 more in graph.json) |
-| orders | baskets | `GET /carts/{id}/items` → `GET /baskets/{customerId}/items` | likely | runtime-url-in-payload, alias, path:exact, payload, wiki-review | confirms ⚠ Orders wiki example uses the stale name http://carts/carts/{id}/items; no current service or alias is called 'carts'. Preferred the storefront-produced baskets URL. | orders: `integrations/downstream-services.md#asyncgetservice`<br>basket-svc: `api/rest-endpoints.md#get-basketscustomeriditems`<br>storefront: `api/orders-and-checkout.md`<br>(+3 more in graph.json) |
+| front-end | catalogue | GET `/catalogue{rest}` → `/catalogue`, `/catalogue/size`, `/catalogue/{id}` | proven (was candidate) | host, path:exact, wiki-review | n/c | alpha `api/catalogue-and-cart.md`; bravo `api/http-api.md` |
+| front-end | catalogue | GET `/catalogue/images/{path}` | proven | host, path:exact | n/c | alpha `api/catalogue-and-cart.md` |
+| front-end | catalogue | GET `/tags` | proven | host, path:exact | n/c | alpha `architecture/overview.md` |
+| front-end | catalogue | GET `/catalogue/{id}` (price lookup; endpoint corrected from `/size`) | proven | host, path:exact | n/c | alpha `api/catalogue-and-cart.md` |
+| front-end | carts | GET/POST/PATCH `/carts/{custId}/items` | proven | host, path:exact, payload | confirms (1.0 / 0.66 / 1.0) | alpha `api/catalogue-and-cart.md`; charlie `api/rest-endpoints.md` |
+| front-end | carts | DELETE `/carts/{custId}`, `/carts/{custId}/items/{id}` | proven | host, path:exact | n/c | same |
+| front-end | carts | GET `/carts/{customerId}/merge?sessionId=` | proven | host, path:exact | n/c | alpha `api/user-and-orders.md#login-and-registration` |
+| front-end | orders | GET `/orders/search/customerId?sort=date&custId=` | proven | host(name), path:exact, payload | confirms | alpha `api/user-and-orders.md`; delta `architecture/persistence-and-rest-api.md` |
+| front-end | orders | POST `/orders` | proven | host(name), path:exact, payload | confirms (0.5; request 1.0) | alpha `api/user-and-orders.md`; delta `workflows/order-creation.md` |
+| front-end | orders | GET `/orders/{path}` (pass-through) | proven | host(name), path:exact | n/c | same |
+| front-end | user | GET `/login`; POST `/register` | proven | host, path:exact, payload | confirms (1.0 / 0.55) | alpha `api/user-and-orders.md`; hotel `api/http-api.md` |
+| front-end | user | GET `/customers`, `/customers/{id}`, `/customers/{id}/cards`, `/customers/{id}/addresses`, `/addresses`, `/cards`, `/cards/{id}` | proven | host, path:exact (+payload on `/customers/{id}`) | confirms / n/c | same |
+| front-end | user | POST `/addresses`, `/cards`, `/customers` | proven | host, path:exact, payload | confirms / n/c | same |
+| front-end | user | DELETE `/{customers\|addresses\|cards}/{id}` → `/{entity}/{id}` | proven (was likely) | host, path:generic, wiki-review | n/c | hotel `api/http-api.md#request-decoding` |
+| front-end | user | GET runtime `_links.addresses` / `_links.cards` → `/customers/{id}/addresses`, `/customers/{id}/cards` | proven (was candidate → orders, re-targeted) | runtime-url-in-payload, host, path:exact, wiki-review | n/c | alpha `api/user-and-orders.md`; hotel `domain/accounts-and-data-model.md#hateoas-links`, `operations/configuration-and-deployment.md` |
+| orders | payment | POST `/paymentAuth` (`http://payment[.domain]`) | proven | host, path:exact, payload | confirms (0.62) | delta `workflows/order-creation.md`, `operations/configuration-and-observability.md`; echo `http-api.md` |
+| orders | shipping | POST `/shipping` (`http://shipping[.domain]`) | proven | host(name), path:exact, payload | confirms (1.0) | delta `workflows/order-creation.md`; foxtrot `architecture/shipping-http-api.md` |
+| orders | user | GET runtime customer → `/customers/{id}` | proven (was likely) | runtime-url-in-payload, host, path:exact, wiki-review | confirms | delta `workflows/order-creation.md#request`; alpha POST /orders payload; hotel `operations/configuration-and-deployment.md` |
+| orders | user | GET runtime address → `/addresses/{id}`; card → `/cards/{id}` (endpoints corrected) | proven (was likely) | same | confirms | same |
+| orders | carts | GET runtime items → `/carts/{customerId}/items` | proven (was likely) ⚠ | runtime-url-in-payload, host, path:exact, wiki-review | confirms (0.52) | delta `workflows/order-creation.md#request`; alpha `api/user-and-orders.md` |
+
+n/c = not comparable (no body on one side). Warnings carried on edges in `graph.json`:
+- **Port mismatch** on every call to catalogue, user and payment. Callers use port 80, but those images or defaults listen on 8080 (user dev: 8084).
+- **Items host:** the orders wiki example uses `http://cart/carts/{id}/items`. No wiki ties `cart` to carts.
 
 ## Async Communication
 
 | Queue / topic | Producer | Consumer(s) | Broker | Message | Status |
 |---|---|---|---|---|---|
-| `dispatch-task` (default exchange, routing key `dispatch-task`; the consumer also binds topic exchange `dispatch-task-exchange` with key `dispatch-task`) | dispatch (`POST /dispatch` → `convertAndSend("dispatch-task", shipment)`) | fulfil-worker | RabbitMQ (`rabbitmq`, guest/guest) | `Shipment {id, name}` JSON (Jackson2JsonMessageConverter; consumer default type `works.acme.lamps.dispatch.entities.Shipment`) | proven (queue name + message fit 1.0) |
+| `shipping-task` (default exchange, routing key `shipping-task`; also bound to topic exchange `shipping-task-exchange`) | shipping (`POST /shipping` → `convertAndSend`) | queue-master (`ShippingTaskHandler.handleMessage`) | RabbitMQ host `rabbitmq`, guest/guest | `Shipment` JSON `{id, name}` + Spring AMQP type-id `works.weave.socks.shipping.entities.Shipment` | proven (queue-name + payload 1.0) |
 
-Chain: `[orders] POST /orders → POST /dispatch → [dispatch] publishes Shipment to dispatch-task → [fulfil-worker] consumes Shipment` (handler only; its Docker spawner is dormant, so nothing further happens).
-
-- Publishers with no consumer: none.
-- Consumers with no publisher: none.
-- ⚠ The queue is declared non-durable on both sides, and dispatch returns 201 even when publishing fails, so a shipment can be lost without orders noticing.
-
-Evidence: dispatch-svc `integrations/rabbitmq-messaging.md#publishing-path`, `#connection`; fulfil-worker `architecture/dispatch-queue-consumer.md#consumption-flow`, `#broker-topology`.
+- Unmatched publishers: none. Unmatched consumers: none.
+- Chain: `[orders] create order → POST shipping → [shipping] publishes Shipment → [queue-master] consumes and logs "Received shipment task: <name>"` (Docker spawning is commented out).
+- Reliability: the queue is non-durable on both sides. shipping swallows publish errors and still returns 201, so shipments can be lost.
 
 ## Multi-Service Flows
 
-### Place order (checkout): entry `front-end POST /orders`
-1. [front-end] needs the `logged_in` cookie; `GET http://user/customers/<custId>` (user) and read `_links.customer`, `_links.addresses`, `_links.cards`.
-2. [front-end] in parallel, follow `_links.addresses` and `_links.cards` (user) and take the first entry's `_links.self.href` (null if none).
-3. [front-end] `POST http://orders/orders` with `{customer, address, card, items: http://baskets/baskets/<custId>/items}`.
-4. [orders] any null link → 406. Otherwise 4 parallel GETs: customer, address, card from user (HAL) and items from baskets (JSON list).
-5. [orders] total = Σ quantity × unitPrice + 4.99.
-6. [orders] `POST http://billing/billingAuth` (billing). If `authorised=false` or the body is null → 406, and the message goes back to the browser. Billing declines amounts over `-decline` (default 105; storefront's test compose uses 999).
-7. [orders] `POST http://dispatch/dispatch` with `Shipment{id=UUID, name=customerId}` → async: dispatch-task → fulfil-worker.
-8. [orders] save `CustomerOrder` in orders-db → 201, which front-end relays unchanged.
-9. [browser] clears the basket after success (`DELETE /basket` → `DELETE http://baskets/baskets/<custId>`). The server does not clear it.
+### Place order (entry: front-end `POST /orders`)
+1. [browser] `order()` → front-end `POST /orders`. This requires the `logged_in` cookie.
+2. [front-end] `GET user/customers/{custId}` → `_links.customer`, `_links.addresses`, `_links.cards`.
+3. [front-end] In parallel, GET the addresses and cards links (user) and take the first `self` hrefs.
+4. [front-end] `POST orders/orders` `{customer, address, card, items: http://carts/carts/{custId}/items}`.
+5. [orders] Returns 406 if a field is missing. Otherwise, in parallel: GET customer/address/card (user, HAL) and items (carts, JSON).
+6. [orders] `total = Σ quantity×unitPrice + 4.99`, then `POST payment/paymentAuth {address, card, customer, amount}`. Returns 406 if not authorised.
+7. [orders] `POST shipping/shipping {id: uuid, name: customerId}` → [shipping] publishes to `shipping-task` → [queue-master] logs.
+8. [orders] Saves the `CustomerOrder` snapshot to MongoDB `orders-db` and returns 201. The browser then `DELETE /cart` → front-end → `DELETE carts/carts/{custId}`.
+9. Failure handling: each wait has a 5 s timeout (500 on timeout). There is no compensation: payment is not reversed if the shipment or save fails, and the shipment persists if the save fails.
 
-Failure handling stated in the wikis: each downstream `Future.get` waits `http.timeout` (5 s) on its own, so the chain can take several timeouts; a timeout returns 500. There is no compensation: an authorised payment is not reversed if dispatch or the save fails, a dispatched shipment can exist without an order, and a retry repeats billing and dispatch because there is no idempotency key.
+### Login (entry: front-end `GET /login`)
+1. [front-end] Forwards Basic auth to user `GET /login` and stores `user.id` in the session.
+2. [front-end] `GET carts/carts/{customerId}/merge?sessionId=`. A merge error is only logged.
+3. Sets the `logged_in` cookie and returns 200. Returns 401 on failure.
 
-### Add to basket: entry `front-end POST /basket`, `POST /basket/update`
-1. [front-end] `GET http://inventory/inventory/<id>` for the price.
-2. [front-end] `POST http://baskets/baskets/<custId>/items {itemId, unitPrice}` (expects 201; baskets increments quantity if the item is already there). `/basket/update` sends `PATCH {itemId, quantity, unitPrice}` and expects 202.
+### Register (entry: front-end `POST /register`)
+1. [front-end] user `POST /register`. `body.id` becomes the session customer.
+2. [front-end] carts merge. A merge error **fails** the request with 500.
 
-### Login / register with basket merge: entry `front-end GET /login`, `POST /register`
-1. [front-end] `GET http://user/login` (forwards the Basic `Authorization` header) or `POST http://user/register`.
-2. [front-end] sets the session customer id (in Redis session-db when `SESSION_REDIS` is set).
-3. [front-end] `GET http://baskets/baskets/<custId>/merge?sessionId=<sid>` merges the anonymous basket and deletes it.
+### Add / update cart item (entry: front-end `POST /cart`, `POST /cart/update`)
+1. [front-end] catalogue `GET /catalogue/{id}` for the price.
+2. [front-end] carts `POST` (201) or `PATCH` (202) `/carts/{custId}/items`.
 
-### Browse catalogue: entry `front-end GET /inventory*`, `/tags`
-1. [front-end] passes `GET http://inventory/inventory[/size|/<id>]` (with the query string) and `GET http://inventory/tags` straight through, and streams images from `/inventory/images/*` (inventory reads inventory-db).
+### Browse catalogue (entry: front-end `GET /catalogue*`, `/tags`)
+1. [front-end] Proxies to catalogue and streams images. [catalogue] reads MySQL `socksdb`.
 
-### Order history: entry `front-end GET /orders`, `/orders/*`
-1. [front-end] `GET http://orders/orders/search/customerId?sort=date&custId=<custId>`; `/orders/*` streams `http://orders/orders/<id>`.
-
-### Account details: entry `front-end GET /card`, `/address`, `POST /addresses`, `/cards`
-1. [front-end] `GET http://user/customers/<custId>/cards|addresses` → first entry; `POST http://user/addresses|cards` with `userID`.
+### List orders (entry: front-end `GET /orders`)
+1. [front-end] orders `GET /orders/search/customerId?sort=date&custId=` → `_embedded.customerOrders` (404 → `[]`).
 
 ## Data Ownership
 
 | Service | Store | Shared? |
 |---|---|---|
-| orders | orders-db (MongoDB, `mongodb://orders-db:27017/data`) | No. Stores copies of the customer, address, card (full card number + CCV) and items fetched from user and baskets |
-| user | user-db (MongoDB `users`: collections customers, addresses, cards) | No. Other services hold only links into it |
-| baskets | baskets-db (MongoDB `data`) | No |
-| inventory | inventory-db (MySQL 5.7 `lampsdb`) | No |
-| front-end | session-db (Redis, optional) | No |
-| billing, dispatch, fulfil-worker | none | dispatch and fulfil-worker share the RabbitMQ queue `dispatch-task` |
+| front-end | Redis `session-db` (optional) or in-memory sessions | No |
+| catalogue | MySQL `catalogue-db:3306/socksdb` | No |
+| carts | MongoDB `carts-db:27017/data` (`cart`, `item`) | No in runtime. front-end's e2e helper empties these collections directly (test only, via stale host `test_cart-db_1`) |
+| orders | MongoDB `orders-db` (`CustomerOrder`, denormalised snapshots of customer/address/card/items/shipment) | No. It copies data owned by user and carts |
+| user | MongoDB `users` at `MONGO_HOST` (`user-db`) | No |
+| shipping → queue-master | RabbitMQ queue `shipping-task` (non-durable) | Shared broker |
+| payment, queue-master | none | — |
 
 ## How the matching was decided
 
-- **Inputs:** `service-inventory/services.json` (8 services) and `payloads/*/payloads.json` (8 repos). `scripts/match.py` ran first; results are in `_candidates.json`: 27 proven, 6 likely, 1 candidate, 1 unresolved, plus 1 queue link.
-- **Aliases** (`_aliases.json`): `baskets` → basket-svc and `fulfil-worker` → fulfil-worker. Both come from storefront's `test/docker-compose.yml`, which the wiki says runs the `acmedemo/*` images for these hosts; basket-svc's image is `acmedemo/baskets` and its `spring.application.name` is `baskets`. `carts` was **not** accepted as an alias, because it appears only inside a URL in an orders wiki example.
-- **Domain suffix:** front-end and orders both support `--domain=<suffix>`, which defaults to empty. All edges assume bare hostnames.
-- **Upgraded in review:**
-  - front-end `DELETE /customers|addresses|cards/{id}`: likely → **proven**. Identity's generic `DELETE /{entity}/{id}` uses the entity segment as the collection name, and those three collections exist.
-  - front-end runtime HAL-link GET: unresolved → **likely**, split into two calls. Identity's `AddCustomer` emits `http://user/customers/<id>/addresses|cards`.
-  - orders items GET: candidate → **likely**. The URL's real producer, storefront, sends `http://baskets/baskets/<custId>/items`. The `carts` name in the orders wiki is treated as stale.
-- **Payload reviews:** front-end `GET /customers/{id}` was weak → confirmed (only a wildcard in the sampler lowered the score). front-end `GET /customers/{id}/cards` stays weak with a warning (`number` vs `longNum`). orders `GET /customers/{id}` stays weak with a warning (`addresses`/`cards` arrays are not serialised). The orders → billing payload confirms, but billing reads only `amount`.
-- **Not edges:** Zipkin tracing, the dormant Docker spawner in fulfil-worker, the startup UDP dial to 8.8.8.8 (billing, user), and orders' optional HTTP proxy (`proxy.host`, off by default).
-- Per-caller review notes are in `_notes/front-end.md`, `_notes/orders.md` and `_notes/dispatch.md`.
+- **Inputs:** services.json (8 services, 33 outbound calls, 2 messaging entries) and payloads for all 8 repos. `match.py` result before review: 26 proven, 5 likely, 2 candidate, plus 1 queue link.
+- **Aliases:** none accepted (`_aliases.json` = `[]`). `cart` was rejected because it appears only in an example URL, a Java package and an Express sub-app name, never as carts's image, build context or application name. orders and shipping match by service name / `spring.application.name`.
+- **Domain suffixes stripped:** front-end `--domain`; orders `domain` (for payment and shipping).
+- **Runtime URLs resolved:**
+  - user HAL links use `HATEAOS=user` (user images).
+  - front-end builds the order body from those links plus `http://carts/carts/{custId}/items` (front-end POST /orders payload).
+  - So orders's four runtime GETs go to user (×3) and carts.
+- **Upgrades:**
+  - front-end `/catalogue{rest}`: candidate → proven, because the wiki states it proxies list/size/detail.
+  - front-end DELETE generic: likely → proven, because user uses the entity segment as the collection name.
+  - orders runtime ×4: likely → proven, because the producer and host are documented.
+- **Re-targeted:** the front-end runtime GET. The script proposed orders on payload similarity alone. The wiki says it follows user `_links.addresses` / `_links.cards`, so it now points to user.
+- **Endpoint corrections (script tie-breaks):**
+  - front-end `/catalogue/{id}`: the script picked `/size`.
+  - orders address and card: the script picked `/customers/{id}`; corrected to `/addresses/{id}` and `/cards/{id}`.
+- **No downgrades.** No payload check was `weak` or `contradicts`.
 
 ## Open Questions
 
-1. front-end `GET /card`: identity returns cards with `longNum`, but front-end answers `{number: <last 4>}`. Which identity field does it read? (The wiki does not say; if it reads `number`, the result is empty.)
-2. orders: the orders wiki's example items URI is `http://carts/carts/{id}/items`. No service is named `carts`, and storefront sends `http://baskets/baskets/<custId>/items`. Is `carts` just a leftover name? (This map assumes it is.)
-3. orders → user/baskets targets are runtime URLs from the request body, with no allow-list. Any other client of `POST /orders` could point orders somewhere else.
-4. orders' Customer model expects `addresses`/`cards` arrays that identity does not serialise. Are the empty lists in stored orders and billing requests intended?
-5. Ports: the wikis give conflicting in-container listen ports for billing (8080 vs 80), user (8084 / 8080 / compose 80) and inventory (80 vs 8080). Every caller uses the default port 80, so only variants that listen on 80 are reachable as documented.
-6. Does any deployment set a `--domain` suffix (front-end, orders)?
-7. edge-router: it is named in storefront's `test/docker-compose.yml`, but no wiki describes it and no repo builds it. Does it sit in front of front-end and act as the real external entry point?
-8. front-end's production hostname and port are not stated (dev: `front-end:8080`; image default 8079).
-9. fulfil-worker's deployment hostname is not stated. This matters only for monitoring, since it serves only `/health` and `/prometheus`.
-10. dispatch → fulfil-worker uses a non-durable queue, and dispatch returns 201 even when publishing fails. Is message loss acceptable?
-11. orders sends the full card data to billing, which reads only `amount`. Is that intended?
+1. **Items host `cart`.** The orders wiki example uses `http://cart/carts/{id}/items`, but front-end sends `http://carts/carts/...`. Is `cart` a real deployed name for carts, or a stale example? The map uses carts.
+2. **Ports.** Callers reach catalogue, user and payment on port 80. catalogue's image listens on 8080, user's release image on 8080 (dev 8084), and payment's default is 8080 (its Dockerfile is missing). Which ports are reachable in deployment?
+3. **No stated hostnames.** orders, shipping and queue-master state no hostname of their own. The edges assume the DNS name equals the service name.
+4. **edge-router.** It appears only in front-end's e2e compose. Its routes are not described, so no edge is drawn.
+5. **Other consumers of `shipping-task`.** queue-master is the only documented consumer. Consumers outside this workspace are unknown.
+6. **Uncalled endpoints.**
+   - carts `/items/**` (Spring Data REST)
+   - orders PUT/PATCH/DELETE `/orders/{id}`
+   - shipping GET stubs
+   - queue-master `/health` and `/prometheus`
+7. **orders HTTP proxy.** The optional proxy (`proxy.host`/`proxy.port`) may sit between orders and all its callees. No deployment value is documented.

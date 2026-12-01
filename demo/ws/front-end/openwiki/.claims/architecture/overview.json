@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:aceb0ad4fdbc8a757459269efcf0781c4fdafd9ff4c5a4e919543fa3a147a637",
+  "claims": [
+    {
+      "id": "claim_1f985dbe8adf462cad6105180d8d9d0c",
+      "statement": "server.js registers middleware in the order rewriteSlash, metrics, static public files, session, JSON body parser, cookie parser, sessionMiddleware, morgan, then the cart, catalogue, orders and user sub-apps, and finally errorHandler.",
+      "evidence": [
+        {
+          "resource": "repo://server.js#L19-L53",
+          "version": "repo-lines-v1:sha256:ae646775d1705a14cae284f90140e923a481eb60926a6456e863857d0a1b66ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZjliMmE0OWQ1M2YwZWNkYTY5MzI1ZTMyYmZhNDYxN2Q5ZDNkYzUzYjUyNGRkYjkzYzNlODA1NDg5MDc4ZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMmQ1ODk2ZDZhOGZiNjgzNTM5ZGFmMDUwYjU4NDBjNGIzZTFkMjRkMjM4MThlM2NjMWY5ZGJlODdjZWUyNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlODcxNzU3ZmRiMDEzNTBmMDI3ZDI4MDdjYjM1MTcwMGM4NjgxYzBjMTczZTBlODY3MjA0NjcxZWMzOWVjMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlNjVjODJmOWIzMjY1N2FmMmUxNmQ4MDk5OTk5NjYyMmJhNmFhNWRhMzE1NTNlOTNlMTUzMDg0MGNlOTQ0MTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b537c0e3859b48058954e6288853d58a",
+      "statement": "The server listens on the PORT environment variable, defaulting to 8079.",
+      "evidence": [
+        {
+          "resource": "repo://server.js#L55-L58",
+          "version": "repo-lines-v1:sha256:dc01136046d7ac26288eba0422b378bb10122b5c31f95e5bf61f8cb300f2b718:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNmYjkzYWEwZmM3NjIwZjY1MmQzZDQwODlkYWVlMzUwMWI5ZWE3MGRlZGVjZmIwYmQzYjY5NDM2ODk4NGE4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjRhNjRmZDQ1MGIzMWEwZTFjMmZiNDhlYWE2NTRkYmE1ZDc2YmU3MDI0MDM2ZDVmNDQ3NTQ2MzI4NmQ1OWE3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_912f188270a0466c98c27b986cdee2f3",
+      "statement": "rewriteSlash 301-redirects URLs with a trailing slash to the slash-less path and responds 400 when the redirect target contains '//'.",
+      "evidence": [
+        {
+          "resource": "repo://helpers/index.js#L54-L74",
+          "version": "repo-lines-v1:sha256:5f12f8771aa43ee0327e9749b6e09f4e44156a7bded100c03d6517e752bdc3a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMDA1NzZlNzRiNjFkOTJjMjE3MzRlNzJkMzZiNjE5OTU0OGIwZDRmNDEwMjk5ODUyYWQ0NTU5YTViODRkYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNjIxMjY5OTM4YzFjOTVmMGJkMGQ1YTE3MGFiODA4MWZiNjMxN2E0MTJlYzlkMWIwZTFhYzVmM2NiYzM2ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjZWZkMzMwODIxYWI5MjA2NGVhM2YzMWNhNDQyZmEyYmMyOTMwY2I1Y2Y5MTNjOGUxMDQyOWJmN2E1NTM5ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkZGQ1N2FiMTM5YjdlMTQwZWRhN2NlOGNiZGMxZjE2MDAyNTEzZjNlYTMwZjVhZDYwNGFhYjhhZjBmNjIzNjAifQ"
+        },
+        {
+          "resource": "repo://test/helpers_test.js#L25-L50",
+          "version": "repo-lines-v1:sha256:af3620fa96b1215a2396ad0e1f1ad08f0c00b5b1c1e23fd27e54b4004e1d8a6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjZGZjNDViOGQ3Y2RkZWIxYzJiNWEwMzA5MDM4ZjZlMDkwNDYyYjkxYTZmZWQ3ZDZlNWY1NzE2ZjhmOWI3OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1OTNjZWVmMTk0NWE2MmQ0ZjVlZTRmODE4ODc4Y2JjYzAxYjQ3ZWZhNzQ5YTgwNmFhNGZiZTEzMGRjZTNlOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczMWIxNzRmODU4Mzg2NzkxOWU0YmQ5NTc2NjNiODEwODY4ZWQ5ZGE5MGZjMWE5M2JhNzBmM2JmYTkzYzVjZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_51a34fdd1d0e4c299363749fbeeb082a",
+      "statement": "Backend service URLs are built from bare service hostnames (catalogue, carts, orders, user), with an optional --domain=<suffix> argument appending '.<suffix>' to each host.",
+      "evidence": [
+        {
+          "resource": "repo://api/endpoints.js#L6-L27",
+          "version": "repo-lines-v1:sha256:3a3b37d20bf0460cecd2982b79d1f092f5b4c6a5dd6a96e62b01c193e3a19f64:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZGY0OWViNjViODNmZGE2Y2VhMjUyNTMwZTU1ZDViYWIwOTU4OGQwNmVjMjQ4NWNkYTRjYTljNTFmZjYwZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1MjEyMjI5MzA2OWMzYTM2NzU2OWM2NjczZDJlYzQ2Njc2YWQzYWVjODVmZTM0YmRkYzQ4YjU5MWM1ZmQxNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZDJlOWI2MDU4YjI2ZTMzOTJhMmYxOTEzMDY1OGVmMDYyNGU3ZTkxZGExMWFlMmNiNTA3NDNlMDM5YTk0MWYifQ"
+        },
+        {
+          "resource": "repo://test/api/endpoints_test.js",
+          "version": "repo-file-v1:sha256:1e013cb6f7fe31be5a8d21d4c651c27245e50b9208d0cf7eb7a857a7158bc597"
+        }
+      ]
+    },
+    {
+      "id": "claim_26da2fefd0fa40e7a996ebd81bca17cd",
+      "statement": "The errorHandler responds with a JSON body containing message and error, using err.status or 500.",
+      "evidence": [
+        {
+          "resource": "repo://helpers/index.js#L15-L23",
+          "version": "repo-lines-v1:sha256:7fbcb7e08d99971b06977593f411193d70983f6da89a35b62e6921bfdd6f3d2f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE1OTcxMDMzMTNmZjIzNjM1ZjU2ZDJhZGJkNjQ5ODFjZjYxZTIwZTVkOTc1MDFiMmE2NjBlMTQxODAwOTNhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJhMmNiMjVhMTIyYjQ0MjIxYTYyMzRlYzY2MGE3YjVmYjdmOWJkZTdiM2I5ZTJiM2M1NTlhMGQ5NmZhYzczOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGIxNmRjMmFhNzRlMDQ3MGNlNzZkYTg1ZjA5NmNlMmRkMDkyZTYxN2ViN2NiYjY3MzkxMmQ2MGZlNjE5OWE1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjFiNWJmMTgxNWVlZjMwZjM3NTc3ZjEzMzc1NzRjM2Q5ZTE5ZWZjMTM3ODMwZjRjM2ZlOTJjMzNmNjE5MjEyNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a8faf0af927647eeb884319ead652076",
+      "statement": "helpers.sessionMiddleware is declared with a four-argument error-middleware signature, so Express does not invoke it for normal requests.",
+      "evidence": [
+        {
+          "resource": "repo://helpers/index.js#L25-L29",
+          "version": "repo-lines-v1:sha256:d44fbae21fe1d6bfbaf427063f4fa438196803224cd46b9b74a803c2d0017be7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc4NWU4NjU3MTQ5MTRkZDBiMWMxMTMxNmExZDljY2IzYzMzY2RkMTkyNzk0MzliN2IyM2JiOWE3NDg4ODZjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJhMmNiMjVhMTIyYjQ0MjIxYTYyMzRlYzY2MGE3YjVmYjdmOWJkZTdiM2I5ZTJiM2M1NTlhMGQ5NmZhYzczOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmVjOWJhYzBkMzU3Y2I0ODFjZGZhNzNjNjkyMzVjYWNiYWU2Yzc2NjJjOWZjNzhmMWQ3ZmRjY2FmYmFhOWFhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzUyZWY0MWQ4YjBmN2I3YzUzZWMyOGFlMmQwMzc4MzYxMzhlMDE4NzdjYTg0NGQwYWUxNWM2ODU5ZjkzZDk5ZiJ9"
+        },
+        {
+          "resource": "repo://server.js#L33-L33",
+          "version": "repo-lines-v1:sha256:25e54ea82523fab62f93009da3e0bf7ab75865d9e78e86e26cc2bbcf9bfcdc8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlNTRlYTgyNTIzZmFiNjJmOTMwMDlkYTNlMGJmN2FiNzU4NjVkOWU3OGU4NmUyNmNjMmJiY2Y5YmZjZGM4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlNTRlYTgyNTIzZmFiNjJmOTMwMDlkYTNlMGJmN2FiNzU4NjVkOWU3OGU4NmUyNmNjMmJiY2Y5YmZjZGM4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQxMmJiZmNlNGM2NGE5YmY0NDZjZDE2OGZjYjhlODdmMzZiODBkODg5YTQyZjg0NmRhMGEyNDhmODcwOTM2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTYxZWY0MmZiNjE1MTFjOTNiYTE1Njk4NmZkZWE4YTUwOWMwNTk5ZWEyYmI5ZDkxMmUwZTVhM2FmNDU1ZWZkYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_409346516cf24720a63f6bf157712982",
+      "statement": "The --domain value parsed in server.js is never used; only the parsing in api/endpoints.js affects backend URLs.",
+      "evidence": [
+        {
+          "resource": "repo://api/endpoints.js#L6-L15",
+          "version": "repo-lines-v1:sha256:651155f8623f790f0ed980b618b144a9211a22c629d20719fb969ef67d16b371:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZGY0OWViNjViODNmZGE2Y2VhMjUyNTMwZTU1ZDViYWIwOTU4OGQwNmVjMjQ4NWNkYTRjYTljNTFmZjYwZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1MjEyMjI5MzA2OWMzYTM2NzU2OWM2NjczZDJlYzQ2Njc2YWQzYWVjODVmZTM0YmRkYzQ4YjU5MWM1ZmQxNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkYTI4NGExMGY5NzA2MWUzNDg2Mzc4NmFmYjM2MTRmNDk2OTU0MzE1YmQxOGQ3ZDA4ZjJkMTI5NjQ0NGJiZjEifQ"
+        },
+        {
+          "resource": "repo://server.js#L36-L45",
+          "version": "repo-lines-v1:sha256:aed0db3e9434bfc0252d0226add141ddb1c039838157791c0cd617a45b26975e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1YjBkNWY3ZWY2ODMwNzkyZjIwNWYwMmE3M2NkNGRmYjA1OGQ0MzBmMjcwNTE1NzQ3NjU4MzBmYTRiODgxNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkMjFkYTlkZTU2NmVhNjY3ZDlmMTE1NmYyYmY3NWQzMzA0ZjkxNmRhNzgxNGJkZjA1MmQwNzhiZWQ0MTE3ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4MWVkZDg4ZTQ3YTUzYzM0NGE2YWU3NzA5ZjczYzJkMWQ1YzQ3MTE2ZDY3NTc2ZjY1YzYyMzk3YjFkMjBlMzIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:33:13.254Z"
+  }
+}

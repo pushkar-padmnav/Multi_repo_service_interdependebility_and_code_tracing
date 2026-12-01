@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4ecd9530a379354a82d6cb24c65d75cff56c7d69f41756bf822f7ecb9651f769",
+  "claims": [
+    {
+      "id": "claim_42c2294ddede40a7a037650cd92d8661",
+      "statement": "The repository is the deprecated microservices-demo user service covering user account storage including cards and addresses.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L8",
+          "version": "repo-lines-v1:sha256:c90f26da4aeb72091e9cc29c68e52b128a8c5b142af9450a12479fa9b172e799:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ0OWMwMGM3NTM3OTJiMjJhOTc4NjIyM2E5M2EwMjU2ZGQ5OTlkYjIwZDNhNWMxNmYzYzk0MzUzOTI0NjJhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGExMzgxM2ExZTg1OTAwYjBkMWZlMDkxOTBjMzc0MGYxMzRlNjU5MmNkMjQwZjEwNTM1OTNjODA1NDkzMDFiOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dcf3061a6bf54b1c828d26a2f2741e6c",
+      "statement": "The README's 'make build' instruction has no corresponding Makefile target.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile",
+          "version": "repo-file-v1:sha256:214728d62b820aea0bc27a925b8f22e452ec7eda3be7a96ff868bfceee89a611"
+        },
+        {
+          "resource": "repo://README.md#L18-L24",
+          "version": "repo-lines-v1:sha256:236c64efefa0fb1de5786a9529fb55cd668e57153c1d2ab8d4827cb3178a7357:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyZjhjM2NlYWZiNzgzMjJjODViYmM2MjFiOGQyODUyM2FmMDMwYzJhZmYwYzI2NGU5NTg2Njk5ZTNmYWUzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJhYjVmNjQ4Zjc4ZjViODQzZjUwYzViNTVlYjEzN2QwOTVjMTZmMmMyMjZhOTlhMTVjYmRlMTNlMWNjNWRjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGM3Y2VhYTliNDc3Y2Q5OTIzNWZjOWQ3M2Q0YjdhMTgzOTc0MmM2MmYxYTJiMDRlY2MxMzQzYTE1ZGIzMTA3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWE4N2IxOTJmZjlkZDliOTRlZTBhMmNhMTc3YjQ4MTM5NGJlN2NiMTAxMDdjMWNmYWU2MzYxMzk4ZTdmMmM3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_29a73ebfffb44f8c89c5b9defaf544ff",
+      "statement": "The service listens on port 8084 by default and requires a database selection, retrying other DB init errors until success.",
+      "evidence": [
+        {
+          "resource": "repo://main.go#L43-L48",
+          "version": "repo-lines-v1:sha256:82abd39994af5e8b0da31988d0fcda9d2307c2b5f57bcdb4aa8a3322f9ccb9a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIzOTllMzIzYjJiNzY1ZTk4OThiYTA1MzUwNTQ2N2VlMTMxMTZhMzQ3ODc4MTk1YTExYzhkYTg5Nzg5NWI4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGE5ZTk4ZTgyODE1ZmI2Y2Y1N2M4MTNkOWE2MzgwMGQ5MGNmNmU4ZTU1ZWU2NzNjMDkxYmI1ZmNhNWJhMWFmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzI4NGJhNzg3ZTMwNmUzOTk5MzNhMDUzOTNiMmJjZTZlODI4MTViMTgzMzBlM2E2MGY5NWU5MGUwYTA0ODcwYiJ9"
+        },
+        {
+          "resource": "repo://main.go#L99-L110",
+          "version": "repo-lines-v1:sha256:d7d94a7d1eed87984d61b5d0c760f3cb3d4217d74ef1d20baeff6dfb3665432c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MDUwYTdiMWExNjk0ZTUzM2ZiNmIyMTNlNzc3MzFmMjMyOTI1ZGRiZmM0ZjZlYzc4MGQwNWVkNDg2YWQyZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZTJhOTU3NmRjYjk5NTY4NzNhNTZkYWI3MWU2ODgyMzRiNzVjN2Y2YWFiMWIxZmVkMDE5MmNiODhhYzU5YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1MWFhMzAxNDZjYjE5OWMyZjM4ZTA4ZTdmZGI3MGYzMmVkMjM2NmIzMWFjYWNmNjZlN2E3NzdjZDIxZDI5MjMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:31.481Z"
+  }
+}

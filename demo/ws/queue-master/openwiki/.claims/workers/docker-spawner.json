@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4eba60fa6987b0a25160f749e959c4956e7b1b623b45ae998a67015262c2ca4e",
+  "claims": [
+    {
+      "id": "claim_2b783628632741378ce670c0764aa313",
+      "statement": "DockerSpawner is not invoked at runtime because ShippingTaskHandler's docker.init() and docker.spawn() calls are commented out.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/ShippingTaskHandler.java#L10-L17",
+          "version": "repo-lines-v1:sha256:b00270c93ed2b30b516bf2521b0136b8772dbeb61fe064874b05c68dc482eba8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzliM2NlNzkzYjg5MDFmMGFkNmM5MWQyYTI2N2M5ZmQyM2IwMzEyMDJlMzNlMjIwZDBhZGVmODMzMGJhZDI2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTViOGQxYTgwYTkwMThkMTQ4MTljYzY3YzlmMTc4NGUxYjY5ZGM5MjNmZDYyYjNlY2E5OTRlYjU1MmVkNzdjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e9d44f077eb45e6b0b4e93f8f6ae049",
+      "statement": "DockerSpawner hard-codes image weaveworksdemos/worker:latest, network weavedemo_backoffice, and a 50-thread pool.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/DockerSpawner.java#L23-L26",
+          "version": "repo-lines-v1:sha256:34149c3c423e3c9043df5b4ccab65b905f2613863bfdaf10a38c7894a9e5acf0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM3OTE1Y2JkNjc2NjM2MzJkZDU0MDlkZGRmMGUzMjlmZmViMmIxNzc5ZjRjYTgwMzY0YWJlZmE5MTA4ZGYwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjUxNjMwOTMzYzAyNGQwNzQ5NGFmYzlhM2RlN2E1MTRiYmMyN2RkY2NkZmEyNzZlMGFhMTI2MzRmZjIxNzcwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTgwNGMxNjBmYTRjYTg0NjkwZWU2YmNhNGU5NTU3Njc1ZGIyMDg1OWJkYWVlMjk2NTkwZjU5NTgyMzQzMDk1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2ViZGM3ODNkMGUxMmNiN2VkNTU2MGE0MmFlYTM2ZDQwNWY4NWU5M2UyMjY0NTBhMTM4N2Q2N2M1NmRlMWNlMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_72f55864bded467a804b42f674c83248",
+      "statement": "init() lazily builds a default-config Docker client, blocks pulling the worker image, and creates the fixed thread pool only once.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/DockerSpawner.java#L28-L40",
+          "version": "repo-lines-v1:sha256:9c95f9edf4dde02711b36a4a82f6cefd0ec0c652eb3370f51a5f2813860b6cec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNTEyYmMzZGJhNTBmYjEwOWE1ZDVjN2ZjNGNiMzJiODczZTI2MmY3ZjZjZmUyZGYxNGY1Nzc4MzUyMzU3ZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwYTI3ODgwOTY3Nzg2MTIzZTc1MjJiMTg5MTJiMTFlODRkOGJlZmViOTY5NTQ3ZDI0NDkwMDRjZTdhNTA1MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyYzBhYjMzZTQxZmMyY2VhYWIyOTM0Njc1OTE2NjA5ZTAzZmNiNzM3NTQwMWE1ZmU2YjJlMjc5MDBkZDhhNTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f81e96dd73d24917be04f3d24b7ecdb3",
+      "statement": "Each spawned task creates and starts a worker container running 'ping rabbitmq', sleeps 40 seconds, stops and removes it, and logs rather than propagates failures.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/DockerSpawner.java#L42-L65",
+          "version": "repo-lines-v1:sha256:e8edbcf02631cee809a33464db6309b4c3af0a2d7d398a216a660ee7480581d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZjhlOTI2MjI1OWNkZDYxZTY5OGQ5ODIwN2EyZTllNmQzNTVjOWFkYWE3NzBiMTVkYzIzNzFkNGMyNzIxMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMmEzYjc2ZTEyY2UxNTM3OWQwNWYyODY5ZGM0ODMyZGU3NTg5MDUzYjQ5YmZmMjM3ZTQyNWM3MjM3ODAxNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwMzk5NDVmNzEzY2VjY2MyYTJiZTk4MWFiNWM1ZWVhMzdmOTVmOTc2OWU1NzVjZDhlZDlhOWZjYmFmZGYwNmEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:29:48.485Z"
+  }
+}

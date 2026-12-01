@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d85f275da2a11545181cd413c18bdb87f0d71c8d1ffec20312cb1036c71e6a97",
+  "claims": [
+    {
+      "id": "claim_2a010a684e44440881280fca29bae2ac",
+      "statement": "POST /orders rejects requests missing any of address, customer, card or items with InvalidOrderException, mapped to HTTP 406 Not Acceptable.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L169-L174",
+          "version": "repo-lines-v1:sha256:6432e09ef1edafbaad22763eda3e2ffd37d20d3f0a3a4c9c68fff903efd0dfad:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDUwMGQ3NGI4MGE2Y2E5ZGM4MzYxYWQzZTgxNDcwYTg5MTE2MmI3NGIxZmMwODNlOWE4M2M3MDE1MGQ5ZGVhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L49-L58",
+          "version": "repo-lines-v1:sha256:89bc6c4ce30631980bb691ea2de3241e21ef409ddca8950d945fe77889312ec1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MGNjODJiMWZlMTVhY2ViZjgxZTY4YjQ0MThjMzFmOTFiMmUzZjlmNDRlMDgyMzE0YTc1MWRhM2JmMjEwMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2MTY0MDdjZGI2MmY1NGFhNjEzMTc5ODgyMDE1OTEyOWI2MTI3MWJhNTQ5ZDMyOGJhYmYxYjg3MDQ0MDBlNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiMDQ4NzMwMDRkZjg0ZmU2YjE2MWMzMGEzMzBkMzM2MzQ2OTFlNWQ2ZTQ5M2Y0NzFmOTZiNTk0NmQ3NzRhNDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5eea81252bd245f5b72cab5f08ba9654",
+      "statement": "The @URL constraints on NewOrderResource are not enforced because the controller's @RequestBody parameter is not annotated @Valid.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L50-L53",
+          "version": "repo-lines-v1:sha256:871775b72ae1e3b9333c07bfe94b530d799ae88470104507a1179fcaf34a0cfb:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE4ZGRkYzE1NjUxM2FlNzUzYTM2MDVlNGRiMzIzMTkyOGViZDk3MzdmMGRkMDc5MDgxMWU0MDAzZDI0YzcxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTIyMDRjMjc0YjRmNzk0ZTRmYmFiYmY4YWM0ZDI1ZjliMmQ4YmM3ZWE5YmNhNGRmODVjM2IwZDAxZDE2ZWQxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmU0OGRlMTFiNjI0ZWE4NTdkMDU5MDg1MzE1Mzk2YjEwNDg3ZDcyODQ3NjNmNjRjYzk3YmY1NDAxMDU4MDdiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTY0OGNlYTQ2ZDJkOTY5ZjU4NWRiMDZhNDYyN2JlZmNmZTAyZWNmM2UzZDUwNTFhMDJkZTgxMmI4NjA5ZDg4YSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/resources/NewOrderResource.java",
+          "version": "repo-file-v1:sha256:74f4390f137dd2eb954a47c0909221ff03dfcacc5a558b54dacd28fc045ee0c5"
+        }
+      ]
+    },
+    {
+      "id": "claim_714c2dc198a946e79a3055c8a5586645",
+      "statement": "The customer, address, card and items lookups are started concurrently via @Async AsyncGetService calls before any result is awaited.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L61-L74",
+          "version": "repo-lines-v1:sha256:29de513ebf50f09d3415412c5605555cd8c615b9c8487e514d799ddea7e49050:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlNGJmMjA5NWM0NDIyNTNmYjk1NDQ4OTVhYmIxNjA4ZDc1M2E0YmEyYTYyNTVlNTVlNmJjYzlmMmE3ODJkNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwZmNmYTY0ZTIwNzAxNGMzNWVmNjcxMTJmNTExZGFhZmVhOGZiM2JjODU1Yjg4MzRlMGVkODM5ZDk0YzRmOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0ODM4OGRlZWM0MTJlMzA4MDNiMjgyNTFlZWQ0ZjYxZTZkNTU4NmE5MWJjN2MxOGQzOWI5NTZhNWMwNGY3YmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhNjljM2UzMmM5NWM5MThjZDU5ZjE1YzNlMDhlZDc1ODhiZTQ4NDJiYzk5OWE2MGRiOGI3ODY5NzYwNDE5ZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbea8e1b76de403dae7827480c14756c",
+      "statement": "The order total is the sum of quantity times unit price over all items plus a fixed 4.99 shipping charge.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L154-L160",
+          "version": "repo-lines-v1:sha256:fd3881ca8da632dd6192e42db30936c9e3719f6ca6fed94f398d500e0fe29256:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODhkZmVkNjc4YzU1OGEzNDc0NzQ5NzEyMTUwNjZiMzM3YWUxNTQ0ODI5YzQ1Y2ZlOGY5NjcxY2U2Zjc5YTRmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA4ZGZkOTA4YWQ4ZTlhMjYzM2RjYjA5Y2I5YjMwZDFmMzlmYTlhZjdlYjlkYThiOTc3YzJhYTgwZWU3OTQzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY4ZDFlY2E4ZmM2OWRjMjA5NjcyNGFiMWNmMjA0YzJkMGNhZDI2ZmFiYmM2OWNiZDU2M2U1ZTgzMzFmY2Y0NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f673564658a4daea1e8ec125d99701e",
+      "statement": "A null payment response or one with authorised=false raises PaymentDeclinedException, mapped to HTTP 406.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L162-L167",
+          "version": "repo-lines-v1:sha256:df7d0bb712260d01cde827026f46dc17762d3a7d2bacb32c9e5ab0f03a2ff5d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDUwMGQ3NGI4MGE2Y2E5ZGM4MzYxYWQzZTgxNDcwYTg5MTE2MmI3NGIxZmMwODNlOWE4M2M3MDE1MGQ5ZGVhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDM0NjZlMjc2OWMxNWQxMmM1YWMwYTBmMzljNmQ2YzliM2E4YTQwYzA3MWFlYmYzNWZiOTdkZjJiMGI2Mjc2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFmZGQ1N2M1MjZmNWEzMmZjMjBkNDk3MGQ5ZGVjM2JkZGRjMDdkMTViMDIyNWM2NmZiZWQ3YWM3YjA1ZTk5NiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L85-L97",
+          "version": "repo-lines-v1:sha256:e89d0047bc0410fd056101eca5e8dad53c27601c2561ebea213d9ac9ba2e741b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTExMzNiNWQ1MmIzOGM1NGJmMzhiNGE1M2Q3ZDM1ZDRkM2FjMzAxOGY5YmY3YTVlNWZmYzhjYjBjODVjODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjYTI1Y2Y3ZDc5OGRjNzc1MGI3MWQ4NTEyYTFlMzgyNzZiYmU5ZDBhYmUwYjVkM2IxYTg1OTc3NzY5MzEzNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5ZTVlY2U4NDA4ZDEyM2Y5Yzk5ZjI3ZDMzYzcxN2E4NjY3ODZkYWM5MDQ4ZTliMmRlOWQ1OTQ1ZjRhZjk4MDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce590e145f9446999954f8b8bd2cd45c",
+      "statement": "The customer ID is parsed as the last path segment of the customer resource's self href using the regex [\\w-]+$.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L100-L100",
+          "version": "repo-lines-v1:sha256:f691c6f84789dc5c08e59799d79a738ea295bbcfeac43c7cea0c74bc7ac7a52d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY5MWM2Zjg0Nzg5ZGM1YzA4ZTU5Nzk5ZDc5YTczOGVhMjk1YmJjZmVhYzQzYzdjZWEwYzc0YmM3YWM3YTUyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY5MWM2Zjg0Nzg5ZGM1YzA4ZTU5Nzk5ZDc5YTczOGVhMjk1YmJjZmVhYzQzYzdjZWEwYzc0YmM3YWM3YTUyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGZlMTFjYTI0MzhhODhhNDNjZTRiODdlY2U4M2E0ZWE2Yzg5MmRkN2MwYWYxZjk0NjVmNzY5NTQ5MmY3MGIxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGZiOTYyYWQ2NjI3NGYyYTlmNGE4NDViY2NmYzJlOGQ0OGY3MjMyYmFiNjY4YzJhZTc5NGE1ZmE3ZGYwODU2MSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L128-L135",
+          "version": "repo-lines-v1:sha256:bcab7c7945be9b686940d491f71c0ce267f0336909aafa181caa6caa88143cf8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ5MTY4YTE3Mjg2NTJkMmRlYmIwOTgzY2E0ZWJhZjA2NmViOGY4MTkyMDhiY2VlZmUwYjk3OTk5ZDU4MTMyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODkxNDZmZDBiNDM3MDFmY2RiYzg5NjVhM2JlNmExMWY0YTdmMzUxMDZhNGMxOWE1MzE3ZWY3NDBiNTA1MGM3YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_83372ad4b6984bf094b009cce8840968",
+      "statement": "The shipment posted to the shipping service has the customer ID as its name and a random UUID as its id.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L101-L102",
+          "version": "repo-lines-v1:sha256:4f091560247d85023e2217814fbfbea22b03f6e08ff5bc847fd1f688219e6ab4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGViMjJkNGRmMmRiNWE0NGE2OGIzMTY4ZGE4OWFiY2UwODQ5OWQxZDM5ODQzZTAzY2RlMTU1MWNiZTI0MGEwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJhY2E1ZGRmYWU2ZDkyM2IzNmNiZDZiYjM1YTViMTcyNzNiMjg2NmQwMjc2Nzg5MGZmOWEyYjMxYWJiMmNiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzllNWVjZTg0MDhkMTIzZjljOTlmMjdkMzNjNzE3YTg2Njc4NmRhYzkwNDhlOWIyZGU5ZDU5NDVmNGFmOTgwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q4YTMyOGNmOTQzZjAyOWZlYzMzY2U2YzQ0OWFiZGUzNTE2NDE3MjY3NDY3NTM2NTEyYzgzZjIzNjA4ODI4MiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/entities/Shipment.java#L13-L20",
+          "version": "repo-lines-v1:sha256:ba390e7c8e8db2b57ff43551e05609a71836bc42a70b7ccf30e5af8f79529ad1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY2YTk4Mjg1YmJjOWZlNDk3NDc2OGQyODg5NTJlYjI3ZmQyMDMzMDYwYTQxMWViMDc5ZjkyMGMwYmQxYzQzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzFlMGM3NDkyYTIxMTBkYjUyMjg5MWMyOWVkMTVlYTZhZTA0MGFhYWMzZGY4YjJlYWMyYWQ0NjRjNzYzOWQzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDNjOGVmNzM4YWM0ZTI3M2UxZTYyNjZiMzFhN2QxODQ0NGIxZTE5MDkyNDI2NTE4YTU5MzgwZjA5ODc4YmQ1ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8cd111a9e6ee4cb0aceedeee2310de87",
+      "statement": "Each Future wait uses the http.timeout property (default 5 seconds) independently; a TimeoutException is rethrown as IllegalStateException and other IO/execution/interrupt failures as a separate IllegalStateException.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L121-L125",
+          "version": "repo-lines-v1:sha256:3e08da0f8d9b5c33b5fe494108a69cf0ba6383e4909b9ba15fbae658dc1f2268:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFkYjc1ZDdjMjQ4YWFjYTYzMDIzODRjNDNhMmQ1NGU4YjZlZmQ3NjVkZWJmNmFiMzM4ZjNmMTRiMzliZTllNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTA4ZjlkYjJhYzI3MmVhNjliOGE1MjZjYThhMjMwNmVjY2Y5MTliNTk1YTM3NTFlNDZlOGUzYzU4NmM3NmY4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQ0ZmE0ZTZkZTA2OGM4M2FjM2NiY2EzZjkzNmFjZjNmMzI1NDg5MWZkNTZmYTRkMjczMzlmMzEyNzQ3NjcwMSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L46-L47",
+          "version": "repo-lines-v1:sha256:ee11ea8b294b9345f3b1ef5245c93d11facace586759ce42f654d76d316746d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ZlNmQ3ZDYwOGEwZWI0MzRmNmIwMDUyMWZmODM4OGRkYzFmODkzMjVkOGYwN2M1MmM4NmVhYjYzMGFkZTQ1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOThhMzAyOTNmZWYxYjgxZTdlMzRhMWVmMjE2MGVjZDk0YzFhZmQ1NzM3NmM5ODYwMGZmYTc4Zjk0YWRlOTMyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmVmZWQzMmJhYTk1NDE0YTcyZmUxODI0NDgzZjA0YWZiY2NlNzE0YmExZDczYzA5MTlmMDQzMzQ0ZWVkZDE5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWVmMjU0NTY5MmVmZDE2MmM2NGY3NjEyYmI5ZGJkMmVmNjljNmYzMDBjNmVkOTAwNWMzMDk1ZjY0YjM2MzZlNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c53a0a4d9974ac885726f288a199aee",
+      "statement": "After payment and shipping succeed, the controller saves a new CustomerOrder with full customer, address, card, items and shipment snapshots and returns it with HTTP 201.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L104-L120",
+          "version": "repo-lines-v1:sha256:9402e9c834110af3bfaad00a55fc54a5e77598d29900316442887d27ae6d2af6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NjA3NTVlODMwN2IzZGEyODJkYzE1ZjQ2YWFkMWFkMGYyYzQ1NmM4ZGExMzZmNTI3NDdkNTczZjU4NmZiNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmYjk2MmFkNjYyNzRmMmE5ZjRhODQ1YmNjZmMyZThkNDhmNzIzMmJhYjY2OGMyYWU3OTRhNWZhN2RmMDg1NjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlNjlmYjBlZWFjYTZlMjQyNjcwMjZhZDZlOWVmZjE0YjA2ZjI1NzU4M2QxNWYxMjc3Y2I0MzA2MWQxODg3ODMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:29:11.012Z"
+  }
+}

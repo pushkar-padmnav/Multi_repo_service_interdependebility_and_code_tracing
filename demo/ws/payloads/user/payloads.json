@@ -1,0 +1,1307 @@
+{
+ "generated_at": "2026-12-01T13:30:00Z",
+ "items": [
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/login",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "notes": [
+     "No body. Credentials only via `Authorization: Basic` header (r.BasicAuth()); quickstart example: curl -u Eve_Berger:eve .../login. Missing/invalid header -> 401."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L117-L159"
+     },
+     {
+      "page": "openwiki/quickstart.md",
+      "code": "repo://README.md"
+     }
+    ]
+   },
+   "returns": {
+    "status": "partial",
+    "content_type": "application/hal+json",
+    "type_name": "users.User (wrapped)",
+    "body": {
+     "user": {
+      "firstName": "Eve",
+      "lastName": "Berger",
+      "username": "Eve_Berger",
+      "id": "57a98d98e4b00679b4a830af",
+      "_links": {
+       "customer": {
+        "href": "http://user/customers/57a98d98e4b00679b4a830af"
+       },
+       "self": {
+        "href": "http://user/customers/57a98d98e4b00679b4a830af"
+       },
+       "addresses": {
+        "href": "http://user/customers/57a98d98e4b00679b4a830af/addresses"
+       },
+       "cards": {
+        "href": "http://user/customers/57a98d98e4b00679b4a830af/cards"
+       }
+      }
+     }
+    },
+    "fields": [
+     {
+      "path": "user",
+      "type": "object",
+      "source": "model",
+      "note": "Wrapper key exactly as the wiki writes it: {\"user\": {...}}"
+     },
+     {
+      "path": "user.firstName",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "user.lastName",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "user.username",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "user.id",
+      "type": "string",
+      "source": "model",
+      "note": "UserID, derived from Mongo _id (ObjectId hex)"
+     },
+     {
+      "path": "user._links",
+      "type": "object",
+      "source": "model",
+      "note": "HAL links: customer, self, addresses, cards; each {href}"
+     },
+     {
+      "path": "user._links.self.href",
+      "type": "string",
+      "source": "model",
+      "note": "http://<link-domain>/customers/<id>"
+     }
+    ],
+    "notes": [
+     "Wiki says addresses/cards are loaded and card numbers masked (last 4 kept), but the data-model table marks Addresses/Cards as hidden in JSON, so they are not shown in the sample; see open questions.",
+     "password, salt, email are never returned.",
+     "Wrong password -> 401; unknown username -> 500 (not found).",
+     "Errors (any status) use body {error, status_code, status_text}; 401 only for ErrUnauthorized, everything else 500 (incl. not found / invalid id)."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#entities",
+      "code": "repo://users/users.go"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#passwords-and-login",
+      "code": "repo://api/service.go"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "POST",
+   "path": "/register",
+   "accepts": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "register request",
+    "body": {
+     "username": "Eve_Berger",
+     "password": "eve",
+     "email": "eve@example.com",
+     "firstName": "Eve",
+     "lastName": "Berger"
+    },
+    "fields": [
+     {
+      "path": "username",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "password",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "email",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "firstName",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "lastName",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "notes": [
+     "No field is required: Validate() is never called on a request path, so empty fields are accepted.",
+     "Duplicate username -> 500 (unique index on customers.username).",
+     "Password is stored as hex(sha1(salt+password)); salt generated server-side.",
+     "Malformed JSON -> 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#route-table",
+      "code": "repo://api/transport.go#L27-L100"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#passwords-and-login",
+      "code": "repo://api/service.go"
+     },
+     {
+      "page": "openwiki/persistence/database-and-mongodb.md#collections-and-document-shape",
+      "code": "repo://db/mongodb/mongodb.go"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "body": {
+     "id": "57a98d98e4b00679b4a830af"
+    },
+    "fields": [
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model",
+      "note": "new ObjectId hex"
+     }
+    ],
+    "notes": [
+     "Errors (any status) use body {error, status_code, status_text}; 401 only for ErrUnauthorized, everything else 500 (incl. not found / invalid id)."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/customers",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L117-L159"
+     }
+    ]
+   },
+   "returns": {
+    "status": "partial",
+    "content_type": "application/hal+json",
+    "type_name": "[]users.User in _embedded",
+    "body": {
+     "_embedded": {
+      "customer": [
+       {
+        "firstName": "Eve",
+        "lastName": "Berger",
+        "username": "Eve_Berger",
+        "id": "57a98d98e4b00679b4a830af",
+        "_links": {
+         "customer": {
+          "href": "http://user/customers/57a98d98e4b00679b4a830af"
+         },
+         "self": {
+          "href": "http://user/customers/57a98d98e4b00679b4a830af"
+         },
+         "addresses": {
+          "href": "http://user/customers/57a98d98e4b00679b4a830af/addresses"
+         },
+         "cards": {
+          "href": "http://user/customers/57a98d98e4b00679b4a830af/cards"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "fields": [
+     {
+      "path": "_embedded.customer",
+      "type": "array",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.customer[].firstName",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.customer[].lastName",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.customer[].username",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.customer[].id",
+      "type": "string",
+      "source": "model",
+      "note": "UserID, derived from Mongo _id (ObjectId hex)"
+     },
+     {
+      "path": "_embedded.customer[]._links",
+      "type": "object",
+      "source": "model",
+      "note": "HAL links: customer, self, addresses, cards; each {href}"
+     },
+     {
+      "path": "_embedded.customer[]._links.self.href",
+      "type": "string",
+      "source": "model",
+      "note": "http://<link-domain>/customers/<id>"
+     }
+    ],
+    "notes": [
+     "Whole collection, no pagination.",
+     "No page/size metadata (not Spring-style paging)."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#entities",
+      "code": "repo://users/users.go"
+     },
+     {
+      "page": "openwiki/persistence/database-and-mongodb.md#reads"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/customers/{id}",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "id": "57a98d98e4b00679b4a830af"
+    },
+    "notes": [
+     "id must be ObjectId hex, else 500 'Invalid Id Hex'."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L117-L159"
+     }
+    ]
+   },
+   "returns": {
+    "status": "partial",
+    "content_type": "application/hal+json",
+    "type_name": "users.User",
+    "body": {
+     "firstName": "Eve",
+     "lastName": "Berger",
+     "username": "Eve_Berger",
+     "id": "57a98d98e4b00679b4a830af",
+     "_links": {
+      "customer": {
+       "href": "http://user/customers/57a98d98e4b00679b4a830af"
+      },
+      "self": {
+       "href": "http://user/customers/57a98d98e4b00679b4a830af"
+      },
+      "addresses": {
+       "href": "http://user/customers/57a98d98e4b00679b4a830af/addresses"
+      },
+      "cards": {
+       "href": "http://user/customers/57a98d98e4b00679b4a830af/cards"
+      }
+     }
+    },
+    "fields": [
+     {
+      "path": "firstName",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "lastName",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "username",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model",
+      "note": "UserID, derived from Mongo _id (ObjectId hex)"
+     },
+     {
+      "path": "_links",
+      "type": "object",
+      "source": "model",
+      "note": "HAL links: customer, self, addresses, cards; each {href}"
+     },
+     {
+      "path": "_links.self.href",
+      "type": "string",
+      "source": "model",
+      "note": "http://<link-domain>/customers/<id>"
+     }
+    ],
+    "notes": [
+     "Bare object, no envelope.",
+     "Missing id -> 500, not 404.",
+     "Errors (any status) use body {error, status_code, status_text}; 401 only for ErrUnauthorized, everything else 500 (incl. not found / invalid id)."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#entities",
+      "code": "repo://users/users.go"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#hateoas-links-usersgo",
+      "code": "repo://users/links.go"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/customers/{id}/addresses",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "id": "57a98d98e4b00679b4a830af"
+    },
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L117-L159"
+     }
+    ]
+   },
+   "returns": {
+    "status": "partial",
+    "content_type": "application/hal+json",
+    "type_name": "[]users.Address in _embedded",
+    "body": {
+     "_embedded": {
+      "address": [
+       {
+        "street": "Whitelees Road",
+        "number": "246",
+        "country": "United Kingdom",
+        "city": "Glasgow",
+        "postcode": "G67 3DL",
+        "id": "57a98d98e4b00679b4a830b0",
+        "_links": {
+         "address": {
+          "href": "http://user/addresses/57a98d98e4b00679b4a830b0"
+         },
+         "self": {
+          "href": "http://user/addresses/57a98d98e4b00679b4a830b0"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "fields": [
+     {
+      "path": "_embedded.address",
+      "type": "array",
+      "source": "model",
+      "note": "empty array when the customer lookup returned nothing"
+     },
+     {
+      "path": "_embedded.address[].street",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].number",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].country",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].city",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].postcode",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].id",
+      "type": "string",
+      "source": "model",
+      "note": "derived from _id"
+     },
+     {
+      "path": "_embedded.address[]._links",
+      "type": "object",
+      "source": "model",
+      "note": "HAL links: address, self"
+     }
+    ],
+    "notes": [
+     "Field types are not stated by the wiki; string types for address/card fields are assumed."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#entities",
+      "code": "repo://users/users.go"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/customers/{id}/cards",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "id": "57a98d98e4b00679b4a830af"
+    },
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L117-L159"
+     }
+    ]
+   },
+   "returns": {
+    "status": "partial",
+    "content_type": "application/hal+json",
+    "type_name": "[]users.Card in _embedded",
+    "body": {
+     "_embedded": {
+      "card": [
+       {
+        "longNum": "5544154011345918",
+        "expires": "08/27",
+        "ccv": "958",
+        "id": "57a98d98e4b00679b4a830b1",
+        "_links": {
+         "card": {
+          "href": "http://user/cards/57a98d98e4b00679b4a830b1"
+         },
+         "self": {
+          "href": "http://user/cards/57a98d98e4b00679b4a830b1"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "fields": [
+     {
+      "path": "_embedded.card",
+      "type": "array",
+      "source": "model",
+      "note": "empty array when the customer lookup returned nothing"
+     },
+     {
+      "path": "_embedded.card[].longNum",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[].expires",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[].ccv",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[].id",
+      "type": "string",
+      "source": "model",
+      "note": "derived from _id"
+     },
+     {
+      "path": "_embedded.card[]._links",
+      "type": "object",
+      "source": "model",
+      "note": "HAL links: card, self"
+     }
+    ],
+    "notes": [
+     "Field types are not stated by the wiki; string types for address/card fields are assumed.",
+     "Card longNum and ccv returned in clear (masking only on /login)."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#entities",
+      "code": "repo://users/users.go"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/cards",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L117-L159"
+     }
+    ]
+   },
+   "returns": {
+    "status": "partial",
+    "content_type": "application/hal+json",
+    "body": {
+     "_embedded": {
+      "card": [
+       {
+        "longNum": "5544154011345918",
+        "expires": "08/27",
+        "ccv": "958",
+        "id": "57a98d98e4b00679b4a830b1",
+        "_links": {
+         "card": {
+          "href": "http://user/cards/57a98d98e4b00679b4a830b1"
+         },
+         "self": {
+          "href": "http://user/cards/57a98d98e4b00679b4a830b1"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "fields": [
+     {
+      "path": "_embedded.card",
+      "type": "array",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[].longNum",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[].expires",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[].ccv",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[].id",
+      "type": "string",
+      "source": "model",
+      "note": "derived from _id"
+     },
+     {
+      "path": "_embedded.card[]._links",
+      "type": "object",
+      "source": "model",
+      "note": "HAL links: card, self"
+     }
+    ],
+    "notes": [
+     "Whole collection, no pagination.",
+     "Field types are not stated by the wiki; string types for address/card fields are assumed.",
+     "Card numbers/CCV in clear."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#entities",
+      "code": "repo://users/users.go"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/cards/{id}",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "id": "57a98d98e4b00679b4a830b1"
+    },
+    "notes": [
+     "Non-hex id -> 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L117-L159"
+     }
+    ]
+   },
+   "returns": {
+    "status": "partial",
+    "content_type": "application/hal+json",
+    "body": {
+     "longNum": "5544154011345918",
+     "expires": "08/27",
+     "ccv": "958",
+     "id": "57a98d98e4b00679b4a830b1",
+     "_links": {
+      "card": {
+       "href": "http://user/cards/57a98d98e4b00679b4a830b1"
+      },
+      "self": {
+       "href": "http://user/cards/57a98d98e4b00679b4a830b1"
+      }
+     }
+    },
+    "fields": [
+     {
+      "path": "longNum",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "expires",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "ccv",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model",
+      "note": "derived from _id"
+     },
+     {
+      "path": "_links",
+      "type": "object",
+      "source": "model",
+      "note": "HAL links: card, self"
+     }
+    ],
+    "notes": [
+     "Bare object.",
+     "Missing id -> 500.",
+     "Field types are not stated by the wiki; string types for address/card fields are assumed.",
+     "Errors (any status) use body {error, status_code, status_text}; 401 only for ErrUnauthorized, everything else 500 (incl. not found / invalid id)."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#entities",
+      "code": "repo://users/users.go"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/addresses",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L117-L159"
+     }
+    ]
+   },
+   "returns": {
+    "status": "partial",
+    "content_type": "application/hal+json",
+    "body": {
+     "_embedded": {
+      "address": [
+       {
+        "street": "Whitelees Road",
+        "number": "246",
+        "country": "United Kingdom",
+        "city": "Glasgow",
+        "postcode": "G67 3DL",
+        "id": "57a98d98e4b00679b4a830b0",
+        "_links": {
+         "address": {
+          "href": "http://user/addresses/57a98d98e4b00679b4a830b0"
+         },
+         "self": {
+          "href": "http://user/addresses/57a98d98e4b00679b4a830b0"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "fields": [
+     {
+      "path": "_embedded.address",
+      "type": "array",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].street",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].number",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].country",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].city",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].postcode",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].id",
+      "type": "string",
+      "source": "model",
+      "note": "derived from _id"
+     },
+     {
+      "path": "_embedded.address[]._links",
+      "type": "object",
+      "source": "model",
+      "note": "HAL links: address, self"
+     }
+    ],
+    "notes": [
+     "Whole collection, no pagination.",
+     "Field types are not stated by the wiki; string types for address/card fields are assumed."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#entities",
+      "code": "repo://users/users.go"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/addresses/{id}",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "id": "57a98d98e4b00679b4a830b0"
+    },
+    "notes": [
+     "Non-hex id -> 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L117-L159"
+     }
+    ]
+   },
+   "returns": {
+    "status": "partial",
+    "content_type": "application/hal+json",
+    "body": {
+     "street": "Whitelees Road",
+     "number": "246",
+     "country": "United Kingdom",
+     "city": "Glasgow",
+     "postcode": "G67 3DL",
+     "id": "57a98d98e4b00679b4a830b0",
+     "_links": {
+      "address": {
+       "href": "http://user/addresses/57a98d98e4b00679b4a830b0"
+      },
+      "self": {
+       "href": "http://user/addresses/57a98d98e4b00679b4a830b0"
+      }
+     }
+    },
+    "fields": [
+     {
+      "path": "street",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "number",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "country",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "city",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "postcode",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model",
+      "note": "derived from _id"
+     },
+     {
+      "path": "_links",
+      "type": "object",
+      "source": "model",
+      "note": "HAL links: address, self"
+     }
+    ],
+    "notes": [
+     "Bare object.",
+     "Missing id -> 500.",
+     "Field types are not stated by the wiki; string types for address/card fields are assumed.",
+     "Errors (any status) use body {error, status_code, status_text}; 401 only for ErrUnauthorized, everything else 500 (incl. not found / invalid id)."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#entities",
+      "code": "repo://users/users.go"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "POST",
+   "path": "/customers",
+   "accepts": {
+    "status": "partial",
+    "content_type": "application/json",
+    "type_name": "users.User",
+    "body": {
+     "firstName": "Eve",
+     "lastName": "Berger",
+     "username": "Eve_Berger",
+     "password": "eve"
+    },
+    "fields": [
+     {
+      "path": "firstName",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "lastName",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "username",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "password",
+      "type": "string",
+      "source": "traced",
+      "note": "Wiki says PostUser hashes the `password` field from the request body, although the data-model table marks Password as hidden in JSON"
+     }
+    ],
+    "notes": [
+     "Body decoded into users.User; wiki says it can include nested addresses/cards (created first by CreateUser), but their JSON keys are not given (Addresses/Cards are 'hidden' in JSON) so they are omitted.",
+     "email is hidden in JSON, so it is probably not accepted here; unclear.",
+     "Server adds id and salt; duplicate username -> 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#route-table",
+      "code": "repo://api/transport.go#L27-L100"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#passwords-and-login"
+     },
+     {
+      "page": "openwiki/architecture/service-layering.md#service-apiservicego",
+      "code": "repo://api/service.go"
+     },
+     {
+      "page": "openwiki/persistence/database-and-mongodb.md#writes",
+      "code": "repo://db/mongodb/mongodb.go"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "body": {
+     "id": "57a98d98e4b00679b4a830af"
+    },
+    "fields": [
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "POST",
+   "path": "/addresses",
+   "accepts": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "address fields + userID",
+    "body": {
+     "street": "Whitelees Road",
+     "number": "246",
+     "country": "United Kingdom",
+     "city": "Glasgow",
+     "postcode": "G67 3DL",
+     "userID": "57a98d98e4b00679b4a830af"
+    },
+    "fields": [
+     {
+      "path": "street",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "number",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "country",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "city",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "postcode",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "userID",
+      "type": "string",
+      "source": "model",
+      "note": "Top-level next to the entity fields. Persistence page writes it as `userid`; Go JSON decoding is case-insensitive per stdlib but the wiki does not say so."
+     }
+    ],
+    "notes": [
+     "Empty/missing userID stores an unattached document.",
+     "Non-hex userID -> 500; unknown customer leaves an orphaned document (still errors).",
+     "Server adds id.",
+     "Field types are not stated by the wiki; string types for address/card fields are assumed.",
+     "Dredd hooks (apispec/hooks.js) inject bodies for this POST but the wiki does not reproduce them."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#route-table",
+      "code": "repo://api/transport.go#L27-L100"
+     },
+     {
+      "page": "openwiki/api/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L117-L159"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#entities",
+      "code": "repo://users/users.go"
+     },
+     {
+      "page": "openwiki/persistence/database-and-mongodb.md#writes",
+      "code": "repo://db/mongodb/mongodb.go"
+     },
+     {
+      "page": "openwiki/testing/test-strategy.md#integration-checks-make-dockertest",
+      "code": "repo://apispec/hooks.js"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "body": {
+     "id": "57a98d98e4b00679b4a830b0"
+    },
+    "fields": [
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "POST",
+   "path": "/cards",
+   "accepts": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "card fields + userID",
+    "body": {
+     "longNum": "5544154011345918",
+     "expires": "08/27",
+     "ccv": "958",
+     "userID": "57a98d98e4b00679b4a830af"
+    },
+    "fields": [
+     {
+      "path": "longNum",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "expires",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "ccv",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "userID",
+      "type": "string",
+      "source": "model",
+      "note": "Top-level next to the entity fields. Persistence page writes it as `userid`; Go JSON decoding is case-insensitive per stdlib but the wiki does not say so."
+     }
+    ],
+    "notes": [
+     "Empty/missing userID stores an unattached document.",
+     "Non-hex userID -> 500; unknown customer leaves an orphaned document (still errors).",
+     "Server adds id.",
+     "Field types are not stated by the wiki; string types for address/card fields are assumed.",
+     "Dredd hooks (apispec/hooks.js) inject bodies for this POST but the wiki does not reproduce them."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#route-table",
+      "code": "repo://api/transport.go#L27-L100"
+     },
+     {
+      "page": "openwiki/api/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L117-L159"
+     },
+     {
+      "page": "openwiki/domain/accounts-and-data-model.md#entities",
+      "code": "repo://users/users.go"
+     },
+     {
+      "page": "openwiki/persistence/database-and-mongodb.md#writes",
+      "code": "repo://db/mongodb/mongodb.go"
+     },
+     {
+      "page": "openwiki/testing/test-strategy.md#integration-checks-make-dockertest",
+      "code": "repo://apispec/hooks.js"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "body": {
+     "id": "57a98d98e4b00679b4a830b1"
+    },
+    "fields": [
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "user/user",
+   "kind": "serves",
+   "method": "DELETE",
+   "path": "/{entity}/{id}",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "entity": "customers",
+     "id": "57a98d98e4b00679b4a830af"
+    },
+    "notes": [
+     "entity is used directly as MongoDB collection name (customers, addresses, cards; not whitelisted).",
+     "Path must have exactly 2 segments, else 500.",
+     "Deleting a customer cascades to its addresses and cards."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L117-L159"
+     },
+     {
+      "page": "openwiki/persistence/database-and-mongodb.md#delete-cascade",
+      "code": "repo://db/mongodb/mongodb.go"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "body": {
+     "status": true
+    },
+    "fields": [
+     {
+      "path": "status",
+      "type": "boolean",
+      "source": "model"
+     }
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#response-shapes",
+      "code": "repo://api/endpoints.go#L75-L111"
+     }
+    ]
+   }
+  }
+ ],
+ "open_questions": [
+  "user: GET /login response wraps the user under key \"user\" and the type is written `users.User`; this looks like a name substitution in the wiki. Confirm the real wrapper key before matching against callers.",
+  "user: the data-model table marks Addresses/Cards as hidden in JSON, yet /login is described as returning the user 'with addresses/cards loaded and card numbers masked'. Are addresses/cards present in the login JSON, and under which keys?",
+  "user: POST /customers is said to hash the `password` field from the request body, but Password is marked hidden in JSON (which would also block decoding). Which fields does POST /customers really accept (password? email? nested addresses/cards)?",
+  "user: JSON names for Address and Card fields (street, number, country, city, postcode, longNum, expires, ccv) are given without stating whether they are JSON or BSON tags, and their types are not stated.",
+  "user: the userID key on POST /addresses and /cards is written `userID` on the API page and `userid` on the persistence page; exact key casing unconfirmed.",
+  "user: the Dredd hooks inject sample bodies for /register, /addresses and /cards, and apispec/mock.json has a fixture customer/card/address, but the wiki does not reproduce them; those would confirm the field sets."
+ ]
+}

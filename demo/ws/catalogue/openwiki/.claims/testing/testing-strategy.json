@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e3dd076789a4c03cf3278abe9cb7df3830a7ceb79e375ce2ecc6e8a8eb4943d9",
+  "claims": [
+    {
+      "id": "claim_f00794eb3f6348758763e1ee5ebf10ad",
+      "statement": "Go unit tests run the real catalogueService over a go-sqlmock connection, and List/Get mocks match any query with the pattern \"SELECT *\", so they verify row mapping and pagination rather than SQL filtering or ordering.",
+      "evidence": [
+        {
+          "resource": "repo://service_test.go#L144-L160",
+          "version": "repo-lines-v1:sha256:d0d855ab3b405ce2441c17f341d291f61b7b909662b9f94c8b9e8237532c74b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExMjE3MGY2YjMwNzRmZjdhNTYyMmVmMDg4NDQxM2Q4ODcwNTk2NWY4NDk3NGI1MDQzMGYzYTE2ZjU0MTBhOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NGFlYzQ4MDNlNGQ4NzRkOGM2OTYxMGE5NWFhZTE0NTNjMzAyMjk5YjFmZDczYTk3ZmE2ZGI4ZWE1ZWFkMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlMGRkZTljODEyMTlkODBiNDgxYzI5ZTI1MzA3OTQ4ZTZlMGEyZWRmMGQ4ZWFlYjY2NzEwNGE4ZTdkYjBmMGIifQ"
+        },
+        {
+          "resource": "repo://service_test.go#L27-L104",
+          "version": "repo-lines-v1:sha256:594fe665d883539ca43d72c0d9f373e564b9231ea590a7497548590dbae7ad9e:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyZWNjMjc1MGRiOTAwYTU4MzYyYTQ3NmM5Mzk1ZTg1OTZmY2EyYWUxYjFlM2Y1OGRhNTgyNDljYTRkZGQyMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5NTVmYzZhNTcyNjI0MzI4NjY1MWZjNzFhMWI4NTQ0Y2Y2N2MyMjA3ODJiZGU0MTBmOGNlMmE1MDU2MWJjMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkMGM5ZGEwMzZjNjUyYjliMmI2MGNiZDYzODAxMTE1OGRiZGFlNGNjMDJlZTY4NWUyY2JjNzAwYTgzYTM5YmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7072789a27b0420293fd8c5421a073db",
+      "statement": "TestCut table-tests the pagination helper, covering zero page/size, 1-indexed windows, out-of-range pages and a truncated last page.",
+      "evidence": [
+        {
+          "resource": "repo://service_test.go#L219-L250",
+          "version": "repo-lines-v1:sha256:2eb0f51a3c0b83b5ff02cf5f12823163160d40e9223a808e76e733272f6792f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiM2Q2ZDY3N2FmYjE1ODk4M2ExZGQ5NGQ1M2I0NGRlMjNiNGU5NTRjOWU5MGU1MDRjNzAyNWVhOWQ3ZWY3ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwZGYxOTRmMjc2YTczNjc2NjY2OTg2MzdkNTM1YWQwZDJhM2U2ZDVhODkxYjcxNGM2OGU4MTQ2MzNkMzcyNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_43a20f23aa14403b82a603506852bfbf",
+      "statement": "test/test.sh builds a test-container image once and runs the requested Python test script inside it with the host Docker socket and repository mounted.",
+      "evidence": [
+        {
+          "resource": "repo://test/Dockerfile",
+          "version": "repo-file-v1:sha256:daeeeeeaefe15e02adb3f68d9c87ceb08f543e39490f471e204c9a1308766c4c"
+        },
+        {
+          "resource": "repo://test/test.sh#L1-L34",
+          "version": "repo-lines-v1:sha256:c743ea6041d2fa6cca341deba30cc51f3ee717bad5f1890871bbd8d157fa6796:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYTYwODJiZmRiZmZiOTMzZmUxMTczYzA2YThjZTJiNmE1NzI3ZTAxZWU0N2IwNTM2MDFlNjU2ZjUxZWZiMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_00b39a0f143144b88e91d7a4bb2c4441",
+      "statement": "unit.py runs go test with count coverage writing coverage.out inside a golang:1.7 container.",
+      "evidence": [
+        {
+          "resource": "repo://test/unit.py#L9-L16",
+          "version": "repo-lines-v1:sha256:4fd15b5bb78925563d8134bdf2f48e34b00eafd186b22560d14a7432cb7d5636:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY3MjEzMzA3MjhlN2I1OTgzNTYyOTEyMTEzNWQ2MjlkNmFmNjc5NGI0MDliY2FmZWNlNDk1ZmZmOTI2MTBiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjE1Y2Q3ZDk4ZjUzZGJjYTc1ZDJhZDM2Y2VjZjFjNWUxYzg3Njg5ZGQxMmUyMjM0NThkYTg2ZDM3YzgwMjMwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzFlNWY1YmM0Y2E0NWIwNjA5MzY2Nzk3NjdlM2E5YTllZmZiM2UwMGNiMmMwNmQ1N2Y5ZDQyZmM5MDYxMjk1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhjM2YwN2NlMGJkNjUzM2EwY2JmOGY0ODA1YmMyMjAyOTJkOWE2MTA4NWQwODNiNGEyNDBhYWJiMjk4NWZiNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4785858d2cc74ebbb093cff1c0308db1",
+      "statement": "container.py starts catalogue-db and catalogue containers for each test, waits 30 seconds for MySQL, and checks item IDs, fetchable JPEG images, and a passing Dredd run.",
+      "evidence": [
+        {
+          "resource": "repo://test/container.py#L19-L65",
+          "version": "repo-lines-v1:sha256:fd48ff58706a9c0e3c1c500c09dfa0ff1975e2334820f3991611b8f8da146223:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MzNjZGM0YzQzOTBmNDEwOTg5MjIwODg5Y2QxYzAxY2RiYzJiYzYxNTUyZGFkY2YyMWEwMTg0NzU5MTRmZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhOTY0ZWIxZjQwZjZiNTUxNGRlNjBkMjUzYTM0ZGQzZjNiN2FjMTljMTljOWZjZTJkYTYyM2Q0NWEzZDA1NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlYmI0NTM3MDkwNjVkYjQ4MTFkNWMzZjU0ZjI3ZTIwZjc3NzRlYTBhMzZkODcyZDMwZDRlNjgzMTRjMWM3YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwMzllMGUyYjJmMGQ2MTZiMTJmOWI0NTUyZTMxMDNkODkwN2NmZjNkYjExOTA3MjdiN2VlN2I4OGIwMGUxMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b26a7c049d24bdc850c9eabbb79e385",
+      "statement": "wait_or_fail decrements and sleeps only inside the limit==0 branch, so it polls until the API responds and never fails by itself.",
+      "evidence": [
+        {
+          "resource": "repo://test/container.py#L67-L72",
+          "version": "repo-lines-v1:sha256:9bb79e9fdac350721f492da681e098b906d24b08b76c06d1677fa5f899d10dd7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FhYzEzMjRjNDU0YjJhNWYwM2I5MzI0MzE1ODYwYTVlZWM0NWIwZmQ3Zjc0NDI3MjQwNWEwYWFiOGRjZDQwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTVmNjhmZGNkODFmOTgwYzhlMGY4NDJlMjcwMzRjZjY2NjVjZDM3YjJiOTQ2ZjQyMjU1YzM1OWNkMjY2NTI0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ZjMjIyMDQ2Y2U4NTBlYWM2ODI5OWI3ZWNjZDIyOTQxYmMyZGYyNTVjZWE4MGEwYTllODgwMDljYzdlZjdlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDZhZDMzOWFiZDQ0ODU5OTcyYzI0ZGFlZGY3NDE0MDZlYWM2MDE2YzhjOTU1YWE4MzQ2ZWYzZWU3NWNlZGVkYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7404a95de6e4cdf85871f521829bbe9",
+      "statement": "Dredd runs the weaveworksdemos/openapi image against the mounted catalogue.json spec with hooks.js.",
+      "evidence": [
+        {
+          "resource": "repo://test/util/Dredd.py#L1-L25",
+          "version": "repo-lines-v1:sha256:7431176ebea9cb4afc661b8f3405efcff9854f1cfffacd2f3682361116fa1a9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NzA3MWMzOGFhY2EzNzRlNjkxNTk1Mzg2YjFiNDE5Y2Y4MDQ5ODI0ZjRkMzE0MTgyOWExNzZkMzQxZWQ2ZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMDNmYzdjOWRlNmIwZWFjZTEyMzYxMmZjZjBjYjQyOWExNDUyODQzZDA3NjI4YTEwMTQyYTEwMTY5MjUyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmMzU3NWVjMGMwNmU2ZTE0Mzc4MDA1YjJiOTJkODUyZjQ1YzU5YjExZjEwYTQzZWZmMmY5Y2M5YzZhMzc2ZmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a90b5cbe7b0640759749e0f9d5f1cbcb",
+      "statement": "hooks.js connects as root from linked-container env vars, recreates and seeds the tables before each Dredd transaction, and drops them after each.",
+      "evidence": [
+        {
+          "resource": "repo://api-spec/hooks.js#L36-L122",
+          "version": "repo-lines-v1:sha256:04ca90e0c74d0c766bc806f077738d9f2ea3cd25d7f8f6d75b596947ed2e5ecc:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZDE0NTk1ZDI5NmI3YWNlMjllNjU4NzFiNDMwZGEyZmVhYzZmNGI2YzUwZWYzYjk1Y2JjY2IzYjg5MmIwODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkOTFhYjFjNjc3NWRjMTY2OWZlMmJiYTk5NzgwNzk4MzFhY2U0YTZjZDE4YjE3MWJjZTU2ZmMxMGYzOTk0ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://api-spec/hooks.js#L8-L27",
+          "version": "repo-lines-v1:sha256:67562489d75af841245118c0139008152484e6e8c7e1ee2f0df72085945ace7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4YjRmOGY4ZDU3MjZiOTM4YjI2MzFhMDA1OGMyNjA2MGU0Zjg0MmQ1YWU3NDIzZmYyMDE3OGJkY2JmNzFhYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4YTRkYTNlZTVhYmQzZjMxMWI3OWU4ZjhhMTAzYWEzMWUwMzc0NTg1MDEwMmQ2NGQ4Y2IwOWE5M2RkMzljODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhNDU3NzlkZWQwYWZhZDQ0YjAzZTM5NjJlYWVjNzVkYmZiM2ZkMGNlNjViM2JhZmJjNGMyMGExM2Q5MzE4ODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f9674e09e1c4d2093c8925b0f38ff3e",
+      "statement": "make test runs build.sh with GROUP=weaveworksdemos COMMIT=test, then unit.py and container.py with --tag $(TRAVIS_COMMIT).",
+      "evidence": [
+        {
+          "resource": "repo://Makefile#L15-L18",
+          "version": "repo-lines-v1:sha256:c441058ebfd4950adf7866ebefc367b67127d780384b86d03ccb9e90138e12f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTIwYjdiMjBlODYyOWQ5MDA0MDYwZTA0Y2I5NjVlMDg5YzAzMmI3NzRkMWJiZDQ5MjUzOTQ1MGQwM2IwMWI1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzlmZmY5NDljNjkwMmY2NDg1NmZlMTE1OTc5MTNjNmQ5MzJiOTQxZDUxM2Q4MjU0OTBlOWM1OWMwMWI4ZTQ3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY4MTYwMWEyZjVhYjk1ODdjOTYyZDlmNjVlN2EzNzJmODEwMGM0MjAxOTU4NGZjMjRiZmNlMTJlYzIxNzUyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGE2ODI5ODQ3ZmE3ZGNiNjUzNjI0YTkxMTJkN2RkYTRiNzFjZjYyM2UxNDZhNzA3ZDVmOGIyNWQwZWFhYzRlMCJ9"
+        },
+        {
+          "resource": "repo://Makefile#L4-L4",
+          "version": "repo-lines-v1:sha256:40dd3fd073374f9779c291ff7bccd60ab15eebb0e7869248b82046841156a0f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBkZDNmZDA3MzM3NGY5Nzc5YzI5MWZmN2JjY2Q2MGFiMTVlZWJiMGU3ODY5MjQ4YjgyMDQ2ODQxMTU2YTBmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBkZDNmZDA3MzM3NGY5Nzc5YzI5MWZmN2JjY2Q2MGFiMTVlZWJiMGU3ODY5MjQ4YjgyMDQ2ODQxMTU2YTBmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzAzYmRhOTFkMGIzZjJhOWJiNTVmNTlmY2YyMDExNDYwOTFiZTMzZWU0N2JjNWE1NjNjODZjYmQ3YzRhM2QwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FiNTJjNzZjN2Y4MmY2MDZlNDNhMGMzZDY2YmZmNzIyZDQzYzQ5ZWYyZTNlYzE3OWNlNzAyMTkxYTZiN2QwNiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:32:57.290Z"
+  }
+}

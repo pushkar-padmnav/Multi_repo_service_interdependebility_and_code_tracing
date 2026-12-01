@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:03dd739372d629685943aaa033de71967a540e0a48dcfa1c6de340f9f15299ae",
+  "claims": [
+    {
+      "id": "claim_ae8ab5fde7cb437caf98eabcdcb8a6ad",
+      "statement": "GET /carts/{customerId} returns the customer's cart, creating and persisting a new empty cart when none exists, so it never returns 404.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/cart/CartResource.java#L27-L35",
+          "version": "repo-lines-v1:sha256:fc681aa2321214c2e9f3f756c3eb05248e68babd6298df6122176336009bace3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGRkNGI1NDBiMTU3YjE1MjA5MTk2NDk5Yzk4NjAxM2UyMWI5YThhZmU5MTU0MTEyZDNhM2Y1MjA0YzQxMzcxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDVkYjNkNjkzZjdkOTY1ZDk3OGJmNWM1YjgwZTkxNTBjMTAzNTk3ZmUyMzgzYTM1YWJmYTU3ZGE0NjdlOWZiMyJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L22-L26",
+          "version": "repo-lines-v1:sha256:402257eb1a0f91839064d9d3da6fc166f07001baacd8901979fdf035067ef58c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM0NDEzNTYwMzU4Y2UwN2Q0MDI0YWMwZDE2YmQ4NjdjYzU5MzQxMjZiMWExMzg4NjkwOGZjYjBlN2E2OGEwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWEzZjE4ZjQ0ODFlYzRjMTI2MWQxOWFmOTFiMjFjZTA3MGVkMDU1ZDExODU0OWJiZmY2N2EzZDU0ZmZmMjRmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmRlZTYwNjQ3YjhlNTI0MDE0NDc5M2NkNmQ0ZDVjOWRlZWNlMGZlYjhiYzA5YTdjNDEwYTlmYWQxNjlhNmFhMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_91430678813f4ae292c24d293339afa7",
+      "statement": "The merge endpoint GET /carts/{customerId}/merge?sessionId= copies all items from the session cart into the customer cart and then deletes the session cart, responding 202.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L34-L42",
+          "version": "repo-lines-v1:sha256:e2fad2e451fa86de6b716dc98ca5fcb156f5fa8d42b0fa7edac7554e656720a2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE1OWYyYzRmYTkwMjZlN2FjMDJkZmQxYjE0NTk3OTRhMGNmNzI1YjY5MDZjYmVhMjMxZTNmNGFmYjFkZGIyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWVhM2IwNmZhMGZmZjU1ZWFiM2RhY2ViYTdiMmQ1Mjc0NTk5YjQ1MDFjYTg2MmVmYmIzNmZjNzc0NmQwNGI1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fc7c1c03eb4e45bf94fb798c32ff7595",
+      "statement": "POST /carts/{customerId}/items adds a new line (saving the item document) when no line with the same itemId exists, otherwise increments the existing line's quantity by one, responding 201.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L44-L60",
+          "version": "repo-lines-v1:sha256:2bdbcc5ca525f490b2372075bfbdac9ac4bf9713f489236b0ae47891f8fc1ac8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MGNjODJiMWZlMTVhY2ViZjgxZTY4YjQ0MThjMzFmOTFiMmUzZjlmNDRlMDgyMzE0YTc1MWRhM2JmMjEwMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxZDQ2YmQ3NjI2MTU0N2I1YzdiMWI1Y2JlOTlkOWEzMzliYWNjNDAzN2EwMzFiZGRlOGE4MDYzNjAwNjEyMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NWJhOTIxMjJlYjc3MTQ4NmE2NjRhZWRhYTM0NDMzMzhkMTEwZTk0YzQ1ZTA4NTkwODNjZTNlZGM1Mjk2YWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ddb286ae81c4e48b9a5d859c4a50fbc",
+      "statement": "Item GET, PATCH and DELETE on an itemId not in the cart throw IllegalArgumentException from FoundItem and, with no exception handlers defined, surface as a server error rather than 404.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L32-L36",
+          "version": "repo-lines-v1:sha256:f15cfcbe2f3d1b79d8d266fc086bca92b09ac8731afed6388639313f416c6565:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM0NDEzNTYwMzU4Y2UwN2Q0MDI0YWMwZDE2YmQ4NjdjYzU5MzQxMjZiMWExMzg4NjkwOGZjYjBlN2E2OGEwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWEzZjE4ZjQ0ODFlYzRjMTI2MWQxOWFmOTFiMjFjZTA3MGVkMDU1ZDExODU0OWJiZmY2N2EzZDU0ZmZmMjRmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2I2NGU4YzFmMGQwZmIxYjIyOGIwNWI2MmE2YzRhMWM3ODEyMGI2NzlmNjI3ZTk3MGIzMjIxMTNiMGY0MmRjMiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/item/FoundItem.java#L21-L27",
+          "version": "repo-lines-v1:sha256:6b57d38babc4fd350421f7c4be1a7cfba8c2b8ac34f55f0c354238abf67d4b21:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWUyNTVhMjhjNTFhMWY1ODI4Y2ExYmU4MmY5ZDExMDNiZWZlZWIyMDgyNWUzMzk0MDlhODFjZGIyNDExMGM5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRlNzdiMTdhMjhlZjU0NTAyMGI4ZThhNGVlNDA4MWQ4OTVhMGQxNmFiNTliM2Q3YTBkNDQ5MjcwYThiNDkwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_80372ae3dc4342bda7f2facb7e6fbe0b",
+      "statement": "DELETE /carts/{customerId}/items/{itemId} removes the line from the cart document and deletes the item document, responding 202.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L62-L73",
+          "version": "repo-lines-v1:sha256:9e4d4f85406d93175c6a3cfa8958c9e9641be73d12b5f68e9292e7af952ab2b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNTlmMmM0ZmE5MDI2ZTdhYzAyZGZkMWIxNDU5Nzk0YTBjZjcyNWI2OTA2Y2JlYTIzMWUzZjRhZmIxZGRiMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzY2U0NDkxMzVlNWM2NTRlNjU1MzBlNGE5MzNjZjE0YjdiZGZkNGJjMTAzY2UzNGI1NDRkYTdlOTFiYWRlNmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4d7e74fdf1546a7ae436eb7f39f8251",
+      "statement": "PATCH /carts/{customerId}/items sets the matching line's quantity to the request body's quantity and returns 202, while the Swagger spec documents 200 and the Dredd hooks skip the PATCH transaction.",
+      "evidence": [
+        {
+          "resource": "repo://api-spec/carts.json#L105-L133",
+          "version": "repo-lines-v1:sha256:7b98f6a6194b896bbc6a841d9558cfb807ab1c132beba95d94b90003d37f5359:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2M2YyYmQ1NDAwMTU1OGI2MGMwNzE0YWY2NDZkZGIzNjY4NzZkNjI5MzI2Y2UxYTU2YzViZjQ4YTIzZTQ2ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlMzJmNmU2MTNkNTNkODc0ODRkODJjNjE3MDA0YTZmNjE1ZmE3NDk3NjViZDhjZjI1MDRiMzY2YzQ4NTQ0MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1NjA4ODAyOTdkNDcxYzY3ZDRiMGYzM2QzMGIzYTlhMzJmY2MxZDBmNmNkNjRjODFjNDNjOGYwMTRmZWUzZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0YmZmNGNiYjY1YTk2OTlkMDM4MmY2NjA3Y2MxZDhiNGZkYWNkMzdjYzYxZWI4YjNmNDMxYjRiODQxNzBmOGQifQ"
+        },
+        {
+          "resource": "repo://api-spec/hooks.js#L90-L93",
+          "version": "repo-lines-v1:sha256:ef5ba0573953c94d4bb589daffebe4709c4ad7ecc4de48d2b9331d53fc916907:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJmYTJmOTIyNjUzNzU3MTlmZDExYjM1OTM2ZTk5NTEwNjEyOGY2YmExNzdkMTg4NTRiY2E5NjRjZjE3ODFiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmUwNDg2MWJmZmRiNjRlMzQyYTIxZGY5ZTExZjJiM2E1NjNjNmYxNjVhM2FhNzY2Yjc0NTcxZjQ1MDU1ZmY3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L75-L82",
+          "version": "repo-lines-v1:sha256:8f97cb7b56843134b7953e619683c6d6b8a720f0c76b91878a0449f4ca5ec1a5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE1OWYyYzRmYTkwMjZlN2FjMDJkZmQxYjE0NTk3OTRhMGNmNzI1YjY5MDZjYmVhMjMxZTNmNGFmYjFkZGIyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjcwNWRiMmZiZWQ4Mzg3MjY4MTI4MTA4MDg3M2U3YmM0YTc3ZDlhMTk4NmQxNmVjN2RhYTZiNWM4N2RkYzgyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_20e280dcb0f94f4f92a63a93d466c354",
+      "statement": "GET /health always returns 200 with entries for carts and carts-db, marking carts-db as err when a Mongo buildInfo command throws.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/controllers/HealthCheckController.java#L22-L45",
+          "version": "repo-lines-v1:sha256:a4fb4aeab8913c0b74188189ea1583c80fb7b387344ad3f8a06db0480a77d3da:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNDQxMzU2MDM1OGNlMDdkNDAyNGFjMGQxNmJkODY3Y2M1OTM0MTI2YjFhMTM4ODY5MDhmY2IwZTdhNjhhMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1ZjIyYjgyNTIxMzFjMDlkN2FlMzk0NjZiOTRjMDIzZTk4MWUzMjVkZTQ1YzhhOTA5MTY1NzA5ZjMxMGEyYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb4d5b818524410d9d70d883d2fdb04c",
+      "statement": "ItemRepository is exported through Spring Data REST while CartRepository is explicitly not exported.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/repositories/CartRepository.java#L10-L13",
+          "version": "repo-lines-v1:sha256:1cde22c8df032a5e38d1458049806c699e76a582b1a2ac6464ff6cc43940dc8e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM5NjQzYjFlYWYxODVlMDA3ZDQ1NDdkNzgzZDU2Yzk2Y2FlNzA5MjY5YmViNTA2YTg3NzI1ZTg4ZjM4MDc0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDE0MTllYjY3ODlkYWQyMDAxMGVhYTlhNDAzMGVjYmJhNGFiMDU0OTc5NjllMGYxMjExNWY3YmJlZGNjNGM4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/repositories/ItemRepository.java#L7-L9",
+          "version": "repo-lines-v1:sha256:1884ccea24b84528b83d2a04b26e8e226ddbd177a9dcd8571e3f2d08778c8a94:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQzNTA5MmQ0ODAyNmQ3YjViOGNkNjE2NjdmODk3Zjg3MmE1OTg4MmFkYzQ2YzliYTI2NTZkN2EwZWMyOGI4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjE3ZWE0Nzk4ZWNhZjQ2YjNjMzJmZmIyNjJlOTQxM2JiZjI5ZmY4MzJiZDEyOGUyYjg0NGNjMDAxODMyYjBmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:31:12.377Z"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:aac046e0dec39f1776f44db7e016d26114615b56d47d6e911656ad27ed8b4e77",
+  "claims": [
+    {
+      "id": "claim_7fdddd127d6341c0a78634fceaff467d",
+      "statement": "npm test runs mocha under istanbul coverage over test/*_test.js and test/api/*_test.js.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:d95209d6f22a8a5d41b0115030e934ff44e656b30cc34a74f1c9ae94c594d325"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfc7cebc87d84438bbecbc8876db0699",
+      "statement": "Unit tests cover helpers (rewriteSlash, errorHandler, response helpers, simpleHttpRequest with a sinon-stubbed request.get) and the default backend endpoint URLs; getCustomerId tests are pending specs without bodies.",
+      "evidence": [
+        {
+          "resource": "repo://test/api/endpoints_test.js",
+          "version": "repo-file-v1:sha256:1e013cb6f7fe31be5a8d21d4c651c27245e50b9208d0cf7eb7a857a7158bc597"
+        },
+        {
+          "resource": "repo://test/helpers_test.js",
+          "version": "repo-file-v1:sha256:bace40361cd90bbccd8823dd717a4ef11e15110b01d19444cd6c24641c9a8767"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5709e0858a74ec2a03f61eb8939d76d",
+      "statement": "The e2e runner resets carts MongoDB collections with test_helper.js before each CasperJS test file and fails if any file fails.",
+      "evidence": [
+        {
+          "resource": "repo://test/e2e/runner.sh",
+          "version": "repo-file-v1:sha256:d4ff9514e2da45c2f82b0352728c48a44099840874dea8dd7ba470cd9f8d6d71"
+        },
+        {
+          "resource": "repo://test/e2e/test_helper.js",
+          "version": "repo-file-v1:sha256:ff3b0507210e1fdd35bbf0311ab795605cc4439866bfea97c1109a39402dbb5a"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa66a9ff279d40c1b0155456355125d2",
+      "statement": "The checkout e2e test logs in as Eve_Berger, adds an item, waits for the order button to be enabled, places the order and expects the My orders page.",
+      "evidence": [
+        {
+          "resource": "repo://test/e2e/checkout_test.js",
+          "version": "repo-file-v1:sha256:d079b7da2a9c556d4277661e9b865127e4d089c7a4963943b79ac4b3437d4d91"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9174d83dbad4e66a0d342d4ae018aaa",
+      "statement": "The e2e backend stack in test/docker-compose.yml includes catalogue, carts, orders, shipping, queue-master, rabbitmq, payment, user and their databases.",
+      "evidence": [
+        {
+          "resource": "repo://test/docker-compose.yml",
+          "version": "repo-file-v1:sha256:a620eb6bd07a390feff7385962a75f73db8ab37b4052ae9370a792082e129a53"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:33:13.254Z"
+  }
+}

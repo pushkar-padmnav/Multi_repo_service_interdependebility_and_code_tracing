@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8025b0975ef6c9819ad1114506aa447d7de0f576c8f53e2d42e757fe84448a34",
+  "claims": [
+    {
+      "id": "claim_0d53e3950acd4ad09dc6946cced1fb52",
+      "statement": "The MongoDB connection URI defaults to mongodb://carts-db:27017/data, with the host overridable via the db property.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.properties#L2-L2",
+          "version": "repo-lines-v1:sha256:125eb9e14ddb43a575aaa366098739a1cfde61006978c2069d92c1c074496108:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI1ZWI5ZTE0ZGRiNDNhNTc1YWFhMzY2MDk4NzM5YTFjZmRlNjEwMDY5NzhjMjA2OWQ5MmMxYzA3NDQ5NjEwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI1ZWI5ZTE0ZGRiNDNhNTc1YWFhMzY2MDk4NzM5YTFjZmRlNjEwMDY5NzhjMjA2OWQ5MmMxYzA3NDQ5NjEwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTUxYzNlOWExYjIyNzEwOWExZTUyNzE3NmE2NTBjNjcxOWQzMGFjMTEzYmZhY2U1ZmUwYTYzZDIyZjQ3OGUzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg4YTI4Mzg2Y2I5MWY0NTE2MzIxYzY5ODExYWRiNWU1OGE4ZDBhMmE0MzIxMTU5Yjc4OGU3YjA0YWNiMTIwOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a00f1b295136480fbe6575f56644c656",
+      "statement": "MongoConfiguration supplies MongoClientOptions with a 10000 ms server-selection timeout, applied before Mongo auto-configuration.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/configuration/MongoConfiguration.java#L10-L21",
+          "version": "repo-lines-v1:sha256:10ad674c1736166082fcdc47254b99ed890d8164984ebacb9937fa89e9fd7885:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMTQ3NjJhYWFkNThkMTM4NDRjZjJlYzU0NzQwYTRkOTdmNWUwN2VlNTE2ZDMyMGQ2MDM2YzFjN2NlNDJkZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5YTFiMmNmN2Y4OTFhNWUyZGFkN2MyOTUyMDFhY2M5NWUxNDlkNmY5NzgyMDkwZTY5OTQyYzg4ODFlNjJiNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_50f2bc6199df4031a26a7bb6b62e67af",
+      "statement": "Cart stores its items as DBRef references to separate Item documents rather than embedding them.",
+      "evidence": [
+        {
+          "resource": "repo://api-spec/hooks.js#L20-L28",
+          "version": "repo-lines-v1:sha256:803b40f2dcf5d5c542278d70d010ca414d882afd90b8fde1e63d6d56e019eb9f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM1MTI5MDYxOTZmNmUyMDY2ZDhhMTQzNWNhYjY1YzRhOTcwMWMyODNkMGQwYzMyMTkzYmVlNjg5YzI4OGYyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNmYzZkNTc2MmRkNzNhMWI3YTMzNDRjNjAwMjc4NDNjNDNkMTdkNGQ4MzE5NWM3NTQxMDU2ZTA1NzU0NWUxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTNkMDhiMmQ4NGJlYjFmYjU4ZGY3Yzc4YWFhNGUwZjc1YzZlZWVjYjE5MWUyNWQ2OTgyMzI2NWE3M2VkNDAwZSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/entities/Cart.java#L11-L18",
+          "version": "repo-lines-v1:sha256:e4423b358ff4c4b9d7abb05cc25a8840d8af4df40e6a5305fea095436699efb3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI3YjQzYTg3NmM1NjZiMWFlNTA0ZGMyZDU4ZTFhOTVkZjlmMmQ0NDBmOGMwMWE4NTZlNjcyZDk3NWIwYjg0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ4OWQ3YTBiNjZiYTFhZDkyOTE0NGRmMGNiOTk0YjNlYzQyZTQ0YzU5NDU5MTdhYzA3NjY0NDk4NDU3ZDRkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVkNjUyYzI4M2I0NTMyMTc5ZWQ1MTdmMTliMjM1NWU4ZTkxYzBjY2IxMDMxZjliOGY5ODVjZjc3YjE1NTUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWMxNDRmYmY3NTZiYjE1YWFiOTcwNTY2NDIwNmVjODlhNjVjN2Q4OTIzNzA2MjRjYjhlZDExOWQxOGY0ZmMwMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b903c484a8d480b8edfbf164ecedb9c",
+      "statement": "Deleting a cart removes only the cart document; referenced item documents are not deleted.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/cart/CartResource.java#L17-L20",
+          "version": "repo-lines-v1:sha256:883f8e9e8ee1965ebe1882bfcf91ff812fc2c0db6926ba7868f5f0a3a47d2116:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDczMWU5OTZmZTAzY2MyOWU1MWZmZDI4ZGFkN2VjY2U2NzllNzczMmU5NDVmMjFmNjAyODk0ZWNjOWRkZTkxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjE4ZjY1ZjQxYjFlY2MwM2RjZDBhYTJhMTNhZDY4NmFiNTdhM2FhN2UxMDU2NWIyYjQyNzI3Mjk5ZTQ0MmNjMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_218ac46ccb7f46a9821cda335172b649",
+      "statement": "Quantity updates re-save only the item document with the same id and a new quantity, leaving the cart document unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L75-L82",
+          "version": "repo-lines-v1:sha256:8f97cb7b56843134b7953e619683c6d6b8a720f0c76b91878a0449f4ca5ec1a5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE1OWYyYzRmYTkwMjZlN2FjMDJkZmQxYjE0NTk3OTRhMGNmNzI1YjY5MDZjYmVhMjMxZTNmNGFmYjFkZGIyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjcwNWRiMmZiZWQ4Mzg3MjY4MTI4MTA4MDg3M2U3YmM0YTc3ZDlhMTk4NmQxNmVjN2RhYTZiNWM4N2RkYzgyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/item/ItemResource.java#L32-L35",
+          "version": "repo-lines-v1:sha256:28f7e74750efdeba5e83231e391040c04b7e5c87977887853b0b7cfb61c39e9d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzhmNTZjMTRjYzk5NzI0MWU0MTI3MzUxNmZmMzA2OGE4NDM0ZTIzM2U2ZTk5NGRmYTc3MzIzNWI5MWM5NjE0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_244e5596fc8948e79b2c0476b0a11385",
+      "statement": "The production ItemDAO.findOne returns null for a missing id by mapping findById(id).orElse(null).",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/configuration/BeanConfiguration.java#L52-L55",
+          "version": "repo-lines-v1:sha256:d4e035a5e7f62ce6013b66f0b52f6189fc5e9e1841a333f54253484b23dda3f1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQyZDM1Y2Q5ODBmMzQxYjA3ZmI3MmQ1NmI1YjI0MDJmM2ZkOGE0OWQ0MjgxZjhjM2FjZDE2ZTRiNTk1OGFjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUyMmM0MmNkMTljNmQwM2Q4MDhjNDUyNzIwNTUyODI1YjdlYTFjNWI0OTFiMjE4NTExY2FjNzQxNWNmOWQ5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWUyOWZmMjk0ZmFhYjY5Y2VmOGU4NjI0MzZkZWZmMmU1ODAyMTBhYWEwZTk5ZWJjMjU3OGIzNjBlNjVlM2E0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWFhYzY3MzA1ZDkyY2RjZjNlNjQzNTE2NTVjZGNhYzVhMDQ3MGViMzIyMDI1N2QwZmVmNWU1NDE3OWJkMmFkYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f93f24526d3449db2d04ad051a0704a",
+      "statement": "A ValidatingMongoEventListener enforces bean-validation constraints such as @NotNull customerId and itemId before Mongo saves.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/configuration/ValidationConfiguration.java#L8-L19",
+          "version": "repo-lines-v1:sha256:611a52dae625ceb787ed3f2f01876184463a088fb6c57b3c8487a7ee080e03a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMTQ3NjJhYWFkNThkMTM4NDRjZjJlYzU0NzQwYTRkOTdmNWUwN2VlNTE2ZDMyMGQ2MDM2YzFjN2NlNDJkZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5NjQ5YTdlMzFlNmQ0YjIwMDA3YjFiMGIxNTM3NzkyZjRmZjY0YWNkM2UyZTg1NWY5MmQ1OWU2NGNiMjczMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/entities/Item.java#L10-L16",
+          "version": "repo-lines-v1:sha256:c09d85ea9c5acebd21e0a0ebe04e20ca4ccb28fa04c5acd7a74aebd810bf3279:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3ZTcyNjNmMTY1Y2FmZTk2NjM4ZTYzNGNhYjZlYjg1OWY5ODc3NzY1YjM4ZmRkMjkxZWQ3MjNhOTNlYzRkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU5ZDlhMzIxMTBlMGE3MWViNmE1MmRhZDczMTIzMzVjOGMxOTU2ZDhiYWJjYmNlYjI5OWIyNGViMWQ4MzQzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDRmNmY2NzJhYzllYzc5NWRmMmYxZjAzMjg0NjU5ZTg4MGIzNjRjZmEwMzU3NjQ4NjFhOGQ2ZmFmODIyY2FmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWViZDExOGM4ZDJlYjllMGI5YThkYzVkOGYwMjI5ZTVjMTI0MWQyMjg5YmU4ZWI1MzljMzdmMWYzNDBjZjE5NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b99ee22513f14ef8a2e1b5a014d6b845",
+      "statement": "CartRepository looks up carts with findByCustomerId returning a list, and customerId is not declared unique.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/entities/Cart.java#L11-L18",
+          "version": "repo-lines-v1:sha256:e4423b358ff4c4b9d7abb05cc25a8840d8af4df40e6a5305fea095436699efb3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI3YjQzYTg3NmM1NjZiMWFlNTA0ZGMyZDU4ZTFhOTVkZjlmMmQ0NDBmOGMwMWE4NTZlNjcyZDk3NWIwYjg0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ4OWQ3YTBiNjZiYTFhZDkyOTE0NGRmMGNiOTk0YjNlYzQyZTQ0YzU5NDU5MTdhYzA3NjY0NDk4NDU3ZDRkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVkNjUyYzI4M2I0NTMyMTc5ZWQ1MTdmMTliMjM1NWU4ZTkxYzBjY2IxMDMxZjliOGY5ODVjZjc3YjE1NTUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWMxNDRmYmY3NTZiYjE1YWFiOTcwNTY2NDIwNmVjODlhNjVjN2Q4OTIzNzA2MjRjYjhlZDExOWQxOGY0ZmMwMSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/repositories/CartRepository.java#L10-L13",
+          "version": "repo-lines-v1:sha256:1cde22c8df032a5e38d1458049806c699e76a582b1a2ac6464ff6cc43940dc8e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM5NjQzYjFlYWYxODVlMDA3ZDQ1NDdkNzgzZDU2Yzk2Y2FlNzA5MjY5YmViNTA2YTg3NzI1ZTg4ZjM4MDc0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDE0MTllYjY3ODlkYWQyMDAxMGVhYTlhNDAzMGVjYmJhNGFiMDU0OTc5NjllMGYxMjExNWY3YmJlZGNjNGM4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:31:12.377Z"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ef5aad6740bd20f8d36930de607c21da932010a0746d7d803a8ae90aecb08c9d",
+  "claims": [
+    {
+      "id": "claim_10704ff8176742a681f058baedf607e7",
+      "statement": "Service-level metrics are a request_count counter and request_latency_microseconds summary in namespace microservices_demo, subsystem user, labelled by method.",
+      "evidence": [
+        {
+          "resource": "repo://main.go#L112-L135",
+          "version": "repo-lines-v1:sha256:3837365a8e090a26989d5292e419993b12deb4763de93d1ac8a68521f761870a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNmRiNTM2NGM1MDYxYTMzNTZhZTlkNTQ2Mzc3YzkyY2EzYmE2OTFjOGE3MDNjNGNiOGNmNThkM2RhYTYyYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiZTExOTI5OWEzODAyMWM5YzQ3ZDFlMWQ3OWRkYmJiMGU5NDgzMjY0YzNhZjhiMjY4M2U2NjQ5NzRlYmI3NzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8dc5724c2e8d49f997d3c37dfba72e99",
+      "statement": "The instrumenting middleware observes latency in seconds even though the summary is named in microseconds.",
+      "evidence": [
+        {
+          "resource": "repo://api/middlewares.go#L177-L184",
+          "version": "repo-lines-v1:sha256:a6e6a0bb5170a00e49f06c2e4adc8ad92d108a12d72ca203acf92943cb3c7d45:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI2ZDYyMDI5YmJkNmE5YWM0NzkyYTBiNDVkODFiMTA5Y2YyODkwNDE2Y2U3MTIzMDMzZmQxNzM4M2UxOWQzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI5NjQwNzljM2M1YzgxNTIwZWYzM2EyYjlkMmUxNWExYjg0ZDcyODBkYjg1OTBkY2Q2NTc0N2UzZTAxMmE0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGM3ZjliMTBhZDAxYjAxODI3MjJmNmY4NzI4YmNjZTUxOTE3MTEyNGYwMTM5NWNlMzk2YTdmMDE0OTlhOTBkYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f523a1c468148a6824c97d761bd90e7",
+      "statement": "An http_request_duration_seconds histogram labelled method, path, status_code and isWS is recorded by the weaveworks Instrument middleware wrapping the router.",
+      "evidence": [
+        {
+          "resource": "repo://main.go#L143-L151",
+          "version": "repo-lines-v1:sha256:492d417ba8206c347c6c1eaa2cab9701507969630c4830575ea76d204aa3662d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRkZGQzMDk2MTMzMmYyMGZiMGRiNDZmYWY4MGMyYjFjOTJhZGFjNjdjZDY3ZmI4ZGU1OWMxOWM0MWE3ZTZjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg3Y2EyMWRkOTNiYTJlNjYxZWQxNThjOGFjOTRmZDg3ZWIzYzhmN2E5MjRkZWRmZDM0ZTcyNTdkMGNhMGNhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODYzN2E1YjJiMzk1N2NjOWQzMzQyYzMwYmFiMzgyMTQ3MjgxYjY2OGJiNmQxNjE0ZjBmZjk4ZGZjZjAwOTJlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWNiNjRhNmMyNmNiYWQ0YzNhNjA5YjEzODIyZTMxNWFiMzUyZmIxYzBkNTIzMzIyOTU2ZTA4ZmI0YTI0YzlhYiJ9"
+        },
+        {
+          "resource": "repo://main.go#L31-L37",
+          "version": "repo-lines-v1:sha256:19fc8c906aa6b0e17e64018cd99334160360ac7700097ab72eeeaed2d65efff2:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE0NTZkMzlmNmZhYTEyOGZkZDk3NTc1ZjRkMTAyOTYxYTFkNjI1NjY2NzNkYTRlM2JlOTgwYzAzYTdlOWQzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTc3N2RhZDk1MjQyNjA3Nzk5YmU4MmExY2ZmNGNlYjBkYmYzZTY1Mzc3NjUyMjJiMTU1YTIwMTFlNzU2NDgzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQ5OTNlNzVjMzE0YjM4NzRlMmI5ZGQwNDM0ZTg3NmQ1MzVlYzM4NWI3NzZkZTk0NjBmNzNlNWQ4YzhlM2Q3NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6c7d56e87864327abb3fe655fa50b87",
+      "statement": "Prometheus metrics are exposed at /metrics on the service router.",
+      "evidence": [
+        {
+          "resource": "repo://api/transport.go#L98-L98",
+          "version": "repo-lines-v1:sha256:35f40c456106c6974ce02a9603d027aab33a163045ac859f2e82ec9b23fde69f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVmNDBjNDU2MTA2YzY5NzRjZTAyYTk2MDNkMDI3YWFiMzNhMTYzMDQ1YWM4NTlmMmU4MmVjOWIyM2ZkZTY5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVmNDBjNDU2MTA2YzY5NzRjZTAyYTk2MDNkMDI3YWFiMzNhMTYzMDQ1YWM4NTlmMmU4MmVjOWIyM2ZkZTY5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2EyNmZhOTVlODYwNTFkNzAzYjZjY2I5NzIxNmZmMGU5NGI5ZjI2NmFlYWE5ZDRlMDQ3ODEyY2RhZThiN2NjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzljZDk3ZmExZWUyY2I0ODNhZWU0OTUwZTkzNmZiNDE2ZTQwMmZiNDAzNGIyNTczYWMwZGZlNDVmM2EwMzRlZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_26c51a6278564e06b67bd51b0e4c3148",
+      "statement": "The logging middleware logs username and email for registrations and only a masked card number for PostCard.",
+      "evidence": [
+        {
+          "resource": "repo://api/middlewares.go#L109-L121",
+          "version": "repo-lines-v1:sha256:d30bc77df2057950b677c0caafb20b39631a1d4c1ec359b51708944fa6ceb9bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiNWI1M2MwNmNmMGM0ZDI1NjA5NGYyMmEzYzdmZTdkOWU4NWJmZTcxM2YxODg4ZmE3M2M2OGI5YWRiZjE3M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMGQ4ZDc1Zjc2MGU3ZjFmZTg0MmJkYzU5MjU3N2Q0MjBhNzQ5ZTdlZjAxYWVmYjQwNDQwZTViZDA0YzMxYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxNmUyOTE2YWQ2ODEyZjI5Yzc0YTQwOWRhMDE5NDYxNzIxMWQzYTAwNDIwMmZhZGUzZGMyNDk1NTdhODZiNmUifQ"
+        },
+        {
+          "resource": "repo://api/middlewares.go#L39-L49",
+          "version": "repo-lines-v1:sha256:3cd91d93a2766358fc45c982096c0b00753c73ce1891614fba2f56f2eff3c82d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNGNiNmNiMzQ1YjczODhmNjI4Y2M5MzJlNmVhZWZmODgyMjY4YjIwYmE4NTBhMzZjMGQxNTExNGZjMmYxOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4Yjc1ZWY2ZmQ1MmU1Y2YyMzYxMTM5ZGFiNDg1NzY4YTUyODQwNWE5YTIxOWViYjQ5ZjFlNWQ1ZmJmY2ZhZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3ZTQzZmVmNjdhMmMxNTYyN2ZiYzRmM2UwNmI0MGRhNjZmNWI5N2YxZjkxNTJkNjY1ODIzZWIxYTZjZjBkMTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_07ae1b3f544b4ea296875ad785679dba",
+      "statement": "Health pings the database and reports user OK plus user-db OK or err, and the health endpoint never returns an error.",
+      "evidence": [
+        {
+          "resource": "repo://api/endpoints.go#L211-L220",
+          "version": "repo-lines-v1:sha256:5720392a0ef5b4f597004e859acd4968f46491155071cf8920a99088c1631b44:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxZjNjZDQxNmRlNDQxNWMwM2NiZDc0Y2E0MjMxMzAxNWY3ZTQyZTUxZjhhZmQ3MGI1Mjg0MWVmNDRhOTc2YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MzU3YmNiYjdiZDcwOTBmYzFmMTliOTkyMzkwMGVkZTNiYTA3M2JkNTQ5YzlmZDZmODM5NWQ2OTA1YzZjYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3Yjg3NzFiMGQ4NTI5ODA4YjlhNGY3ZjBmNGFiY2NjNmU2MTRjNDYxYTU4MmZkM2EwNzkxMWVmYWFhZmRkMmEifQ"
+        },
+        {
+          "resource": "repo://api/service.go#L136-L152",
+          "version": "repo-lines-v1:sha256:9865c9d0e76fe575944e378a5c2a775304807bf2c8b56fec24913f8eaa640081:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYzg5OGVjNGZlOGY0ZmEzNGJjMTc1YmY5NzkxNjFlZjI1ZjcwNzIwN2IyYTIwYmM0MzAzODM3NGU2YjEyZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1NjRjMmE2MmVjZGRlODU4Y2E3Nzg2ZTczMWJhODBjZTdkMDczMGFmZDgyMDk5OTYyYTNmZDIxMjY4NmFjNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhYjg2MDJmY2RmNDIwZjQxM2MwMDIzMThlNDgyMGFmOGMzZjI2MWI3ZmU1MWQyMjZhZDljZGQ1MWJiNzdiM2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8c3096248c04ad0847ef1c121a04d1d",
+      "statement": "The card GET endpoint names its DB child span 'addresses from db'.",
+      "evidence": [
+        {
+          "resource": "repo://api/endpoints.go#L161-L179",
+          "version": "repo-lines-v1:sha256:78a867515a3c9b196af1d978757fb4ff08cc536de8fb1abfc5d228ad69c37c26:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyYjk2NDRiOWQ0ZjE4YTc3NmI1NGY5NmJlYmM3YTE2NjQ3MThiZTMzOTQxYTBjZjA1NmY4MzgwMDVkNzI1ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjYjMzYzcwMjE5OGUxMGYxZWI0ZTg5ZjMwNWVlMzkwZGI5NDUwMDNmYWMwNDFjZWIwNDBjNTYyNmRmYmYzNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjM2Q0MDIxMzVkNjgwOTIzMDg2MWMyNDM2MGQ3YjkxOGQ1M2NjY2NkNjkwZDc0ZjMyMzQyZGJiOGRiYmI1MDkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:31.481Z"
+  }
+}

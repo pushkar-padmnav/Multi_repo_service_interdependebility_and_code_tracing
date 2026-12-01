@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d6d895ff1e67d0a9fde29452b62be35f2382f40d6d4f22f7bdfb236d8090bf48",
+  "claims": [
+    {
+      "id": "claim_91937c5bc9f84147b6bcf9289c12f448",
+      "statement": "GET /health always returns HTTP 200 with a 'health' list containing a queue-master entry and a queue-master-rabbitmq entry.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/controllers/HealthCheckController.java#L26-L55",
+          "version": "repo-lines-v1:sha256:46e5b0a1e08876e0d9ee1207c31c62a8e5894ad3454abaad68629773fdff8893:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNDQxMzU2MDM1OGNlMDdkNDAyNGFjMGQxNmJkODY3Y2M1OTM0MTI2YjFhMTM4ODY5MDhmY2IwZTdhNjhhMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ZGYwZDQwYTZhYWVjN2MzYzNmNWFmNmNmNWMwNzdlNGIyMTM3NTI0YmVmMTgzYjgxYzZjM2E3MjI3YjhkNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bdcd785054a4678a5cd40b273dbdea8",
+      "statement": "The RabbitMQ health entry is set to 'err' when reading the broker version through RabbitTemplate throws an AmqpException.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/controllers/HealthCheckController.java#L38-L48",
+          "version": "repo-lines-v1:sha256:b9ecefcddb9c31cf726678f9b5d8420107cd52f34a40fbff20eeb9d8286f2a2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NzhhMDdmNWU3MGFhMjU1NTZlYTAwYWVkZmVhNGRmOWVmOTllZTg2ZDI3NDI3NWUwM2I3ZTk3YjRmY2FkNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliNDVhMDZjODZhY2U2M2U1ZTg4ZGFkYjQxYmIzMWViN2RkNWJjNmMxMWQ2MDNkMjViNGQzZWFmOWExZDE0ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhZmExMDVlY2ZiYzMzODdkMjVkYWM4MTlkOWIyZDE0NzAxODJiYjUxMDc3ZGU2ZjQyMDQ2OGQ4NmIyZDk0NDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6316a56177dc4fcab7cb85c4e720abde",
+      "statement": "The integration test only asserts that /health returns two entries, not their status values.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/works/weave/socks/queuemaster/controllers/ITHealthCheckController.java#L27-L31",
+          "version": "repo-lines-v1:sha256:0d711b1dd6b86c7cc14e766ddd398ee2e3de5c6d9fb377dcdee0106a6fc4975f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmMDllYjBjNTc0NGZiOTczMzFiOThmZjNmYmYwNWE2MDJiYTNmN2Y2N2U1ZGE1YmU5MDk1MDMzZjYyNTgyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDg4ODZlYWM3NDYzMjFlMDRlOGM2N2JkZTAyMDczZmFlZjIzNWU2MWRiYjk1NjE0ZDhkOTNjNDNjM2FhYWU4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_daeaefe48c914933a010755a7e4b82c3",
+      "statement": "Prometheus support uses a dedicated CollectorRegistry, an @ExportMetricWriter PrometheusMetricWriter, and a 'prometheus' actuator endpoint whose MVC adapter is conditional on the endpoint being enabled.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/configuration/PrometheusEndpointContextConfiguration.java#L14-L39",
+          "version": "repo-lines-v1:sha256:37fb8297a19b6228a4000621b4d0b2cc57f2908d34caf6be754c4e201e702619:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhYzNmNjc0NDU3MzJkNTY5YzVmOGJlMjk0MWViYjRiNjQyNzQzMDQ1MTI3NWM3YTViZmE3OWFiODRkMzAzOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjYTI2NDI4NzRkNTFmZmUyNzcwMTUyZmY3ZTlhOGM2YmQzOWZkZjlmM2FhNDg2YmYxN2I1ZWVkZWQ2MzU0NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/controllers/PrometheusEndpoint.java#L15-L18",
+          "version": "repo-lines-v1:sha256:5b8a9b1c16b30430d1f017d2d2e0137574661c5b1f3d21441c0beb1556c21572:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJjZjdlYmZhYTdlYzNhYTkyMzg1YzZkMmE4ZGM1N2I5YThmNTIwNjFkNGQ4NmUxYmY3OTNhMTJmMzMyNDMyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDRhYzUxZmVkNjI2MGU0MWZjYWIwNjkzYmJjMWZkMzhhZWRmZGMzMjI3YjkxN2VmY2NmNWFkOTlkZjVmMDk0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDg4OTRhN2Q2ZjIwYmU3NjE2Mjc0Y2QxOTYzNzAyNTdkNDMwNDU4MTBhYTE1NjJjYTJiNmU1OWQxNzEyYTZjOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_17680a88bdd94feb943412453068a209",
+      "statement": "PrometheusMetricWriter maps actuator increments to Counters and set values to Gauges, caching collectors by a name sanitized to [a-zA-Z0-9_].",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/monitoring/PrometheusMetricWriter.java#L25-L52",
+          "version": "repo-lines-v1:sha256:30232763a47bca92eb59f4602b7ba89166226c6d0ddb4120b490cf0c30b77601:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhNGVkZTA5ZTY3NDljOThiODQxMjcyYTZlNmE4MGMwYmY1Mjg1OWYyYWI4ODVlZjkwZWEzN2MxYzlkOTQ4YmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwNGY4OWZjMGVjOThjOTgyNDE4M2U3OTVkM2VkZDE5ZTkzMGY3YmM0NzFmOTAxMmFhM2Q1MDNiZTJmODk3NGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d648951666b447859e598a5137b8daaa",
+      "statement": "The Prometheus MVC endpoint serves text format 0.0.4 and returns 404 with a 'This endpoint is disabled' message when its delegate is disabled.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/controllers/PrometheusMvcEndpoint.java#L20-L30",
+          "version": "repo-lines-v1:sha256:0ea37cda365d6893e6a950be0c86c6d9bfb057e50ddf36c684463b0f065616c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZDNlYmM5NTM4OWJiYmNlMTU5YjZkMjVhNzYzZTE2ZTA3Y2JmMzdiMjI2NzUzNDVjOWY5OTYzYjJmYjI4MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxZDU1ODJmNjkyNjIxZTQ5YTFmY2M0YzAyYWU5YWE2MjNlZTE5ZWYzYjI2MDNlMDUyN2NlZWYzZGRiMGI5YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:29:48.485Z"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1122fbf6039f2046299823888584754d563fe6804b2bd46bc02876dd1b4d0429",
+  "claims": [
+    {
+      "id": "claim_59ec5c047680486f8842fc26aba95293",
+      "statement": "The repository is the deprecated shipping service of the microservices-demo application, built as a Spring Boot application started from ShippingServiceApplication.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L4-L5",
+          "version": "repo-lines-v1:sha256:2b448598be737c8d09220264f5eb2d5b531c9d4f430cec85fef73d44df0f3a44:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRlNDExZmQ5NDI0YjM4ZWY3ZWYyMDVkYzMxNzllMTNhZjY1NTZlNzA2MWZjMDBjZWEwNzUzYWM2MzA4NDQwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJhZmMyZjllZDg3ZmY4OTJiNzA3ZjE3NzNkYWE1Y2Q1YzhmMTkzODA1YTlhMzA4NWQxZGY4Y2I3ZDJmNTRhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTMwNmMyZjQ1MDM5YjVjNmQ5MTk3ZjRkMWQ2YWEyN2M0MzVlNTlhZDgxMzUyZWQzNzc1MWM1OWI3N2JmOTQ5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI0NGVjODUwN2UyMzQxZTVmZmNhYjAzOGRjZTkxMDJlMmQxZTBkMzRiMmE4Yjk2NDFkNGY2MDQ0MDM4NTlmNyJ9"
+        },
+        {
+          "resource": "repo://pom.xml#L7-L18",
+          "version": "repo-lines-v1:sha256:3560afdc9efeb30ea9a3c6d50d797918405864c66c8aa7a294e73222d5ab5ef9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyM2UzNjQzNWQwM2E4Njg4OGY1YTNiMWQyYzE4Y2Y0NGJiMTZjNzRkZGE5MGI2ZTBkYzA2YzA3MTliNWQ4YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzNmIxZjExNmRjNDZkZjI3NTg2YmM1NDE0Y2M4N2JiYzhjZTlmMzYzNTZlOGJkZDkwYzJkMjVkNDBkNzVmZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmM2I0ZTZkMzkwZWEwYjA4MjYxNTkyNTk1ZDFkMTM5OGFkM2RjNTBhNDkyNTcxYmRiZmJhZTE1OTg0NmUwY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmN2JjY2I5MTEzZTlhZjdkODk1MzYxYjBhNTY1ZGJjNWEzMjIxYTEwNGU5NWI1MzEzZjVmMDcwNDIzYTJhMzQifQ"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/ShippingServiceApplication.java",
+          "version": "repo-file-v1:sha256:a12867efb6caef8aa85b35811994948376122860bb27d65e947949e48e103f8a"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a4f7c9a0db041e381597e96046d7615",
+      "statement": "The service's only side effect is publishing posted shipments to the RabbitMQ shipping-task queue; it has no persistence layer.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L20-L49",
+          "version": "repo-lines-v1:sha256:d59847ee153673991376009fdcb38297c93d1110bca3d23f62223504f9769cce:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMmI1ZjJkZmE2OTM5MDYxOGY2NmFkYjZiNzk2YzM0NjYyMzIxYzc3YjQwZjAzZGFiZTUwYmUyMTg3ZmU3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MDc4YjI2OTU3YzhhMzg0YTVhZjM0NTQ4ZTIxNTI1NTZjMjIxOGI1NDg0NDMxMGQzZGU4YmE4MTU4MmUwZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkY2M4YTU0ZWVjNGI5NjA0MGEwM2MwYWY1YmE5NmJkNDVhZWRiMTI0ZjQ5ZmVkMjA2Y2Q1MGNmNjkyNjlmMGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_49e2714e0a73418e88c84cbb66ee80a6",
+      "statement": "The README documents building with mvn -DskipTests package, running with mvn spring-boot:run, checking with curl http://localhost:8080/health, and building images with GROUP and COMMIT set for scripts/build.sh.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L9-L37",
+          "version": "repo-lines-v1:sha256:b58d2d01e581162e0d978c0ebc8441f1bfcd7b76d9897b9da0490f91405a568c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiYzI5MGM5Zjg0ZTUzMmJkNDc3Mzc0ODAzODFmMGRiM2FmYWU2MzdkNjk2ODA2ODU2ZDk1ZDBhMTg2YmI2MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNDVkNmQwZDBiYTg0ODYzYzViZjM3NmRmODQ0MTdjNDc0MDhmZDlhMjA5MThmNDJkYTQ2MzYyZmMzNzFmN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiNDRlYzg1MDdlMjM0MWU1ZmZjYWIwMzhkY2U5MTAyZTJkMWUwZDM0YjJhOGI5NjQxZDRmNjA0NDAzODU5ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:31.466Z"
+  }
+}

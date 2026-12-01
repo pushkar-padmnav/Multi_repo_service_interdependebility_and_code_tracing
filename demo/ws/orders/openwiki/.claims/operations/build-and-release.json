@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d04e63f47a89bd70653c9149db8ddb1243ace22a7ffef109e53f393ee799f349",
+  "claims": [
+    {
+      "id": "claim_582ade78b63e4f46ad8b219f95003e34",
+      "statement": "scripts/build.sh requires GROUP and COMMIT, builds the jar with Maven inside a maven:3.2-jdk-8 container, stages it under target/docker/orders, and builds the image ${GROUP}/orders:${COMMIT}.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build.sh#L9-L32",
+          "version": "repo-lines-v1:sha256:2f9b65f2b67f38c7007751518273b427a6bee3f390b2b449bef22c7c3e157dc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiNTA3YWZmZDNiZWI0N2YyMzk3NDM3MGYxZGI0NjI0MmI3Mzg2NWRmMWJkODJiY2YzOTI0ZDI0NGMwZDI0MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzZjk4YTJiNDUyZDQ4ZTE3NGYyNDdiMzFmMGNjMzU5MDRlZWNhZWQ4OWFiOGE3ZjQ0NDljZjNiMDcxY2RjMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlNjk1YzMwMWYzNjEzNzUxNWExYmU1MTI3Njc0Y2FkZWNiNzlkYWY3NTlmZTQxNzFiOTA5NTgzZDM1NDk0OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f09c16ea8a146caaeef4dd879124054",
+      "statement": "The runtime Docker images run the jar as a non-root SERVICE_USER and start it with --port=80.",
+      "evidence": [
+        {
+          "resource": "repo://docker/orders/Dockerfile",
+          "version": "repo-file-v1:sha256:9c31b6db494b41005f84e560d3ff67811a98beaeae01c0e533f47b37b845a27d"
+        },
+        {
+          "resource": "repo://docker/orders/Dockerfile.github",
+          "version": "repo-file-v1:sha256:966bf8a2b25424a5fec9396c4d020463253fbc4f9031bcfdf29a6cf51e2b95a0"
+        }
+      ]
+    },
+    {
+      "id": "claim_507000645b6e46c6b7b4831749cb6f24",
+      "statement": "GitHub Actions pushes the image to Docker Hub only for refs/tags/v* or the master branch.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/main.yaml#L79-L89",
+          "version": "repo-lines-v1:sha256:9bd8ea8dde287957d35930cb232ace0ee7834e10358501329543bf779bd1aeee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZWJhYjBjMTExN2RjOWI0YmY4ZDVlNjczOTQxZWIzNzViZDVjN2M1Y2U2MjViY2FkYzljNzY0Mzg4ZTA3MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4NmYxMDQ5MDZjOWE2ZjI1YjQ1NmM2M2QyNmZkMmU5NDU3YjA0NzQzMmM1OTA0OTJiZmExNjRhYzk5NWFhM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxMWE2MWE3ZWI4N2E1Mjk5MjBhZWFjNjcwMGIxZDUwMzZlZmVkM2E1ZjMzMmUyZDQ0N2Q5OGFkYTVkYzE1NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_31d7b72c25184aeab5007f59ce7fee41",
+      "statement": "push.sh tags master builds as master-<first 8 chars of COMMIT> and tagged builds as both the tag and latest.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/push.sh#L43-L52",
+          "version": "repo-lines-v1:sha256:3f8147c088e34f9032542081bf6f8c9987ef99443d339bbe529587f8f180784e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZGRmMjg1NmQ0Yjg3NWNhMzJlMDU1MDk3YjBmMGUxYWQ2Y2Y2NjgxZjhiMTlkMDE2ZDJkMDI4ZDQzNDFkOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYWIxYTExMmM3NDg1ZTlmZjMzMzcxMDkyYjY0ZjNjYjNmYTlmNDI4MzNlMmM3OTJkMjI1MGQ4OWUxN2M0NjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhNDYxMWM5YzBiNDUyM2RmZTEwNTE4OWUwYjJlNTRhNDdlN2I1NDJlZGI2MmE1ZThkMTNmYjdhODc1YjBjOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f47c3c9d0e5f446abab28462f3ca9b60",
+      "statement": "push.sh retries docker push indefinitely until it succeeds, with no retry limit.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/push.sh#L15-L25",
+          "version": "repo-lines-v1:sha256:d2952cbc4307a361a9507141f9d9fc4a584742853fbf6068bf7508e65faf39a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZDg2YmZhMDk0MGIwYmQ5NTkwNGIyYWY1ZDY5Y2MzMjEzMjdkMDc3NzM5ZTkyNDNlNjcyMjY2MmUxOGZlMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4ODllNGI4NjQ4NGNmZmJhZjI2NWQyY2NlNjNmNzZhNjRiOTBiODMxZWQyM2QzODI2OGQ3ZDZjZDg5MmRkNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4NjE2MWM3ZDZkOWNjYTQ5YjgzZjJlNTQ3NGE3YzNiMTEwYTQ5NjM4Njg0YWNjZjcyM2YyMWQ5MTY0NWZhYmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3134e1293c8c45ffa1a8eac98b5f9216",
+      "statement": "Travis skips the Docker push when DOCKER_PASS is unset, as for external pull requests.",
+      "evidence": [
+        {
+          "resource": "repo://.travis.yml#L20-L28",
+          "version": "repo-lines-v1:sha256:d867ddb478fd8be321681c2b3008c80486d35bad9b7e3e69699dc63fb27f52be:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUxY2VlOTQwYTViYTZlOTU4OTkyOGRhZWMwY2E1YjU5NmMyMzAzOTVhMmY3MjRmZDczNjk4NjhhZGY3ODRjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI5MWJhMTQ3YTgzM2UzNzA5NWIzNDViYTZlMjVhMjdjYzJjNzE1ZTE1NTQxMzA3NTVkN2FkYzY1MGM2NzU0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDAzZTYyMDZkODZhM2IzM2ViYTYwOTQ5NDY0MTI5MTY1OTIwOTY1NmUyMzdjYTczYzdjMjI0ZmY0NTAwNjUxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGVlZGQ1MTdhODdiZjBiMjc4Yzk0ZWVlYjBhMjZjOTI2NjA3NWU1ZTI3NzJjYzVkYWZmMTUwZDA2NjQxYTIzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a531daef7694b3596a9bb0b0553468c",
+      "statement": "The Maven build produces an executable jar named orders via finalName and spring-boot-maven-plugin.",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L80-L86",
+          "version": "repo-lines-v1:sha256:d0aad89b561ac55abb90f1926b2be283c3b0b73c4acf3afc955bb1f62338081f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2I2YjYwYWM1NzAyOWJkYTEzYzVkNzE1MmY4MjQ0YjVlOGQ1N2NiYjYyOTRjZTM4NDAyZjdjMDhjMDdiNmNmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgxZDI2NmU3MjRlM2FhNzlkNjg1ZGFiYmZmY2E1YWY3NGIzNDc5YzRkY2MxNThjYzQ3ZDhjYmE1OTQ4YmZjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTRkMmFjMThiMDNlYWMyOTVkMGE2YTFkOTBmYTdjY2E0OGVmMjc3ZGU0MjZiOGY1NmUwYWM5MzA5YzE0OTViNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVmMTVmMGY3MzE3MjQ1ZTcyNzAzNmI3OGZmODgxZGExNzU2NDM1NjJhNzhkYmJiMGU1ZjE2ZWZkODc4YzBmMSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:29:11.012Z"
+  }
+}

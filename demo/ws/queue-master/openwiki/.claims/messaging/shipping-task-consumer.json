@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ec47cbb70192e64aebf25efe4011357f85ffd77574b89e14e64a26ba263654f4",
+  "claims": [
+    {
+      "id": "claim_42d7268dd98d4e7f954fc9775f13d958",
+      "statement": "The RabbitMQ connection factory uses the spring.rabbitmq.host value, 5000 ms connection and close timeouts, and hard-coded guest/guest credentials.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/configuration/RabbitMqConfiguration.java#L20-L32",
+          "version": "repo-lines-v1:sha256:a978bdf7c11923b4b5d89d8101db52645b541916ee2843ad9978b598736d94ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYzhjM2U5NTk5MmI1MjEzNjk4MDMwYTQ4ODliMTM1OGRjZWViNmJhMjY5ZTRjMWQ2NTcyMzQ2MDI3ZTNhYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5MmEwNmIxMjk5YTY1MzUzYzYwNDNhNDYwY2IzNGVkM2ZhN2FlYzliODc1ZTNkNTU1OTQ1MTQ4MzNlMjQwOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmZWZmNDlhMDY0NjE3NGM4MmM5YzdkNGY1OGE0NTE0ZTk4NzU3ZjYyNGZlYzZhYmU3NDUyNDc5Y2YyYmQ0YjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_61746c5d9b9f4ce3b6045679a85f0ba7",
+      "statement": "The consumer declares a non-durable 'shipping-task' queue bound to the 'shipping-task-exchange' topic exchange with routing key 'shipping-task'.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/configuration/RabbitMqConfiguration.java#L56-L69",
+          "version": "repo-lines-v1:sha256:f0da4b4dab3399e9178f4c0b132acef5fe38fa31150ecadf7c44c05ae0734a40:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZTU5MDY5YzNmMzg3NzE5ZWZlZDI1NmM2YzRiZjIxOWNjYzRmNmU0YjQxYWJmZDQ0NzYxZDQ1NDkyMTRkMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1MDFhNGQxNTdjOWY4ZjJkNDk1YmI2ZmFjMjAwMTNjNTI5NmYzZDZiYjdkMjc1M2JjNzk0MjZkZmFmNzFiZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_418a773004354f4caba9c0448b9fd3a4",
+      "statement": "Messages are converted with Jackson2JsonMessageConverter whose class mapper defaults to Shipment.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/configuration/RabbitMqConfiguration.java#L40-L54",
+          "version": "repo-lines-v1:sha256:0054fe60b45f4df4182c8289c755999fcc2d46f1b5ab2c0f73bdf7ec7e1bec7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZTU5MDY5YzNmMzg3NzE5ZWZlZDI1NmM2YzRiZjIxOWNjYzRmNmU0YjQxYWJmZDQ0NzYxZDQ1NDkyMTRkMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxY2I0ODM2MzAzZTgwZWNmNzkxYzljYzE3OThhOTYxYmMwNjVjNWE1OWExZDg4NTlkMzgwNzNmYjMyYjVkYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzZDYwYjRkMjcwYWQ4OTRmNjlhOTc4MzA1YTZiNjc1ZGU1YzZjNTdiMDQ0ZTdhMjQ5NzdlMzE2NGUyZDFkODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9b0242e0c1344dca88940226af60044",
+      "statement": "A SimpleMessageListenerContainer on 'shipping-task' delegates through a MessageListenerAdapter to ShippingTaskHandler using the JSON converter.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java#L33-L46",
+          "version": "repo-lines-v1:sha256:a7ef1662de286e8815bb41b1943fc25308988da41a475fdc8706754599b7b3e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMWM3NjAzYTEzYzMyYzU0MWZkNTVmMmNkM2UxMTJiNWMxZWZmNmQ0ODA1OGFhNmYxMzc5ZWVmMjE3NGYxYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiYmY5ZjEyZGRlZjY4MWQ5Mzk2NTVmOTI4ZDhjNjE1MzgwMjgzMDkwZWU5YzFhZDQxMWNlYTRkYzFmNTIwYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_efb909a992cb4dacbff183dde0d43fc7",
+      "statement": "Shipment equality and hash code are based solely on its id field.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/entities/Shipment.java#L30-L44",
+          "version": "repo-lines-v1:sha256:89b344fe0b7008c4e384705edace8f367bdd31623aff3e8dfb375ef476116f56:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwOGNjMTVkMDc1NGI2ZjIxZjcxZTBiMDNiOWRkNzg2YmM5ODgwMDNiMmI1NzU2NGM2MDUwYTgwMjI1MTdjNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiOWI2N2RkNTdhN2U3NDhmMzJkYzkyOTc3ZjNlNjIyMWM2YjlmNmE5ZjA0NTI1Nzc3ZjZjYmQ1ZTM3MzJiNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5NjE5OGVlNDFhZWE0MmNhYThhNWUyMGE3MjBhMDM4OWUyYTczYzhhNmEwZWQ5MWYzNzc2NDA5MzA0YTRhZTQifQ"
+        },
+        {
+          "resource": "repo://src/test/java/works/weave/socks/shipping/entities/UnitPojo.java#L58-L70",
+          "version": "repo-lines-v1:sha256:f8b6367f5894c9e96d9d3e1b5300289d9266dec87f5027b587df80d358b1a230:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiZDM4ZDViZDZmMTE4YTQ4M2IzMGZmODk4ODU0YjJhMWFmMWVmMmZhNDdhOTk5OTQ2OTVjZjBkMzU1OTM0OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjNjE2ZjI2NmU4MTczMDFjNDRmOThiMmFjMzFiMzUwYjY1NjE0MjhlYjU5ZTc1YTM4MDE4OTk1NjI4OTVjZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1bb579a3851477ea17a0db18cc49b27",
+      "statement": "ShippingTaskHandler prints the shipment name to stdout and does not spawn worker containers because the DockerSpawner calls are commented out.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/ShippingTaskHandler.java#L13-L17",
+          "version": "repo-lines-v1:sha256:a433642169203cdd57f8454fe54217993022962d9f29b66b390e6659d6e1a085:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2VmYTRkNTU5NGNmZTExMzRjNDQwYWY1ZTdmZDdlNDViYmNjM2YwOGExOWI3ZjQzNTAxMzMwNDNhZGJlNzExMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDZjMmJiY2I0OGE0ZGY1MjkyMjYxM2VmNDRjNGEzN2U1ZGI4YzU2NWQ0NmVjMTIwMjI0NDQ4YzA4MjVmNjhiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:29:48.485Z"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:26836d4859d9cee7766e468ba6094880d6895f0a5e3b311f694745fd7e4e28b4",
+  "claims": [
+    {
+      "id": "claim_4d91db04c71a48ea8920442828fb70f6",
+      "statement": "User email, password and salt are hidden from JSON output, while addresses, cards and UserID are not stored in BSON on the User itself.",
+      "evidence": [
+        {
+          "resource": "repo://users/users.go#L17-L28",
+          "version": "repo-lines-v1:sha256:8372c305f8cb5ec0e0f51329e1558a527a54b3256c4ef21e16d07909d40a32f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNjZlNmI1YmI5MjlkNjg3MWViNjMxYjk1M2U1ZjJhZWJiZjEzNTJjYTFlODI5NTE5NjUxYWVhZTEyZDc2ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5N2MyNWM3ZjhhNGVlZGMzNDhjNTY4ZmZiNzZiZjcyOTg2ZTkxMTYyNjZhOTQxZmE3NjJmNzZhYjZiODAyZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3MDEwMjQzMmRhNzQ0MWYzMTE5MTRkNmVlNDlkZmVmNjQxOWZkYzEwMDkwZjZhOGM2MjQ1YjM2ZDE4NmYxNTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9f0fe6cff1c477d8d42efce70894885",
+      "statement": "Password hashes are hex(sha1(salt + password)), and Login returns ErrUnauthorized when the computed hash does not match, then loads attributes and masks card numbers on success.",
+      "evidence": [
+        {
+          "resource": "repo://api/service.go#L154-L159",
+          "version": "repo-lines-v1:sha256:5e930f94f984507038c50f5d763fbc3c3f63320ef5fc166ca123b1af1ea3542d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYzMGIwMDIxOTRmODRjNWI3ZjQ0YWJlNjUzMDcyMDZiZDJhYzQxYjFiMjAxOWZjNGI1MDA0YjM0ZjVkYzEwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDY3MmRiMGE2MTJiZTQxYzQxNzVmNjQ0OWQwNzI4Yzc3OWVmZTdiZmI4ZDhmYWEzMzEzZDBkMGJjODE2ZmQwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://api/service.go#L48-L60",
+          "version": "repo-lines-v1:sha256:0975334985c451cb67eae99b26735a1323726e7ffe41aee86ddad998a2c61e59:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzYjlmM2IyNzI5ZmE3MzI0Y2ViOGVjY2M4NDM3ZTg4MmI4MzExNjA3YTNiMmZiNWVhMGU1OTNiODQ3YWY5YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlMzkwNjExMTM4NDFmZWY0M2UxYmIzMzNlMDk0NzEzMWVkMDljMWU4NTRhNTE1NzU1OTc0YmQwYTg0ZjY2NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5NDZkMDc1NjkwOTViZjNjMjNkNmI3ZDkxYmExYjRlZmQ2OTk4MzM5YjViNjdjOTVhODQ2MjIwZGMwZWQ0NWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b89ad3818124955a28e64b13cfad957",
+      "statement": "Salts are generated as the SHA-1 hex of the current UnixNano timestamp.",
+      "evidence": [
+        {
+          "resource": "repo://users/users.go#L63-L67",
+          "version": "repo-lines-v1:sha256:bf7fa68988875a38c8462bc0736b7e221f131b695b3700d2610ee5be7e516e8e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDIxNmQ3N2U5YTVlYjQ0NWZlZmU1YjMxZmIyZTEzNzliNmU5NjA0OWFlODdhM2YyZmYwYjdhMjU0ODA2ZTQxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjlkZmRjYzZhNjM3MzFiNTA1MDg3MDZmZTJkYTk1NDcwMDRjZWY3YjY2MDZiMjI4ZTQ3MTNkNjRmM2M3ZmQyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bad2a4fbbb854f3eaf0f2ed1ed8573d5",
+      "statement": "User.Validate is not called by any request path, only by tests.",
+      "evidence": [
+        {
+          "resource": "repo://api/service.go#L62-L92",
+          "version": "repo-lines-v1:sha256:1c158d471db1e253cd7640d2bd3b31e85b1999c18e1e0d3be722fb1c75849b5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NWMzNWI3YmE0OTg3NDZiMmVjMjFiMjQ4NDE2NGMyYzM2YWE4YWMxMjhiNzk0OGY3ZjU1NzFhYzBlY2U2NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYzVkOGVjN2Q1M2E5MTkzMzI1NjYzZGMwZTdjYmZiZDgzZTg3ZGY3N2UxYzk2NmI2NjU3ZmU2NTc4NDBlMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNTc2NzI2NTg4MjMwNDUwZTA0ZWU1MzkxM2I4YWVmYjU0NzZjYThhZmY5OGI3M2NiZWUwYTUwZDFmNGY4NWYifQ"
+        },
+        {
+          "resource": "repo://users/users.go#L36-L50",
+          "version": "repo-lines-v1:sha256:75c6902d1550415e16bdae3bf548d3f8191874168d42606d0c9e10f6bd9aab40:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYzgzMjQ1MGI5YmQ2YWM2ODE4NWM5YzIzYTkwMjBjNjgyMGU4ZDZiMjAyZWY5NWMwYTFhYTFlNTc5NWIwNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1YjBmNTIyNWY5N2ViMDA5MjNhYTRiZjg1OTU3MDNjZWRkNjY5MzY2YjQyZWM5ZDMyMzdmMTM3OTRjZjMyNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1OWUxMWU3MmNmYTZmMTUwYmIyNjUxNjRjNjBkZmJlMzIwZjM5YjdmZTY3NGRiYWQzMmFhOWE2NDgyNzU1YTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_82ff1c47f6f04a88905312707b6a8770",
+      "statement": "MaskCC replaces all but the last four characters of the card number with asterisks.",
+      "evidence": [
+        {
+          "resource": "repo://users/cards.go#L16-L19",
+          "version": "repo-lines-v1:sha256:0b30a5822321b1a5e62021a335814acfc006cb6e5388dd97abafb751529016c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBlNzQzMjg4MDU5YzBiMjYwYWJkMDliNzNjOWU2NmVmYmQxYTgwNzQ4M2JkYWI0ZmIwZGIzZTNiMWRkY2YxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FlZTM0ZjFmMjgzZjgyZWEzMTIxZTRmNDcyMmNlM2E0ZjNmYTIzNWFiM2Y2NzM5ODhiNWFiYTcyZTA3ZmUwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI3OTMwNDljNjQzNzVmOWYzZDc2Y2JlYWNiZmY3Mjg0NWFjYTA5M2IwZDJlNWNkYWU5NjEzYjk4MDMxNDQyNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3dc9491ac5fb4e8fbd4fd1f923c1c0fd",
+      "statement": "HAL links are built as http://<link-domain>/<collection>/<id>, with the domain from the -link-domain flag defaulting to the HATEAOS env var, and customer links additionally include addresses and cards sub-resource links.",
+      "evidence": [
+        {
+          "resource": "repo://users/links.go#L9-L44",
+          "version": "repo-lines-v1:sha256:c572e3114b8dad23830062d66fb30ede8e64e8247680c6cbea32a441ac9fa7fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNDU2ZDM5ZjZmYWExMjhmZGQ5NzU3NWY0ZDEwMjk2MWExZDYyNTY2NjczZGE0ZTNiZTk4MGMwM2E3ZTlkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMDE4NTljMzhmZjJjNzM2MWJmM2JiNDg4NDNiMzhjZjRmMjBiN2UyMjY4YzA1YThjMDEyYWM2NmRjYTc0MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMjBmY2YxNDMwYzQ4ZDE1ZjA2M2NjOGJlOGQxZjczZWNhZjdjNGU2MmZjN2VkOWNiODUzYTk0MzZlY2ViZDMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:31.481Z"
+  }
+}

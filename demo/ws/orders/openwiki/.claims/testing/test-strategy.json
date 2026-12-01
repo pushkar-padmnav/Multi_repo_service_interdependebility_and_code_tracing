@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d0c907a4cdc8f1871d93aba5907ac25ce6912e576c06b4df2287e49d085a0bab",
+  "claims": [
+    {
+      "id": "claim_c3425c61d2ef49eca9d4e3e7119480e0",
+      "statement": "Surefire runs only classes matching **/Unit*.java and failsafe runs only **/IT*.java, so test classes must use one of these prefixes to execute.",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L88-L118",
+          "version": "repo-lines-v1:sha256:623bc840fcdb9f673249874d3df6c5c9e3bd9e20e4097b6137edcb5eef46d9ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOThjZjRmNzA4ODM3Zjk0OTAyYjZkYjU2M2Y5ZTRhN2ZhZmFjMzczYjZiOTNiYWM1ZjU4NDk1Yzg5MGMzMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5M2JkYTE5NGY3ZDZhOTc3YzBkNmY3M2I1NmI5YzZiYzUyNGFjZjc0NzJlYWMxOWRlMmJlZjgxNDljYzI4YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNmI5MTQ2ZTE5ODllOTc2YzNmZDMwZTBkMThjMDYzMDRiODg0MDIyODQ4Mjg1ODQxMWI4MTJjYWNjNzBiZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiOWJiNTZjYmZkZmQxNDM2MTI4NDA0NzllYTEyYzUxMGNkYjQ1MDI0MDVjN2ZjOWY0NjBiMzY2M2E4NTJjYzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d46a8907a96c4caa9d9bbab8803eaf8c",
+      "statement": "UnitPojo asserts the entities package contains exactly 8 POJO classes and validates getters/setters and field rules with OpenPojo.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/works/weave/socks/orders/entities/UnitPojo.java#L16-L53",
+          "version": "repo-lines-v1:sha256:fc9136503710441b89b4efd23362ac627ec04447dc84b9b3950109f349402354:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiOGM1ZjBhMDhmOTdkNzZlZDJkNDg1YWU4NWQwOTFmYjE0OTY4OWJjOWNlNWE5ZjA2ZjUxOGFmYmMzYmI5YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_877df0da74824fc4bc86df72756feb54",
+      "statement": "test/test.sh runs a given Python test file inside a test-container image with the host Docker socket and repository mounted.",
+      "evidence": [
+        {
+          "resource": "repo://test/test.sh#L15-L35",
+          "version": "repo-lines-v1:sha256:e6bbe382250a42220bdb75672ff0ae97793d1787b3d82cbfdfdd3ef904e4a74d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjOGZmN2FiNGU5ZGJmODQyZTBhMmNkZmUyZjFkOGI4MjlhMTI2MTQxMDA3YmJhZjRjZWZlZDFiM2U3NTYyMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYTYwODJiZmRiZmZiOTMzZmUxMTczYzA2YThjZTJiNmE1NzI3ZTAxZWU0N2IwNTM2MDFlNjU2ZjUxZWZiMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyNWY2YWMwNThjMDcwZjhkYWU5MjE4ZjJhNTlmMWU0ZDU5OGRjMTI1MjQ0Y2FkOTUyYTljNjVkYTI5NjM3MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2911fc95652d4eba8b506c039b55ccb1",
+      "statement": "The container test links the orders image to a Mongo container named orders-db and three json-server mocks (users-orders-mock, payment, shipping), then runs Dredd against api-spec/orders.json and requires '0 failing' and '0 errors'.",
+      "evidence": [
+        {
+          "resource": "repo://test/container.py#L35-L92",
+          "version": "repo-lines-v1:sha256:272297e20ab2ed856e519f05c30ed28687f5f56bc46020277ca9d20415bbdb26:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNDNjMDQwZTgwNTViODU4MGI2NGNmNDIyNWFhNWViMWU0Y2Q3ZDBlNGEzNDdlMDY4YzI5ZWExMzNlOWUwNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhOTY0ZWIxZjQwZjZiNTUxNGRlNjBkMjUzYTM0ZGQzZjNiN2FjMTljMTljOWZjZTJkYTYyM2Q0NWEzZDA1NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMWEyYmEyYjI1NTBmYjJjY2JjMWI3NTVlN2QyMDk1ODJkNDBjM2FmNWUxZTVjNWM0NDEzNWNmYmE5OWM3MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2YWQzMzlhYmQ0NDg1OTk3MmMyNGRhZWRmNzQxNDA2ZWFjNjAxNmM4Yzk1NWFhODM0NmVmM2VlNzVjZWRlZGEifQ"
+        },
+        {
+          "resource": "repo://test/util/Dredd.py#L9-L30",
+          "version": "repo-lines-v1:sha256:7757adc72daccffe9090a4436fafed7bca1ee2f315bed497dd575423b3d4d29d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5YjIxNDc0YjgwYWUzNWJmNzhjZGVkMDc4NTEyYzJhOTk2MGViZjM5NjlhMDA1YjIxZmU3MTNlMDZjZTAwYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiYjU0MmE5MDcwY2FhNGM5OTg5ZmQxN2U0NGE5NmIwMmViNTBmY2JjZWQ2N2VhMGU0N2FjODgzZTg5NjgwZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxM2VlZDQzOGZhMDYxZWY2YzAyODYzOTBjZmUzOGE1MjIxNTc4OWMxY2M4MTczMGU4MDU3MWI1YzQ3NDgzNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_35dfd44b78cc4aaead1dd0c2abd03b98",
+      "statement": "The json-server mock always authorises payments and echoes shipping requests, so the payment-decline path is not exercised by automated tests.",
+      "evidence": [
+        {
+          "resource": "repo://test/json-server/server.py#L151-L166",
+          "version": "repo-lines-v1:sha256:b205ee86f3b70e5d1cd03cc27e80bc682ee7ac06dccef24f93fb48dd058f2d82:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5NTcyNDgzMDJkMTJiNDc3N2ViZDRlZjE5YzBmNDY3NDlhYjk0ZTAwZDY0ZTU5MTA5MTZmYTQ1ZDZkMjc1Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOGFlOTEzYjA5Njc1ZDc4ODAwYWM1NmU2N2VhYTQ1Y2JiOTM2OTE3YWZmZDE2ZTQzMmY5NDI5OTlhMzgyZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhMTU1ZmNkNGE1YjgwMDdlOTAxYzEyOWUxNzA2NTliYzVkZGI1ODdiZjkwMThjMWE3NTQ3YWEwZTZjZTQwMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a491c2defe284065a1ce22b0ca46b102",
+      "statement": "Dredd hooks reset and re-seed the Mongo database before each transaction and inject a POST /orders body pointing at users-orders-mock URLs.",
+      "evidence": [
+        {
+          "resource": "repo://api-spec/hooks.js#L58-L91",
+          "version": "repo-lines-v1:sha256:9cee6616965e8a2b8ac4459512cb090bfa406c0c334d6a69193b56c09b9af0d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZDE0NTk1ZDI5NmI3YWNlMjllNjU4NzFiNDMwZGEyZmVhYzZmNGI2YzUwZWYzYjk1Y2JjY2IzYjg5MmIwODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkOTFhYjFjNjc3NWRjMTY2OWZlMmJiYTk5NzgwNzk4MzFhY2U0YTZjZDE4YjE3MWJjZTU2ZmMxMGYzOTk0ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4Yjc4Y2NjY2IzZTU3OWU5YTRmYWI3ODczZGY4NWQ0YzdkNmEyYTBlZWZmZjVkMGQwMGJlOWViZDBjNjg5YjUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:29:11.012Z"
+  }
+}

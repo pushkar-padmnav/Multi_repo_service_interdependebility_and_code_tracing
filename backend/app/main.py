@@ -27,20 +27,34 @@ DEFAULT_PROJECT = "My Project"
 DEMO_PROJECT = "Sock Shop demo (8 repos)"
 
 
+DEMO_GITHUB = "https://github.com/microservices-demo/{}.git"
+
+
+def add_bundled_demo_repos(db: Session, pid: int) -> list[str]:
+    """Add the 8 Sock Shop repos to a project: the stored OpenWiki wiki (demo/ws/<repo>), the GitHub link and the
+    code bundled in demo/src/<repo> (marked as already fetched, so a re-trace needs no network)."""
+    src_root, ws = DEMO_DIR / "src", DEMO_DIR / "ws"
+    names = []
+    for d in sorted(ws.iterdir()):
+        if not (d / "openwiki" / "index.md").exists(): continue
+        name, dest = d.name, pipeline.repo_src(pid, d.name)
+        if dest.exists(): shutil.rmtree(dest)
+        if (src_root / name).is_dir():
+            shutil.copytree(src_root / name, dest)
+            (dest / pipeline.BUNDLED_MARK).write_text(DEMO_GITHUB.format(name))
+        shutil.copytree(d / "openwiki", dest / "openwiki")
+        db.add(Repo(project_id=pid, name=name, source_type="github", source=DEMO_GITHUB.format(name), status="wiki ready"))
+        names.append(name)
+    return names
+
+
 def seed_demo_project(db: Session, user: User):
-    """Give a user the built-in 8-repo demo once: a project whose repos carry the stored OpenWiki wikis
-    and a finished trace loaded from demo/ws (no model calls). user.demo_seeded stops it coming back after a delete."""
-    demo_ws = DEMO_DIR / "ws"
-    if user.demo_seeded or not demo_ws.exists(): return
-    names = sorted(d.name for d in demo_ws.iterdir() if (d / "openwiki" / "index.md").exists())
+    """Give a user the built-in Sock Shop demo once: the 8 repos (GitHub links, bundled code, stored wikis) and a
+    finished trace loaded from demo/ws (no model calls). user.demo_seeded stops it coming back after a delete."""
+    if user.demo_seeded or not (DEMO_DIR / "ws").exists(): return
     p = Project(owner_id=user.id, name=DEMO_PROJECT)
     db.add(p); db.flush()
-    for n in names:
-        dest = pipeline.repo_src(p.id, n) / "openwiki"
-        if dest.exists(): shutil.rmtree(dest)
-        shutil.copytree(demo_ws / n / "openwiki", dest)
-        db.add(Repo(project_id=p.id, name=n, source_type="demo", source="built-in demo (stored wiki, no source code)",
-                    status="wiki ready"))
+    names = add_bundled_demo_repos(db, p.id)
     # "running" with a non-worker owner so neither the worker's queue nor its restart recovery touches it
     t = Trace(project_id=p.id, mode="demo", status="running", step="Seeding", repos=names,
               options={"reuse_wikis": True, "sources": [], "worker": "seed"})
@@ -203,7 +217,7 @@ def list_projects(user: User = Depends(current_user), db: Session = Depends(get_
         ps = db.scalars(select(Project).where(Project.owner_id == user.id)).all()
     # the built-in demo first, then "My Project", then the user's other projects, oldest first
     def order(p):
-        is_demo = any(r.source_type == "demo" for r in p.repos) or p.name == DEMO_PROJECT
+        is_demo = p.name == DEMO_PROJECT or any(r.source_type == "demo" for r in p.repos)
         return (0 if is_demo else 1 if p.name == DEFAULT_PROJECT else 2, p.id)
     return [_project_out(db, p) for p in sorted(ps, key=order)]
 

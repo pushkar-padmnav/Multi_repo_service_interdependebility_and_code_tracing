@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:084c9fc8cdb1e338f45b3f152a59f4ac4c40cdb6d3638fe2df7c089a8c1beeed",
+  "claims": [
+    {
+      "id": "claim_c2e5996a7b4f4be385732777a640466c",
+      "statement": "scripts/build.sh requires GROUP and COMMIT, builds the jar with Maven inside a maven:3.6-jdk-11 container, copies it into docker/carts, and builds an image tagged ${GROUP}/<dir>:${COMMIT} for each docker/ subdirectory.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build.sh#L10-L38",
+          "version": "repo-lines-v1:sha256:acccdd4d40941bf90a4bdd4121bdfce7652c3354d3de1d34780203835199b8b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiNTA3YWZmZDNiZWI0N2YyMzk3NDM3MGYxZGI0NjI0MmI3Mzg2NWRmMWJkODJiY2YzOTI0ZDI0NGMwZDI0MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzN2FmN2EzMzQ2MmNjZjhhMzI1NTUxMTE1MTVjYmVhM2EyOTQ5NTkzOTNmNjE3MjI3MDQ3YWYyYmY4YTUwOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlNjk1YzMwMWYzNjEzNzUxNWExYmU1MTI3Njc0Y2FkZWNiNzlkYWY3NTlmZTQxNzFiOTA5NTgzZDM1NDk0OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69d84627b6dc479e86df49ae2182d772",
+      "statement": "scripts/push.sh pushes master-<8-char commit> tags for non-PR master builds and both the git tag and latest for tagged builds, retrying docker push until it succeeds.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/push.sh#L15-L52",
+          "version": "repo-lines-v1:sha256:9e027db9c89a437419feb2f3ac6ba9965272c31e38df293317c737d003f76991:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZDg2YmZhMDk0MGIwYmQ5NTkwNGIyYWY1ZDY5Y2MzMjEzMjdkMDc3NzM5ZTkyNDNlNjcyMjY2MmUxOGZlMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYWIxYTExMmM3NDg1ZTlmZjMzMzcxMDkyYjY0ZjNjYjNmYTlmNDI4MzNlMmM3OTJkMjI1MGQ4OWUxN2M0NjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4ODllNGI4NjQ4NGNmZmJhZjI2NWQyY2NlNjNmNzZhNjRiOTBiODMxZWQyM2QzODI2OGQ3ZDZjZDg5MmRkNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de59fc285d5e47109d916bf676a4607a",
+      "statement": "The GitHub Actions workflow builds on every push and PR but only pushes weaveworksdemos/carts images for master or v* tag refs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/main.yaml#L34-L50",
+          "version": "repo-lines-v1:sha256:e925d3aa0d5c7e161f60be23c91c5830be4d1a2849e62f433978523ad14af747:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ZTJjMzUyNTZkYmQzNTFjZWRhMWM2OThkOTMxMzRmYmRlNTE3OWIzZDFjM2RmMzlmYzkwMTZiNGQxYzczYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NGFhZDA0ZGIwMzNlNmY5MDI1NDAzMmFhODA4NzFhOGEyNTQ4MWQyYTQ2ZmJjY2YwNDE0NTBjMjAwZTAwZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0MDBiMTYyNjgyODc1NGQwYTcxY2IyYzk0NmNiNzI0OTA3ODcyMTg0ZGI5YTg5MTM5YmQ2ZThmMGRkZDBjNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dafe1446207542f9a772268d6255ae12",
+      "statement": "Both Dockerfiles start the jar with --port=80, so containers listen on port 80 rather than the 8081 default.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile#L6-L6",
+          "version": "repo-lines-v1:sha256:00ba559fc4828b43de34ff61c44a4e8bbde7074cabcbea4d32125ba7ae7845fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBiYTU1OWZjNDgyOGI0M2RlMzRmZjYxYzQ0YTRlOGJiZGU3MDc0Y2FiY2JlYTRkMzIxMjViYTdhZTc4NDVmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBiYTU1OWZjNDgyOGI0M2RlMzRmZjYxYzQ0YTRlOGJiZGU3MDc0Y2FiY2JlYTRkMzIxMjViYTdhZTc4NDVmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTc4MzAyNzVhYjYwMGVlMzBjMGM5YmQzOTNjMGE5Mzg1M2Y1YTQyNzI0ZjE4MzEyNWZmNGY0NTJhMmUwNzJjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://docker/carts/Dockerfile#L24-L24",
+          "version": "repo-lines-v1:sha256:e060a86f48765643bfd8c313cee4b0609b514aec9289faa2287cc66c97fd913d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA2MGE4NmY0ODc2NTY0M2JmZDhjMzEzY2VlNGIwNjA5YjUxNGFlYzkyODlmYWEyMjg3Y2M2NmM5N2ZkOTEzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA2MGE4NmY0ODc2NTY0M2JmZDhjMzEzY2VlNGIwNjA5YjUxNGFlYzkyODlmYWEyMjg3Y2M2NmM5N2ZkOTEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmQ4MGRiNjE2YmM5MmIxNmVjYTFkMGZiNDFiNGY3ZjE2ZjFkNTBlOWRmMmVhNmJlYzYyYTIxZTUyZGMzODNkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f205db9c4dc4caba729e27d8de7f915",
+      "statement": "Maven surefire runs only Unit* test classes while failsafe runs IT* classes during integration-test and verify.",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L86-L118",
+          "version": "repo-lines-v1:sha256:9f8c6aaf0e98776b135868a9cdb85ce040f6fe721902cd7713edcf4ef8aefe8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOThjZjRmNzA4ODM3Zjk0OTAyYjZkYjU2M2Y5ZTRhN2ZhZmFjMzczYjZiOTNiYWM1ZjU4NDk1Yzg5MGMzMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MWQyNjZlNzI0ZTNhYTc5ZDY4NWRhYmJmZmNhNWFmNzRiMzQ3OWM0ZGNjMTU4Y2M0N2Q4Y2JhNTk0OGJmYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNmI5MTQ2ZTE5ODllOTc2YzNmZDMwZTBkMThjMDYzMDRiODg0MDIyODQ4Mjg1ODQxMWI4MTJjYWNjNzBiZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5YmRjNDQ3M2YxYjBmOTJiYzc2Mjk2OWY2Yjc0NGQzYjJhZjdkYjc2OTg1NTQzMDhiOGVhNzUzZjc5NDg3OTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_957a5bc59df44de5a2313f5999092c4b",
+      "statement": "Travis skips the Docker push when DOCKER_PASS is not set, as for external pull requests.",
+      "evidence": [
+        {
+          "resource": "repo://.travis.yml#L16-L23",
+          "version": "repo-lines-v1:sha256:aa1219b7a0e3da956999a4389a41e020d84f71d4625becd613da478f3baec3a7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUxY2VlOTQwYTViYTZlOTU4OTkyOGRhZWMwY2E1YjU5NmMyMzAzOTVhMmY3MjRmZDczNjk4NjhhZGY3ODRjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI5MWJhMTQ3YTgzM2UzNzA5NWIzNDViYTZlMjVhMjdjYzJjNzE1ZTE1NTQxMzA3NTVkN2FkYzY1MGM2NzU0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTc3M2IyYmI3M2FlNTQ1MzRhNDI5ZTI5OGI2YTA2OWEwODUyZTkzNGU4ODYwZjFiMTBlZjg2MjczYWY4MTc2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWMyMDkyNWJlNzNiNjI4YjE0MzhiNzBhN2QwYzk1NjA1NWNkZWE1OWNiNGVkY2IwYzcwNWYxNGRmZWYxYzEwNiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:31:12.377Z"
+  }
+}

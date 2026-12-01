@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:89d29970c5c2f15a87a17229a5ed6c0fea2d3b5574e9ed88710289dfaa02e56f",
+  "claims": [
+    {
+      "id": "claim_fa2ec986544f400f904b91bb2bb706c4",
+      "statement": "main.go composes the service as instrumentingService wrapping loggingMiddleware wrapping fixedService, then builds traced endpoints and the HTTP router wrapped in the weaveworks Instrument middleware.",
+      "evidence": [
+        {
+          "resource": "repo://main.go#L112-L151",
+          "version": "repo-lines-v1:sha256:af2989ca1899ab93d9b1ed788fb336fc86c9c08c96a481a074e4816a111ab7c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNmRiNTM2NGM1MDYxYTMzNTZhZTlkNTQ2Mzc3YzkyY2EzYmE2OTFjOGE3MDNjNGNiOGNmNThkM2RhYTYyYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4N2NhMjFkZDkzYmEyZTY2MWVkMTU4YzhhYzk0ZmQ4N2ViM2M4ZjdhOTI0ZGVkZmQzNGU3MjU3ZDBjYTBjYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjYjY0YTZjMjZjYmFkNGMzYTYwOWIxMzgyMmUzMTVhYjM1MmZiMWMwZDUyMzMyMjk1NmUwOGZiNGEyNGM5YWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f27b972be31f4fc488105b6320be1261",
+      "statement": "At startup main retries db.Init() in a loop without backoff, exiting fatally only when no database is selected.",
+      "evidence": [
+        {
+          "resource": "repo://main.go#L99-L110",
+          "version": "repo-lines-v1:sha256:d7d94a7d1eed87984d61b5d0c760f3cb3d4217d74ef1d20baeff6dfb3665432c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MDUwYTdiMWExNjk0ZTUzM2ZiNmIyMTNlNzc3MzFmMjMyOTI1ZGRiZmM0ZjZlYzc4MGQwNWVkNDg2YWQyZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZTJhOTU3NmRjYjk5NTY4NzNhNTZkYWI3MWU2ODgyMzRiNzVjN2Y2YWFiMWIxZmVkMDE5MmNiODhhYzU5YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1MWFhMzAxNDZjYjE5OWMyZjM4ZTA4ZTdmZGI3MGYzMmVkMjM2NmIzMWFjYWNmNjZlN2E3NzdjZDIxZDI5MjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0cf1de46ceef4c0ca80fe39931934d3b",
+      "statement": "The Zipkin tracer is used only when a zipkin address is configured; otherwise a NoopTracer is installed as the global tracer.",
+      "evidence": [
+        {
+          "resource": "repo://main.go#L74-L98",
+          "version": "repo-lines-v1:sha256:9e0376776866de8a4f74cc76d5423ad473313834d95401953a15c67385e8f685:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhODJhMGVlNzdlOGMzZTY3NjI5MWY2NWY5MTlmNDMzOGRkMmIyYzZiN2U1YmQ4OTg5ZTcxOTMxMWZlNTY1MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYWE0YzYxZjIyZDdhZDg1ZTE2NzZjOTJjMmFjM2ZiNjVjODA3ZGIxOGEzZjliM2VmMjg2ZWMwYzdhNTc4NWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyNmQ2NGVjOWIxZTRjMzE2ZDFlM2Y1YzY2M2Y1YmI1ZDdiYWZhZWUzZTA0NmUyMTE2MzM4ZDVlODc1OGU5NDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_753b3e7923494db5971fe1839b91ed8c",
+      "statement": "The process serves HTTP in a goroutine and exits after the first error or SIGINT/SIGTERM delivered on a shared channel, without graceful draining.",
+      "evidence": [
+        {
+          "resource": "repo://main.go#L153-L167",
+          "version": "repo-lines-v1:sha256:b3ce52f8b18a67be086141dec7d80f1ee202e018032f7896f3c1eb94f4f0550a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMDA0MjhhYTgyNzBjMzNlNGNhM2U1NDk0OTAwMmY4M2NjMGYwOWQ5NGUyMDBhNjFiMDU2YThlN2M5MThlMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhMWYwNTdhMzhiNGZiZDMxOWIwMzRkMWRiNWRmMTRmNDYwODdjOTA3MTEzMjM1YjQ5NTRlODBmM2I0MDJlMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5c9f7b64dcf41c6b1c0e8a6d1abd1a8",
+      "statement": "fixedService is stateless and reaches storage through package-level db functions rather than an injected repository.",
+      "evidence": [
+        {
+          "resource": "repo://api/service.go#L35-L71",
+          "version": "repo-lines-v1:sha256:7395a5d700ae0f090ba2e607b13e619a38ec1a4e9eea9f7627a00265d22173ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExMzI1YjJmNjU1MWE0NWYzY2E3MGU0OTY1MTZmOWJmNjNjNWMxMTZlYjA2YmRhMDZlYTcyOWIwODY2Y2FlMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMjIyNjMxMWU4MjA0ZDY0ZWM0YzFlMGJkZmMwNTAxNDFlYzEyZGRhN2ViNDlhNzFkMGVjMzgyNTE0MWYzOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1YTA5MzFhNWExODEzMjg4MTg1ZjNiMDg4ODMyMDFhMDlhNDk2ZmE0M2U2MDZhYWM1YTE0ZDBjNTMxNzJhYjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_30e99d96e5da47bfae7da219ca2bfd11",
+      "statement": "Each endpoint is wrapped by opentracing.TraceServer with an operation name like 'GET /customers'.",
+      "evidence": [
+        {
+          "resource": "repo://api/endpoints.go#L33-L46",
+          "version": "repo-lines-v1:sha256:e4e68706c0f9b12e2e8f889a8bb704f15b624e927e3504a58a5f525690885fc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NDM2YTUzYzJiOTU1N2VjZGFjNzk5M2EyM2U2MTZkN2E3ZGU4MWRjOTU4Y2Y5Y2IzYjg5N2FjMTU5NmZlMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyMzM5MmZkN2QxODBiOWEzNDcxN2Y2YTJlZjE0ZGIyNzJkZGNhMjBlN2RlNDE1ZWQ2YWE2ZTg3YTZkZTMwNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTdhNzJkZThlZjBlZjYzNGQxN2JmZGE2Mjc3YTlkZTUyMGQ3N2I2Nzk4OTI2ZTY3NmQwOTA5OGFjOGYyMzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6db0949fec340f29fc783dbe1758e77",
+      "statement": "The customer GET endpoint calls db.GetUserAttributes directly, bypassing the Service middlewares for that DB access.",
+      "evidence": [
+        {
+          "resource": "repo://api/endpoints.go#L99-L102",
+          "version": "repo-lines-v1:sha256:af5157dcf711af2b9114e81ff7d3152b03afbf7c9d3eaa524d6ba90e616f789d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjUzZDJhNjcwYjU2ZjljYjQ4OGM4YzFkN2FhYTNkOWEwMzY5YzYzYWNhN2FkNzFjYzYwMzAyZDlhMWFkNDY2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWUwNmI5NGJkZGU0YmQyZDViZjBkMTI2YzZjYTQwZDRhNGYzNmRmYTcxZDJmNWZkNjQ3M2JiZGMwMzhlNDk4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjA4OGQ2Yjg4NjM5YTc2MWI2NTU3YzdlMDgwYjY0N2Y4ZGIyYzgxNWZkMzkwYTQzOTlhMjdiY2ZjNWYzM2ExMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDIxMjZkYmQ0Y2Q3NTkyNzJiOTRhNjZlYjI1Nzg4NjI0MDVhMGYzZjc1YTkwY2JlMzJkNTZmYjI2YWU5ZjU1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_052b3b4568d24355af05264d9010a55e",
+      "statement": "The MongoDB backend is registered under the name 'mongodb' in main's init, and the default port flag is 8084.",
+      "evidence": [
+        {
+          "resource": "repo://main.go#L43-L48",
+          "version": "repo-lines-v1:sha256:82abd39994af5e8b0da31988d0fcda9d2307c2b5f57bcdb4aa8a3322f9ccb9a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIzOTllMzIzYjJiNzY1ZTk4OThiYTA1MzUwNTQ2N2VlMTMxMTZhMzQ3ODc4MTk1YTExYzhkYTg5Nzg5NWI4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGE5ZTk4ZTgyODE1ZmI2Y2Y1N2M4MTNkOWE2MzgwMGQ5MGNmNmU4ZTU1ZWU2NzNjMDkxYmI1ZmNhNWJhMWFmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzI4NGJhNzg3ZTMwNmUzOTk5MzNhMDUzOTNiMmJjZTZlODI4MTViMTgzMzBlM2E2MGY5NWU5MGUwYTA0ODcwYiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:31.481Z"
+  }
+}

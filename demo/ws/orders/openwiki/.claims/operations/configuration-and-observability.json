@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f22cba2aa4174d2cdcde122401908077c4dbca9678c49643dde1e98d1f042b33",
+  "claims": [
+    {
+      "id": "claim_36788311350543eb8a95c8f8aa17220a",
+      "statement": "The server port defaults to 8082 via the port property, and Zipkin reporting is disabled by default (zipkin_enabled=false) with the host taken from zipkin_host and 100% sampling.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.properties#L1-L7",
+          "version": "repo-lines-v1:sha256:6b9143b3ed245e3187f0792565008926e60a91058c8fd26e19bbf3d419456795:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzNDZlMDNkMGU3M2YwYWUxYTlmMWZjMDM4YTI2ZDI0MmM4OGFjZjQ4N2JmODAyMTJkY2U5N2Q1NzBhMGRhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg0MGNiNGQwOGVjZDBiN2RjZDdhODExNDgyYmY5ZDZjODQzYzNiMTE1YjkxOTM1ODQzMDJkMzNmOTQwNzk2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWZiZGUzYWI0YWI5MmE4YTEzYzQyOWE0MjcxYTJlOTE3NWJkZTliMDNkNzUzYTNkNjZlZGNmYzIzOTc2YzI2NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c053a27805f4b219fe3a919e2b8f70e",
+      "statement": "Payment and shipping URIs are built as http://payment[.domain]/paymentAuth and http://shipping[.domain]/shipping, with the dot-domain suffix omitted when domain is empty.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java#L7-L75",
+          "version": "repo-lines-v1:sha256:1793a50998b1ac9b5ded9802c0c46d4d07cc8815a8e616fe018b2acd26f07566:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMDZmYTZhNzcyMTU0MjE3Nzg5ZTRmMWE5NzdlYmZkNTk5ZGU4Yzc1OTAxYWU4MDFmMjRiOWI0YTI2YmUzN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNjM5YmY3MzYwNWNiZjI1ODJkZGE2OGU5NmM1ZDliNDllYWFkOTdkN2Q2OTViYzkzZDA5N2Y4ZTdiODNiODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2YzdjZGU3ZGViNDljMWE5YzI0NTAyZjQ3NDY4ZmI1YWQ1YWFiZWU5YzJjMTVmODM0OGZkNjJkNGY0ZGExYzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_29fc1eb9e7b6404391137b7909bdea43",
+      "statement": "RestProxyTemplate installs an HTTP proxy on the shared RestTemplate only when both proxy.host and proxy.port are non-empty; an unparseable port is logged and left as -1.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/config/RestProxyTemplate.java#L27-L50",
+          "version": "repo-lines-v1:sha256:e6634000fab9cc05b425db8bff7548c778a65af581a2711f9252d2ed04650dd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMzM3YTMwOTc3NTQ5NjNmMWUyM2EzMDBmZjA1YWNlMzA4YTg5NWJlMWU3ZTk4ZmZiZDMzYTMwZjk4MDQxMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4NzNhMzczYTEyMTVhMWQ1M2M1NDIxMGIyZjhiN2Y5NzVlNjA4MjM0Mzc4M2U4MDQwNDEyODhiM2IxMDJiMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5NzFkNjk5NTZkZDc1MjE1MWY5YzEyYTYyNDM4YTE0YWJlOTk1OWNiZWU1NjgyZjc4MTcxYzc3OWEyMTA0NjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f496ea14919545c9a7a8ca09d21688d7",
+      "statement": "docker-compose-zipkin.yml sets a ZIPKIN environment variable that the application properties do not read, so it does not by itself enable Zipkin reporting.",
+      "evidence": [
+        {
+          "resource": "repo://docker-compose-zipkin.yml#L15-L17",
+          "version": "repo-lines-v1:sha256:c8b98db6b02dbaeca192ee02e5d09ed885a411a1460d4d11333437f00d8a3c3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI3NDYzMzRmZGJkNjUxMzIzOWYxMzI2ZGI4YjYxMjc1N2I1YjMyYzA4MDhiNTA4MWE5OTM3ZjY1MzNiOGRiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA4MWVkODhmMjc3YjZmOGVkNTYxODFiZTllYzhjMzk4YTg0MGU4NDg3NWQ3NDE3NmVhY2ViNjJhMzU5ODdhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjkyZTc5M2Y5ZDI2ODc0YzJkM2JhZjA3OTQ3YTAwY2RhZjRmYTQyNDMyN2FiZjE5YjZjNzliOTdhYzQwN2ZkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjNlNDQzMWIxYjhkMWU4YzEwOWE5MzMyZjc4ZTNhZDc4ZWQ5ODA3MjllNGM4YTFjM2U4MGU1MjBmNGYzMmI0ZiJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/application.properties#L4-L5",
+          "version": "repo-lines-v1:sha256:fa56153f17036aa9cf42d645d4fe1142867842e0eb3e42e0dd4ae373c41ba121:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY0ZjMxZjNmMmM1MjUxY2YyNjA5ZGUxMTQ3MzYzZjIyOWU1YTlmODk1YWE2MmZmZjJlZjY2OTM4YWNiZWVhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg5MGNiYmM2YTQ1NjIyMWYyZDQ0N2M1M2VlZGQ4NmY1ZDg3OTk5YTU3MzE0ZWU0ODI1Mjg1ODk0NTc1ODZlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTg2Y2JiMjQ2OTRlYTRmYTdkMTVmYTgxODM5ZjJjNTg3NDQyOGY2YzI5Y2UzYWE3MDMzOGYxNWVlN2EwMTVkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzA2NzA2MDkwYzY5NzY0MDA2MGVjOWJiNjQxMTUwN2MzZWJhYmQzZGRmODcxMDE1ZjVmZGU0NDhhYTAyYTIxMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8cb32854df2c4dc79aadf71694d490a5",
+      "statement": "PrometheusAutoConfiguration registers a SpringBootMetricsCollector, initialises JVM default exports, and mounts the Prometheus MetricsServlet at prometheus.metrics.path (default /metrics).",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/config/PrometheusAutoConfiguration.java#L16-L35",
+          "version": "repo-lines-v1:sha256:74230024c676695d939758dd26bae2b56b71436552b5aa46df360c392c029d33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMTQ3NjJhYWFkNThkMTM4NDRjZjJlYzU0NzQwYTRkOTdmNWUwN2VlNTE2ZDMyMGQ2MDM2YzFjN2NlNDJkZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3ZDQ2NjY3NDc4ZGFjNjJmM2Y0Zjc5M2MwNGUzNjllYTU1MzU1NWM0NjgxNWM1NzVlMTFhYTllMDEzZDFhYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e336d01076f64f32b118aa470ff2d1fb",
+      "statement": "HTTPMonitoringInterceptor, mapped on /**, records http_request_duration_seconds labelled by service, method, matched URL pattern and status code, observing in postHandle and skipping unmatched paths and /error.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/config/WebMvcConfig.java",
+          "version": "repo-file-v1:sha256:5f0855faff329c40c549edaa322d10f6f3ebf93682e7aa88266a6d3d3309489f"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/middleware/HTTPMonitoringInterceptor.java#L22-L82",
+          "version": "repo-lines-v1:sha256:afbb2173cf79ebbd5cd7df62eef3af96b7937b5251387113063f50138d22586c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZWFiOTljODgxOTZlZWRhMDdkMGJmYzJkYTNiNDdhZmI5YTA3OWM4ODhmNmY1MDA3ZTU2ZTRhZGNhMWNlNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMjVlMzA1ZDEyOTA0MWZkMTAxMzZiMTM4YjliMGUwZDM4ODljYTZiOTQyMmIzMWZkMDczMjAyMGVlMTJiNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNTU3YTI0YWM4ZTFiNjA4NDg3OTMyODkxNjA0M2NjMmU2YjZhMzI2M2Y4YTk2ZDNkNTczODU3Yjg0ZDgxNDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e13a99cfb87e4e5ca048c844449736f1",
+      "statement": "URL patterns for metric labels are collected lazily from both the MVC RequestMappingHandlerMapping and a constructed RepositoryRestHandlerMapping so Spring Data REST routes are recognised.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/middleware/HTTPMonitoringInterceptor.java#L84-L98",
+          "version": "repo-lines-v1:sha256:7debb8569825e4591a8962e79ebf518f11288fb434fd735bdb802c45137bf685:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYmU2M2IxNDM2YTdkMDBhY2ZmODI3OWIxZTI4MWIwMDMwMWYwNDBkNWUxZGU2OTU2MjQ4OGYyODBmMWU4MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2NWE0NjM3MGYyYmVmMDMxMTM5MmU1ODc5Y2JhYmI1NjRhODU0N2UyYTc5NDg5YjAzY2RkNjVmZDBhMmNkMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:29:11.012Z"
+  }
+}

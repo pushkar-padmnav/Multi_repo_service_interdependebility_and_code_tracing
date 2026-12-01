@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:30e4f82d736314379983459078b3258e66f70463586b93226ae9508b0a2227e4",
+  "claims": [
+    {
+      "id": "claim_b1da91a3578649ceac23ac7e4b3a44b2",
+      "statement": "Database backend selection uses the -database flag defaulting to the USER_DATABASE environment variable.",
+      "evidence": [
+        {
+          "resource": "repo://db/db.go#L43-L46",
+          "version": "repo-lines-v1:sha256:a3b6635a9a6f22b41ff78ac6b00890fde7a66b1c09e99e7c077ee5b9cb7715a9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIzOTllMzIzYjJiNzY1ZTk4OThiYTA1MzUwNTQ2N2VlMTMxMTZhMzQ3ODc4MTk1YTExYzhkYTg5Nzg5NWI4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2ViZTFiYjgxZDI4NzdiMjM1NGI5N2U0ZGFhZWIyNTgyNWRiNWUzZGQzYzZjNmRkYWY5MDE4YzM5OGUwYTJiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDNjMzRkNzUxNTdlZjhjZmNiZjE3MDdjYjc2MzhjYjA1ZTMxMzU1YzMyM2E0N2JiZGY4NDUwNDMxZjY3ZDExNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_53cfb555bea34303a7a764c400e80a0b",
+      "statement": "MongoDB connection settings come from -mongo-user/-mongo-password/-mongo-host flags defaulting to MONGO_USER/MONGO_PASS/MONGO_HOST, and the URL targets the 'users' database, adding credentials only when a user is set.",
+      "evidence": [
+        {
+          "resource": "repo://db/mongodb/mongodb.go#L26-L30",
+          "version": "repo-lines-v1:sha256:7bf233ebf3aea9e000aa3da0e0bbbc760425066084208bfdb183a2ffe6883a8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIzOTllMzIzYjJiNzY1ZTk4OThiYTA1MzUwNTQ2N2VlMTMxMTZhMzQ3ODc4MTk1YTExYzhkYTg5Nzg5NWI4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk2OGNlNTg2MjI2NmRiNzlmZWIyODk4NzA2ZjEzZDA0NDVjNDRjYTJiYzliNGM3MzFlM2U0Y2M4NTRjMjA1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzE3ODBkZTFjYjZiZDMzNjRiNTBlN2U5ZGZmMTQ0NDA1ODBhZjg5MmQxNzRiZmQ5MTdmOTRhOTgzMGE5NmVlMyJ9"
+        },
+        {
+          "resource": "repo://db/mongodb/mongodb.go#L433-L444",
+          "version": "repo-lines-v1:sha256:06ebf107647e773fb63ca298ba326326c84dd9c634244c7ee884f881edc7174f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMDBkMTZlNmJkNmM4YTkxYmU3OGEyMjY4NjI4ODgzM2E1NGI5NjY5ZmJhMWIyNDJkZTNlOTk0OWI3ZGI4MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5MmE4MTVlNTBjYTc3MmUyZDZkOWUwODEyZmY0NDUzYWEzYmI3OThmM2U4MjkzNGYzNDI1Y2YxYjczODJkMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlNmE0ZWI0ZDY4ZjQ1ZDk3MzdkZTZiMWRlOTc4NTM2YTQ3ZmZjYzllZjU1OGE1ZmZlZDZiODBmNGFlYWY2NTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3566fd6f8a9345ecbd568a69420d9f89",
+      "statement": "The release image builds a static binary in a multi-stage build and runs it as non-root user uid 10001 with -port=8080, setting USER_DATABASE=mongodb, HATEAOS=user and MONGO_HOST=user-db.",
+      "evidence": [
+        {
+          "resource": "repo://docker/user/Dockerfile-release",
+          "version": "repo-file-v1:sha256:9a70d81e29638b34ed08b20355b7939b01caa5243340ae2fb7777c2812ea25fc"
+        }
+      ]
+    },
+    {
+      "id": "claim_d59f6633a6b847d9bc0cb0b55e3f3f7a",
+      "statement": "docker-compose.yml builds user from the root dev Dockerfile (listening on default 8084) yet publishes 8080:80.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile",
+          "version": "repo-file-v1:sha256:7920cbd36bdc0176586f11aeed9017cd7e0a7626c2881bc1aa9b8c0788c4becc"
+        },
+        {
+          "resource": "repo://docker-compose.yml#L1-L19",
+          "version": "repo-lines-v1:sha256:7b0295d1bf87d2d96f34184dace51ea0d00846c206cfe3733a79ec74306d7f7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNWIxNmU1NzgxMGNlNGNkMDc4ZTFmOTk5MjNkOGMxOGRjMWFkZTI2NDY2MGY5MmM5NjU1ZWI5ZDFkNjc2NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNGRjYjIwNmNhMDExNDRlNTljZWZmODJkOTIxMDhjZDgyZTZhMTQyYjNiMWU2NzBkMWE1MTBhZTRiODA2MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0YjIzMGQ0Nzk0OTU1NjZhYmZlYzg5MmE3OWZmN2M2MDI0OWUyNGI0ZWY3MzYwMDFiNTdiOGVkNjBkN2RmYTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5fd22590ad03426c9baed9df01f5bb9c",
+      "statement": "GitHub Actions pushes the user and user-db images only for v* tags or the master branch.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/main.yaml#L65-L88",
+          "version": "repo-lines-v1:sha256:9898856263751233e977e9c0fe031a6861e8b3045e23b5a637faee2c4f8a0933:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZWJhYjBjMTExN2RjOWI0YmY4ZDVlNjczOTQxZWIzNzViZDVjN2M1Y2U2MjViY2FkYzljNzY0Mzg4ZTA3MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNTcxYjMxYjk4Y2M3ODk5ZDY3ZWQ5ZDJhMDkyMTI1ZTBiN2I5NjU4ZjBjMGE1Yzc5M2VlNWJjY2FhMDkxNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2ODRiZDVlMTVhMDA0NTdhZmMxMjY3ZTZlNTM3Y2JhZTFjOTExMTBhNzZiMmJhMzE5MWFmYWE1Y2E3YzUwNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cbbef91ed474426c8f0628af06a71f57",
+      "statement": "scripts/push.sh pushes master-<sha8> tags on master builds and <tag> plus latest on tagged builds, retrying docker push until success.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/push.sh",
+          "version": "repo-file-v1:sha256:e427822acea7a4f282f2cef51ee7588b7d61d47bebf8dfa7484d1175d5960976"
+        }
+      ]
+    },
+    {
+      "id": "claim_95610a41812c47adbd96f8661f8bc1f7",
+      "statement": "make dockertravisbuild builds user and user-db images tagged with the commit and pushes only when DOCKER_PASS is set.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile#L57-L65",
+          "version": "repo-lines-v1:sha256:eb4e1ba5c49eee258bacd5c58e496ba45c7fc7fcd39946ddc97699127b7777c7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjY4OTU4YTRkMWQ1Y2IzN2RlMGQ1NWQwNGY5MjNlMDU3NzA4ZGRkYmE0NmQzMGFmMzZiNmE5ZTQ0ODgzYmIxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVjYjM4MWFiNzkyZDgyM2YwMTNmODJjNzA2N2ZjZjA2MTQ1NmNjYjY4NTZlMmZhM2QzNmQ0MDY4NmJmOGViNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzI1MjcyNmRlMTZlNjY1ZTBjZWE2ZTQzMjcwMTczYmZlMzIwOGM5MWNhMTZiZWJjMGNmMWMzMzBmNGU4NzU3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDcwZmFmMjA3Njg1NmY3MTgwMGYyZDQzM2Y0YmNkZGIyOWVhNTkxYjFlNzU4MmNjMTQ4YjVjZjNmMDEzOTJiMSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:31.481Z"
+  }
+}

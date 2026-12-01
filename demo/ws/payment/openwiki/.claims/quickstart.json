@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:dbf0c01862a6fc2afa1fe2403191c63b5b3442811c3d786e61382881faeb2303",
+  "claims": [
+    {
+      "id": "claim_1e81f345aff44a96af8087337b3ce7e4",
+      "statement": "The payment service authorises payments solely by comparing the amount with a configurable decline threshold, with no persistence or downstream calls.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L31-L60",
+          "version": "repo-lines-v1:sha256:02e6b4b2525c91e36e20a61dc90ea1d2c4fca8901db99c9fdb96d5a8f656ac14:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNTEyZjAxMTRmMDQ0NWY5ZjdjODM4MDA3ODQ2ZDRjOTE4ZWE1ZjZjYzg4ZDcyOWEwZGZlYWQzMzI5YWI4ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMzE2Y2NlNWFiYWYzYTMwYmE0MDg5MWEwYjYxNTk3NTNmMzRmYTU0MjY3ZjMxYjMxNmQyZjRhOTUzZDY5MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlM2IyMzMyYzc3YjljOWI3M2YxYzAzMjMwNjA1MzU5NWU5YTAxMGRjZmE2MDc1ZTIxMTgyMmE4MDc5YjlmYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2310544358184050902cd0405145c9e3",
+      "statement": "The decline threshold defaults to 105 and is configured with the -decline flag; the listen port defaults to 8080 via -port.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/paymentsvc/main.go#L24-L30",
+          "version": "repo-lines-v1:sha256:903eeaeaa35c5dc0bab61240e4442146c13f0370c45fec988880436cfb25882e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE1ZDY0Zjk3MWIyNGY3MDFkMzRjNzdmMTI1YWQ5M2Q3MGI3YjQwYTAyYzAyMzZiMDQ1MzkzZTI0YmY2YjVmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQzNGVlMjE2MDc1YzM2ZmIyODMwNGZjMGY2NzVmYWYzOTNlYjUwM2JhMWZjM2I3NWNlNDAwMDAzNTY1ZTZjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTY0YzAwMmZjYWU5MjgyOTE4ZDYyZmNlNjU5YzIzZDM3MjYxZjFhYjA4MDljN2JiYjEwNDQwMjRmYTM0MzZjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWY5ZWFkYzQyMzgzODk0NzkwMTAxNDgxMWZmM2MxZThiNjcxNGM0MjgwMDUyNjNlNzdhNWYwMTg1OGEwNWE0MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0aca967cd76a4cf4b1edfae19c996e21",
+      "statement": "docker-compose-zipkin.yml configures the service to send traces to a co-deployed openzipkin/zipkin container via the ZIPKIN environment variable.",
+      "evidence": [
+        {
+          "resource": "repo://docker-compose-zipkin.yml",
+          "version": "repo-file-v1:sha256:55d91adafa0a8ae49c3813609bec5b9b05e08475789ceb7c518e44d238a6a1c3"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec16237679684ef6afb0ecfec7ff5dd6",
+      "statement": "The Docker Compose deployments run the service read-only with all capabilities dropped except NET_BIND_SERVICE and map host port 8082 to container port 80.",
+      "evidence": [
+        {
+          "resource": "repo://docker-compose-zipkin.yml",
+          "version": "repo-file-v1:sha256:55d91adafa0a8ae49c3813609bec5b9b05e08475789ceb7c518e44d238a6a1c3"
+        },
+        {
+          "resource": "repo://docker-compose.yml",
+          "version": "repo-file-v1:sha256:b64a8d57e821036a8bcecc1dd5f00c7790b815da4200e23148868e13930ef818"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cc2e49f4d9845608a54abac17b1451f",
+      "statement": "The README marks the payment service as deprecated.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L1",
+          "version": "repo-lines-v1:sha256:73b1967df499843b75453afa26dcce418e9010ca992c3df54fc732a64a310b42:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNiMTk2N2RmNDk5ODQzYjc1NDUzYWZhMjZkY2NlNDE4ZTkwMTBjYTk5MmMzZGY1NGZjNzMyYTY0YTMxMGI0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNiMTk2N2RmNDk5ODQzYjc1NDUzYWZhMjZkY2NlNDE4ZTkwMTBjYTk5MmMzZGY1NGZjNzMyYTY0YTMxMGI0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjM5YTFiNTBhMjZmZjA1Yzk3Y2MyYmM1OTljNTljZmUxOTk5Y2I2Y2NhYjNmMzJlYjQwZjc5YjExMGRiYThiZCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:30.975Z"
+  }
+}

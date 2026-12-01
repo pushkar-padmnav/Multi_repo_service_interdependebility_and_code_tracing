@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/api/rest-endpoints.md": {
+      "pageVersion": "sha256:03dd739372d629685943aaa033de71967a540e0a48dcfa1c6de340f9f15299ae",
+      "completedBy": "claude-code",
+      "completedRunId": "8d1840c3-7b9b-45bd-a285-f7158f3242e1",
+      "gitHead": "57780b0f59f421e84f048f2dd9d9aba325d23ab0",
+      "sourceFingerprint": "sha256:08ca5894851c4d9cc998b4c29abba75abb65f03cd01f84f5400ea07d26322953"
+    },
+    "/openwiki/architecture/overview.md": {
+      "pageVersion": "sha256:4d3736c399e5847424487ac618f9630e89223b12d945e5a64521625ef6e81555",
+      "completedBy": "claude-code",
+      "completedRunId": "8d1840c3-7b9b-45bd-a285-f7158f3242e1",
+      "gitHead": "57780b0f59f421e84f048f2dd9d9aba325d23ab0",
+      "sourceFingerprint": "sha256:08ca5894851c4d9cc998b4c29abba75abb65f03cd01f84f5400ea07d26322953"
+    },
+    "/openwiki/architecture/persistence.md": {
+      "pageVersion": "sha256:8025b0975ef6c9819ad1114506aa447d7de0f576c8f53e2d42e757fe84448a34",
+      "completedBy": "claude-code",
+      "completedRunId": "8d1840c3-7b9b-45bd-a285-f7158f3242e1",
+      "gitHead": "57780b0f59f421e84f048f2dd9d9aba325d23ab0",
+      "sourceFingerprint": "sha256:08ca5894851c4d9cc998b4c29abba75abb65f03cd01f84f5400ea07d26322953"
+    },
+    "/openwiki/domain/cart-and-item-resources.md": {
+      "pageVersion": "sha256:59d67f571cb2000c1b8fad792df4eb4e15dc625c4c19ab6f41375825be4628d8",
+      "completedBy": "claude-code",
+      "completedRunId": "8d1840c3-7b9b-45bd-a285-f7158f3242e1",
+      "gitHead": "57780b0f59f421e84f048f2dd9d9aba325d23ab0",
+      "sourceFingerprint": "sha256:08ca5894851c4d9cc998b4c29abba75abb65f03cd01f84f5400ea07d26322953"
+    },
+    "/openwiki/operations/build-and-deploy.md": {
+      "pageVersion": "sha256:084c9fc8cdb1e338f45b3f152a59f4ac4c40cdb6d3638fe2df7c089a8c1beeed",
+      "completedBy": "claude-code",
+      "completedRunId": "8d1840c3-7b9b-45bd-a285-f7158f3242e1",
+      "gitHead": "57780b0f59f421e84f048f2dd9d9aba325d23ab0",
+      "sourceFingerprint": "sha256:08ca5894851c4d9cc998b4c29abba75abb65f03cd01f84f5400ea07d26322953"
+    },
+    "/openwiki/operations/observability-and-configuration.md": {
+      "pageVersion": "sha256:b3596d49ad814c1d7362dfd0694d4bc91a4d78183812e302338ef2de91288e6d",
+      "completedBy": "claude-code",
+      "completedRunId": "8d1840c3-7b9b-45bd-a285-f7158f3242e1",
+      "gitHead": "57780b0f59f421e84f048f2dd9d9aba325d23ab0",
+      "sourceFingerprint": "sha256:08ca5894851c4d9cc998b4c29abba75abb65f03cd01f84f5400ea07d26322953"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:01087da9cbc705834f561ca9ca18f45af0552232d3ec3e76acb931f64db83e8c",
+      "completedBy": "claude-code",
+      "completedRunId": "8d1840c3-7b9b-45bd-a285-f7158f3242e1",
+      "gitHead": "57780b0f59f421e84f048f2dd9d9aba325d23ab0",
+      "sourceFingerprint": "sha256:08ca5894851c4d9cc998b4c29abba75abb65f03cd01f84f5400ea07d26322953"
+    },
+    "/openwiki/testing/testing-strategy.md": {
+      "pageVersion": "sha256:bacac7c3ad9474a38a2f8fe7fac329d878e43a337513ab62144fb1ec614f0187",
+      "completedBy": "claude-code",
+      "completedRunId": "8d1840c3-7b9b-45bd-a285-f7158f3242e1",
+      "gitHead": "57780b0f59f421e84f048f2dd9d9aba325d23ab0",
+      "sourceFingerprint": "sha256:08ca5894851c4d9cc998b4c29abba75abb65f03cd01f84f5400ea07d26322953"
+    }
+  }
+}

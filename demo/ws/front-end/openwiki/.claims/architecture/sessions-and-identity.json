@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2355ab6c12dd84f41c4262a61668db1721b556438b1bfcf9899ade8f4f19a5b3",
+  "claims": [
+    {
+      "id": "claim_3a66e4b75ede480eafb49b2e5042bcd6",
+      "statement": "The server uses a Redis-backed session store (connect-redis at host session-db) when SESSION_REDIS is set, and an in-memory express-session store otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://config.js",
+          "version": "repo-file-v1:sha256:f2d77210c7e8380160cfc7bc43bb7c32525d266c52c460e39a94e1364116cab7"
+        },
+        {
+          "resource": "repo://server.js#L22-L29",
+          "version": "repo-lines-v1:sha256:01e13134aebed9047c5237b34d0c5521acf12ca65ec73f3ab836a9b7510c3c18:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU0YzM1N2E0ODg2YzQ2YmU2Y2MzMzAwNGY2NDU1YTkyMzUwYTM4NTY5NmRjNzlmMmUwNjNhMTY0M2NlNWUyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWVkOGI4ZTVjNGUxMTMzNzc0NjBiZWZiN2Y4YzZkNjFiMTEwYjdjYzRlNTMzMTJkNWFlYTg3OGY3MDg3NTJiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTQxMmJiZmNlNGM2NGE5YmY0NDZjZDE2OGZjYjhlODdmMzZiODBkODg5YTQyZjg0NmRhMGEyNDhmODcwOTM2OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9b9fe590bdf4359af98719c3e3a781c",
+      "statement": "Both session configurations use cookie name md.sid, a hard-coded secret, resave false and saveUninitialized true.",
+      "evidence": [
+        {
+          "resource": "repo://config.js",
+          "version": "repo-file-v1:sha256:f2d77210c7e8380160cfc7bc43bb7c32525d266c52c460e39a94e1364116cab7"
+        }
+      ]
+    },
+    {
+      "id": "claim_2070a99686d044fd95f48ff6babb875b",
+      "statement": "getCustomerId returns the custId query parameter in development, the session id when there is no logged_in cookie (throwing if there is no session id), and req.session.customerId otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://helpers/index.js#L101-L119",
+          "version": "repo-lines-v1:sha256:ab2d2ad038adc0d215e4da2c1301b8db8bc31c9503a7688f863897f571763d84:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZmJjZDQwMmM4MmIzZmEzN2FjYzA5N2EzODk4NTI1ZmM4ZDUzMmFiYmIyMmRkN2YxYjgxYzlhNzQ1ZjY2NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMDk1ZmRiYWEyMDMwNjY5ZjBjMmQzYzgyMjNhYTZkMjg1OWMwMDM4ZDU5OGJiZDNlMjYxNGM2OTRmMzg0NjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NzQ2MmM2YWIxOTc4ZTMzMDEyOWZlNjZiOTdiODNiNTIzNDMzMjZiNWE2NjM3NGM3ZjA5NGFiNjY0MTA1MzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ff99aec65c94b97b5970137d60b5714",
+      "statement": "Logout in the browser only removes the logged_in cookie and reloads the page; no server endpoint destroys the session.",
+      "evidence": [
+        {
+          "resource": "repo://public/js/client.js#L66-L69",
+          "version": "repo-lines-v1:sha256:f771e482c298bd81e39aa566fb94e5367f730c8613f7983bc1072f2317f38ecf:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2MjVjYzZhOTU4MzdhYmIzODRiM2ZmY2ZmYzVmNTU3NTFhZWMzODJlMTg0YzFiY2JiYWYxNWMzZWIwMzQ4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGQ2YjhhYTY0NGEzNDA0MmYzMmUyM2Y4MWI2ZWE1ZTMyOWNkZTk5ZTIwNGM4YzFhNTM4ZDFjNGM5Y2IxNjJmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTRjZDhhODQwMjcwOGRkOTBmNTRhMmNkYTM0ZjAzYWRiY2YzNDQ4YTU1ZWExZGRkZjRiNzBmN2IxOGY4NTU1YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0ec4cecae9b41269b8760acf419d13c",
+      "statement": "Anonymous visitors' carts are keyed by session id and are merged into the customer's cart via the carts service merge endpoint after login or registration.",
+      "evidence": [
+        {
+          "resource": "repo://api/user/index.js#L213-L229",
+          "version": "repo-lines-v1:sha256:f6c8aa69d5469ca0cad8e173872c7a32e805c1de1d57f436689ae91828028d58:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZTE5NWNmMjZjOTg2Y2UwYjA0OTdkNDBkYzI4ZTk2ZWQ1YzY0MTgyMjk3NzhkOGRjZTc0YzY0ZTQ4YmZhNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjYmQ5YzZlMTVlMTJiOWRhYzkwNmIwYmFkZDg2NmQzZGMxMDA1Y2U3NDAzYTk2MDFiYmM5MjU0MzE4NWM0Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmMGQwZmE5YTg0NmQyZWIzYjhkODYwNDkxYTk3NjU1ZWMyOGQ4MGU3MTY4ZDM4OWIwYjQ4NzUxNGZjM2Y5MWIifQ"
+        },
+        {
+          "resource": "repo://api/user/index.js#L278-L295",
+          "version": "repo-lines-v1:sha256:d81dcb1ebe20c87ac5ddc444057bf5d568431234e42566424ab00cef4b7c028d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZTE5NWNmMjZjOTg2Y2UwYjA0OTdkNDBkYzI4ZTk2ZWQ1YzY0MTgyMjk3NzhkOGRjZTc0YzY0ZTQ4YmZhNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjYmQ5YzZlMTVlMTJiOWRhYzkwNmIwYmFkZDg2NmQzZGMxMDA1Y2U3NDAzYTk2MDFiYmM5MjU0MzE4NWM0Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmMGQwZmE5YTg0NmQyZWIzYjhkODYwNDkxYTk3NjU1ZWMyOGQ4MGU3MTY4ZDM4OWIwYjQ4NzUxNGZjM2Y5MWIifQ"
+        },
+        {
+          "resource": "repo://helpers/index.js#L109-L116",
+          "version": "repo-lines-v1:sha256:6e6cd4e9415090c610490eec053ac0e69c30aec6cfbd0d6d2461a629f01ef65b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGUxYTU1ZDEyOWNhOTI2ZGU5NjFmNmZkZGUxMGUyNjQ4ODBmNTRiNDEyYzhhNzRhYjYwNzZkNzYyM2FhZGFhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzA1ZDg5YzdkMzRmMjhkZGE3MTE1OWJjZjY2YjU5MzdjNzEwMmJhZmU0MjcyYzdjNDZkNTkzZjI2YWY4YzUyYyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:33:13.254Z"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-01T13:30:00Z",
+  "items": [
+    {
+      "service_id": "queue-master/queue-master",
+      "kind": "messaging",
+      "direction": "consumes",
+      "destination": "shipping-task",
+      "message": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "works.weave.socks.shipping.entities.Shipment",
+        "body": {
+          "id": "3f6c2b1e-8a4d-4c2e-9b7a-1d2e3f4a5b6c",
+          "name": "shipment-42"
+        },
+        "fields": [
+          {
+            "path": "id",
+            "type": "string",
+            "source": "model",
+            "note": "Listed as a Shipment field. No-arg constructor assigns a random UUID, so a missing id becomes a fresh UUID. Java type (String vs UUID) not stated; treated as a UUID-formatted JSON string. equals/hashCode use id only."
+          },
+          {
+            "path": "name",
+            "type": "string",
+            "source": "model",
+            "note": "Listed as a Shipment field; defaults to empty. The only field the handler reads (prints 'Received shipment task: <name>')."
+          }
+        ],
+        "notes": [
+          "Converted by Jackson2JsonMessageConverter with a DefaultClassMapper whose default type is Shipment: messages without a type header are read as Shipment.",
+          "Shipment is kept under the shipping service's package name (works.weave.socks.shipping.entities) so the type id the publisher writes resolves to this class.",
+          "Receiver reads only `name`; `id` is deserialized but not used by the handler.",
+          "The wiki does not mark any field as required; absent fields keep constructor defaults (random UUID id, empty name).",
+          "Queue is non-durable and bound to topic exchange shipping-task-exchange with routing key shipping-task; messages sent to the default exchange with that routing key also arrive.",
+          "No JSON example exists in the wiki; sample values are dummies."
+        ],
+        "evidence": [
+          {"page": "openwiki/messaging/shipping-task-consumer.md#message-conversion", "code": "repo://src/main/java/works/weave/socks/queuemaster/configuration/RabbitMqConfiguration.java#L40-L54"},
+          {"page": "openwiki/messaging/shipping-task-consumer.md#message-conversion", "code": "repo://src/main/java/works/weave/socks/shipping/entities/Shipment.java#L30-L44"},
+          {"page": "openwiki/messaging/shipping-task-consumer.md#listener-pipeline", "code": "repo://src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java#L33-L46"},
+          {"page": "openwiki/messaging/shipping-task-consumer.md#handler-behaviour", "code": "repo://src/main/java/works/weave/socks/queuemaster/ShippingTaskHandler.java#L13-L17"},
+          {"page": "openwiki/messaging/shipping-task-consumer.md#tests", "code": "repo://src/test/java/works/weave/socks/shipping/entities/UnitPojo.java#L58-L70"}
+        ]
+      }
+    }
+  ],
+  "open_questions": [
+    "queue-master: is Shipment.id declared as String or java.util.UUID? The wiki says only that the no-arg constructor creates a random UUID. Both serialize to a JSON string, but if the type is UUID, an id that is not a UUID would fail to deserialize.",
+    "queue-master: what __TypeId__ header value does the publisher send? The wiki says the consumer's package mirrors shipping's Shipment class but does not show the header value.",
+    "queue-master: does the consumer tolerate unknown JSON properties? The wiki does not state the Jackson FAIL_ON_UNKNOWN_PROPERTIES setting, which matters if the publisher's Shipment has fields beyond id and name."
+  ]
+}

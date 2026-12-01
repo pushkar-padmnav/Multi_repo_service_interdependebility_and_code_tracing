@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a2140e606c78df8660df3b1d2e7a3df6a0848e1891b1a76ecf2ff8a00355ce6c",
+  "claims": [
+    {
+      "id": "claim_45af37c31d264bf58ec5de236811f200",
+      "statement": "GET /login forwards the browser's Authorization header to the user service login endpoint, stores the returned user.id in req.session.customerId, and responds 401 on failure.",
+      "evidence": [
+        {
+          "resource": "repo://api/user/index.js#L250-L312",
+          "version": "repo-lines-v1:sha256:1d302b8a626230ade09146147295f080f90616b4eff4573bbebd753664accf24:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmZDk2NzM4MDYxMTUwYzMyNjc1N2NlZjFjYTVjZTdhZmRiNjBhMmMyMTA3ODU4M2EzNGI0YzdiMDhlMTI4N2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkMGMwNDk3NjY2Yjg0NTRhZjdkNGYxODFlMjg4ZTcyZDk0NGMyODkyODc4MmQ0NDFhYjA5NzkwMWQ3NzI1MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmOTNjY2RmOGFkN2UwYjQ4YmY5MzVjMjA5NTBmNTRiOTVjNGU4MDY5MDk0ODkwMjY0NzVkOTM0YWNkODAxNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c88ce45d2f01499a98fd1bda4f580ffd",
+      "statement": "After successful login or registration the front-end calls the carts service merge endpoint with the session id so the anonymous cart is merged into the customer's cart; a merge error is ignored for login but fails registration.",
+      "evidence": [
+        {
+          "resource": "repo://api/user/index.js#L213-L229",
+          "version": "repo-lines-v1:sha256:f6c8aa69d5469ca0cad8e173872c7a32e805c1de1d57f436689ae91828028d58:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZTE5NWNmMjZjOTg2Y2UwYjA0OTdkNDBkYzI4ZTk2ZWQ1YzY0MTgyMjk3NzhkOGRjZTc0YzY0ZTQ4YmZhNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjYmQ5YzZlMTVlMTJiOWRhYzkwNmIwYmFkZDg2NmQzZGMxMDA1Y2U3NDAzYTk2MDFiYmM5MjU0MzE4NWM0Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmMGQwZmE5YTg0NmQyZWIzYjhkODYwNDkxYTk3NjU1ZWMyOGQ4MGU3MTY4ZDM4OWIwYjQ4NzUxNGZjM2Y5MWIifQ"
+        },
+        {
+          "resource": "repo://api/user/index.js#L278-L295",
+          "version": "repo-lines-v1:sha256:d81dcb1ebe20c87ac5ddc444057bf5d568431234e42566424ab00cef4b7c028d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZTE5NWNmMjZjOTg2Y2UwYjA0OTdkNDBkYzI4ZTk2ZWQ1YzY0MTgyMjk3NzhkOGRjZTc0YzY0ZTQ4YmZhNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjYmQ5YzZlMTVlMTJiOWRhYzkwNmIwYmFkZDg2NmQzZGMxMDA1Y2U3NDAzYTk2MDFiYmM5MjU0MzE4NWM0Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmMGQwZmE5YTg0NmQyZWIzYjhkODYwNDkxYTk3NjU1ZWMyOGQ4MGU3MTY4ZDM4OWIwYjQ4NzUxNGZjM2Y5MWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_beda280efa4644008763a01159b3664e",
+      "statement": "Login and registration set a logged_in cookie whose value is the session id with a one-hour maxAge.",
+      "evidence": [
+        {
+          "resource": "repo://api/user/index.js#L238-L242",
+          "version": "repo-lines-v1:sha256:8e17a3e794ef0b33804034851da695605cf955c2f2cc88ed14b0dc8a1920c884:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNjMjUwYzAwYmE3MjQyODc2ZTNkZmNiYjdhYTdjOTBhYjA1OGE4NmFhMzA5M2I3YzI4Nzk5NTI4OGQ1MTZmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjY0MzI3YWVkMWUxMTQ0ZDkxNDZhMzBjOTVhNzlkNTg1OGRkM2I0N2VmOTMzN2M4YjZlYmU5NDAzZThmMmYzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWMxYzlhYWUzYWI5NTI0NWE4ZjdjMjY0MTdlMGJhMTQ0NWFiNWVhZjUxOGFlZGJlNTg3MTNmZWRiYzkxNzc3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQ3M2EwYjBmZDEzMGE5NDJiYTI4OTM1MTQ5MzQzZmNiNDE2ZTY4MWE0ZGFmN2ExNWVkMDliMmY4YWYwMjFjZCJ9"
+        },
+        {
+          "resource": "repo://api/user/index.js#L304-L307",
+          "version": "repo-lines-v1:sha256:23cee92ad0f618347a5a6b753f717d7de62d99a576bb6f73754e78d8115d347f:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmVkNTlhMWY1ZjkwNjgyNTNjNWQ2YmU1NmUxNWM4MGI0MWI4OWRmN2RhYTM5M2QxNDI4MzY2YzQwODFiYzlmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY5MGI2MzIwNTQ0YjBmZDQzMjEwODU1NzkyZWViYjdkYWY1OTM3MzM4OTQ3YjY2YmZlMWIwNmFhZTcyZDNkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWMxYzlhYWUzYWI5NTI0NWE4ZjdjMjY0MTdlMGJhMTQ0NWFiNWVhZjUxOGFlZGJlNTg3MTNmZWRiYzkxNzc3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQ3M2EwYjBmZDEzMGE5NDJiYTI4OTM1MTQ5MzQzZmNiNDE2ZTY4MWE0ZGFmN2ExNWVkMDliMmY4YWYwMjFjZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5007f29e6e7a4bd795740a70f36223e6",
+      "statement": "GET /card returns only the last four digits of the customer's first card, or a {status_code: 500} body when no card exists.",
+      "evidence": [
+        {
+          "resource": "repo://api/user/index.js#L65-L86",
+          "version": "repo-lines-v1:sha256:ab08e659ec4be923d908c68094e1a30b6d6d6eb8e9a0a8fb80f0e86bfa230d73:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjOTRiYzIwZjMwNTNhMjRiMTRlYWNjYmViODUyZTVjMzE4NThiMDEwYjk0YmMwM2FiZTFlMmM1OGY1OGZlMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhMjc2YTNmZjI1ZmY3NTI4NWJlYjBiNmMyODcxMjAzMTQ3NTM3YjQyNzVlMDg4YWQxOThkNjgzNTlmNjgzMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzZmE1MDU2MDEyNGM4ZjgwYTM5NjZmNDgyZGY5MzMwMzk3ZDk2M2NlNjUxZDIwMmIyZDE1OGNlYzIzNjYzMWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0772e9b8579743828065b1c0d9481fd6",
+      "statement": "GET /customers/:id ignores the path parameter and proxies the customer identified by req.session.customerId.",
+      "evidence": [
+        {
+          "resource": "repo://api/user/index.js#L7-L9",
+          "version": "repo-lines-v1:sha256:64b188f448e74c9d97acd16689818e368bba61aa079cb0b2aaa97aa9430642d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODcyYTc3Y2EyZDQyZGNiMTk2ZWQ2NzhkYTM3MDc2YmNhMGIzYzY4ZTI0MTI2ZmZlY2U2ODkzMWU5YjMxODA3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODdmZGM4NTJkYTUyNWYwNjQ5MzUzYTA1ODAwYTc3N2M5ZjI3ZWY0YzhjNjkwOWU0ZTZlYjFkZDBhM2ZiMTM2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDNkNmZiYjk0Y2FkMmJjMjZmOGU3ZGIxZmRiYTgwMjQ0ZWZiZTZjMjcwZDJiYjdmYzQ4NzJlMGMzOTc3NzlmZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8066358ee3d74d7a83c0a40e312e24a3",
+      "statement": "POST /addresses and POST /cards inject userID from helpers.getCustomerId into the request body before posting to the user service.",
+      "evidence": [
+        {
+          "resource": "repo://api/user/index.js#L109-L127",
+          "version": "repo-lines-v1:sha256:3fddf30aa2b41032447928aa766405e2fa155c480bdfd95d539d8a46d3766a4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZGMwY2RiMDg2M2JiY2NhNGIwOTBkYzVkYmY1Y2ZlMjE4NDc2MzRmNzg3ZWQ0MzA2NDU1MDYxOWQ5YWFmNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhMjc2YTNmZjI1ZmY3NTI4NWJlYjBiNmMyODcxMjAzMTQ3NTM3YjQyNzVlMDg4YWQxOThkNjgzNTlmNjgzMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmZjNmZDVlMjJlZjI2YzQ2YTZhNGZmMWVlNDRlYjU4OTYyNDEwZTU5NDZhNjQ1ZjU3NDM0MzIwNjMxNTExMmIifQ"
+        },
+        {
+          "resource": "repo://api/user/index.js#L45-L63",
+          "version": "repo-lines-v1:sha256:f09ecfa554c164548d75982c5a4b92f1df9d0a73cbec84da1ce9402c2821c0cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNDE2MTE3NDFlMGVhODhlNTUyNDkxZTI4YTRkNjMzMWY1MTQxMGYyMzMxMzVkYWQ4YjY4YjM0YjI1YWNjZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhMjc2YTNmZjI1ZmY3NTI4NWJlYjBiNmMyODcxMjAzMTQ3NTM3YjQyNzVlMDg4YWQxOThkNjgzNTlmNjgzMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkN2E1NDMwN2RjNDhlY2U1NzdjMmU2MjRjNGNkZDAzOTA3NGI4YzgxNTFlNGRiZTM0MGQzOWVjNWI0YjVlODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2289bdc77e84d9ba887247ee217610e",
+      "statement": "GET /orders and POST /orders require the logged_in cookie, throwing a 'User not logged in.' error otherwise, and use req.session.customerId as the customer id.",
+      "evidence": [
+        {
+          "resource": "repo://api/orders/index.js#L11-L19",
+          "version": "repo-lines-v1:sha256:3d2a79d3740f577abb85a55659bf3cc2c4d12f9b0abbf36c8d8a1236de96c08f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk2YTQzMDEyNmE3MTU1NjUxNjljYTQyYjk3YzdmMzdjYTRjNGU1ZjI1MjYyMGU1MGFjMTFjNjE0ZTNmOWE3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdhOTFmNzk2OGVhZWQ4ZTNlYTQwMzMxZTAxNDgyZDdiNDhiMDVlNjYwMTQ5ODkwOWUxY2U4NzY5OWQzYmUyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI4ZTBmOGJhMmQ5MWEyMGMxMDlhNzU5YWFjNzE5YzJmYTdmNWU1NDBlM2VhNDQ1Yjc3ZTkyMGE0ZTY3NzI5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDY1ZWY5ZjhlNzQ0YWNiMmYxOTU3ZjVmOGYyNTk0Y2NhNmUzNWUyNDkxZTVmZGU1MWJjODBjNDJjNzhmZmE0ZCJ9"
+        },
+        {
+          "resource": "repo://api/orders/index.js#L48-L56",
+          "version": "repo-lines-v1:sha256:cf334963aaf76b27ced6c68118e7479ef73472d3b74e81b8f04a2e1ee9904399:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhiNTM3OGI5MGNiNmRmZTk1NGEwOGI1MjNlZDM0ZDE0Zjc3ODI0ZGY2MDA0MTE5YzI5NTE1OTIwMDBmYTZhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdhOTFmNzk2OGVhZWQ4ZTNlYTQwMzMxZTAxNDgyZDdiNDhiMDVlNjYwMTQ5ODkwOWUxY2U4NzY5OWQzYmUyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY3NmZiNTA0YTMxNTQwMzNhNmQzYTcxN2NiNmM3OWNjNzFhM2FhMDZlODNkMTlhOTE2Y2E3YzRkYjljMzExYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTY1ZjcwZjAzYjczMDliODkyOTgzZGM5NGU1OTc2N2Y3Y2JlZjVjNTU1OGEyNjFjMTJkYzI5YzU0NGY3ZTMxNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9983024206204e1ea3c851bf9fa41ae4",
+      "statement": "GET /orders returns the customer's orders sorted by date with HTTP status 201, and treats a 404 from the orders service as an empty list.",
+      "evidence": [
+        {
+          "resource": "repo://api/orders/index.js#L20-L41",
+          "version": "repo-lines-v1:sha256:cce485404436d3aa54d5726fdf4ebb6c9ca9e5385037a593bfadb2e26e216fa4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NjBkODYzZWIwYTNhYzNjNGJjZmRmYzBjZmZjOWIxM2E4MTRlOTQwNzkxMjAwYmI0MWRjNTYxN2RiMjQyNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhZjUzMjhiZTI3YTlkM2U0MmQwMjUzNmM2ZjU0YzlhNjY2NDhhMDllMWI2MmMxYWEzZmY3M2NhYTM0MDY1OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0MjIzZDJjOWQzMDAzZTM3ODllY2U1N2E4NTJmZWY3ODMxY2MzN2M5MjNmYzcxYzAwMjAxMWM3MDdkMGY0NzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b448be843404a50a9d42ac7b354ecf0",
+      "statement": "POST /orders builds an order from the customer's HAL links, the first address and first card (fetched in parallel), and the cart items URL, then posts it to the orders service and forwards its status and body.",
+      "evidence": [
+        {
+          "resource": "repo://api/orders/index.js#L58-L143",
+          "version": "repo-lines-v1:sha256:dec0d3ef17b318b7c010a626acdc9c0e9802601ee0b5b4e096b84d766e822d6f:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NjBkODYzZWIwYTNhYzNjNGJjZmRmYzBjZmZjOWIxM2E4MTRlOTQwNzkxMjAwYmI0MWRjNTYxN2RiMjQyNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkYzUwMmJmNzhmNzRmZjg5YmQzYzkzMWRmMDJjYTRiMjA0YWM3Y2M5NjhiOWM3OWNiYTBiYjA0NzU5ODZlM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2OWFkM2ExZDY3ZGQxZjM1NjcyYzY4MDJiZDM1MTlhNzFlOWU2NzM4ZTBmYzRmMmVhMTYyZjEwNzY0YjhiM2QifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:33:13.254Z"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2073791838c20ba6af0c881de0a8f550f87f6c662d9aa9660758e9049c80b28f",
+  "claims": [
+    {
+      "id": "claim_0b5a89d514cb4731a590593de8df1a30",
+      "statement": "GET /catalogue defaults to page 1, size 10 and sort \"id\"; the tags parameter is split on commas, and non-numeric page/size values parse to 0.",
+      "evidence": [
+        {
+          "resource": "repo://transport.go#L111-L134",
+          "version": "repo-lines-v1:sha256:cfed4cb902194256e126313d1b05bba181e33557ac667bf04766e90e04287cfd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNDkxM2M0YzIxNWRjMDIxYTcwMGNlNzNiOTQwNjEzY2RkNzNmNjQwNDQxOTJhNTkzNmI2YjMzNDgzODgxNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzYzhjODdlNTc4NGY3YmM2ZDRhNTJkNTQ5YTdkZjQ3MGY5MmExNGNiYTdkNzkxNWI5ZWFjZWM5M2Y2NjUxNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkMjMzYmUyYmFiOGM4YjQxZTdiZjZhYTMzMzhlOGQwZTFmODBmOGMxNjkxMjUxYTAxODg5NzUwNjg1M2JkODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a39fd2c5d4f428baef67c0d17949303",
+      "statement": "The list route encodes the sock slice directly as a bare JSON array rather than the wrapping listResponse object.",
+      "evidence": [
+        {
+          "resource": "repo://transport.go#L136-L142",
+          "version": "repo-lines-v1:sha256:fd4aeee72af5a52cf52ef0299633358c91eef44d0ba7c7a51338d1331678a7f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRlYWI4OGRkNzY3YjgzZjkxZmU1M2UzYTJkNTMwMjhkOTU1ODk4NjM4MWU4Y2ZiNTdiNTA0NDk4MmFmODYyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U0ZTQyZjcwNDAxN2JmZjExZWI4NjE4NDVkMzJhMDQyNGE2Nzg4YmExZTc0NDI4YWIxMjYwMmM4YTNmYTJmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzFmYzRhOGJiMGFhNjZmNjViN2Q2MjQ0YTMwNWE3ZTllOTI5YTQzZDUxZTYxZWRiOGI3NDRjZmE4NTc5MjdmNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed27d9f67b1041bd8132957a9bff49ec",
+      "statement": "A page number or page size of 0, or a page starting beyond the data, yields an empty sock list rather than an error.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L204-L217",
+          "version": "repo-lines-v1:sha256:f1967e67d08ecb7aee0d46c19d99271570b680d536b92342916c8536e477b9e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5YWYzZDZlYWUzNDFiNDk3MTNkYTVlNzlhMjg3OTZiNmFhMzc1MTllOGQzNTAyYTAyZGRlNTVjZWY2ZjY3OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhYmYzM2ZhYjQ1YjE0NDFhMDNhMGViMDQ1ZTA1Y2JiZjk0NjM2NzI2M2NjMGZiOTJjN2I2NGUwNzRlY2VmZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkZTZmODk0MzZlMTY2YmY3MjkyZGM4YWVkN2IzMTYzNjFhZTlhZDI5OTk2N2RlMjcxM2NhMGYxYjYxMDEzYzEifQ"
+        },
+        {
+          "resource": "repo://service_test.go#L219-L250",
+          "version": "repo-lines-v1:sha256:2eb0f51a3c0b83b5ff02cf5f12823163160d40e9223a808e76e733272f6792f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiM2Q2ZDY3N2FmYjE1ODk4M2ExZGQ5NGQ1M2I0NGRlMjNiNGU5NTRjOWU5MGU1MDRjNzAyNWVhOWQ3ZWY3ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwZGYxOTRmMjc2YTczNjc2NjY2OTg2MzdkNTM1YWQwZDJhM2U2ZDVhODkxYjcxNGM2OGU4MTQ2MzNkMzcyNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a18170251ee841048e3028b347b8bc64",
+      "statement": "Sock JSON exposes id, name, description, imageUrl (two-element array), price, count and tag; the DB-only fields image_url_1, image_url_2 and tag_name are excluded from JSON.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L101-L104",
+          "version": "repo-lines-v1:sha256:38ac894f0a8d53e8a8c715be981c5d55c78c133b02c34fdae35844b6cb6df412:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y4ZjZjMDY2ZDVjZjExZjI3OGQwNWM1NWJjYmYzZTQ3YzUyMGIxZTk0YTcxY2UwODczNjEzZTU1ZmFlNWVhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjBkNTI4MTI1M2Q1MjI4OTQ5ZDBkOGJmZWYxZTk2OGY2YTNlZTY4ZTc1NDllM2EyNGVlZjk1MWZlNTQwM2ZiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI3MzJjMTY1YmUwNDM5YjdmYjRmZWU4ZTA4MTY3ZDI1NDdmMDczZjgxZjQ2ODBiODA2NDJjZjc2ZTE1Mjc3MCJ9"
+        },
+        {
+          "resource": "repo://service.go#L29-L40",
+          "version": "repo-lines-v1:sha256:64f7aaea44bab63009c15eb531be1ca238ea04d5dc8c04b520581096bd292205:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwNmFlOGE5YTA3NWZlMDJhODc4Nzg5MDdiZmRmN2ZkZjkyNmY1NWVhM2ExNWUxNjMxNDcwMWU5YjdjNzJlMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzZjBmNGM2YzBiNTE4Nzg4ZWUxMDFkMzAwM2NiMDQ4NzRmMmQ3Nzg5NjNmYzA2ZTQ5NWZmMzQyY2IyZWE0NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNWNhNWU3MjFjMjU5ODdmMGQ1MzMzOGExYjlkMmZkZjMyNDQ3ZDRjYmYyZGM2M2JjNmYyNTc0ZTQ4NTY0MTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_042784824a9f45a8a339a70aa7ec7b87",
+      "statement": "GET /catalogue/size returns the count under the JSON key \"size\" and counts distinct sock IDs.",
+      "evidence": [
+        {
+          "resource": "repo://endpoints.go#L94-L97",
+          "version": "repo-lines-v1:sha256:1b75f8bfabf666f43ba1d4e91a476530f3693308f902918bbf705d79ef5c0a59:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTlhNmZhMTFkZmNjMGZmOGRkMWY0NjdhMjc0Yjc1ZThlMjMxZmVlYThmOTVlM2VjNjFjN2VlZDE5YTQ2YzY1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZiNmFiNjhkNGFhOTc3OGRkZTgzNTMxNGY2MGVmM2ExMGVkMzZmMjE3MDM1ZWUyNTRmMjFhYjQ1MGVjMjIwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2M0ZGI3OTg0ZGY5MDM0MDc5YTRkMTc4N2QxODllYTA1NTdhZTc0Nzk4MDg4NWRhMDgxMDExM2JiYWQ0NTM0ZSJ9"
+        },
+        {
+          "resource": "repo://service.go#L114-L115",
+          "version": "repo-lines-v1:sha256:991fe911edb9fb128d4095b704922cc891aa0b70c53389e6e9f4aa69625f37b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjg5NmVhNTJiYzYxZTU5NWMxMDI2MDRmZDVmOTBhZTI3MWUwYTdmYWFmNWZhMGE4YTAwNjBjMDFiNTE0OTg2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZjNWIxNjM5ODAwZTM1N2IwMjUwY2FjZmQwNTg0MDE3YWI0Zjk2M2VhNzUzMmIyNzQ3ZWMxNmQyMDAwNmZiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmJiYWM2ZjA1YjEwNWE2OGI0NTQxOGEyZGM2MDE4ODQ2MTIzOTJmM2UwYmE4NjUwNzI1ZDMzYzA0MzlkMWVlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE4ZjJmMDEzZDEyZGEyZjc2OTZmZjJlNjgwZWJhNTBkMzk1MmJmZTNjMTUyYTk2NmE0YzFhZDY1M2MzYTk0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9401ee0e9e649aab81341cba72041a1",
+      "statement": "encodeError maps ErrNotFound to HTTP 404 and every other error to 500, writing a JSON body with error, status_code and status_text.",
+      "evidence": [
+        {
+          "resource": "repo://transport.go#L96-L109",
+          "version": "repo-lines-v1:sha256:147e07adc56d51804efd734851f6c1bf5c0273a1f2c1187ec91148e5e6145ccb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiM2VjMjc4ZWZiYzEyYTA3MjkyMWQ5NDRmZDBiM2I4ZDZmNTBlZDAwNjZmZWJmYjMzNjQ1ZTk3ZGZjMWY3ZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5Y2Q5N2ZhMWVlMmNiNDgzYWVlNDk1MGU5MzZmYjQxNmU0MDJmYjQwMzRiMjU3M2FjMGRmZTQ1ZjNhMDM0ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5MjMxYWNmZjY0MDBmYzc2NzlkZGQwNzc5MGNkMzgwNTVhNWQ3NTcxNjNlNjEzMDhmNWMxYjFkN2Q1NTE0MGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_21be3d769e3943c7a0c177fd52bd39b8",
+      "statement": "Service.Get converts any database error into ErrNotFound, so database failures on GET /catalogue/{id} surface as 404.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L150-L158",
+          "version": "repo-lines-v1:sha256:1a30b52683bfdb20f9256a0384e4f43215963416082491655ad3be41cbc031fe:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmExNjYyMjc3NmU0N2YwZGFjZGFjODk5ZWEyZTc1YjQ5MzQ5ZjBjNDc0NDEzOTk4Y2UxOTk4NDU4YzQ1MjM4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzEwNTZmNTc2NDAxYjI0OTJkNWM5NDBkNzZhYjU3Y2I0Njc0N2I4MzkzNjhjMzY1NDRlYWU2MDg3Yjk1NjdkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTAxNzRjMTk1Mjg0NzQxZDRmNThiZjBmODg2NmNlZjRhOThkMmQwZGNiZjFjYWE1YjM5Mzc4YTJhMTdjYWQyOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c19a58f0e396400296c88f917db626a5",
+      "statement": "Health always returns two entries (catalogue and catalogue-db) and reports catalogue-db status \"err\" when the DB ping fails, without returning an error.",
+      "evidence": [
+        {
+          "resource": "repo://endpoints.go#L70-L76",
+          "version": "repo-lines-v1:sha256:7ce9f83afdf635787e66d68ab03370de2ac127cdeb2c7aa384840354043dca56:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg1MjM2MjQxZWNkZWU1ZmRjYmY3NTAwNmI1NzZjODlhYmI2YzFiNDI3ZDNjMzQxZGQzZGI5MWFiODYyMWQ4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI5NjQwNzljM2M1YzgxNTIwZWYzM2EyYjlkMmUxNWExYjg0ZDcyODBkYjg1OTBkY2Q2NTc0N2UzZTAxMmE0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWExMzdjZWIyZTIwZWZlOTkxNWMwMmY1NTRkNjZlN2Y0N2Y5N2I4MjcwOWNiZmVjYTg5M2Q4ZTcxOTMxMzcwZSJ9"
+        },
+        {
+          "resource": "repo://service.go#L166-L182",
+          "version": "repo-lines-v1:sha256:02be76379ee8347fcfd7b4ea88621623d7db08adac57a39205d9691060ea551a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZTMxMWIwZmZmZGE0YjlkZThhY2Q5ZWI2YjgyNzk4M2NhY2Q3NTFkNmY5YmMyZjliMThjZGQ3NTlmMzU3YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhYTMwODA5YjQ3MDQ3ZjY2OWJjZjFkOTQwMWQ1MTcxMWQzYjZiZjM5MDQ2NGI0ODIxY2U5Yzg3ZTNkMTYxMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxYjM3ZDUxNWQ5YzZiZjEyM2FkNGZhMDNjYmU3NmM5YWVkYTBlZjFiNTQ0OWE1OWU3YmFlNWJkYWE5NTdhNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_29757d255b4a4195bf4e70e5af85a2a3",
+      "statement": "Images are served by an http.FileServer from the configured image directory after stripping the /catalogue/images/ prefix, and /metrics is served by the Prometheus handler.",
+      "evidence": [
+        {
+          "resource": "repo://transport.go#L78-L81",
+          "version": "repo-lines-v1:sha256:b49f33dc56b2b3b5f375a00a5845940837b56f4a46481eef07a26a5e5b35a3c9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkMDBmNzJhYmNhMGEyNTQ5YjgxMDhjMmM4YWNlN2Q3Mzc2Y2YxZjZlNTVlNDBkNmY1Mjk1Zjk4OGNjN2NkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk1YTUzMjBkZGRlNTBjZDNhMjdiMjhkYTdiMWVjNjYwMDQxNjMxMmY1NmI0ZjQ5ODAxYmRiMzI3NmM5MTkyMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzhhYzc0NGZiN2IxMjUwZjI3ODMxNjIyNGIwY2Y2MWI0MDFhZGM0YjA4Y2JmYTUyYzFhZmM3MzQ5OWQwNDk5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTUzODgwY2EzNGFjNjMzZDJkMjQ2ZDc1ZDRjY2YxZjJiMTY0MTAzNTRiZTE0ODMwODQ3MjRiYzUxM2FlN2M0OSJ9"
+        },
+        {
+          "resource": "repo://transport.go#L92-L92",
+          "version": "repo-lines-v1:sha256:35f40c456106c6974ce02a9603d027aab33a163045ac859f2e82ec9b23fde69f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVmNDBjNDU2MTA2YzY5NzRjZTAyYTk2MDNkMDI3YWFiMzNhMTYzMDQ1YWM4NTlmMmU4MmVjOWIyM2ZkZTY5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVmNDBjNDU2MTA2YzY5NzRjZTAyYTk2MDNkMDI3YWFiMzNhMTYzMDQ1YWM4NTlmMmU4MmVjOWIyM2ZkZTY5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2EyNmZhOTVlODYwNTFkNzAzYjZjY2I5NzIxNmZmMGU5NGI5ZjI2NmFlYWE5ZDRlMDQ3ODEyY2RhZThiN2NjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzljZDk3ZmExZWUyY2I0ODNhZWU0OTUwZTkzNmZiNDE2ZTQwMmZiNDAzNGIyNTczYWMwZGZlNDVmM2EwMzRlZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1138dbffde34d20bd4d63ce8b4f4616",
+      "statement": "Each HTTP route wraps its endpoint in a gobreaker circuit breaker with a 30-second timeout.",
+      "evidence": [
+        {
+          "resource": "repo://transport.go#L38-L91",
+          "version": "repo-lines-v1:sha256:2fc5e36f00e654eb9c42634e579d329baa7923bbbd04897b3ed11cd6c26e0548:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MWQzMzVmOWViMzQzZDE2OTc2ZDk0MmQwNWM1MmEzN2UzMWU3NjJmMGU5ZjdkMzlhZWQ3ZDk0YjliNDIyMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NWE1MzIwZGRkZTUwY2QzYTI3YjI4ZGE3YjFlYzY2MDA0MTYzMTJmNTZiNGY0OTgwMWJkYjMyNzZjOTE5MjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZTJhYTIzZmEwMjRkZjRlN2RkZGNmMDg4MWU0MmIxYTkwOGI5ZWZhYjNkNmVhNjEyNDg2OTc1YmM4ZWIyM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlZTc3ZmNlYzkzOWE4NzQyOTYwZjgxYWQ4ZmMyYmU2MDczYTUyMWQ5MTAyZTY5NDlmMDRlZDk5ZmQzMzEyYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b4c18bdef2945e2b49dfebb8137a81a",
+      "statement": "The Swagger 2.0 spec documents /catalogue, /catalogue/{id}, /catalogue/size and /tags but not /health, images or metrics.",
+      "evidence": [
+        {
+          "resource": "repo://api-spec/catalogue.json#L23-L107",
+          "version": "repo-lines-v1:sha256:1d3170e0fea03c400739fbedc9dfadba61b340a14826e0af05062ef03bd7d7e3:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5MWY2NDczMWU4YzA3OWU0YzkwNTU5OTJiMDZkYzJiMjg3M2JiMDRhNzM2NGZhMjY3YzRhNDkzMmM5ZDlkOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhNDNkNDQyMmQ5NjhiM2IzZDE5NzM4NDA3MDU5ZDQxZjk1NDk4NjQ2YTgzNmVkMTg5NDdhOGQzODNkNjNlNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxMDFkOWRmNWQzMTEyM2E4OTQyYjIyZDdkOWNjYjI5MTQyYTA0YWEwNWFiZjVkMDhkY2IwZTgwMjkxNDIzZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkMjBiM2M5ZjMzMTc2ZTY4YjYzYjEzYTlmYTA0Njk4NmRmODFiYWE0MWQ2ODMxM2FiZjA3MDNmNGE5NDU2OWEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:32:57.290Z"
+  }
+}

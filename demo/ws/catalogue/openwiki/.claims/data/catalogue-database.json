@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fa645edcecaccbb23e76ddaa104c07428f76442a33fede3761ea216b843a1b85",
+  "claims": [
+    {
+      "id": "claim_410f7c3c592c44f7b5f11df161b4136b",
+      "statement": "The socksdb schema consists of sock, tag and a many-to-many sock_tag join table with foreign keys to both.",
+      "evidence": [
+        {
+          "resource": "repo://docker/catalogue-db/data/dump.sql#L5-L29",
+          "version": "repo-lines-v1:sha256:b4ccb1b88d86b395d8ea30f3bc037d4e3a3c3467f9b74cb28de663ba23d40cf4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZDA5OWVjOTQ1ZGQ2ZjRhMzA5YzNjYjFkYjM0ZmNhYzk0NDE2OTA3YjU2NmMzZTQ2Y2E0ZWQwZWM0MGQxNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxMzM3OTQ1NjFiZWE0MzA5NmQ5ODZlYTg0NjNhMDJhOWMwNzNjMTBhN2Q3ODY1MzZlM2ViYTQzYTc2MzIzZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NmMwNzYxMmJhYjZiMjZiMjEwYjVlZGVlNDkzMmQ5NDY3YWRjMWE2Zjg1NmFhYjAxMjEwNmZlYzVkYTNlNjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_348d97c6954242e3bf6d6874c2af1ebc",
+      "statement": "The catalogue-db image is MySQL 5.7 and seeds the database by copying dump.sql into /docker-entrypoint-initdb.d/.",
+      "evidence": [
+        {
+          "resource": "repo://docker/catalogue-db/Dockerfile",
+          "version": "repo-file-v1:sha256:ac658c47e2cf470d3e457607a2e694e26978163a89d1b400c0891e02383bb69a"
+        }
+      ]
+    },
+    {
+      "id": "claim_aafdadbb11334b96b008737f87b5d996",
+      "statement": "The seed script creates catalogue_user/default_password with all privileges on socksdb, matching the service's default DSN.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/cataloguesvc/main.go#L48-L48",
+          "version": "repo-lines-v1:sha256:3ccca85ea8d2cd60bfd37563fd98c07b16c9dfaa78225d991f4fd838bb805a89:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NjY2E4NWVhOGQyY2Q2MGJmZDM3NTYzZmQ5OGMwN2IxNmM5ZGZhYTc4MjI1ZDk5MWY0ZmQ4MzhiYjgwNWE4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NjY2E4NWVhOGQyY2Q2MGJmZDM3NTYzZmQ5OGMwN2IxNmM5ZGZhYTc4MjI1ZDk5MWY0ZmQ4MzhiYjgwNWE4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWRiMGRlZjQ3YWViMmFlNmVkMzhkMGE5OTU1Yjg5ZjVmZDQ5ZDQ4NDI1MDQ3ODY0MTJiNTdjMjliYWEzMjVkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTg5YjA3Y2EwOWE3MzI5NzQwMzZmYWZlMjc2MmVkOTA3YzViZjFjOWFmOWJjNGY3NGI4YmI5MGRhNzZhMDk0NyJ9"
+        },
+        {
+          "resource": "repo://docker/catalogue-db/data/dump.sql#L1-L3",
+          "version": "repo-lines-v1:sha256:9f2a8b2662de4a4390239daa99f4a7ef05413e8ea35cfe3b6692b12510570aff:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQyNThjYjM5NGMzMjM1NWIzMjU2YjUxZDM2ZDBiMDRmOTkzOWYxOTcyMTBiODRhMDdkZWI4NmJhZDQ1NTY3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmMyYjlkM2NhMGM1OTZhYjlkNTk4NDVlNDE5MjcxODU2MTE1OWFmMWM0Y2ZmYjFlZjViOTA3NzgxM2FmZjI3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjhmNzVmNGEwZmE1N2ZlYTc4ODM5ZTlmNzk2Yzg2ZDBlZWRiMjIwMTMxMjZjNjlmNTQ5NTRiODlhZDA4NzNmZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7264aea89e534956bee3e3a6dc4138a7",
+      "statement": "The seed data contains 10 socks, 11 tags and 25 sock_tag links.",
+      "evidence": [
+        {
+          "resource": "repo://docker/catalogue-db/data/dump.sql#L31-L78",
+          "version": "repo-lines-v1:sha256:906273c14dfeb6526b188bdeef161f2c09a50e9e2a320b2a1dd2a71c10d92086:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZTMwNDNlYmUzNmVlM2E4NWUyMWJkZmQzZDYyNjQ4MDBhZThkMjQ2ZjllZjEwNGFmMDc4NDIwZGNiMzgwODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1OWY3YmM3NGZjOGJhOGU0YWM4MmVmZDJhNzkyMTljY2E3Yzc3M2NmZjQ0MDFiZDUxZTBhY2RiZjk1OGYwMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2OGQwYjExN2M1MDBlMDQwY2FmMjk1MjM0ZTg5N2YwOTNjNjM3MjFhMzU4NWUwNmE4YzJhODg0MDE3NjI1NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhM2NmNTE5MjM1NGY3MTYxNWFjNTEwMzRiM2U5N2MyMGVkYTk5NjQzZmNhZjViYmU2ZDQxYWQ1OWJkMTIxNjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3616c791b3ab4854a07d7646bb793d0d",
+      "statement": "List and Get select socks via inner joins to sock_tag and tag with GROUP_CONCAT of tag names, then split the concatenated string on commas into Tags and build ImageURL from the two image columns.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L101-L104",
+          "version": "repo-lines-v1:sha256:38ac894f0a8d53e8a8c715be981c5d55c78c133b02c34fdae35844b6cb6df412:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y4ZjZjMDY2ZDVjZjExZjI3OGQwNWM1NWJjYmYzZTQ3YzUyMGIxZTk0YTcxY2UwODczNjEzZTU1ZmFlNWVhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjBkNTI4MTI1M2Q1MjI4OTQ5ZDBkOGJmZWYxZTk2OGY2YTNlZTY4ZTc1NDllM2EyNGVlZjk1MWZlNTQwM2ZiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI3MzJjMTY1YmUwNDM5YjdmYjRmZWU4ZTA4MTY3ZDI1NDdmMDczZjgxZjQ2ODBiODA2NDJjZjc2ZTE1Mjc3MCJ9"
+        },
+        {
+          "resource": "repo://service.go#L160-L161",
+          "version": "repo-lines-v1:sha256:6042fee0da5f5f9d0f852fd99682fb128ae173c58538368a1a196996be99b62b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc3YjFmMjlkYWE4MzU3NzJiNGY5MjhlMmQwYTZlNTU2YWU0NjgwM2EzYWU0Njc3MTdjZTMzNmZmMTE4ZDgxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY1MmFjYjEyMGM0ZDQ1ZTMwZTM1ZGFjMWUwNDNjZTI4NmMwYjY0NDRiMzFhZjBlMmU5YWQzZWY0ODY3OWQ2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2MzYjVkY2NkMjk3NDk2NWM3NWYxMDQ3ZjExMTU3NDZkOTA2YjE4Y2M3Njg2OGM4NjZlMDJhYjZhMGQ0NzY2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzlhNWI0ZGMwNzFmYmI2N2QwYjE1Mzc4ZDg3ZDAyYjdhNDk0NjUyMjMyY2UxNDFlOGI3MDU3ZTM2N2M0YTY0MSJ9"
+        },
+        {
+          "resource": "repo://service.go#L55-L55",
+          "version": "repo-lines-v1:sha256:d69632f3962d0f859832267e89fc8b6c51f54a888a0db430527bea0fc201111a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5NjMyZjM5NjJkMGY4NTk4MzIyNjdlODlmYzhiNmM1MWY1NGE4ODhhMGRiNDMwNTI3YmVhMGZjMjAxMTExYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5NjMyZjM5NjJkMGY4NTk4MzIyNjdlODlmYzhiNmM1MWY1NGE4ODhhMGRiNDMwNTI3YmVhMGZjMjAxMTExYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjY1NGJjOWZiZTYzNzA0MzY5M2Q0NjAwMjA0MDBhMTBhZjFkOTNjMTE2NjM2ODU4Njc3MWE0OThmZmY4ZjdiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDIyMDk2OTdhNjk3MjQ3MjU2MDZkZGNjYThhYWIwNzE2ZWNhNmQzY2FmYjQxMTI1YjdkMzU2YzYxYmMxNTI0MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf3fa8e1c5b14722b3ba0bc04fa6be8b",
+      "statement": "Tag filtering in List and Count uses OR between tag conditions, so a sock matching any requested tag is included.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L119-L127",
+          "version": "repo-lines-v1:sha256:504a6c3c52376e84e4dbcf4b425c3f39e42240c33c2f252e3edceef4dfe02bc3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmEyNWE4ZjMwYmRlMWJjNWZlNjQ4ZDI5YWM0ODY4ZDU1YWUzYjIzOGQ4NmE3YjI2OTdiNmNmMDhkYjU1MTFkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmE4ZjJmMDEzZDEyZGEyZjc2OTZmZjJlNjgwZWJhNTBkMzk1MmJmZTNjMTUyYTk2NmE0YzFhZDY1M2MzYTk0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDFhNjQ1NzBjMjQxYzNhMmI0MDhjNWQ1MTI5Y2Q2MGNhMjVmYzM3MDk0M2JlYTUxNzAzMjBjZTBkYzNhNDliYyJ9"
+        },
+        {
+          "resource": "repo://service.go#L77-L85",
+          "version": "repo-lines-v1:sha256:504a6c3c52376e84e4dbcf4b425c3f39e42240c33c2f252e3edceef4dfe02bc3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmEyNWE4ZjMwYmRlMWJjNWZlNjQ4ZDI5YWM0ODY4ZDU1YWUzYjIzOGQ4NmE3YjI2OTdiNmNmMDhkYjU1MTFkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmE4ZjJmMDEzZDEyZGEyZjc2OTZmZjJlNjgwZWJhNTBkMzk1MmJmZTNjMTUyYTk2NmE0YzFhZDY1M2MzYTk0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGIzNzEyOTU3NTllNTVhYjFlZjZjNWQ3MmZmMmMzZWRhYzM0OTkwY2ExOWQ5ZDE5MjhjYjlkMTEyNmFjYjAxNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd87e16a68ea44f9aaf1d39d489f214b",
+      "statement": "List binds the sort order as a parameter in ORDER BY ?, so the sort value is a literal and does not change result ordering.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L89-L92",
+          "version": "repo-lines-v1:sha256:2989e8f464ea35faccbe96d95200aac9a6543f4d074643eacec98485057e2fa1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc2NDlkYTM0ZmUxMzcwZDEyYjliZTAzODRmOTc3Yjg2ZDM1MzZkZmI3Y2QyM2E5MmMxZGY0ZTRmYWIzNzc4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGIzNzEyOTU3NTllNTVhYjFlZjZjNWQ3MmZmMmMzZWRhYzM0OTkwY2ExOWQ5ZDE5MjhjYjlkMTEyNmFjYjAxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDFhNjQ1NzBjMjQxYzNhMmI0MDhjNWQ1MTI5Y2Q2MGNhMjVmYzM3MDk0M2JlYTUxNzAzMjBjZTBkYzNhNDliYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_94e8612efd87498ebd14c8f6a41822e2",
+      "statement": "List loads all matching rows and paginates in memory with cut, using 1-indexed pages.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L204-L217",
+          "version": "repo-lines-v1:sha256:f1967e67d08ecb7aee0d46c19d99271570b680d536b92342916c8536e477b9e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5YWYzZDZlYWUzNDFiNDk3MTNkYTVlNzlhMjg3OTZiNmFhMzc1MTllOGQzNTAyYTAyZGRlNTVjZWY2ZjY3OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhYmYzM2ZhYjQ1YjE0NDFhMDNhMGViMDQ1ZTA1Y2JiZjk0NjM2NzI2M2NjMGZiOTJjN2I2NGUwNzRlY2VmZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkZTZmODk0MzZlMTY2YmY3MjkyZGM4YWVkN2IzMTYzNjFhZTlhZDI5OTk2N2RlMjcxM2NhMGYxYjYxMDEzYzEifQ"
+        },
+        {
+          "resource": "repo://service.go#L96-L111",
+          "version": "repo-lines-v1:sha256:133eb8418b4c50d6d5ee48cc2438f7dedc57d1801477b4faf1e0e111c2bbe6e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOTg1Y2Y4MmM0NjI1Mjg3ODc2MDY3MjhkY2M1MjczYTBkNjhiNmNkYmIwNjhhMWMxMWM1MzQxNTY2ZDUyZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZjhkODJhYWMzMmYwY2RlMTNiZThlMjZhM2NiMTAxYzQ3Nzk1N2M1ZjYxNmY4OThkZDcyNDA2ZGMwNmJkNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxYTY0NTcwYzI0MWMzYTJiNDA4YzVkNTEyOWNkNjBjYTI1ZmMzNzA5NDNiZWE1MTcwMzIwY2UwZGMzYTQ5YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2ZWY1Zjc1ZWYyYjQ4Nzk2MWI5NmU4YzRjM2E2MzY5NTdmN2M4NzQ3ZDU3ZTZjOTQzZjAyNmZmNzc0MTM4MjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ffba17dad094c2aa158593fd9e15ba5",
+      "statement": "Count uses COUNT(DISTINCT sock.sock_id) via a prepared statement and returns ErrDBConnection on prepare or scan failure.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L114-L148",
+          "version": "repo-lines-v1:sha256:dfba1c7996c859f72023dedf1664d6d34b7f55d3eccfad304946640c4e653a81:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4OTZlYTUyYmM2MWU1OTVjMTAyNjA0ZmQ1ZjkwYWUyNzFlMGE3ZmFhZjVmYTBhOGEwMDYwYzAxYjUxNDk4NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiYmFjNmYwNWIxMDVhNjhiNDU0MThhMmRjNjAxODg0NjEyMzkyZjNlMGJhODY1MDcyNWQzM2MwNDM5ZDFlZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNDQ3NjI2YjExZDkxYzYyZmY0OTNjMGFmMDUwNzVjY2FlMWI3OTU3Yjk5NjkyODBhMDRmNDg2ODNmODYxMTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_21aa3f6a5a3a4a06bb9f5008a4178ae1",
+      "statement": "Get returns ErrNotFound for any database error, including connection failures.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L150-L158",
+          "version": "repo-lines-v1:sha256:1a30b52683bfdb20f9256a0384e4f43215963416082491655ad3be41cbc031fe:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmExNjYyMjc3NmU0N2YwZGFjZGFjODk5ZWEyZTc1YjQ5MzQ5ZjBjNDc0NDEzOTk4Y2UxOTk4NDU4YzQ1MjM4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzEwNTZmNTc2NDAxYjI0OTJkNWM5NDBkNzZhYjU3Y2I0Njc0N2I4MzkzNjhjMzY1NDRlYWU2MDg3Yjk1NjdkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTAxNzRjMTk1Mjg0NzQxZDRmNThiZjBmODg2NmNlZjRhOThkMmQwZGNiZjFjYWE1YjM5Mzc4YTJhMTdjYWQyOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fef9cdb6e3b547d381227b754d6bb32c",
+      "statement": "The Dredd hooks recreate a near-copy of the schema and seed data (without the Weave special sock) before each transaction and drop the tables after each.",
+      "evidence": [
+        {
+          "resource": "repo://api-spec/hooks.js#L36-L122",
+          "version": "repo-lines-v1:sha256:04ca90e0c74d0c766bc806f077738d9f2ea3cd25d7f8f6d75b596947ed2e5ecc:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZDE0NTk1ZDI5NmI3YWNlMjllNjU4NzFiNDMwZGEyZmVhYzZmNGI2YzUwZWYzYjk1Y2JjY2IzYjg5MmIwODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkOTFhYjFjNjc3NWRjMTY2OWZlMmJiYTk5NzgwNzk4MzFhY2U0YTZjZDE4YjE3MWJjZTU2ZmMxMGYzOTk0ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:32:57.290Z"
+  }
+}

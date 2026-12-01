@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:33a84fb70fd48b9e1a83dcaee55f6e1af2215cd0056c7f2c5d52681bab064bb7",
+  "claims": [
+    {
+      "id": "claim_18dfb6093a064fa7874a981ee3d580fd",
+      "statement": "The production image is based on node:10-alpine, sets NODE_ENV=production and PORT=8079, installs dependencies with yarn, runs as an unprivileged user, and starts with npm start.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile",
+          "version": "repo-file-v1:sha256:0fed2f9a69a8a9c7c8e6255fd0ae0dd161c078d1c8dacb349a11bfc379a89b38"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6043d3f3a5349088e16002dfc82e46e",
+      "statement": "Makefile targets run the app and tests inside a test image built from test/Dockerfile with the working tree bind-mounted; make server runs it in development mode on port 8080 attached to the test_default network.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile",
+          "version": "repo-file-v1:sha256:76d49e40b091ba334887c48e24517f076548e1a293308050b7b43d2344fd9f25"
+        },
+        {
+          "resource": "repo://test/Dockerfile",
+          "version": "repo-file-v1:sha256:f9b3c5463043091c0565804f9371b14ae96ecf90ffb8be86ecc26391b0c4aed4"
+        }
+      ]
+    },
+    {
+      "id": "claim_ebd4671b7bf5480ba4fa36c307f33195",
+      "statement": "test/container.sh smoke-tests the built image by mapping host port 8080 to container port 8079 and polling an HTTP HEAD request up to five times.",
+      "evidence": [
+        {
+          "resource": "repo://test/container.sh",
+          "version": "repo-file-v1:sha256:019571aca2e96c0f69774233c3a97c19180000bb7a9b5c14c25661386f702edf"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c3391c03cd24eef9512bf841c057935",
+      "statement": "scripts/push.sh pushes master-<short commit> for non-PR master builds and the git tag plus latest for tagged builds, retrying docker push until it succeeds.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/push.sh",
+          "version": "repo-file-v1:sha256:a099d0f786c99e766798a258be0eae45e037c2893a596ef5664512e35cc4f0e9"
+        }
+      ]
+    },
+    {
+      "id": "claim_08ebf91f29d54b11af45301d4319dbae",
+      "statement": "The GitHub Actions workflow runs make test, builds the image, runs the container smoke test, and pushes to Docker Hub only for v* tags or the master branch.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/main.yml",
+          "version": "repo-file-v1:sha256:4c5a7bd5b8814d9299a5274448f353d0da1c375c672d5dfb4ac3abca73e737a1"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:33:13.254Z"
+  }
+}

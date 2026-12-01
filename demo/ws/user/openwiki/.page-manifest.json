@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/api/http-api.md": {
+      "pageVersion": "sha256:9550311dd1bcfa9733ab2633b448af4f1a73609f39f823f99711050dc17c307b",
+      "completedBy": "claude-code",
+      "completedRunId": "09dbc40a-54e8-401e-9515-e461a4065c1a",
+      "gitHead": "01ca6ce8870c841b0362d8ba5cb99114ef7027e1",
+      "sourceFingerprint": "sha256:77877d89ea698d737759c428e3785256570e8a057d39dc2925ab80a5b7862ecd"
+    },
+    "/openwiki/architecture/service-layering.md": {
+      "pageVersion": "sha256:89d29970c5c2f15a87a17229a5ed6c0fea2d3b5574e9ed88710289dfaa02e56f",
+      "completedBy": "claude-code",
+      "completedRunId": "09dbc40a-54e8-401e-9515-e461a4065c1a",
+      "gitHead": "01ca6ce8870c841b0362d8ba5cb99114ef7027e1",
+      "sourceFingerprint": "sha256:77877d89ea698d737759c428e3785256570e8a057d39dc2925ab80a5b7862ecd"
+    },
+    "/openwiki/domain/accounts-and-data-model.md": {
+      "pageVersion": "sha256:26836d4859d9cee7766e468ba6094880d6895f0a5e3b311f694745fd7e4e28b4",
+      "completedBy": "claude-code",
+      "completedRunId": "09dbc40a-54e8-401e-9515-e461a4065c1a",
+      "gitHead": "01ca6ce8870c841b0362d8ba5cb99114ef7027e1",
+      "sourceFingerprint": "sha256:77877d89ea698d737759c428e3785256570e8a057d39dc2925ab80a5b7862ecd"
+    },
+    "/openwiki/operations/configuration-and-deployment.md": {
+      "pageVersion": "sha256:30e4f82d736314379983459078b3258e66f70463586b93226ae9508b0a2227e4",
+      "completedBy": "claude-code",
+      "completedRunId": "09dbc40a-54e8-401e-9515-e461a4065c1a",
+      "gitHead": "01ca6ce8870c841b0362d8ba5cb99114ef7027e1",
+      "sourceFingerprint": "sha256:77877d89ea698d737759c428e3785256570e8a057d39dc2925ab80a5b7862ecd"
+    },
+    "/openwiki/operations/observability.md": {
+      "pageVersion": "sha256:ef5aad6740bd20f8d36930de607c21da932010a0746d7d803a8ae90aecb08c9d",
+      "completedBy": "claude-code",
+      "completedRunId": "09dbc40a-54e8-401e-9515-e461a4065c1a",
+      "gitHead": "01ca6ce8870c841b0362d8ba5cb99114ef7027e1",
+      "sourceFingerprint": "sha256:77877d89ea698d737759c428e3785256570e8a057d39dc2925ab80a5b7862ecd"
+    },
+    "/openwiki/persistence/database-and-mongodb.md": {
+      "pageVersion": "sha256:12774df510eb73b8942fd0cdfc41dfb2753a572fa37c1d729a90003744741aed",
+      "completedBy": "claude-code",
+      "completedRunId": "09dbc40a-54e8-401e-9515-e461a4065c1a",
+      "gitHead": "01ca6ce8870c841b0362d8ba5cb99114ef7027e1",
+      "sourceFingerprint": "sha256:77877d89ea698d737759c428e3785256570e8a057d39dc2925ab80a5b7862ecd"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:4ecd9530a379354a82d6cb24c65d75cff56c7d69f41756bf822f7ecb9651f769",
+      "completedBy": "claude-code",
+      "completedRunId": "09dbc40a-54e8-401e-9515-e461a4065c1a",
+      "gitHead": "01ca6ce8870c841b0362d8ba5cb99114ef7027e1",
+      "sourceFingerprint": "sha256:77877d89ea698d737759c428e3785256570e8a057d39dc2925ab80a5b7862ecd"
+    },
+    "/openwiki/testing/test-strategy.md": {
+      "pageVersion": "sha256:9f0c956945531eda0e97fcb6845e1f5f7af55fc75acb91e30cce7c8c9c64d807",
+      "completedBy": "claude-code",
+      "completedRunId": "09dbc40a-54e8-401e-9515-e461a4065c1a",
+      "gitHead": "01ca6ce8870c841b0362d8ba5cb99114ef7027e1",
+      "sourceFingerprint": "sha256:77877d89ea698d737759c428e3785256570e8a057d39dc2925ab80a5b7862ecd"
+    }
+  }
+}

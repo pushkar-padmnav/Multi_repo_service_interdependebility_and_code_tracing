@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:045ce63a276b954c79a010450e2ebf98942ec0c12ba4ecdcc88ae59ca3634999",
+  "claims": [
+    {
+      "id": "claim_5441ac68a37643238046175f85a5bc8a",
+      "statement": "Authorise returns ErrInvalidPaymentAmount for zero or negative amounts, authorises amounts less than or equal to declineOverAmount, and declines larger amounts with a message containing the limit formatted to two decimals.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L41-L60",
+          "version": "repo-lines-v1:sha256:94f57a7afc8042423ed7f630a30fb23890298d1e639f69f5a8d9ff4c69601a1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMGZiZGNkODMyNGU5N2QwNmVmMTExOWE0ZmRmMmM2MjA2MzYxMjdiNGU4MzBlM2MxNzMzNjdlODU1YzM4YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiOTRiNDI1NTMyMmQ5ZjY4YzE5NTRlYTQ1NDljMTYwMWY2M2Q1YTE3MmYyZjdiMWIwNzBhZWQ1YzMzMmEzNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlM2IyMzMyYzc3YjljOWI3M2YxYzAzMjMwNjA1MzU5NWU5YTAxMGRjZmE2MDc1ZTIxMTgyMmE4MDc5YjlmYWYifQ"
+        },
+        {
+          "resource": "repo://service_test.go#L6-L41",
+          "version": "repo-lines-v1:sha256:2eec6a3ae96da335fae471e8bc92a904406d5e088dd4c9c3d75546e6c56bd170:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiODg2ZTZhMTEzMzI1NjhlZWIxOGMyYTdjZDY5ZDY1YjY0OTc4OTQwYWI4N2Y3ZDZkYTE5NWQ4NzY0MmVmZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNGFhN2U0YmRlNjBhNzhjMzI3YzUxNTAwOWY3OWRmNDM1MmQ2ZWViNzA5ODFhNDM5MGU4MmRiZWZlYTFkM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_74dff6fb2440497d9bbbf5b294b289a4",
+      "statement": "LoggingMiddleware logs method name, result and elapsed time for each Authorise and Health call.",
+      "evidence": [
+        {
+          "resource": "repo://logging.go#L9-L43",
+          "version": "repo-lines-v1:sha256:1c4f453d009b0abc238a5b44a96517724872db05c9f075ee88d0fe59acfb8cf6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ODY2MzAyZWQ0N2I4MTVkZWYzNGZiYTVmZGY3OGFiZjI0ZWIxZDYxYTM4NDMwZjVhYjA0NzExZWQyYTQzOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkYjMxMTY2ZTkxZjhhODhlYzUxNDlkMmI4NjAzMWQ4NGExNTEyYWQ5YjgzNDFjNTNhZTQxYzlhZjY1NTdhODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d05171a9161c4001a43a2eb8eb1b5372",
+      "statement": "MakeEndpoints wraps each endpoint with opentracing.TraceServer, and the authorise endpoint returns service errors inside AuthoriseResponse.Err rather than as an endpoint error.",
+      "evidence": [
+        {
+          "resource": "repo://endpoints.go#L18-L36",
+          "version": "repo-lines-v1:sha256:dc01b951bee53ab8eb68020e0bea1beba7f30ca0e2894254ee28815f19e1d09b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NDM2YTUzYzJiOTU1N2VjZGFjNzk5M2EyM2U2MTZkN2E3ZGU4MWRjOTU4Y2Y5Y2IzYjg5N2FjMTU5NmZlMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyMzM5MmZkN2QxODBiOWEzNDcxN2Y2YTJlZjE0ZGIyNzJkZGNhMjBlN2RlNDE1ZWQ2YWE2ZTg3YTZkZTMwNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxNjhlMjkyNmEwMjZhMjdhYWQ5MjgwYTg1YWJkMzg5NWQ3MTBlODA3Y2M4OTE4MzUwMTExZTQ3M2ZmMzllYTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_786c563efbde452fb0f4152983bcfcf3",
+      "statement": "MakeHTTPHandler mounts POST /paymentAuth, GET /health and /metrics, wrapping each go-kit endpoint in a handy circuit breaker with a 0.2 failure ratio.",
+      "evidence": [
+        {
+          "resource": "repo://transport.go#L22-L45",
+          "version": "repo-lines-v1:sha256:3768f979dd5a92c7f5c527eac5b7eacc61dda3d7deefdee2482fa479847323d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYjUzNTAzYzk0ODc2MWEwOThlODcyY2E3ODIwOTUzY2I2N2Q2NDNmNGU0NWQ0NDJiNjkxYzYzM2JmNzBiNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4N2ZjMWU4ZWZkMjdjZDZiMDBjNDYwOTYwYzExN2I5NjgyMDc0OTM3ZDk0MGFmYjliN2IxYWMxYWEyN2IwN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhNDhlZTRmNTg3NTJjZWY2MTViZGE1OGRmYmUwOWU2MGJiOTIwODFiMDQwZTMzODBlNzUzZjBmZWU3MGJkZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_77f30f041639442390a27d318bf70371",
+      "statement": "WireUp wraps the service in LoggingMiddleware and the router in weaveworks middleware.Instrument recording the http_request_duration_seconds histogram registered in init.",
+      "evidence": [
+        {
+          "resource": "repo://wiring.go#L14-L59",
+          "version": "repo-lines-v1:sha256:727248723506ce22222439fb4f7107401adef123896959226a4fcb8766994cb0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwYjk1Yjc2ZWQ4ZWQ5YTdmOThhYWIzYzUwOTI5YTIwODY1ZWFkODAzYzZlODM4MTE1OWExMDZlMTMyZTQ0ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aaa32d97f54b44d6b3352a59b7d19007",
+      "statement": "The paymentsvc binary accepts -port (default 8080), -zipkin (default $ZIPKIN) and -decline (default 105) flags, and uses a NoopTracer when no Zipkin address is configured.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/paymentsvc/main.go#L24-L72",
+          "version": "repo-lines-v1:sha256:217528413a4ecd5c58654664fc6e1b1f5ad0015ead9f80a8d54bba01e8fd8ec6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxNWQ2NGY5NzFiMjRmNzAxZDM0Yzc3ZjEyNWFkOTNkNzBiN2I0MGEwMmMwMjM2YjA0NTM5M2UyNGJmNmI1ZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2NGMwMDJmY2FlOTI4MjkxOGQ2MmZjZTY1OWMyM2QzNzI2MWYxYWIwODA5YzdiYmIxMDQ0MDI0ZmEzNDM2Y2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4YTZmNzlhOTNmODRkYWY5Mzc5YTY3Y2ZiMWFlNjE0NTMwZWI0ZjJlMTVhZTg5MDQwN2ZkZmUyMTBkMjdhZDkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:30.975Z"
+  }
+}

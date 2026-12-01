@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:bacac7c3ad9474a38a2f8fe7fac329d878e43a337513ab62144fb1ec614f0187",
+  "claims": [
+    {
+      "id": "claim_6a4d8da09af84dad9004c3e4a11d4379",
+      "statement": "Controller unit tests wire real CartsController and ItemsController beans with the in-memory CartDAO.Fake and ItemDAO.Fake via a nested Spring @Configuration, avoiding HTTP and MongoDB.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/works/weave/socks/cart/controllers/UnitCartsController.java#L74-L95",
+          "version": "repo-lines-v1:sha256:752ac830725660f737aecdf8f31a02217d7ef8b081a7dbee45136a960e5b82aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3ZmM1MjczM2MyOWNkMzlhY2Q1NWEzYTIxNmY1ZDQzNWI2ODYwMWYwNWQyOWU3ZmY2MDVmOWNjMzM0ZWMwMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4ZjE2MGVhY2I4OGI4Yjk3OTE4OTc4YWU3N2VhMjQ4Yjc2ZmQxMGRjN2Q2NTQ1NmIzOTk5NjVlMWQ1YjczZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/test/java/works/weave/socks/cart/controllers/UnitItemsController.java#L73-L94",
+          "version": "repo-lines-v1:sha256:752ac830725660f737aecdf8f31a02217d7ef8b081a7dbee45136a960e5b82aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3ZmM1MjczM2MyOWNkMzlhY2Q1NWEzYTIxNmY1ZDQzNWI2ODYwMWYwNWQyOWU3ZmY2MDVmOWNjMzM0ZWMwMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiNjgzNWYxMDBjZjRhMjI5ZDg5YmI1M2IyZTAzODQ2YjBmMjc5ZTg4MGEzYjQ4MGRhMWM3MWExOWY4ZjA0NDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b32a1ecedc1e49ab84c5526068059c32",
+      "statement": "Repository integration tests run with Spring Boot auto-configuration against an embedded MongoDB and clear the repository before each test.",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L60-L65",
+          "version": "repo-lines-v1:sha256:7650b92a83c52a7745fe108ea267135e886d17b85aeae286ab98ba9c3228be74:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjliOWE2NzBjZjBjYWY3ODdlNWUwOGMwNTZiODQwNjY2Y2EzOGJmZjczYjM3MjhlZTBmNWZkMDU2NWZlMzY1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJmNWNjYTBkOGU5NTk0ODg2N2UxZTE2YmFlZDZjYjNkMzYwOTQzOGY1ODY3MTI5ZjllY2I1N2ZkMGZhZDE5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTg2MDA3NzNiYjQwYjExNzA0ZGQ0NGVjZDQ3MGFkMTE1NTYyMTdhZTExMTUwNjA3YTFlYzRiYjY4MjdkMTA2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjE5ZDc1MzViMTlmNGQyZTQwYmJiZWUyNTNjNmM2Y2VmNzdiOWRjYTgwZWI5NDk1Yzk4NjU2NGQ0MGVkN2RkMiJ9"
+        },
+        {
+          "resource": "repo://src/test/java/works/weave/socks/cart/repositories/ITCartRepository.java#L15-L25",
+          "version": "repo-lines-v1:sha256:29058718426dabad334cf04fb99a0824a6503cd6c60c7649770437ceb6aa0f8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MDEwNmI2MzlhNGRmMDQxZTFiNDE3NWI3ZDFhZjRjOWJlY2ExYTI3N2Y2ZWIzMDU4YWRmODlkMjM0MjMyZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMjgxZGM0ZThlYWVlYmZkNmJjMjVkZmI3ODdhZjZhNWQ0NTljOGNiNzUxNDM0ZmJlNWIyY2RjYzFjMjE2Y2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwNzhkNzg4ODZiN2Q5MjU1OWEyOTcyMjE2YWM3NTg2N2M3MTQ0MTViODBhZmU3ZWY4ZGMxMjdkYWE5Y2FmMzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d1c6a9246724552bd0c1d1dd0615268",
+      "statement": "test/test.sh runs a Python test script inside a test-container image with the host Docker socket and repository mounted, passing CI environment variables through.",
+      "evidence": [
+        {
+          "resource": "repo://test/test.sh#L15-L36",
+          "version": "repo-lines-v1:sha256:e432b13facac2b56627d0d47867f85ef2694e24c400d8fdc1c35973e004c458a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjOGZmN2FiNGU5ZGJmODQyZTBhMmNkZmUyZjFkOGI4MjlhMTI2MTQxMDA3YmJhZjRjZWZlZDFiM2U3NTYyMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MzhlZWFjZjU0ODk0MTlhNTk0YjEzZjhlMTM3MjJkYjlhZTE4MWVlMzYxOTYwM2VlYmQ0NjA3YjA0NDFlNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyNWY2YWMwNThjMDcwZjhkYWU5MjE4ZjJhNTlmMWU0ZDU5OGRjMTI1MjQ0Y2FkOTUyYTljNjVkYTI5NjM3MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5ceb53f9f7049eb8fb7981116c5542b",
+      "statement": "The container test starts mongo and the carts image tagged with COMMIT, waits for the API to respond, then runs Dredd and requires '0 failing' and '0 errors' in its output.",
+      "evidence": [
+        {
+          "resource": "repo://test/container.py#L20-L51",
+          "version": "repo-lines-v1:sha256:60076a6ed4be9ac7daf5e2747068f5816838e6444b04e197477fe527a9e4f952:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MzNjZGM0YzQzOTBmNDEwOTg5MjIwODg5Y2QxYzAxY2RiYzJiYzYxNTUyZGFkY2YyMWEwMTg0NzU5MTRmZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhOTY0ZWIxZjQwZjZiNTUxNGRlNjBkMjUzYTM0ZGQzZjNiN2FjMTljMTljOWZjZTJkYTYyM2Q0NWEzZDA1NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwNTA1Njg1NmZjM2YwMWU5OTZhOGIxZDBiY2U2MDMwYmM1NDhkMjhlMDI4NTY2YmQxYTE1NzlhMjg5NWM3MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2YWQzMzlhYmQ0NDg1OTk3MmMyNGRhZWRmNzQxNDA2ZWFjNjAxNmM4Yzk1NWFhODM0NmVmM2VlNzVjZWRlZGEifQ"
+        },
+        {
+          "resource": "repo://test/util/Dredd.py#L9-L30",
+          "version": "repo-lines-v1:sha256:7757adc72daccffe9090a4436fafed7bca1ee2f315bed497dd575423b3d4d29d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5YjIxNDc0YjgwYWUzNWJmNzhjZGVkMDc4NTEyYzJhOTk2MGViZjM5NjlhMDA1YjIxZmU3MTNlMDZjZTAwYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiYjU0MmE5MDcwY2FhNGM5OTg5ZmQxN2U0NGE5NmIwMmViNTBmY2JjZWQ2N2VhMGU0N2FjODgzZTg5NjgwZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxM2VlZDQzOGZhMDYxZWY2YzAyODYzOTBjZmUzOGE1MjIxNTc4OWMxY2M4MTczMGU4MDU3MWI1YzQ3NDgzNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca48adcb95df496fa0bcaab1f86bd83d",
+      "statement": "The Dredd hooks drop the database and reload customer, card, cart, address and item fixtures before every transaction, and skip the PATCH items transaction.",
+      "evidence": [
+        {
+          "resource": "repo://api-spec/hooks.js#L51-L67",
+          "version": "repo-lines-v1:sha256:0784b0734d5449944dbd70990d8aa6d81b734d36431b9d42d98ab111a72d30d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZDE0NTk1ZDI5NmI3YWNlMjllNjU4NzFiNDMwZGEyZmVhYzZmNGI2YzUwZWYzYjk1Y2JjY2IzYjg5MmIwODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MDEwMDdjNzFjMzk1NTMwMjI1MGNiMTI5MTdmYWQ3NThkNDMzZTIyMGVjYWQxMDQ1M2YxNjg5ZTBiM2ZiODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNzNmOTgxMzg5OGZjODI0YmVjZTRiYmU5ZmM2MjNkNDZlZTllNTgxZGU3OWQ0N2M4MDg5MmE0OTlkOTBjZmIifQ"
+        },
+        {
+          "resource": "repo://api-spec/hooks.js#L90-L93",
+          "version": "repo-lines-v1:sha256:ef5ba0573953c94d4bb589daffebe4709c4ad7ecc4de48d2b9331d53fc916907:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJmYTJmOTIyNjUzNzU3MTlmZDExYjM1OTM2ZTk5NTEwNjEyOGY2YmExNzdkMTg4NTRiY2E5NjRjZjE3ODFiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmUwNDg2MWJmZmRiNjRlMzQyYTIxZGY5ZTExZjJiM2E1NjNjNmYxNjVhM2FhNzY2Yjc0NTcxZjQ1MDU1ZmY3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb01c19eb0f34513a2bd409f3253f95d",
+      "statement": "The UnitHealthCheckController test uses a Mockito-mocked MongoTemplate and asserts that two health entries are returned.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/works/weave/socks/cart/controllers/UnitHealthCheckController.java#L32-L50",
+          "version": "repo-lines-v1:sha256:d99f10a4bce9d0e0435643efb5e29442050acaddb3cab2bcad120050cb1c2cac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4ODg2ZWFjNzQ2MzIxZTA0ZThjNjdiZGUwMjA3M2ZhZWYyMzVlNjFkYmI5NTYxNGQ4ZDkzYzQzYzNhYWFlOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:31:12.377Z"
+  }
+}

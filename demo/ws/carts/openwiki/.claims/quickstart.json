@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:01087da9cbc705834f561ca9ca18f45af0552232d3ec3e76acb931f64db83e8c",
+  "claims": [
+    {
+      "id": "claim_a4f2bb1cbb8c495d9bc066b3b8a8e1f1",
+      "statement": "The repository is the deprecated Sock Shop carts microservice, built with mvn -DskipTests package and run with mvn spring-boot:run, with health checked at http://localhost:8081/health.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L4-L37",
+          "version": "repo-lines-v1:sha256:de21a3188c537a71843d9ac6bfc0cef9bc1628d4f7c6f93c5d950f5820480c7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNWM2YjMwNDAyYWJkNzdiZGUzMjE2YWNkYzc1YmI1NjcxY2U5ZTQ0YjJhMzJhMzg0MTBkY2U4ODQyOTkyOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDc5ZTk0MTI5NjQ1MzMyZGM5ZTJlMzE3MzE4YzhkNzRiMWMzZjU3YzI0YTUyYWY5OWNlOWI5NDI2YzY0NTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ZWRhNzQ5MTZkNTk2NDM3YmY3N2Y3NmZhY2JlM2ZiNTk2YjlhOTk5YWU0NmQ2Y2JiZDQ0NmU1ZDdhYmVmZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzNjZlODA5MDNhNDUyYjEyZGRlNjdkZTczZTJjZmVkNjJmMTI1MmY3N2RmYzZlN2NiNmE5N2NiMzNiNGYzYzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2afdad2f609449e089b1a0b070196ddb",
+      "statement": "The carts service listens on port 8081 by default and connects to MongoDB on host carts-db unless overridden.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.properties#L1-L2",
+          "version": "repo-lines-v1:sha256:a91439e53f8c2f9fb2574ca14539473cfda6cdc82c959b55ad8cc4e35534c67f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUxYzNlOWExYjIyNzEwOWExZTUyNzE3NmE2NTBjNjcxOWQzMGFjMTEzYmZhY2U1ZmUwYTYzZDIyZjQ3OGUzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI1ZWI5ZTE0ZGRiNDNhNTc1YWFhMzY2MDk4NzM5YTFjZmRlNjEwMDY5NzhjMjA2OWQ5MmMxYzA3NDQ5NjEwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg4YTI4Mzg2Y2I5MWY0NTE2MzIxYzY5ODExYWRiNWU1OGE4ZDBhMmE0MzIxMTU5Yjc4OGU3YjA0YWNiMTIwOCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:31:12.377Z"
+  }
+}

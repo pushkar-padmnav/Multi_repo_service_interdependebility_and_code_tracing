@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0eceae0fb412214e812da4cc185ea9ccfa56440e0c86b275786e0f7ef36e35b5",
+  "claims": [
+    {
+      "id": "claim_69a2d8b788b74912a5388de9e209e9bd",
+      "statement": "The front-end is a single Express process that serves the static storefront from public/ and mounts API sub-apps that proxy the cart, catalogue, orders and user backend services.",
+      "evidence": [
+        {
+          "resource": "repo://server.js#L1-L58",
+          "version": "repo-lines-v1:sha256:92a985edce47a367895a50e920e7e231cb25b63249f3c9155c122d084d6c9b2c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NmU2OWU2NGYyZTEyNmU5ZDZmYjJlNDMwYTdjMDllYTc2YTVjZDk3NmVhMzVkNmVmNTdkNjllZGJjNjdkNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2d7bce248fe49dbb0ed719edc8284c1",
+      "statement": "make up brings up the backend stack with docker-compose, builds the test image, installs dependencies and runs the front-end container; make down tears it down.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile",
+          "version": "repo-file-v1:sha256:76d49e40b091ba334887c48e24517f076548e1a293308050b7b43d2344fd9f25"
+        }
+      ]
+    },
+    {
+      "id": "claim_89e5efe95d6a484b8248613009c68216",
+      "statement": "npm start runs node server.js and npm test runs the mocha unit tests under istanbul.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:d95209d6f22a8a5d41b0115030e934ff44e656b30cc34a74f1c9ae94c594d325"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:33:13.254Z"
+  }
+}

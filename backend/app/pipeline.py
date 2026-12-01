@@ -115,10 +115,15 @@ def _resolve_llm(tid, pid):
 
 
 # ---------------------------------------------------------------- steps
+BUNDLED_MARK = ".mri-bundled"   # repo folder filled from code shipped with the app (the Sock Shop demo): never cloned/pulled
+
+
 def fetch(tid, pid, repos):
     for r in repos:
         src = repo_src(pid, r["name"])
-        if r["source_type"] == "github":
+        if (src / BUNDLED_MARK).exists():
+            log(tid, f"{r['name']}: using the bundled copy of {r['source']}")
+        elif r["source_type"] == "github":
             if (src / ".git").exists():
                 log(tid, f"{r['name']}: already cloned, pulling latest")
                 _run([GIT_BIN, "-C", str(src), "pull", "--ff-only"], src, trace_dir(tid) / "logs" / f"fetch-{r['name']}.log", 600)

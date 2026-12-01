@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:59d67f571cb2000c1b8fad792df4eb4e15dc625c4c19ab6f41375825be4628d8",
+  "claims": [
+    {
+      "id": "claim_58e5072033b947d6b13c175e3b47f32b",
+      "statement": "Item equality is determined solely by itemId, ignoring id, quantity and unitPrice.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/entities/Item.java#L63-L71",
+          "version": "repo-lines-v1:sha256:af3720274d66738712bcbadde5293067499ac58ec005f1b732967f3eca51f5d7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTg4Yzk4MmEzMDcyNWUxNzdjZDcyOWYyMjQ3YjlkYTUzNmNjYTQxODhhM2I5OWEzZDYxMGVlNmY1MjliMDkwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU3MmI3Y2IyYmE2YTVmYTA2NDQzMmRlMDg0MjQ2NzY3OWU2Y2E5NTQ4MTRlN2E2ZGUyOTc5NGMyN2Y0OTI3NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_74aab60e599b4a8eafe75653eb7faf95",
+      "statement": "CartResource.value returns the first cart found for the customerId and, when none exists, saves a new cart and returns it, so reading a missing cart creates it.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/action/FirstResultOrDefault.java#L15-L18",
+          "version": "repo-lines-v1:sha256:cdeb78e36ed0363b47e51a872748f10d5ab4a2c9a50761ed20de715f00724c65:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTkzMDI4Y2FiMWMzOWZiMWFlYzg0OTcyYWM1ZWMyNzczNTUwZTc0NjFlNjNjOGJhNGRhMzRkMmFkMjdjMzM0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/cart/CartResource.java#L27-L35",
+          "version": "repo-lines-v1:sha256:fc681aa2321214c2e9f3f756c3eb05248e68babd6298df6122176336009bace3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGRkNGI1NDBiMTU3YjE1MjA5MTk2NDk5Yzk4NjAxM2UyMWI5YThhZmU5MTU0MTEyZDNhM2Y1MjA0YzQxMzcxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDVkYjNkNjkzZjdkOTY1ZDk3OGJmNWM1YjgwZTkxNTBjMTAzNTk3ZmUyMzgzYTM1YWJmYTU3ZGE0NjdlOWZiMyJ9"
+        },
+        {
+          "resource": "repo://src/test/java/works/weave/socks/cart/cart/UnitCartResource.java#L28-L33",
+          "version": "repo-lines-v1:sha256:bd328a59cb99dc980a2f41ec15d737e4035f612dca162ff7638ae046f418b45a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmMDllYjBjNTc0NGZiOTczMzFiOThmZjNmYmYwNWE2MDJiYTNmN2Y2N2U1ZGE1YmU5MDk1MDMzZjYyNTgyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI1NjY4MjEwMGY4NGFiMzQzZDZlNjM0NWFkOTBjMjY0NDFhM2JmZGI5MjE1OTE1MGUyNjlmMzVkZDg2YzM1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTU1NTA1MGE3YjlmNzMyOGVmMjViYzIzNzMxMjVlMjY5MjMyYWNkMWNmYTM5OGJhMmNjMjU2MmFlYjc1NGNjNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_baffe98958c141b898959de8f0f53e14",
+      "statement": "CartResource.merge appends each item of the other cart via add without combining lines for the same itemId or summing quantities.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/cart/CartContentsResource.java#L28-L34",
+          "version": "repo-lines-v1:sha256:4d97bbb569dd333dd7f0a9b012cd88c04936c3ebbba039c7b6a6c6469ef6ab66:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI3ZjAzNTZiNWFjY2UwOWFhNzk0MDgzYjM3MWQ4ODA2ZTczMmQ4ZmYwMjEwY2I2NWY4YWM5NGUwMGJiNTg0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGIxYTc4YWY1OTNhMjY2ZTJkY2FiMmYwNzM3ZWE0YjYwNDg3ZjZkMzMzZmEyMTg1NmY4MzQ0MzRmODViNzBmZiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/cart/CartResource.java#L37-L40",
+          "version": "repo-lines-v1:sha256:cc7cc854f9ce7a8efd912fdb5151ab5edab26ac34f97855e9b194c8616776c9b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDUxYjIyOTZhYWE3OTdkZmNkMjMxYzEyOThjMDQ0ZjRmYzRkZGZiMzAzZTgzY2NjM2FkOGI0ZjgwNDNhOGE5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE4YTYyZWUzNmUyYThjNThiMzE4MWQwZDZkYTcxY2U5YTVmMDg0Yzk1YTAwZjhkMWVhNWZhNzczY2I3MDhiOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6ec289a0821475d8730b07a4bc1c9bf",
+      "statement": "CartContentsResource add and delete re-read the parent cart, mutate its item list and save the whole cart through CartDAO.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/cart/CartContentsResource.java#L28-L46",
+          "version": "repo-lines-v1:sha256:1ce04c17a94b3eeedd167bcf6796574f91d1cfb65a49a104a60f8e1a29223cb4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiN2YwMzU2YjVhY2NlMDlhYTc5NDA4M2IzNzFkODgwNmU3MzJkOGZmMDIxMGNiNjVmOGFjOTRlMDBiYjU4NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e9528ab7d4a41a8a307bdbf1d0238ac",
+      "statement": "ItemResource.merge replaces the stored item's quantity with the given item's quantity while keeping its id and unit price.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/entities/Item.java#L37-L39",
+          "version": "repo-lines-v1:sha256:17cce206d08878434528070a594e87eabb8742025f1edf48f3c6fb68228ff445:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFlNTg2ODZhOGE4MWNlZGEzNTQ4NGY1M2JkZTM5NTA1ZDQ0NjgxOTI4NTVjN2JmYzkzOGE3ODQxMzU1Y2I3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmExMWRiZDdmY2VlMTUxZjQxYmNmYTEyNjRkMWYxZjEyN2RhZTIwMGNkMTUwNzI5OWE1ODRjYjc3Y2I2YTVjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWViMGM4MjM4NzY0OGMxZGY1NzJiODkzMTQ3NDc2MTkzZjMxYzI0MzljNmE2NWU0Yzc0M2Y5YTkyMzUzMGI5OCJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/item/ItemResource.java#L32-L35",
+          "version": "repo-lines-v1:sha256:28f7e74750efdeba5e83231e391040c04b7e5c87977887853b0b7cfb61c39e9d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzhmNTZjMTRjYzk5NzI0MWU0MTI3MzUxNmZmMzA2OGE4NDM0ZTIzM2U2ZTk5NGRmYTc3MzIzNWI5MWM5NjE0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea2cf80f3da04f5fb209bbcafe5d2f83",
+      "statement": "Posting an item whose itemId is already in the cart increments the stored quantity by one regardless of the posted quantity.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L54-L59",
+          "version": "repo-lines-v1:sha256:74500f90387fb4e89b1714c575229d6a99c3d681afe1ab423a2dd10d7f137b69:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY5ODI1MTc5MjRmZThkM2UxNTY2NzExNWIxZjVhMjAxOGUwZDU1Y2U1YTAwMWIxZTJkNWUzMWI4YjI0MTIyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzU5NzExMzg2YzlkYzMxMjA0NDA5MmJlNTc0ZmRjYzE1YjZiZGZlZWE4ZmM4NjZkNjJlMGNhMjAwODkzZmFiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjY0ZWFkNzUxMjE4MWM0YzJhZjI2NWRiM2EyNmNiZWRkYzhjYzVmZThmM2Y2YzlhYjZhNzUxOGQwMTE0ZjhmNiJ9"
+        },
+        {
+          "resource": "repo://src/test/java/works/weave/socks/cart/controllers/UnitItemsController.java#L41-L50",
+          "version": "repo-lines-v1:sha256:b7a74b6635f0636698b4c45c440273392319b33ea70c09cd3783d6a59c41a2ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyYjA1YzFkMGZkYmRjODdkNzQzOGVjMmU4N2MwNmQyYTlhYzViMzEyNGY1ZGRlZDJhNDJlNjkzMTAxNGUzOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4MDgyYzk4ODFmYjY0NTMxYzA5YmYzNDk1YTU2OWQ5ODc5MmQ2NDI0MTVhNGVlN2E3ZTFmMWY3NTllODJhMDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d2ed9d07d8946ad9737126a0970319d",
+      "statement": "FoundItem.get throws IllegalArgumentException when no item with a matching itemId is in the list.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/item/FoundItem.java#L21-L27",
+          "version": "repo-lines-v1:sha256:6b57d38babc4fd350421f7c4be1a7cfba8c2b8ac34f55f0c354238abf67d4b21:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWUyNTVhMjhjNTFhMWY1ODI4Y2ExYmU4MmY5ZDExMDNiZWZlZWIyMDgyNWUzMzk0MDlhODFjZGIyNDExMGM5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRlNzdiMTdhMjhlZjU0NTAyMGI4ZThhNGVlNDA4MWQ4OTVhMGQxNmFiNTliM2Q3YTBkNDQ5MjcwYThiNDkwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a3cdf63cf19404ebf1ed0d9dc4028e3",
+      "statement": "CartDAO.Fake stores carts in a HashMap keyed by customerId, and its save returns the previous map value rather than the saved cart.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/cart/CartDAO.java#L17-L39",
+          "version": "repo-lines-v1:sha256:7d9d23c6c4bd93782503a2367a98e3df661f4c25da88323c8226c785f7dace61:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwZGQ5NWNkM2Q5YWQyOTUyZDYyNTQzMzYwMDE0YWQwMDEzOWJkZDVkMzMzOGFhOTZhNGEyNzBjOThlMGRlMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1ZjM1YTdmOTk1NGI5OGViNDg2OWI5NWM5NWNmM2QxMjE4ZGI2MmU3YjgxMmZmMmQ0ZGZiZjRhMzJlZDEyNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:31:12.377Z"
+  }
+}

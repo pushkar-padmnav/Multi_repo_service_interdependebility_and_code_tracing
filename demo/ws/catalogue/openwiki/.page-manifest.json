@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/api/http-api.md": {
+      "pageVersion": "sha256:2073791838c20ba6af0c881de0a8f550f87f6c662d9aa9660758e9049c80b28f",
+      "completedBy": "claude-code",
+      "completedRunId": "e3b22241-474d-4f5c-a6bd-4ca5ea74f04e",
+      "gitHead": "2e1d67da54c2eef4e273633ddf8515e7833aa293",
+      "sourceFingerprint": "sha256:2c85b250038f77aa3d72307b092f680361cc87f75ae87c867af08d66d825bd91"
+    },
+    "/openwiki/architecture/service-layers.md": {
+      "pageVersion": "sha256:9c576e6a5481a0efdb65e0dbb566ccae1523e1060169534fa366fb4fd42c1ab7",
+      "completedBy": "claude-code",
+      "completedRunId": "e3b22241-474d-4f5c-a6bd-4ca5ea74f04e",
+      "gitHead": "2e1d67da54c2eef4e273633ddf8515e7833aa293",
+      "sourceFingerprint": "sha256:2c85b250038f77aa3d72307b092f680361cc87f75ae87c867af08d66d825bd91"
+    },
+    "/openwiki/data/catalogue-database.md": {
+      "pageVersion": "sha256:fa645edcecaccbb23e76ddaa104c07428f76442a33fede3761ea216b843a1b85",
+      "completedBy": "claude-code",
+      "completedRunId": "e3b22241-474d-4f5c-a6bd-4ca5ea74f04e",
+      "gitHead": "2e1d67da54c2eef4e273633ddf8515e7833aa293",
+      "sourceFingerprint": "sha256:2c85b250038f77aa3d72307b092f680361cc87f75ae87c867af08d66d825bd91"
+    },
+    "/openwiki/operations/build-deploy-observability.md": {
+      "pageVersion": "sha256:98405a63228ef7be92fe97256ab36087b12af9b801be1593834d36f668962755",
+      "completedBy": "claude-code",
+      "completedRunId": "e3b22241-474d-4f5c-a6bd-4ca5ea74f04e",
+      "gitHead": "2e1d67da54c2eef4e273633ddf8515e7833aa293",
+      "sourceFingerprint": "sha256:2c85b250038f77aa3d72307b092f680361cc87f75ae87c867af08d66d825bd91"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:800c7fa9a5200e09ef927740065b0f8d50feda8e7affd156b25f61ba3243d45a",
+      "completedBy": "claude-code",
+      "completedRunId": "e3b22241-474d-4f5c-a6bd-4ca5ea74f04e",
+      "gitHead": "2e1d67da54c2eef4e273633ddf8515e7833aa293",
+      "sourceFingerprint": "sha256:2c85b250038f77aa3d72307b092f680361cc87f75ae87c867af08d66d825bd91"
+    },
+    "/openwiki/testing/testing-strategy.md": {
+      "pageVersion": "sha256:e3dd076789a4c03cf3278abe9cb7df3830a7ceb79e375ce2ecc6e8a8eb4943d9",
+      "completedBy": "claude-code",
+      "completedRunId": "e3b22241-474d-4f5c-a6bd-4ca5ea74f04e",
+      "gitHead": "2e1d67da54c2eef4e273633ddf8515e7833aa293",
+      "sourceFingerprint": "sha256:2c85b250038f77aa3d72307b092f680361cc87f75ae87c867af08d66d825bd91"
+    }
+  }
+}

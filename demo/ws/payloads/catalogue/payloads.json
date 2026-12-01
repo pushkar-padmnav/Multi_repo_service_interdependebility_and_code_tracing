@@ -1,0 +1,432 @@
+{
+ "generated_at": "2026-12-01T13:30:00Z",
+ "source": "openwiki-files",
+ "items": [
+  {
+   "service_id": "catalogue/catalogue",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/catalogue",
+   "accepts": {
+    "status": "none",
+    "query_params": {
+     "tags": "blue,geek",
+     "sort": "id",
+     "page": 1,
+     "size": 10
+    },
+    "notes": [
+     "No request body (GET). decodeListRequest builds listRequest{Tags, Order, PageNum, PageSize}.",
+     "tags: comma-separated, matches any of them (OR); no default. sort: default 'id', lower-cased, has no effect (ORDER BY ?). page: default 1 (1-indexed). size: default 10.",
+     "A non-numeric page or size parses to 0 and returns an empty array, not an error."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#get-catalogue--list-socks",
+      "code": "repo://transport.go#L111-L134"
+     },
+     {
+      "page": "openwiki/architecture/service-layers.md#end-to-end-request-flow"
+     },
+     {
+      "page": "openwiki/.claims/api/http-api.json",
+      "code": "claim_0b5a89d514cb4731a590593de8df1a30"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "[]Sock",
+    "body": [
+     {
+      "id": "a0a4f044-b040-410d-8ead-4de0446aec7e",
+      "name": "Nerd leg",
+      "description": "For all those leg lovers out there. ...",
+      "imageUrl": [
+       "/catalogue/images/bit_of_leg_1.jpeg",
+       "/catalogue/images/bit_of_leg_2.jpeg"
+      ],
+      "price": 7.99,
+      "count": 115,
+      "tag": [
+       "blue",
+       "skin"
+      ]
+     }
+    ],
+    "fields": [
+     {
+      "path": "[].id",
+      "type": "string",
+      "source": "example",
+      "note": "sock.sock_id varchar(40)"
+     },
+     {
+      "path": "[].name",
+      "type": "string",
+      "source": "example",
+      "note": "varchar(20)"
+     },
+     {
+      "path": "[].description",
+      "type": "string",
+      "source": "example",
+      "note": "varchar(200)"
+     },
+     {
+      "path": "[].imageUrl",
+      "type": "array",
+      "source": "example",
+      "note": "always 2 elements, built from image_url_1/image_url_2"
+     },
+     {
+      "path": "[].imageUrl[]",
+      "type": "string",
+      "source": "example"
+     },
+     {
+      "path": "[].price",
+      "type": "number",
+      "source": "example",
+      "note": "MySQL float"
+     },
+     {
+      "path": "[].count",
+      "type": "integer",
+      "source": "example",
+      "note": "stock quantity"
+     },
+     {
+      "path": "[].tag",
+      "type": "array",
+      "source": "example",
+      "note": "singular key 'tag'; tag names"
+     },
+     {
+      "path": "[].tag[]",
+      "type": "string",
+      "source": "example"
+     }
+    ],
+    "notes": [
+     "Bare JSON array: encodeListResponse strips the listResponse wrapper.",
+     "With a tags filter, each sock's tag array holds only the requested tags it matched.",
+     "Socks with no tags are never returned; a page past the end returns [].",
+     "DB-only fields ImageURL_1, ImageURL_2 and TagString are tagged json:\"-\" and never appear in JSON.",
+     "On error the body is instead {\"error\", \"status_code\", \"status_text\"}, e.g. {\"error\": \"not found\", \"status_code\": 404, \"status_text\": \"Not Found\"}; 404 for ErrNotFound, 500 for anything else (including an open circuit breaker). The JSON Content-Type is not reliably set on errors."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#sock-json-shape",
+      "code": "repo://service.go"
+     },
+     {
+      "page": "openwiki/api/http-api.md#get-catalogue--list-socks",
+      "code": "repo://transport.go#L136-L142"
+     },
+     {
+      "page": "openwiki/data/catalogue-database.md#how-rows-map-to-sock"
+     },
+     {
+      "page": "openwiki/.claims/api/http-api.json",
+      "code": "claim_a18170251ee841048e3028b347b8bc64"
+     },
+     {
+      "page": "openwiki/.claims/api/http-api.json",
+      "code": "claim_3a39fd2c5d4f428baef67c0d17949303"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "catalogue/catalogue",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/catalogue/size",
+   "accepts": {
+    "status": "none",
+    "query_params": {
+     "tags": "blue,geek"
+    },
+    "notes": [
+     "No request body (GET). Takes only the tags parameter, with the same meaning as on the list route."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#get-svc-bravosize--count-socks",
+      "code": "repo://endpoints.go#L94-L97"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "countResponse",
+    "body": {
+     "size": 9,
+     "err": null
+    },
+    "fields": [
+     {
+      "path": "size",
+      "type": "integer",
+      "source": "example",
+      "note": "the count field, serialized as 'size'; COUNT(DISTINCT sock_id)"
+     },
+     {
+      "path": "err",
+      "type": "null",
+      "source": "example",
+      "note": "null on success; the wiki does not give its type when set"
+     }
+    ],
+    "notes": [
+     "On error the body is instead {\"error\", \"status_code\", \"status_text\"}, e.g. {\"error\": \"not found\", \"status_code\": 404, \"status_text\": \"Not Found\"}; 404 for ErrNotFound, 500 for anything else (including an open circuit breaker). The JSON Content-Type is not reliably set on errors."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#get-svc-bravosize--count-socks",
+      "code": "repo://endpoints.go#L94-L97"
+     },
+     {
+      "page": "openwiki/.claims/api/http-api.json",
+      "code": "claim_042784824a9f45a8a339a70aa7ec7b87"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "catalogue/catalogue",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/catalogue/{id}",
+   "accepts": {
+    "status": "none",
+    "path_params": {
+     "id": "a0a4f044-b040-410d-8ead-4de0446aec7e"
+    },
+    "notes": [
+     "No request body (GET). The example id is the Swagger x-example, which the Dredd hooks seed."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#get-svc-bravoid--get-one-sock",
+      "code": "repo://service.go#L150-L158"
+     },
+     {
+      "page": "openwiki/api/http-api.md#api-specification-and-contract-tests",
+      "code": "repo://api-spec/catalogue.json"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "Sock",
+    "body": {
+     "id": "a0a4f044-b040-410d-8ead-4de0446aec7e",
+     "name": "Nerd leg",
+     "description": "For all those leg lovers out there. ...",
+     "imageUrl": [
+      "/catalogue/images/bit_of_leg_1.jpeg",
+      "/catalogue/images/bit_of_leg_2.jpeg"
+     ],
+     "price": 7.99,
+     "count": 115,
+     "tag": [
+      "blue",
+      "skin"
+     ]
+    },
+    "fields": [
+     {
+      "path": "id",
+      "type": "string",
+      "source": "example",
+      "note": "sock.sock_id varchar(40)"
+     },
+     {
+      "path": "name",
+      "type": "string",
+      "source": "example",
+      "note": "varchar(20)"
+     },
+     {
+      "path": "description",
+      "type": "string",
+      "source": "example",
+      "note": "varchar(200)"
+     },
+     {
+      "path": "imageUrl",
+      "type": "array",
+      "source": "example",
+      "note": "always 2 elements, built from image_url_1/image_url_2"
+     },
+     {
+      "path": "imageUrl[]",
+      "type": "string",
+      "source": "example"
+     },
+     {
+      "path": "price",
+      "type": "number",
+      "source": "example",
+      "note": "MySQL float"
+     },
+     {
+      "path": "count",
+      "type": "integer",
+      "source": "example",
+      "note": "stock quantity"
+     },
+     {
+      "path": "tag",
+      "type": "array",
+      "source": "example",
+      "note": "singular key 'tag'; tag names"
+     },
+     {
+      "path": "tag[]",
+      "type": "string",
+      "source": "example"
+     }
+    ],
+    "notes": [
+     "A bare sock object, the same shape as a list element.",
+     "DB-only fields ImageURL_1, ImageURL_2 and TagString are tagged json:\"-\" and never appear in JSON.",
+     "An unknown id and any database error both return 404 with the error body."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#get-svc-bravoid--get-one-sock",
+      "code": "repo://service.go#L150-L158"
+     },
+     {
+      "page": "openwiki/api/http-api.md#sock-json-shape"
+     },
+     {
+      "page": "openwiki/.claims/api/http-api.json",
+      "code": "claim_21be3d769e3943c7a0c177fd52bd39b8"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "catalogue/catalogue",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/tags",
+   "accepts": {
+    "status": "none",
+    "notes": [
+     "No body and no parameters."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#get-tags--list-tag-names",
+      "code": "repo://service.go#L17-L23"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/json",
+    "body": {
+     "tags": [
+      "brown",
+      "geek",
+      "formal",
+      "blue",
+      "skin",
+      "red",
+      "action",
+      "sport",
+      "black",
+      "magic",
+      "green"
+     ],
+     "err": null
+    },
+    "fields": [
+     {
+      "path": "tags",
+      "type": "array",
+      "source": "example"
+     },
+     {
+      "path": "tags[]",
+      "type": "string",
+      "source": "example",
+      "note": "every row of the tag table; not de-duplicated, includes tags no sock uses"
+     },
+     {
+      "path": "err",
+      "type": "null",
+      "source": "example",
+      "note": "null on success"
+     }
+    ],
+    "notes": [
+     "Sample tag values are the 11 seed tags, in insert order.",
+     "The wiki does not name the response struct.",
+     "On error the body is instead {\"error\", \"status_code\", \"status_text\"}, e.g. {\"error\": \"not found\", \"status_code\": 404, \"status_text\": \"Not Found\"}; 404 for ErrNotFound, 500 for anything else (including an open circuit breaker). The JSON Content-Type is not reliably set on errors."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#get-tags--list-tag-names",
+      "code": "repo://service.go#L17-L23"
+     },
+     {
+      "page": "openwiki/data/catalogue-database.md#seed-data-and-the-catalogue-db-image"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "catalogue/catalogue",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/catalogue/images/{file}",
+   "accepts": {
+    "status": "none",
+    "path_params": {
+     "file": "bit_of_leg_1.jpeg"
+    },
+    "notes": [
+     "The /catalogue/images/ prefix is stripped and the file is served from the -images directory (default ./images/; /images/ in Docker)."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#static-images--svc-bravoimages",
+      "code": "repo://transport.go#L78-L81"
+     }
+    ]
+   },
+   "returns": {
+    "status": "none",
+    "body": null,
+    "notes": [
+     "Binary image bytes from http.FileServer, not JSON. The paths match sock imageUrl values, e.g. /catalogue/images/bit_of_leg_1.jpeg."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/http-api.md#static-images--svc-bravoimages",
+      "code": "repo://transport.go#L78-L81"
+     },
+     {
+      "page": "openwiki/.claims/api/http-api.json",
+      "code": "claim_29757d255b4a4195bf4e70e5af85a2a3"
+     }
+    ]
+   }
+  }
+ ],
+ "open_questions": [
+  "catalogue: the wiki does not give the type of the 'err' field in the /catalogue/size and /tags responses when it is not null. Failed calls go to encodeError, so 'err' is probably always null in a 2xx body.",
+  "catalogue: the wiki does not name the response struct for GET /tags (it names countResponse for /size).",
+  "catalogue: claim_a18170251ee841048e3028b347b8bc64 calls the DB-only tag field 'tag_name', while the page text calls it TagString. Both are excluded from JSON, so payloads are unaffected.",
+  "catalogue (from step 1): which port is reachable in deployment, the 8080 listener or the port 80 that compose and the tests use? This affects caller URLs, not payload shapes."
+ ]
+}

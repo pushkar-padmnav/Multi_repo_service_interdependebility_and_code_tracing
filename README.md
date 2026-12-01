@@ -35,8 +35,11 @@ own API key (Claude by default), and every run can be traced in **LangSmith**.
   `compare_payloads.py`), inside the workspace.
 
 "Reuse existing wikis" skips step 2 for repos that already have an `openwiki/` folder.
-**Demo data** mode loads a stored result for 8 demo repos (a renamed copy of the Sock Shop
-microservices demo) with no model calls, so the UI can be shown instantly.
+Every account starts with a **Sock Shop demo (8 repos)** project: the original
+[Sock Shop](https://github.com/microservices-demo) repos with their GitHub links, their code (bundled unchanged
+in `demo/src/`, so no network is needed), their OpenWiki wikis and a finished trace (stored in `demo/ws/`),
+loaded with no model calls. It can be traced again for real like any other project.
+**Demo data** mode replays that stored result in any project.
 
 ## Containers
 
@@ -114,7 +117,8 @@ backend/app/agent.py      Deep Agents runner for the skills
 backend/app/worker.py     Trace worker (the `worker` container)
 frontend/src/       React UI: login, projects, sources, trace, service view, review, repo view
 skills/             The 4 skills (SKILL.md + scripts), loaded by Deep Agents
-demo/ws/            Stored results for demo mode
+demo/src/           Sock Shop source code (8 repos, without binaries); see demo/src/SOURCES.md
+demo/ws/            Stored OpenWiki wikis and results of a trace of demo/src (the built-in demo)
 deploy/EC2.md       Server deployment guide
 ```
 

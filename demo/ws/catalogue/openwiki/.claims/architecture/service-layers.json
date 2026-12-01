@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9c576e6a5481a0efdb65e0dbb566ccae1523e1060169534fa366fb4fd42c1ab7",
+  "claims": [
+    {
+      "id": "claim_064bf4fe9b3b47e99f5cf6994b774fcd",
+      "statement": "main.go composes the service as NewCatalogueService wrapped by LoggingMiddleware, then builds traced endpoints and the HTTP router from it.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/cataloguesvc/main.go#L123-L133",
+          "version": "repo-lines-v1:sha256:9ae507a230fac634c5235adedf3f2f6821f7a125715d2c4fb7c926060265aa37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjYWI4NDg1NmJlYmZkYjc5NzY5ZmQwZGVlMGNhNWU0OWQ4MTMwOTAyY2U2MWI0MTcxYjA0ZTg5ZTgzODA0Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMTc1NThiYjc1MDlmOWQxNTk4MjMxMmRjYmNlNTVlNWYzMGY0Y2U3NDNlYzU0YmYzZmI5NDI2ZDZlZWViZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkYWM2ODk2MDU2MmIxMzU5MTliNGFiZGIxOTNkMWM1NjEwYWY1NThmNDQ3NmY5OTUxMDU0ODY3N2ViYjk5OTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYjEyZTdlMzFiZDNiM2Y3ZDQ3OGMxNDJiODc0YjQ1NmM0MGE5MWQ5ODdjYzZjYjgwNTBhMGQyMjNmNDc3ZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e75a49ebcba4999951201c8d44b446c",
+      "statement": "The router is wrapped with weaveworks middleware.Instrument recording the http_request_duration_seconds histogram labelled by method, path, status_code and isWS.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/cataloguesvc/main.go#L135-L143",
+          "version": "repo-lines-v1:sha256:ec1be842e6c74fe4e2fedb8549078494d768c5f4394067acff528c4768cc0ab0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjMyMDhlMWYxYWVmYWVhZGJhNGJiODcyNzg3ZjljN2VlNDBjMDhmOWM3ODQwMjM3OGJlNDNkNGFjZjk0ZWQwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUzYTk1NDkwYTZmYzc4YTFjMTk1NmViZWM1NTI5OTI5MmM5YjNiYzA0ZWNiOGE5NmY2MjZhYjAyOWYxNzM4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmZhNDdkZTA2YTUwZGQ2YTZiZTgwZGFhNzBmYmZlNTRjMzdkNDU5NWRjYzFkNTkyYTg2NTg4ZTllYzZkOWE4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWNiNjRhNmMyNmNiYWQ0YzNhNjA5YjEzODIyZTMxNWFiMzUyZmIxYzBkNTIzMzIyOTU2ZTA4ZmI0YTI0YzlhYiJ9"
+        },
+        {
+          "resource": "repo://cmd/cataloguesvc/main.go#L32-L42",
+          "version": "repo-lines-v1:sha256:daba059b61feb534240e6da67ea7a8365c83add9343d8d941219432079364bc5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNDU2ZDM5ZjZmYWExMjhmZGQ5NzU3NWY0ZDEwMjk2MWExZDYyNTY2NjczZGE0ZTNiZTk4MGMwM2E3ZTlkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyZmE0MTRhYzJjOTQwMmU4MWQ0MzlkY2ViYWEyYTkxNzNkOTRkYzUwYjYzNzU0ZjM3ZjMyZDdkNzMyMGYyNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxM2JkN2Q2MGI0YjExYTY3MzQ1YzUyMjczY2E1MGI2NTY2ZTZiNTg0NzQyMGZmYzdlZGNkNjc5YjI3YjNkMjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e14880fb8c0a4cb8bde5365c08cc1ad6",
+      "statement": "A failed database ping at startup is only logged; the service still starts.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/cataloguesvc/main.go#L109-L120",
+          "version": "repo-lines-v1:sha256:15573f16998f727bc73ba3d12c7f04a761b1ef7833548536e4a78b80fa793131:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MTU2YzJjOTRkMTAzMDVhZTVkZDA5NTIyODUzYTgxNGI2NjMwNzUxYzdkNWQ4MGY3YmYyYzNhNmMxYWE1M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkOTFhZmUwMzdiMTQ4YmY2OWY4ZWFmMWY1ZDEwMzQxN2U3YjQ4OGE3NmVkYWMyNmU5MDA3MzcxMzc1MGFjZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhYmU5ZjVjZjcyMzYxYTg4ZjMwNDYyZmM4MDA4ZjRmYjQ0NjcyOWVlMzI5MTk3NTQ0OWI2Yzg3YjM5OTY2MDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbe8dc1180c0419da67ccd9006dd5b77",
+      "statement": "When no Zipkin address is configured the service uses a NoopTracer; otherwise it creates a Zipkin HTTP collector and tracer and installs it globally.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/cataloguesvc/main.go#L73-L106",
+          "version": "repo-lines-v1:sha256:a148c1de085cdc3ec969a80c672a030ea475a070100c9037e36e8c1f0b1bcef0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhODJhMGVlNzdlOGMzZTY3NjI5MWY2NWY5MTlmNDMzOGRkMmIyYzZiN2U1YmQ4OTg5ZTcxOTMxMWZlNTY1MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjNjBiNzg3OTM2ZWI1YzkyMDVkZmU0OTBiY2E2MTQzZmE3YjQ0ZmFkNmRlMGQ2ZWUxZWZiYzdkMWIwMmM0Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkMGNkNjQwMWU3MWVhY2EzZWU0YTRlMWU2NmFmYTNhNzgwNGYzZTc1OWM5MDU1YjU5YzljNTcyMjMwNzQyNjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f2ef5edadda41ac825238b98c98e9af",
+      "statement": "Each endpoint is wrapped with opentracing.TraceServer using an operation name equal to its route, and each HTTP server extracts trace context from incoming requests.",
+      "evidence": [
+        {
+          "resource": "repo://endpoints.go#L25-L33",
+          "version": "repo-lines-v1:sha256:53af7e368e2846bc05e5182a4515f45bc2198918473ba5291e8fbc89505b9e07:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU0MzZhNTNjMmI5NTU3ZWNkYWM3OTkzYTIzZTYxNmQ3YTdkZTgxZGM5NThjZjljYjNiODk3YWMxNTk2ZmUyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjIzMzkyZmQ3ZDE4MGI5YTM0NzE3ZjZhMmVmMTRkYjI3MmRkY2EyMGU3ZGU0MTVlZDZhYTZlODdhNmRlMzA1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZiMmVmZDA0NjNmNWIxNzdlNDJjMDE4ZDFiYmY3ZGM2OGJhZjJiMGFjNGY2ZmY3ZWNiYTI4NGU4MDRiYzU0YSJ9"
+        },
+        {
+          "resource": "repo://transport.go#L38-L47",
+          "version": "repo-lines-v1:sha256:1e6d8d62ef61260e96ad40860415c161ec77efdb44900ba38bcd01bcd593324e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MWQzMzVmOWViMzQzZDE2OTc2ZDk0MmQwNWM1MmEzN2UzMWU3NjJmMGU5ZjdkMzlhZWQ3ZDk0YjliNDIyMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NWE1MzIwZGRkZTUwY2QzYTI3YjI4ZGE3YjFlYzY2MDA0MTYzMTJmNTZiNGY0OTgwMWJkYjMyNzZjOTE5MjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZTJhYTIzZmEwMjRkZjRlN2RkZGNmMDg4MWU0MmIxYTkwOGI5ZWZhYjNkNmVhNjEyNDg2OTc1YmM4ZWIyM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2OGZhMGU3YjFhOTllYzUzZWM3Y2M5MjhmMzFhZTI4MTBjNDZiMTEwNmU5ODUxYTVkNzk4M2JmNzc4M2Q5ZmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_63cc80cfac524089816e7c02ace8d644",
+      "statement": "The logging middleware logs method name, inputs, result size, error and elapsed time after each call via deferred closures, without altering results.",
+      "evidence": [
+        {
+          "resource": "repo://logging.go#L11-L39",
+          "version": "repo-lines-v1:sha256:c222c50db37dcd753ca302f69b23eaf10b1004c34f0768c89244b49662164570:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ODY2MzAyZWQ0N2I4MTVkZWYzNGZiYTVmZGY3OGFiZjI0ZWIxZDYxYTM4NDMwZjVhYjA0NzExZWQyYTQzOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkYjMxMTY2ZTkxZjhhODhlYzUxNDlkMmI4NjAzMWQ4NGExNTEyYWQ5YjgzNDFjNTNhZTQxYzlhZjY1NTdhODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwMDIxZTY4YTM4Yzc2Yzc5NzdjNTFiOTk3YWY4OTEwMmExNmU1YWNiNzJiZjgxNjhjNGFiODI3NzdhZDYwZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c53b18536fd8499f8997646029f102c5",
+      "statement": "Endpoints return the service error both inside the response struct and as the endpoint error, so failures go through the shared encodeError error encoder.",
+      "evidence": [
+        {
+          "resource": "repo://endpoints.go#L36-L60",
+          "version": "repo-lines-v1:sha256:3b8f4803089246b8cbac4b317ae99ecfd4ae2b06cb815c3ac86bb41ab1bfb6b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYjhjNTA0YmRkNzk5Y2IyMjQ1MGNlNDY4NjZjYmJmNTZiYjA4ZjU3MDNjOTNmMWM2YTQ1ZTU4YzMyOWM5NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyNDBlMjNiODMwMDBkMWQ0NTM5Mjk1Y2ZjMGRjMTFmNmY5ZDhmMDU5YzhjNDFhZjY2ZTQzNGU4NTA2MzM4NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiOTE4YzM1MzgxNTk2ZGMwMGMxZDNhZDI5NjA1NDJlYzZiY2JlNzhhNDQ1NTNhY2ViNzY2MGIwMGJiODc4MDkifQ"
+        },
+        {
+          "resource": "repo://transport.go#L25-L30",
+          "version": "repo-lines-v1:sha256:b0f796b3e9886293dfab8c11675ab4b6c92974ed9036392f5ba97b6bafa5cc69:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU5NmQ3ZGQwMDk4MDNkNzQ2MzIwNjhlNjdkMmM4ODI3NTNmNGMyZmI4ODQ5Nzg4ZTFmZTgzYjQwMGJmYjAzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDg3ZmMxZThlZmQyN2NkNmIwMGM0NjA5NjBjMTE3Yjk2ODIwNzQ5MzdkOTQwYWZiOWI3YjFhYzFhYTI3YjA3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTI3NzE0ZWY2YjQ4YzAwYTllZjAwOTJmNjA3NmEyNzczNTRhYTc3YmEwMDI1OTUwOTg0M2ZhMmU3YTczYjY0MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4ac2273f46c4989a031c8b03caa1b27",
+      "statement": "The process exits when either the HTTP server returns an error or SIGINT/SIGTERM is received.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/cataloguesvc/main.go#L146-L158",
+          "version": "repo-lines-v1:sha256:540738fb8b39d8d8e2eadc60482408f7ea5544f1bf07b04311b34a71ceb59314:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxZDFiOWIzZjIzODc1ZWM1NDdiZTY5MmU2YWUyNjA2MjVkNmJiYzYxMTRiM2IyNzZiMzZiMWY3NWNmOThlOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzOWQwNGYxNTVhMzRlYmE3MGI5NmI3ZGMyMTUwNmJkOWJhMDhlMTQ3NDdlNTg1MTU3YzY5OWE4Nzg0NjM5MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMGVhNjg3NzExOWQwYzk5MWNkYTBkMzU4N2NiMjJhMGE2OWI5ZmFiMjEyMmY4YTEwMDc0YzkyZWNhY2I3ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_44ecaaca91054b499476ed888f0ca778",
+      "statement": "catalogueService.List contains a demo latency injection point (time.Sleep of 0 ms, commented to change to 850).",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L106-L107",
+          "version": "repo-lines-v1:sha256:188d3a1fabbfecf58dc70ee344bcfa539e5521de887eeb37d6d76b5dca8dfc25:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RiNDg1ODZmYWJjMjdhYWMxY2JhYmU0NmY5NWM1NDQxYTJhYTg1YTNlZTc0NTEwMmJlMDExZTNhYTc4YzBmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlNTE2YjVhMzdhNWE4MGZjMmE3M2NjYTI5Y2FhMTg2NmI2MmQ5MDM4MTJhOWI1MTFlZGJkODc4ZTQzNzQyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTg4MmZmOGRjNmZkNmJkZGM1YTQ5MDQwNTFhZWEyMjExMWMxMzdjZTFkNWU3ZjUxZWVhM2IyYWZhMGM4YmNkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDdhMjUxMjYxMzAyNGM1ZWM2NDYxNzUyYTliMGJjZGEzODg2YTJjMDFhYjIxNDM1OGI1OWE1ZDQzY2FhYTJhZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2c44f2254c24261b6abfa0e85a57033",
+      "statement": "Tags skips rows that fail to scan, logging the error instead of failing the request.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L184-L202",
+          "version": "repo-lines-v1:sha256:29a1cb8bc1098cbd8053c6199fe629b51561c5316740b8a62862ee23f08c779e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMDM3ODA4ZjQ2OThhZTNiZGYwZmNlOWFiYzVkMzYxZGU2ZDM3YzE1NzMwNGVkZTg2YTQ3NjkxNmJjMGUwNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2NzJkYjBhNjEyYmU0MWM0MTc1ZjY0NDlkMDcyOGM3NzllZmU3YmZiOGQ4ZmFhMzMxM2QwZDBiYzgxNmZkMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3OGQwMjM3MzUyYjUxZjI3N2IwMWE4OWRkYTdlM2ViMDJlMGJlYzY4MmJlZDI4MzY1YmRmN2JkNThiYjg4ZjcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:32:57.290Z"
+  }
+}

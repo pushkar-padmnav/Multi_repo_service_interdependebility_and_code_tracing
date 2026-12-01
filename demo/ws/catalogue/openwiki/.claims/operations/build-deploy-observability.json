@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:98405a63228ef7be92fe97256ab36087b12af9b801be1593834d36f668962755",
+  "claims": [
+    {
+      "id": "claim_16eeeb8974b94344ace12070ea8870a8",
+      "statement": "The binary is configured via flags -port (default 80), -images (default ./images/), -DSN (default catalogue_user:default_password@tcp(catalogue-db:3306)/socksdb) and -zipkin (default from the ZIPKIN env var).",
+      "evidence": [
+        {
+          "resource": "repo://cmd/cataloguesvc/main.go#L45-L51",
+          "version": "repo-lines-v1:sha256:7081b5a6547f0c32a9c82c05ad9df91f8f2244e920bf5d3dcae3ceb00ebb4e01:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjI4NDNhNGQwYjRmM2MyYzk0MjlmMzhhZjc3YzlhZjc2ZDY4ZTFlYzFkZjBmNjU2YzI2MGJmMmIyNTE4YjI5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQzNGVlMjE2MDc1YzM2ZmIyODMwNGZjMGY2NzVmYWYzOTNlYjUwM2JhMWZjM2I3NWNlNDAwMDAzNTY1ZTZjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzIzZjc0ZmFlM2JhYjU4YTE4YTk4MzFmN2E4M2E2ODAyMzRlYWFjODVlNzM4MTRjZTgxMjdmMGNlYmY2NWU1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGI1MTZkNGQ3NjU1NDdjZDJjZjkzZDI4ODUzODFhMzIxMGNmN2FmZGQzOTY4NTkyNjEyYzZhYzI2N2MwYTk2YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_33ddad00dc51473980da32d9799f00fc",
+      "statement": "The service Dockerfile is a two-stage build from golang:1.7 to alpine:3.4 that runs the static binary as unprivileged user myuser (UID 10001) with images copied to /images/.",
+      "evidence": [
+        {
+          "resource": "repo://docker/catalogue/Dockerfile#L1-L27",
+          "version": "repo-lines-v1:sha256:c6743a7d82f65a1ea91b6bb14e6421cfa23417eee3b506fbe60e5114ee1fea1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZGFlM2NiNGIwZDMxYmNhZjI2ZjVjMWU3YzM4NDE5ZjFkYjU0MjZhMDEwZjEyZDYxZWE5ZDcyYjZjYjQyMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4MmMyMmRhNGE5NzM0OGZlMjg0OTUyMmRjMWJjMGQwM2ZmMjcyYzQ1ZTBjMzI4MGM5Yzc1OWU0Y2IwM2I2YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0NGNmZmY3NmM0MmZhMjE5ZTljYjNmM2Y3MjI1Njg4YjRlOWE5OWY0MGY0NTYwNDIxZTVjMDM4MjA4N2U1MDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_33950be687a7485b86bfcf3536e480a0",
+      "statement": "The service image starts with -port=8080 and exposes 8080, while docker-compose publishes 8080:80, so the compose port mapping does not match the listener port.",
+      "evidence": [
+        {
+          "resource": "repo://docker-compose.yml#L18-L19",
+          "version": "repo-lines-v1:sha256:9cdecb35c2924e6cf186c0fd1dc46f6aad8ed33c3d43eee34ce420e664654dc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFkZGIxZWVjMDU0YWExMjdlYjhmZmMyZmU1MDBmZWVlOTlmZmM1YjBmMjAwNDk0ZTgyM2YxN2E4ZTdiNGIwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmI0ZGNiMjA2Y2EwMTE0NGU1OWNlZmY4MmQ5MjEwOGNkODJlNmExNDJiM2IxZTY3MGQxYTUxMGFlNGI4MDYwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTJjYzIwODVlNDE3MWRlNzQ3MjdlOWE5NGNjNjg2ZjY1MDk0ZTgwNjJlMjZhZGZkMTBiMjFjNTcwN2YzMzQ5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGM3OTE1MWU4NzcyNGY4NTJlMTZjNjQyOTZmYWFkYjdjNGE4NDNlZjQyOTUyNGQ5Yzc2NzU4NzU5OTc3ZWM4MiJ9"
+        },
+        {
+          "resource": "repo://docker/catalogue/Dockerfile#L43-L44",
+          "version": "repo-lines-v1:sha256:9be92a4f338edb8d738bde72539676d015b9a8502d593b2505dea240d8cfd117:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDExMzFkNzg1ZDM4NzUyMTViZWMzYjk0ZjM3Yjk3OGIyNWFiMGY3MjA5NjE1ZWIzYTMzMzBjOWI4NDY1ZGRiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhkOGY5YjY2OTM5OGFiZTgwNWM4ZDc1N2JjM2M2MTBjYzJmMmE3Njg0NzMyNTgwZWNhOWQ2ZDM0OWFjNDgxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmQ4MGRiNjE2YmM5MmIxNmVjYTFkMGZiNDFiNGY3ZjE2ZjFkNTBlOWRmMmVhNmJlYzYyYTIxZTUyZGMzODNkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1097ad28fda04e9f9a2c71d0ab23f5c5",
+      "statement": "The compose catalogue container drops all capabilities except NET_BIND_SERVICE and runs with a read-only filesystem.",
+      "evidence": [
+        {
+          "resource": "repo://docker-compose.yml#L4-L16",
+          "version": "repo-lines-v1:sha256:2e754eeb820882aff46a3196c778ab32feec920afcc3ab5075a0212f12772411:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzODJhNzRmNWJlNGFlZGVjMmIyNDQ2ZDQzZWE3ZjRiODNmYmQ2NGMzYmZjZTA4MGI3YWMzNTllZDhiOWEwMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZTVjZTI3NjA4N2M2YzI1ZDY1MjVhZjU5NzBiMTJmNmQyOTk4OTBmZDU4OTYyYmM0NmJiMmM5NWRmMjg5OWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwYTRlYjNiNzBlODIwZDQwNDZkMzJmYjhjNDk4NTJiMTViZWQxZGE2MjMwNDJiMTFkZGI2MGVlNzI0MGQzNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4Y2Q3ODk1MDMwYTIyY2Y3MmZjNjU3YjI2YWRlOTllODI5OWQ4Mjg2YTRjZmQ3ZjA3Nzc1ZTA3Yjc0Y2I2NjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_921d2fc2e9ab45af8731795188b4a0d0",
+      "statement": "The Zipkin compose variant sets ZIPKIN to the zipkin container's v1 spans API and runs a seed container that calls the health, catalogue, size and tags endpoints after 10 seconds.",
+      "evidence": [
+        {
+          "resource": "repo://docker-compose-zipkin.yml#L17-L17",
+          "version": "repo-lines-v1:sha256:9d05dea002336e72ca08d385d830f7b7ab467f0cf2409b3f72b825422d99d210:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQwNWRlYTAwMjMzNmU3MmNhMDhkMzg1ZDgzMGY3YjdhYjQ2N2YwY2YyNDA5YjNmNzJiODI1NDIyZDk5ZDIxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQwNWRlYTAwMjMzNmU3MmNhMDhkMzg1ZDgzMGY3YjdhYjQ2N2YwY2YyNDA5YjNmNzJiODI1NDIyZDk5ZDIxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRmZDBhMTcxNjBhNmExODNhOTQwNjhhMmY4NGM5YWM3Yjc3Zjg3NzU4NmFiMTFlZjU4YTQ5N2I3ODk0Yjc1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzhjZDc4OTUwMzBhMjJjZjcyZmM2NTdiMjZhZGU5OWU4Mjk5ZDgyODZhNGNmZDdmMDc3NzVlMDdiNzRjYjY2MCJ9"
+        },
+        {
+          "resource": "repo://docker-compose-zipkin.yml#L49-L51",
+          "version": "repo-lines-v1:sha256:f3745bc2aabb02eb47fc1edc09854daaca890792280b6bb091a217ee8b58f0c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDgwZDJiMGQ1Mzg3ZGM0YjRjNTBjN2E4YmFmNGI1Zjg3ZDhlZDAzOGQ4ZTNjNzEyZWZkNmIzMzg1ZDI0NDcwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZiZmJiMDEzNjY5YjQxNzc3NjBkNjg1OWM0OTI2NmJkOGRiMzRjOWE4ZDdlODMzOGU5OWI2YjhlMjE3ZTliMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRhNzQ4ODc0YjUzZDAxZDhjYmFhZjk4MzJjMGFiY2FkZTVlMDM1Y2U2N2ZjOTEzOGExZTQ4NDcxZjkyMzgxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_28ed12aa6b9d492496fbf48d660cef18",
+      "statement": "scripts/build.sh requires GROUP and COMMIT, assembles a temporary build directory, and builds both the catalogue and catalogue-db images tagged with COMMIT.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build.sh#L1-L52",
+          "version": "repo-lines-v1:sha256:e43cb979ffeb299cf685f648a7ed87419e3f7216addee0c75ce066e21811b3f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiODZkMTEyZGU4YmVkMTAyNzg2YTRhMWZhOTAxODFiM2YwODQxYTIwYTFhYmNhMjU1ZjgwNDYyMzZiOGIwMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkOGE2NDI5NWMwN2Y2OTg5MTE3OGZkOTZjYTBjNjBiMGU3NjNmYTJkZjMzMTNiNDkwNjMzODJlMTYxY2Q2ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d29092643dd449a6823b39d0223442bd",
+      "statement": "GitHub Actions builds, runs unit and container tests, uploads Coveralls coverage, and on master or v* tags pushes both images, with both push steps targeting the same GROUP/REPO repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/main.yml#L42-L81",
+          "version": "repo-lines-v1:sha256:705c94df8de332a8d1117f3c68c1d8f2d813539b9a3f052ac95467eeb3fa9392:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNTYyZjVmN2RhMTQwZjJmYmZjYzMxYzgyOWQ3ZDBmNzdjZDY2NzJhNDAzYmIzNzA4YTRlYWUwM2FiYzMxOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNTcxYjMxYjk4Y2M3ODk5ZDY3ZWQ5ZDJhMDkyMTI1ZTBiN2I5NjU4ZjBjMGE1Yzc5M2VlNWJjY2FhMDkxNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1OGEwNmE0NTkyODM0OWQ5MzcyY2Y0YjcyMzdkYjU4MjU1YjVhZjE1ZWE3MjI0OGViNWU4OTA2ODVlODIxNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f24c11fcd6ee4cc7b3f12737b43818c8",
+      "statement": "Cloud Build builds only the service image and publishes it to gcr.io/sock-shop-releases/catalogue with branch-sha, commit-sha and latest tags.",
+      "evidence": [
+        {
+          "resource": "repo://cloudbuild.yaml",
+          "version": "repo-file-v1:sha256:29a982dd873958ac056805e6a09e3860e4d5ace55eb03ed9e63eb47ab5287893"
+        }
+      ]
+    },
+    {
+      "id": "claim_02feb2881bd74726b527a0cde104bf57",
+      "statement": "The Makefile's dockertravisbuild target and README push instructions reference a build target, Dockerfile-release and scripts/push.sh that are not present in the repository.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile#L20-L24",
+          "version": "repo-lines-v1:sha256:2db35643f70dac6456858cefda84b53d69ddc42faf589982c62224d3f1d4d89a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTIxMzkyM2IxM2U4YjJiMDRmY2ZkYzkwY2NlZjA2MWM2MzY3ODkyMTM5MmE1YzIwYjNiMDAyNDVmYWNjNjRlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ2YTMxZGM3ZDA5MzVkYTA3MDM0OWIzZWE1ZWJjYjc3NmZhYWEwZGJhOWQ1ZTNhOTBiZTI2ZmE1ZTAxMjgzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMThiNmQ0NWM0ZDY5YTk4MmI3NjVlNjliNTYzZTdiZjNlZThkMjQxYjNlNGU4YTlhMzM3MzE2MzU0NzFiZWFiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://README.md#L64-L65",
+          "version": "repo-lines-v1:sha256:a2b692b79cb46946d42b457c2bf239fd573c9d455d0689406a6d522b94fd3868:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlhNGI0NjA0Nzg2NTJiZDk4OThhZWQ4ZTliNjI4YjI4OTI4ZmQ3Njk1M2Y2ZGI2MjAyYWU0Zjk0NmZlMjA5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ0NWQ2ZDBkMGJhODQ4NjNjNWJmMzc2ZGY4NDQxN2M0NzQwOGZkOWEyMDkxOGY0MmRhNDYzNjJmYzM3MWY3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFmNTE1MGIyNGEyYmYyYjM4ZTlhNmNkMmI3YTRmZDg5NTI4NzhhYWQwNjEyM2JhOTI4N2VjMWI5YmE3ODlhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTUwMGJhYjEwMGJlNGJiZTlmYzBhMThlYzk3OWE0MjFmNDZmYzYxODE0MzE2ZjNjMTBlOWVjZTU3ZDU3NDkxZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7140ed875b5645a6b84e5726d03ffef4",
+      "statement": "With Zipkin enabled, the service discovers its local IP via a UDP dial to 8.8.8.8:80 and exits on failure, and formats the recorder host port from the -port flag pointer rather than its value.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/cataloguesvc/main.go#L78-L103",
+          "version": "repo-lines-v1:sha256:3fbe21a3cbd86d4cdef46717bbd0f959b3cc4d52ea7bdbce60d708b9ba7fa4a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NmRmZjA2ZGZlNjE5ZWZjYzg2MDNjODEyNDY2ZDE3NGI2NGE0MmM0ZGJhZWIxMGY1NWI5YzQ1NzNmZGY2OGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODA2ZjE1NWM1YWMxYWUyNzIyY2EwNmYyYWM5Y2FkY2I4ODFiOTEyM2NiNjI0YTNjMTA0NzViNDQ0OWRjMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4N2E3MmMyNjcyZmE5NjhiM2JlZWQyMTNmZDYwZjc1Nzk2NDlhY2U1N2VjOTc1M2JlNzRhZmJlZmNjOTczY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmZTJhOTU3NmRjYjk5NTY4NzNhNTZkYWI3MWU2ODgyMzRiNzVjN2Y2YWFiMWIxZmVkMDE5MmNiODhhYzU5YzkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:32:57.290Z"
+  }
+}

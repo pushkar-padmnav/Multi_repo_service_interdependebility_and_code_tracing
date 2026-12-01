@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:af574cf5c4c69815c5dafa24debabd28ad786b7058d5ac193ebe1a2b4e9bf156",
+  "claims": [
+    {
+      "id": "claim_390410051fd84b13ad37416e942428a0",
+      "statement": "The MongoDB connection URI defaults to host orders-db (overridable via the db property) on port 27017 with database 'data'.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.properties#L2-L2",
+          "version": "repo-lines-v1:sha256:0739e73315b016a192f853998b414512cb8a47c8f4e02dcdfbb57eb1f38071cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDczOWU3MzMxNWIwMTZhMTkyZjg1Mzk5OGI0MTQ1MTJjYjhhNDdjOGY0ZTAyZGNkZmJiNTdlYjFmMzgwNzFjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDczOWU3MzMxNWIwMTZhMTkyZjg1Mzk5OGI0MTQ1MTJjYjhhNDdjOGY0ZTAyZGNkZmJiNTdlYjFmMzgwNzFjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGIzNDZlMDNkMGU3M2YwYWUxYTlmMWZjMDM4YTI2ZDI0MmM4OGFjZjQ4N2JmODAyMTJkY2U5N2Q1NzBhMGRhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg4YTI4Mzg2Y2I5MWY0NTE2MzIxYzY5ODExYWRiNWU1OGE4ZDBhMmE0MzIxMTU5Yjc4OGU3YjA0YWNiMTIwOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5cb33f8bec79402db182c524f37510bf",
+      "statement": "MongoConfiguration configures a 10 second Mongo server-selection timeout and is applied before MongoAutoConfiguration.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/config/MongoConfiguration.java#L10-L20",
+          "version": "repo-lines-v1:sha256:fe9f3d0c0dbdb60b574a40072c894bdab25130438b4525c14a18d12b8baf400e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMTQ3NjJhYWFkNThkMTM4NDRjZjJlYzU0NzQwYTRkOTdmNWUwN2VlNTE2ZDMyMGQ2MDM2YzFjN2NlNDJkZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5YTFiMmNmN2Y4OTFhNWUyZGFkN2MyOTUyMDFhY2M5NWUxNDlkNmY5NzgyMDkwZTY5OTQyYzg4ODFlNjJiNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_66f66fdc6f1b47cf981580a156a7fcaf",
+      "statement": "CustomerOrder stores customer, address, card, items and shipment as embedded objects rather than references, making each order a denormalised snapshot.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/entities/CustomerOrder.java#L18-L39",
+          "version": "repo-lines-v1:sha256:61a1fedc22070df4071a0fb5f7392cac81942714732316a57c9b103de236eb11:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTFmMGEwNDM0YjVjZTA3OGEwZTAyY2Q1NGNhNzY0ZmMyNjE4YWM2MDk0NjgwMDUwYjViOGM5OWI1ZGFiYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhYTdhZTIxNWUwNTZiYjc5ZmFmMDIwYjUyZTlkMGFjMDYzNDE2MzRjOTUxYTEzZTY3OWFiNzMxODQyYzNkZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhODdiMTQwMmFkNWNhNWQzYjM0MGE3N2JkMjcxMDk2Yzk3MWZkMTlkMmNlNDgxYmRmNDIwNmIzM2NiMTQyNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2YjZhNzVkNTIwMzQ5N2JkMTYxYzhmOTc0YjA4Y2M5MmI5YWU4MmUwZmIxMmFiYWFmZWUzOTczYmU2N2NmZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7dd7ea1bc5844b749a9470e413b53c16",
+      "statement": "CustomerOrderRepository is exported by Spring Data REST at /orders with item relation 'order' and a search endpoint at search/customerId taking query parameter custId.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java#L11-L15",
+          "version": "repo-lines-v1:sha256:e1426e1061d84a690226b8f5b7236e40e0962ed53c7d2ca2e9b88295f1e3cba1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE1ZTk3NGY2ZDMwYzBkZmFmNDdhMjJkN2E0OTBkNTUyNmI1MTFjN2ViNmI3OGFmOTllYjcxMDBmMmI2MWQxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDE0MTllYjY3ODlkYWQyMDAxMGVhYTlhNDAzMGVjYmJhNGFiMDU0OTc5NjllMGYxMjExNWY3YmJlZGNjNGM4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_96b8060236944d1ba415678fc8dbc16b",
+      "statement": "GET /health always returns HTTP 200; a failing Mongo buildInfo command only changes the orders-db entry status to 'err' in the response body.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/HealthCheckController.java#L22-L45",
+          "version": "repo-lines-v1:sha256:eba6d66fd80c77cbdc206ca0ae89d54587a23f715f8335828480b7a02fcb083e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNDQxMzU2MDM1OGNlMDdkNDAyNGFjMGQxNmJkODY3Y2M1OTM0MTI2YjFhMTM4ODY5MDhmY2IwZTdhNjhhMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1ZjIyYjgyNTIxMzFjMDlkN2FlMzk0NjZiOTRjMDIzZTk4MWUzMjVkZTQ1YzhhOTA5MTY1NzA5ZjMxMGEyYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7e1554e4a5a4e50ba1c5d08a7ab552c",
+      "statement": "Spring Boot's actuator health and metrics endpoints are disabled in application.properties.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.properties#L3-L3",
+          "version": "repo-lines-v1:sha256:f9c0ceab98c1263fca8057dfe28b2fe927714c69e2c63aebf574cc080b8b0803:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjljMGNlYWI5OGMxMjYzZmNhODA1N2RmZTI4YjJmZTkyNzcxNGM2OWUyYzYzYWViZjU3NGNjMDgwYjhiMDgwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjljMGNlYWI5OGMxMjYzZmNhODA1N2RmZTI4YjJmZTkyNzcxNGM2OWUyYzYzYWViZjU3NGNjMDgwYjhiMDgwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjdiMTUyNjM0ODBjOTliMDc1MDRkZDRjMjUyNGRiMjQxZDQwYTU3YzE4ZTU3NjFhMDllZGFiMjVkN2MxNGZhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWY4YzY5YzdmMGQxYzk2NjM5N2I3MDNkOTBlNTk3YWM4Y2M3NDM0MTZjYzhiZTczNDc1YmYwZTFhZDA0NDdjMiJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/application.properties#L9-L9",
+          "version": "repo-lines-v1:sha256:8a0d6bc234b2aa7507b497719d38b5b9096ecb3bc73adc28724c4e11d4347b20:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEwZDZiYzIzNGIyYWE3NTA3YjQ5NzcxOWQzOGI1YjkwOTZlY2IzYmM3M2FkYzI4NzI0YzRlMTFkNDM0N2IyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEwZDZiYzIzNGIyYWE3NTA3YjQ5NzcxOWQzOGI1YjkwOTZlY2IzYmM3M2FkYzI4NzI0YzRlMTFkNDM0N2IyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzA2NzA2MDkwYzY5NzY0MDA2MGVjOWJiNjQxMTUwN2MzZWJhYmQzZGRmODcxMDE1ZjVmZGU0NDhhYTAyYTIxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_afe66284c0d04a80b8c386cc66388eab",
+      "statement": "The Swagger 2.0 spec in api-spec/orders.json documents POST /orders returning 201 with an Order and GET /orders returning 200 with an OrdersList.",
+      "evidence": [
+        {
+          "resource": "repo://api-spec/orders.json#L26-L61",
+          "version": "repo-lines-v1:sha256:10a6558129479ace4df004b1dcaf245c303e6f74afa48e67356a1ca4adc15c1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyODM2YmM3NGZkOWEyMmM2OWE4MzMzNWQ0ZWJjM2Y2MTgzMDZlNTJlMDBmZWNlY2U0NzYzMzkyNWVjMDA3NzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxYjE3YjNkZDc4NGFiOTNiMzYzN2FkNTI3MTdmZTZiYWI0NTA2M2Y5ZDU2NzNjODQ5MTMyYzVlNDFlZTE4YTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMTRhMjgwMDZlYmZmNWU0OTc0ZGMyNjk4NmJjZjc3NzM0MWMxMWM1MDA0OTM4ZDQ5NzhjOWNhZDU2MGZhYzAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:29:11.012Z"
+  }
+}

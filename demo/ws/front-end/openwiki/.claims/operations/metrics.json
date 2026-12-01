@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:91297afc166d2dde6b376acb0df564163dfe551f1528983e28a59290bb61ac74",
+  "claims": [
+    {
+      "id": "claim_140539ae3810461fa315ee6b8809f563",
+      "statement": "The front-end records an http_request_duration_seconds histogram labelled by service, method, path and status_code, with service fixed to 'front-end'.",
+      "evidence": [
+        {
+          "resource": "repo://api/metrics/index.js#L8-L28",
+          "version": "repo-lines-v1:sha256:4e00d2637807f69e1938d0388b060f90281328d18b43d0f6171f9d19e58d2a27:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ZDlmMGE2MTBkZTc3ZmM0NjlmZjhhMWFjNzA2OGZhODc3MWNlZTk5ZWYxNjZmNTcyNTcwZWRmZTFlZjA3NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0YTlhMTVlMjU0MWEzY2YwOGJhYTc5MjFjYTM1YTllMjVlODc4ZWUzMDBjMzE4NDI3MzVjNzFlODY3MWM5NzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzODUzMTUxZDI0Zjc0NGU5MGFmYTA3MDg0ZWFhOGY0MGIyNGQ2NzgzMDM4MmYzZjFiMjhmZmY1MjI0NDU0NzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a28b096d286045a39560215840ff10d1",
+      "statement": "Request durations are recorded only when the first path segment is cart, catalogue, orders or user, and only that segment is used as the path label.",
+      "evidence": [
+        {
+          "resource": "repo://api/metrics/index.js#L3-L3",
+          "version": "repo-lines-v1:sha256:d8cfb95d9a496ba039007c045fb3c6297c794f0165dd46b7525f2d70064a7a9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhjZmI5NWQ5YTQ5NmJhMDM5MDA3YzA0NWZiM2M2Mjk3Yzc5NGYwMTY1ZGQ0NmI3NTI1ZjJkNzAwNjRhN2E5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhjZmI5NWQ5YTQ5NmJhMDM5MDA3YzA0NWZiM2M2Mjk3Yzc5NGYwMTY1ZGQ0NmI3NTI1ZjJkNzAwNjRhN2E5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzJlZGY3NWVhYTU5NjQ2Yzc5ZTcwOWRlN2Q3NWFmMDkwYzYzMDM2ZGNlZThlYjg4ZGIwMTFiMTViNDQwMGJkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmVmZjk4ZjNlNzEwMzE2ZWI3YTNkMTQ2NjdhNTMyNzJlMTFkOTNjMDg0NzU4MzhjYWQ2YTc2MTczZWM2YzI1ZiJ9"
+        },
+        {
+          "resource": "repo://api/metrics/index.js#L30-L43",
+          "version": "repo-lines-v1:sha256:1acfab9eb5fb566ef2dcfc3e57998154ec28e1066eecce64f6d8b11fdb63a2a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MzJmM2M5ZTdlNjAwNjM1Y2Y5Y2QxMjExOTZiNzQ3MWM3NzQxZTM1N2Y4MzE4NGIwOGIyZTM4NzMxMmUzMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxZTM3MjVkYTAwMmI0NmVkOGI0ZGU4ODAwM2FkOTcxMGRjYWYxOGQ1N2M0NzAxZGMzYmVmZjBiMmM1Y2IxM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2NjQ5OTQ0NmEwMWJiZjBlYmI3Yzk4N2M4ZThkYWJhZjkzNTg0OTNiYjlkYzMyYTg5YWM3NWNmZjE3OGZkYzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e28b9b2df48c4206bac5b4c458e720ea",
+      "statement": "Durations are measured from middleware entry with process.hrtime until the response finish event.",
+      "evidence": [
+        {
+          "resource": "repo://api/metrics/index.js#L16-L19",
+          "version": "repo-lines-v1:sha256:098eb4e7dc7930e8df0bb9afd6d7e5d36fc6eafe3b775f81fa0ccf6b1fcbb539:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc1MDVhODE0NzU0ZWM1Y2Q3YjMwNzQ5MTNmNWZiZmQ0OTc3N2U5ZjFkZWM0M2FmOTVmZGM2YzEyYjM1MWI3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTdkODYzMmU1NGU5Mjk4YWJiOTU4NzI3ZTJkNTE0MDhhYmFmMTM2NjAzNTM3OTEwMTQwYWJmNjViMzBhYjYxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjJlYTU4YTI3NTViNzU5MmZhN2JjYTFiOGEzMjljZTI2YTYxOWVmZTRlYmE3OTI3MzZiMjAxYTYwZDEyMWZiMSJ9"
+        },
+        {
+          "resource": "repo://api/metrics/index.js#L30-L40",
+          "version": "repo-lines-v1:sha256:82f049c22128b5725bb9827fa3bf2af9fd4d1565dbffcac5300f821b979c02f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MzJmM2M5ZTdlNjAwNjM1Y2Y5Y2QxMjExOTZiNzQ3MWM3NzQxZTM1N2Y4MzE4NGIwOGIyZTM4NzMxMmUzMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxZTM3MjVkYTAwMmI0NmVkOGI0ZGU4ODAwM2FkOTcxMGRjYWYxOGQ1N2M0NzAxZGMzYmVmZjBiMmM1Y2IxM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkNDY0OGNlMDg5YzcyN2MxZjA3OGQxZWQ1ZTY5NDkzMTliYWRiODQyNGMwOGIwZWM0Njk1MDFiZTRiODUxNWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6492c145edcb4d13a37818af7edaa120",
+      "statement": "GET /metrics serves the prom-client default registry as text/plain.",
+      "evidence": [
+        {
+          "resource": "repo://api/metrics/index.js#L46-L50",
+          "version": "repo-lines-v1:sha256:e2b4bdad4e30867830f4eef12b6e4ffd3d098a8fe12425762f614d8ec3841de3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYyNzBlNWQ1Yzg5M2ZiOGNhYTNjMTE4MDg0YzQ0NzU2MDc1OWEzZWVkMDk0ZjkxM2I2ODBmZjBmMTE0YWMyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTkwM2ZiNTE1YTU2MzIxZTdkNjY3MmQ1ZDY2Njc1NzBlNWU0NGYwZGFiOWE4NTkzODQ1NGE0M2Y0OTFmYTgzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDVlOWQyNjFjMDlkOGVmZmYyNjk3OTAwNDc2YTI3OGFjNTNkNGRiYmEzMzY1ZjI0MjUwMDM0ZWYzMzk2YjI5OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_54b6c24fb92c4d0587448999ac2df634",
+      "statement": "The metrics sub-app is mounted immediately after rewriteSlash, before static files and the session middleware.",
+      "evidence": [
+        {
+          "resource": "repo://server.js#L19-L29",
+          "version": "repo-lines-v1:sha256:d57b48cc8a4bf9248bd1bb29c218e0ecf01cbd98615c3748eb6ce9fdd3ebb5cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZjliMmE0OWQ1M2YwZWNkYTY5MzI1ZTMyYmZhNDYxN2Q5ZDNkYzUzYjUyNGRkYjkzYzNlODA1NDg5MDc4ZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlODcxNzU3ZmRiMDEzNTBmMDI3ZDI4MDdjYjM1MTcwMGM4NjgxYzBjMTczZTBlODY3MjA0NjcxZWMzOWVjMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0MTJiYmZjZTRjNjRhOWJmNDQ2Y2QxNjhmY2I4ZTg3ZjM2YjgwZDg4OWE0MmY4NDZkYTBhMjQ4Zjg3MDkzNjkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:33:13.254Z"
+  }
+}

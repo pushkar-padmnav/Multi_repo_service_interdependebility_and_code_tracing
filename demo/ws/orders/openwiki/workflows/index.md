@@ -1,3 +1,3 @@
 # Files
 
-- [Order placement workflow](order-placement.md) - End-to-end trace of POST /orders — request validation, parallel async fetches, total calculation with the 4.99 dispatch fee, billing authorisation, dispatch, MongoDB persistence, timeouts and how failures map to HTTP status codes.
+- [Order Creation Flow](order-creation.md) - Step-by-step behaviour of POST /orders — request validation, parallel fetches from user and cart services, total calculation, payment authorisation, shipment creation, MongoDB persistence, timeouts and HTTP error mapping.

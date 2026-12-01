@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/overview.md": {
+      "pageVersion": "sha256:29b2ae921a0abeee006942488e613060d1f0b25d1764c2c929bcd4ce9fc65ed5",
+      "completedBy": "claude-code",
+      "completedRunId": "40aaa7ed-4d31-4e71-a67b-68a16b46d650",
+      "gitHead": "424eabc4cfb16b0cd78e24d6dd4689bca5c3df09",
+      "sourceFingerprint": "sha256:835ae5662b159e4a19e5a699ae5cc92205d16f5f58a8fa3094e619fe27d7e0cc"
+    },
+    "/openwiki/messaging/shipping-task-consumer.md": {
+      "pageVersion": "sha256:ec47cbb70192e64aebf25efe4011357f85ffd77574b89e14e64a26ba263654f4",
+      "completedBy": "claude-code",
+      "completedRunId": "40aaa7ed-4d31-4e71-a67b-68a16b46d650",
+      "gitHead": "424eabc4cfb16b0cd78e24d6dd4689bca5c3df09",
+      "sourceFingerprint": "sha256:835ae5662b159e4a19e5a699ae5cc92205d16f5f58a8fa3094e619fe27d7e0cc"
+    },
+    "/openwiki/operations/build-test-release.md": {
+      "pageVersion": "sha256:242eddc87e5a12b63ac347baa3867ac9909fd5a5c0e8cf2346841a95194ae6b3",
+      "completedBy": "claude-code",
+      "completedRunId": "40aaa7ed-4d31-4e71-a67b-68a16b46d650",
+      "gitHead": "424eabc4cfb16b0cd78e24d6dd4689bca5c3df09",
+      "sourceFingerprint": "sha256:835ae5662b159e4a19e5a699ae5cc92205d16f5f58a8fa3094e619fe27d7e0cc"
+    },
+    "/openwiki/operations/health-and-metrics.md": {
+      "pageVersion": "sha256:d6d895ff1e67d0a9fde29452b62be35f2382f40d6d4f22f7bdfb236d8090bf48",
+      "completedBy": "claude-code",
+      "completedRunId": "40aaa7ed-4d31-4e71-a67b-68a16b46d650",
+      "gitHead": "424eabc4cfb16b0cd78e24d6dd4689bca5c3df09",
+      "sourceFingerprint": "sha256:835ae5662b159e4a19e5a699ae5cc92205d16f5f58a8fa3094e619fe27d7e0cc"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:9e279fc92d776fc56fabb9f0388a417c138de9a9504b08b6e4842b40f872ba49",
+      "completedBy": "claude-code",
+      "completedRunId": "40aaa7ed-4d31-4e71-a67b-68a16b46d650",
+      "gitHead": "424eabc4cfb16b0cd78e24d6dd4689bca5c3df09",
+      "sourceFingerprint": "sha256:835ae5662b159e4a19e5a699ae5cc92205d16f5f58a8fa3094e619fe27d7e0cc"
+    },
+    "/openwiki/workers/docker-spawner.md": {
+      "pageVersion": "sha256:4eba60fa6987b0a25160f749e959c4956e7b1b623b45ae998a67015262c2ca4e",
+      "completedBy": "claude-code",
+      "completedRunId": "40aaa7ed-4d31-4e71-a67b-68a16b46d650",
+      "gitHead": "424eabc4cfb16b0cd78e24d6dd4689bca5c3df09",
+      "sourceFingerprint": "sha256:835ae5662b159e4a19e5a699ae5cc92205d16f5f58a8fa3094e619fe27d7e0cc"
+    }
+  }
+}

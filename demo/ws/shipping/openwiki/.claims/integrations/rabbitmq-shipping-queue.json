@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4fe86b1270f3b50b12a3e9d23e2c03f3b986b0f38bcd4c28c969a48e3e8e6558",
+  "claims": [
+    {
+      "id": "claim_baf5457928b24b1e845f90a1649b3d8a",
+      "statement": "The RabbitMQ connection factory uses the host from spring.rabbitmq.host (default \"rabbitmq\"), 5000 ms connection and close timeouts, and hard-coded guest/guest credentials.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java#L20-L31",
+          "version": "repo-lines-v1:sha256:e47f690457da04d5d7488c1576edbdda45e01276c07ec7663024f4442ad888a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYzhjM2U5NTk5MmI1MjEzNjk4MDMwYTQ4ODliMTM1OGRjZWViNmJhMjY5ZTRjMWQ2NTcyMzQ2MDI3ZTNhYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlOGU1Y2E3Y2RiODVkOTU1MzVkYjM2MTdmMjQ0ZGEyMjliMzcwNjAxYTUyNGVjZDNkYjRkMDBhNmIyZWYyNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMDA5ZjQ1ZDk2OGUxMjgzMjM1Mjg0ZWI5NGFiNWMxODJkMjcyYTE2N2QxOGMzOGI3NGY3ZDc5MTk1Yjk1YzYifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/application.properties#L2-L2",
+          "version": "repo-lines-v1:sha256:a0321934bac70bf83d7c1bedec7c939975276a97e98b68e2f9180e5c3a3a1e6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAzMjE5MzRiYWM3MGJmODNkN2MxYmVkZWM3YzkzOTk3NTI3NmE5N2U5OGI2OGUyZjkxODBlNWMzYTNhMWU2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAzMjE5MzRiYWM3MGJmODNkN2MxYmVkZWM3YzkzOTk3NTI3NmE5N2U5OGI2OGUyZjkxODBlNWMzYTNhMWU2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFhMmU0NjE1OWFmYmViOWQ2YjE0YzMxN2ZhNzRkNjQyNzA0ZTcyOTMzZDVlOTg3YmI5NTM0Yjc0ZWJmZjZjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg4YTI4Mzg2Y2I5MWY0NTE2MzIxYzY5ODExYWRiNWU1OGE4ZDBhMmE0MzIxMTU5Yjc4OGU3YjA0YWNiMTIwOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_62dcc08dd446436981d9ec95d9e5eea9",
+      "statement": "The service declares a non-durable queue named shipping-task, a topic exchange shipping-task-exchange, and a binding between them with routing key shipping-task.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java#L18-L18",
+          "version": "repo-lines-v1:sha256:38286cc705a977a1392f20f8d121581543adbf68a75b264cf40a7ba9b06dc64e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgyODZjYzcwNWE5NzdhMTM5MmYyMGY4ZDEyMTU4MTU0M2FkYmY2OGE3NWIyNjRjZjQwYTdiYTliMDZkYzY0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgyODZjYzcwNWE5NzdhMTM5MmYyMGY4ZDEyMTU4MTU0M2FkYmY2OGE3NWIyNjRjZjQwYTdiYTliMDZkYzY0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE3YjhjYjQyODUxNjAwZmJkMGQxYjdjMjhjZDdjZGJkZmQxYjRlZDk5MDM4ZWYwMjQ0YzE0NzQ3NTY2NDFkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzA4ZTdhOGNkYmVhMWQ3ZGIzNTcxMTk2OTE0N2NlNDVjZjI1ZDdlNmNmYjQwZjMyODY0NTljY2Q4NmY5YzdjYSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java#L50-L63",
+          "version": "repo-lines-v1:sha256:f0da4b4dab3399e9178f4c0b132acef5fe38fa31150ecadf7c44c05ae0734a40:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZTU5MDY5YzNmMzg3NzE5ZWZlZDI1NmM2YzRiZjIxOWNjYzRmNmU0YjQxYWJmZDQ0NzYxZDQ1NDkyMTRkMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4ODdlYTgxZGY3MThlZDI5ZGI4NTgwOGE2ZDQ2Y2ExNjg1YzA4OTA0NWE2ZGM5OWMwMjQ1ZTVhZjNhNjNiMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d856f4cfebdb4235a3582490eeedb5f3",
+      "statement": "RabbitTemplate is configured with a Jackson2JsonMessageConverter so shipments are published as JSON.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java#L38-L48",
+          "version": "repo-lines-v1:sha256:46b1cbf3c26febbf5ea1f85b58684c8b59ef66cff0856e43fd43c15f6edda44c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZTU5MDY5YzNmMzg3NzE5ZWZlZDI1NmM2YzRiZjIxOWNjYzRmNmU0YjQxYWJmZDQ0NzYxZDQ1NDkyMTRkMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxY2I0ODM2MzAzZTgwZWNmNzkxYzljYzE3OThhOTYxYmMwNjVjNWE1OWExZDg4NTlkMzgwNzNmYjMyYjVkYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzZDYwYjRkMjcwYWQ4OTRmNjlhOTc4MzA1YTZiNjc1ZGU1YzZjNTdiMDQ0ZTdhMjQ5NzdlMzE2NGUyZDFkODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f1b7ee82cc74690abe9e6f45435d2dc",
+      "statement": "The controller publishes with convertAndSend(\"shipping-task\", shipment), using a literal routing key on the template's default exchange rather than the declared topic exchange or the queueName constant.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L42-L47",
+          "version": "repo-lines-v1:sha256:93fda927149cbe45cc0eff4283d6a78279524b990e80618a56281339890ae6d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg3OGEwN2Y1ZTcwYWEyNTU1NmVhMDBhZWRmZWE0ZGY5ZWY5OWVlODZkMjc0Mjc1ZTAzYjdlOTdiNGZjYWQ0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmExYjQ4MmRkYzZkODAxOThlYzFkOGZhMDA1MDhkODgxNmRjYzhjNWQ4MWYyNTFhMmUxZTZiMmEwYTYwMjg4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWNkYjBjNTA0MTcxZmE2ZjQzYjQ4MTg3ZDQwMDljODUwZWRjYzI2NDU1NzRjZTc5MWE4NDJjMDA3Y2RiNjUzNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fac0d24e627a452ca6d1357240ebaaaf",
+      "statement": "Publish failures are caught and ignored so shipments posted while the broker is unavailable are lost while the client still receives 201.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L36-L49",
+          "version": "repo-lines-v1:sha256:9fe6e38b2d38937a4d8bc7940accf502fd5ca2092de4591fe3537878dfcd0ddc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MGNjODJiMWZlMTVhY2ViZjgxZTY4YjQ0MThjMzFmOTFiMmUzZjlmNDRlMDgyMzE0YTc1MWRhM2JmMjEwMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZjViOTE2MDBlYWJkZjMwM2QxN2RkNTVkYzM5MGFjOTg3MDgzMmFjNjAxYzFlN2EwZjg1ZDhiNzU1MDgxN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkY2M4YTU0ZWVjNGI5NjA0MGEwM2MwYWY1YmE5NmJkNDVhZWRiMTI0ZjQ5ZmVkMjA2Y2Q1MGNmNjkyNjlmMGQifQ"
+        },
+        {
+          "resource": "repo://src/test/java/works/weave/socks/shipping/controllers/ITShippingController.java#L60-L67",
+          "version": "repo-lines-v1:sha256:d0e7c2dee03b8a30b1c8c51d37adbd200a288d0ae3bd29a57f0874d3568f636f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmMDllYjBjNTc0NGZiOTczMzFiOThmZjNmYmYwNWE2MDJiYTNmN2Y2N2U1ZGE1YmU5MDk1MDMzZjYyNTgyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM3NTcxY2Y4OWM0YzgyM2UwMmZiNTFhZDJiMjcyYTZkYzEyNTM4OWVhY2U2NDBmNzk3MDcyOWM4YjJhN2E0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:31.466Z"
+  }
+}

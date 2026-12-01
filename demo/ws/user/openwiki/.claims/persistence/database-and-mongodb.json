@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:12774df510eb73b8942fd0cdfc41dfb2753a572fa37c1d729a90003744741aed",
+  "claims": [
+    {
+      "id": "claim_af31e5a4875b48f0a2a342a0fc66f449",
+      "statement": "db.Init returns ErrNoDatabaseSelected when no database name is configured, otherwise resolves the registered backend into DefaultDb and calls its Init.",
+      "evidence": [
+        {
+          "resource": "repo://db/db.go#L48-L72",
+          "version": "repo-lines-v1:sha256:d75fa7419a76f2849799fefac49fe27fbe44808f767a3150eedb6ac6db9fdfff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNzY4MDJhZTc2NmYzYWJiNTQ4NzIyMTViNjYyYjJlMWQyZjU4MGY0MWJjODM0YWVkODhiN2ZhYTJmNTQ1OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYzVkOGVjN2Q1M2E5MTkzMzI1NjYzZGMwZTdjYmZiZDgzZTg3ZGY3N2UxYzk2NmI2NjU3ZmU2NTc4NDBlMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1ZWE4YTZiYzViZjVhYjIzMTJlMmQ4MGEyMDA0NGY2NzE2NzIwMjE5Nzg4ZGZiMTI2ZDc1OWE2MzkyOWUzMDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_303cba2d7c54465db27225bf24ff4078",
+      "statement": "The db facade decorates read results with HAL links except GetCard, which returns the backend result undecorated.",
+      "evidence": [
+        {
+          "resource": "repo://db/db.go#L79-L161",
+          "version": "repo-lines-v1:sha256:d55f9dff017f6f5bca50f54c49693e0472811fbe759d7ece3b24f953293376e9:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NzBiYTVkOTNmZDcyMGUzYzFhMTg0YjIyYzFmNDJkZTUxMjAyYTJiODNjYjY1OGRlNDYwZDUzNjRjNTI0MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxZGQxNzFkOWI0NjJmNjlkMGQyMjM3OWQxMWY1MjRiY2UzMzNlZjE1MDg5ZjU0NTI3NjBiODE4ZmM4NzM3YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjOWY2ZTVjMmViMGRmNjMzMDUxOWI4NzRkZGFjM2I1ZTU4OWQ5NTk0YmMyMzZiZDFlMWRkYzVmZDM2MTU5ZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab04c3a10a72441e8b951f43efb78324",
+      "statement": "Customers are stored with ObjectId arrays referencing documents in separate addresses and cards collections, converted to stub Address/Card ids on read.",
+      "evidence": [
+        {
+          "resource": "repo://db/mongodb/mongodb.go#L50-L84",
+          "version": "repo-lines-v1:sha256:54d715fe7808f5076d8f9b63f110d92f1d86e262f7ca8553d83a4ec3fd707c95:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyOTQwNTIzMDgzZmEyZjg0Zjk4ZGU0N2E2YWU5ZDdhMjg2MzcyYzMzZDcyNGU5NTg5ZjQwZTI2YTc4NWRkMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5MzBmZmE4YzJiZDZjNWQyMzY4OGFmNDNlNjU0ODBkNTI0ZGFkY2ZmNmYzYTQ3NGVkMjNjZTYxYjJhMGI4ODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5NDYzODVmZDk4MWJmMDlhNmJkODAxN2NkNGUyMGI2YTIyNzYwNzQ1MjhjYjVjMzMwNjM1MTAyYmNiMDY0ZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e82331cff35c432f964dee48d6a81f52",
+      "statement": "CreateUser inserts nested cards and addresses first, cleans them up if the customer upsert fails, and returns an error while keeping the customer if only attribute creation failed.",
+      "evidence": [
+        {
+          "resource": "repo://db/mongodb/mongodb.go#L109-L135",
+          "version": "repo-lines-v1:sha256:a16e92a2def48258f8e745ac91b3e9bcbce46b5a1602184cdfb1005d41d36942:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZTIzNGJlY2ZhMjc0OWUyYTliYTdhZTY4MTA2ZTQ4YjA3NzQ0NWRkM2E4NzAwNjg2NDY5NmZmMjkxNGZjOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlOTA5NDY2YzlkOTMzZTYxMWMxZmQ2NGM1YWRkNDQ3NmVhMjliNDAyMTA2NDM5ODRiNjg5NWZjMWMwYWY3YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkNzhlMjcyYzUwZmI4MTY1YjI2N2Y4NGIyZjg2NzNhMmYzM2QzMmI4MmFkMTBhMTQ1NmJlNjk3MWM2MDAwMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca54d7f399574649a04274545f4885c0",
+      "statement": "CreateAddress and CreateCard insert the document and then $addToSet its id onto the customer when a userid is provided; an empty userid leaves it unattached.",
+      "evidence": [
+        {
+          "resource": "repo://db/mongodb/mongodb.go#L319-L342",
+          "version": "repo-lines-v1:sha256:938a56dd81f114e098bbf9e46c5f5b1f6cb455b6dc7366fc9935ca4329c0ba2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiOGUyYWUwMmE0OWU4MzhmNTc2MDRhZDYyMTM3ZGFiNTMzMDE2Yjk4NTAwNTlmYTkzOTZmYmFjN2I3MTA5NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2N2FkNDZhMjE1ZTc5ZjQyOWZlMWYzZjA2YjA5MjA3Y2Q0Mzk3YWJmMjVmMGNmMTBiZmNhNDY2N2E1ODVjMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyNmFhOGNjZTE2ZTExM2Q1ODIzY2UyMzYyMWE3YzIxNWJhMGY3MDMzZWM1MzQ0OThmODdiNTY2YWM5NDJhMTgifQ"
+        },
+        {
+          "resource": "repo://db/mongodb/mongodb.go#L375-L398",
+          "version": "repo-lines-v1:sha256:24de6e3168c10ea9d1d9b5ad3bf5b47bf715573e806f1c81424f6933d7532138:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4M2I4ZmQwNDFlZDgxMzUzMTE3OTc0ZjAyYjk4NDIwNWRkYzA0ODFmZTIwNTQ2ZGVjMDk0YzQ4NzdlZDY3NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlYzcxZjM5NjhjZGM4NGIxNzI5NDlhODdhMDk1ZjM5OTNhYTIwYTg2OWQyOGNlMTEzMTg3YWRiZjY5ZDQ0Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YzMzMDRjMTRhODAxNWYxNTdkNWE5NzhmNmIzMTdmMGYxM2VjNzIzOWRkYTdjZWVmYjcwOWNiNmUwMWQ2MWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c15f948ed786495d92912fa511c0928c",
+      "statement": "Delete uses the entity as the collection name; deleting a customer removes its addresses and cards, while deleting another entity pulls its id from all customers before removal.",
+      "evidence": [
+        {
+          "resource": "repo://db/mongodb/mongodb.go#L401-L431",
+          "version": "repo-lines-v1:sha256:5f7d15436cc08271b52d89d56990ca8786d3bdd532cbc8dfd45aaccb6930f9a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlNDI2NGU4YzBmNjJmZDJjYzE1YTQ2MjE0MWFhMGQ0YWVhNGM4OWM2MGQ5ODNhNmM1NDZhMTgyODU3OGJmZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlYzcxZjM5NjhjZGM4NGIxNzI5NDlhODdhMDk1ZjM5OTNhYTIwYTg2OWQyOGNlMTEzMTg3YWRiZjY5ZDQ0Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkNTE1MGRlOTViZTIyYzNiNTA5OWFhNWZiMDA3Y2Q5ZDUwNTliNmUyOWRmNzNlMTFmMTQ5YmFmODMwYTA4OGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c10a7fe4e62430290c864fb86eda6ab",
+      "statement": "A unique background index with DropDups is ensured on customers.username at init.",
+      "evidence": [
+        {
+          "resource": "repo://db/mongodb/mongodb.go#L447-L459",
+          "version": "repo-lines-v1:sha256:9cfc5313ae6ce15aefd35f66123216fa4279dca3b586fb2c43dfec252c9372ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NzViZjI0ZjU3ODEwYzQzNGJhY2QyMDMxY2Y1YjYyZGVkOTZmNTdhOWJmZDY2NzVkNDFmY2E0OTBiN2Y3YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhNWJhNmViZDdlYWE3Njc0NTNmMjcxN2Q2NjdkMWUzMzI3NzdjNjU3ZDRkZDAwN2M2NjIwMDc5NzYzNzIxNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMmIyZjc4ZTcwZDAwMTM5ZTc5Y2RlMjRiZDZmMzZmYjk1NjgxOGUwZmE4ZmE3NWFiY2E1MmYxMzNhNmRjZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a87e0016ebac4b2db8da9db620e8bad9",
+      "statement": "The user-db image seeds data at build time by running all *-create.js then *-insert.js scripts against the users database with dbpath /data/db-users.",
+      "evidence": [
+        {
+          "resource": "repo://docker/user-db/Dockerfile",
+          "version": "repo-file-v1:sha256:30f9ca9dabef3e50a52cf26d5c075e77b89b81cf0bbd5b99914c8c913bbeba88"
+        },
+        {
+          "resource": "repo://docker/user-db/scripts/mongo_create_insert.sh",
+          "version": "repo-file-v1:sha256:41e3d5faec46211fae2302d7c2465dbba6104ee25d807ae5739d076f163e6d64"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:31.481Z"
+  }
+}

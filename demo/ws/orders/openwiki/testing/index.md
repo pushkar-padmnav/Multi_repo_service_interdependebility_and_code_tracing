@@ -1,3 +1,3 @@
 # Files
 
-- [Testing strategy](test-strategy.md) - Test layers for the orders service — Maven Unit*/IT* conventions, the OpenPojo entity test, Docker-driven Python runners, and Dredd contract tests against api-spec/orders.json with Flask mocks for user, billing and dispatch.
+- [Test Strategy](test-strategy.md) - The layers of testing for the orders service — OpenPojo unit tests, the Maven surefire/failsafe split, the Dockerised Python harness, Flask mocks of user/cart/payment/shipping, and Dredd contract tests against the OpenAPI spec.

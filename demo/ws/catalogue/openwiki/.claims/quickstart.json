@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:800c7fa9a5200e09ef927740065b0f8d50feda8e7affd156b25f61ba3243d45a",
+  "claims": [
+    {
+      "id": "claim_a8fd7400b24f4eb68f8ae9dda9a58fde",
+      "statement": "The catalogue is a deprecated Sock Shop microservice providing read-only catalogue/product information.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L7-L8",
+          "version": "repo-lines-v1:sha256:454dc489c6f9858ce6d4cf8bfa9aa956eaeebcc80759e202a6ddf2bc83b597a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWZiOTljMzE5ODBmYmQ4MWFjYTZhMTBmNWRlOTY2OWRhNGIzMDkzMTBiMzQ1MjkzNDM2YjQzMDU3N2E1YTczZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODI5ODdiZDUzYTc0YjNhMGZmNDhjODlmYTA0ZmMxNWMwNjQzMGI3NWM5Yzk3NzM5MjZiNmU5OWQxNTEwOGEzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjU3ZGFkNmI2OGRlZDkwODNhMGFkMjFhMjE5NWViNTk0MDE0ZmU4MTJlNWU5MTRjNDdiZjcwOWJjMThjYzg5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDY3MGY5ZmY4OGI1OTYzZTY1NDJiOGY2MTczN2U2NzFhNDM1NDM1ZDg3YjMwMDAwZjAxMWU1NmJjZWI5MmJlZSJ9"
+        },
+        {
+          "resource": "repo://service.go#L15-L23",
+          "version": "repo-lines-v1:sha256:566b01efa1dc8800fa68b8677c644f31d379ec407fef724c7c0f3ff1ba35e199:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc1M2Y3OWMyZmMyMjdiODliYmEwNmRjNDQ1YWRmMjJkOGVjY2UwMTFjN2EwMWZhZGVjZWFhMWJkM2I5NGRhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U4YzIwMmM5ZTAwNjAzZWIxODE2YTQyNzU1NTNmNDNkYzY5ZWQ0ZGEwNjMxY2E4OGVjOTE0MDc0MWU2YWFjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWU1YzA3ZTZkZDc1NGQyYmYxMjlhOGI5MWRkNjQzNzkwYmEzMjEyMDE3Y2ZlYmEwZGIzZTBjYWVjOTI4ZDYxYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1829d897282c4f0b98467e16242abe25",
+      "statement": "The Service interface exposes exactly five read operations: List, Count, Get, Tags and Health, backing GET /catalogue, /catalogue/size, /catalogue/{id}, /tags and /health.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L17-L23",
+          "version": "repo-lines-v1:sha256:ff449a0ea117a5a39329aeba1a71793974e2b903b200813a5e0ff47d2642f5e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JhODE0OWQ4MTJkZWFmOWYzMWY0YTNmMTJmMDdkZDEwZGMyNzU5YWQ3MjIwNTZmOWExNGI2YmIxYzVkMTMyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFkN2ZjNzc0OTZiNzU3ZjEzYTViYTdhNzUzMzQ2M2ViZGU4NjEzMjhkY2M3MDg2NmRhZjA1NzJkYTJjMDljNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWU1YzA3ZTZkZDc1NGQyYmYxMjlhOGI5MWRkNjQzNzkwYmEzMjEyMDE3Y2ZlYmEwZGIzZTBjYWVjOTI4ZDYxYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_105f7b66f8d74418bcbcf3ad57831766",
+      "statement": "Local builds require the repository at $GOPATH/src/github.com/microservices-demo/catalogue with dependencies restored by gvt, and the binary is built from cmd/cataloguesvc.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L20-L37",
+          "version": "repo-lines-v1:sha256:8adb4e5e74c40e852342a470fba6dadfccd0a4ca457cbee7dcda9226a7ed42ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NzU2ZGJhMTllOTY4ZDY5MjJkMDY0ZWI4ZmZlMmI1ZGIyMWU4YWE5MTNjNjRjNGFkOWQzYmQzN2IwNDRkMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZDI3MzBiNjA5NmExOWZjYjRlYmYzYTA1YWNhMDVhNDEzZmM5ZTExYTVkNDZhODQwZDkzNDYzNDc0ZjYzMDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1NTVkZGEwYmFhYWFmYWQ5MmJmODAzNjdiYzk0NWYxZWQ3YzQwYmVkOTlmMDRiNmEzODU5NGU1ZmMxMGYzMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5NzMxMjlkN2E3MDU4NDRlYzdkOTJkMDEyODRjZWNkMzBmMmUxODhmNTIzYmNkMTUwZjMwNTliNTYzZDNmYzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb41e9e5cc114eadbbd5493e8f5aebfc",
+      "statement": "make test is the default Makefile target and runs the image build followed by the unit and container test suites.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile#L10-L18",
+          "version": "repo-lines-v1:sha256:9a22c53d22e92a81be2aa590d72eea2950ec914f8dfef39046e780b7bae90e45:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM1MDBhODY2YzQ1ZTRlNzdlOTYwNDEyMmQwOGNjMDIyODQ0Mjc3Y2EyZjEwYTIzN2VkMDEwMWM1YzkzZDAyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzlmZmY5NDljNjkwMmY2NDg1NmZlMTE1OTc5MTNjNmQ5MzJiOTQxZDUxM2Q4MjU0OTBlOWM1OWMwMWI4ZTQ3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTdkNzE3N2M3OTdlMjkzMTNkODg4NDY4NzBlMTVhYmUyZThiZjNkMzU2OGZmMjk2YjFiMzBmNzIwZmY0OTI2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGE2ODI5ODQ3ZmE3ZGNiNjUzNjI0YTkxMTJkN2RkYTRiNzFjZjYyM2UxNDZhNzA3ZDVmOGIyNWQwZWFhYzRlMCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:32:57.290Z"
+  }
+}

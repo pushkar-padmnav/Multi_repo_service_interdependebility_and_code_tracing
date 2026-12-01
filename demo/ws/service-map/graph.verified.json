@@ -1,0 +1,1356 @@
+{
+ "generated_at": "2026-12-01",
+ "nodes": [
+  {
+   "id": "front-end/front-end",
+   "repo": "front-end",
+   "kind": "web-frontend",
+   "hostnames": [
+    "front-end"
+   ]
+  },
+  {
+   "id": "catalogue/catalogue",
+   "repo": "catalogue",
+   "kind": "http-api",
+   "hostnames": [
+    "catalogue"
+   ]
+  },
+  {
+   "id": "carts/carts",
+   "repo": "carts",
+   "kind": "http-api",
+   "hostnames": [
+    "carts"
+   ]
+  },
+  {
+   "id": "orders/orders",
+   "repo": "orders",
+   "kind": "http-api",
+   "hostnames": []
+  },
+  {
+   "id": "payment/payment",
+   "repo": "payment",
+   "kind": "http-api",
+   "hostnames": [
+    "payment"
+   ]
+  },
+  {
+   "id": "shipping/shipping",
+   "repo": "shipping",
+   "kind": "http-api",
+   "hostnames": []
+  },
+  {
+   "id": "queue-master/queue-master",
+   "repo": "queue-master",
+   "kind": "worker",
+   "hostnames": []
+  },
+  {
+   "id": "user/user",
+   "repo": "user",
+   "kind": "http-api",
+   "hostnames": [
+    "user"
+   ]
+  },
+  {
+   "id": "external:rabbitmq",
+   "kind": "external",
+   "hostnames": [
+    "rabbitmq"
+   ]
+  },
+  {
+   "id": "external:edge-router",
+   "kind": "external",
+   "hostnames": [
+    "edge-router"
+   ]
+  },
+  {
+   "id": "external:zipkin",
+   "kind": "external",
+   "hostnames": [
+    "zipkin"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "orders/orders",
+   "to": "payment/payment",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "POST",
+     "caller_target": "http://payment[.domain]/paymentAuth",
+     "caller_path": "/paymentAuth",
+     "endpoint": "POST /paymentAuth",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "page": "openwiki/operations/configuration-and-observability.md#runtime-properties",
+       "code": "repo://src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java#L7-L75",
+       "repo": "orders"
+      },
+      {
+       "page": "openwiki/workflows/order-creation.md#steps",
+       "code": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L162-L167",
+       "repo": "orders"
+      },
+      {
+       "page": "openwiki/http-api.md#post-paymentauth",
+       "code": "repo://transport.go#L22-L45",
+       "repo": "payment"
+      },
+      {
+       "page": "openwiki/http-api.md#post-paymentauth",
+       "code": "repo://service.go#L41-L60",
+       "repo": "payment"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; payment binary default is 8080, compose maps 8082:80 and the Dockerfile is missing from the snapshot.",
+     "verification": "verified",
+     "verification_scenario": "S1 aligned",
+     "verification_note": "Name and payload pick the same service and endpoint."
+    }
+   ],
+   "verification": "verified"
+  },
+  {
+   "from": "orders/orders",
+   "to": "shipping/shipping",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "POST",
+     "caller_target": "http://shipping[.domain]/shipping",
+     "caller_path": "/shipping",
+     "endpoint": "POST /shipping",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "page": "openwiki/operations/configuration-and-observability.md#runtime-properties",
+       "code": "repo://src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java#L7-L75",
+       "repo": "orders"
+      },
+      {
+       "page": "openwiki/workflows/order-creation.md#steps",
+       "code": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L101-L102",
+       "repo": "orders"
+      },
+      {
+       "page": "openwiki/architecture/shipping-http-api.md#post-shipping-flow",
+       "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L36-L49",
+       "repo": "shipping"
+      }
+     ],
+     "verification": "verified",
+     "verification_scenario": "S1 aligned",
+     "verification_note": "Name and payload pick the same service and endpoint."
+    }
+   ],
+   "verification": "verified"
+  },
+  {
+   "from": "orders/orders",
+   "to": "user/user",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "GET",
+     "caller_target": "runtime",
+     "caller_path": "http://user/customers/{id}",
+     "endpoint": "GET /customers/{id}",
+     "status": "proven",
+     "checks": [
+      "runtime-url-in-payload",
+      "path:suffix",
+      "payload",
+      "host",
+      "path:exact",
+      "wiki-review"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "repo": "front-end",
+       "page": "openwiki/api/user-and-orders.md#orders-apisvc-deltaindexjs",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "repo": "user",
+       "page": "openwiki/operations/configuration-and-deployment.md#docker-images",
+       "code": "HATEAOS=user -> links http://user/..."
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      },
+      {
+       "page": "openwiki/api/http-api.md#request-decoding",
+       "code": "repo://api/transport.go#L138-L159",
+       "repo": "user"
+      }
+     ],
+     "reason": "Runtime URL from request body. front-end builds it from user _links.customer; user renders links with HATEAOS=user (a stated hostname); path matches exactly.",
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S13 payload not decisive (only common fields)",
+     "verification_note": "S13: ties with front-end GET /customers/{id} on common HAL fields (front-end proxies user, a lookalike). The URL host user comes from user HATEOAS links; edge not moved."
+    },
+    {
+     "method": "GET",
+     "caller_target": "runtime",
+     "caller_path": "http://user/addresses/{id}",
+     "endpoint": "GET /addresses/{id}",
+     "status": "proven",
+     "checks": [
+      "runtime-url-in-payload",
+      "payload",
+      "host",
+      "path:exact",
+      "wiki-review"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "repo": "front-end",
+       "page": "openwiki/api/user-and-orders.md#orders-apisvc-deltaindexjs",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "repo": "user",
+       "page": "openwiki/operations/configuration-and-deployment.md#docker-images",
+       "code": "HATEAOS=user -> links http://user/..."
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      }
+     ],
+     "reason": "Runtime URL from request body (first address self href from user, host user). Script tie-broke onto GET /customers/{id}; corrected to the served GET /addresses/{id}.",
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S13 payload not decisive (only common fields)",
+     "verification_note": "S13: only common HAL fields (_links.self.href). name_fit 0.0 is a payload-sample gap: the user GET /addresses/{id} body contains _links.self.href but its field list names only `_links`. The best fit, /customers/{id}, is a common-field tie and is not used to move the edge."
+    },
+    {
+     "method": "GET",
+     "caller_target": "runtime",
+     "caller_path": "http://user/cards/{id}",
+     "endpoint": "GET /cards/{id}",
+     "status": "proven",
+     "checks": [
+      "runtime-url-in-payload",
+      "payload",
+      "host",
+      "path:exact",
+      "wiki-review"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "repo": "front-end",
+       "page": "openwiki/api/user-and-orders.md#orders-apisvc-deltaindexjs",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "repo": "user",
+       "page": "openwiki/operations/configuration-and-deployment.md#docker-images",
+       "code": "HATEAOS=user -> links http://user/..."
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      }
+     ],
+     "reason": "Runtime URL from request body (first card self href from user, host user). Script tie-broke onto GET /customers/{id}; corrected to the served GET /cards/{id}.",
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S13 payload not decisive (only common fields)",
+     "verification_note": "S13: same as the address call; the user GET /cards/{id} field list omits _links.self.href. Common-field tie only; edge not moved."
+    }
+   ],
+   "verification": "not-payload-checked"
+  },
+  {
+   "from": "orders/orders",
+   "to": "carts/carts",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "GET",
+     "caller_target": "runtime",
+     "caller_path": "http://cart/carts/{id}/items",
+     "endpoint": "GET /carts/{customerId}/items",
+     "status": "proven",
+     "checks": [
+      "runtime-url-in-payload",
+      "path:suffix",
+      "payload",
+      "host",
+      "path:exact",
+      "wiki-review"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "repo": "front-end",
+       "page": "openwiki/api/user-and-orders.md#orders-apisvc-deltaindexjs",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L38-L42",
+       "repo": "carts"
+      }
+     ],
+     "reason": "Runtime items URL is produced by front-end as http://carts/carts/<custId>/items (front-end POST /orders payload); host carts + exact path GET /carts/{customerId}/items.",
+     "warning": "orders wiki example uses host 'cart' (http://cart/carts/{id}/items); no wiki ties 'cart' to carts's image/app name, so treated as a stale example name. Verify the deployed host.",
+     "verification": "warning",
+     "verification_scenario": "S3 payload weak",
+     "verification_note": "S3: fit 0.52 because orders names only quantity and unitPrice of List<Item> (partial expected body); both exist on carts Item {id,itemId,quantity,unitPrice} and no other service fits. Edge kept on carts: front-end, the producer of the order body, builds the items URL as http://carts/carts/{custId}/items. Warning: the orders wiki example uses host `cart`, which no wiki ties to carts (carts's own wiki uses `cart` only as a Java package / Mongo collection name).",
+     "options": [
+      {
+       "service": "carts/carts",
+       "endpoint": "GET /carts/{customerId}/items",
+       "fit": 0.52,
+       "why": "Current mapping. front-end (the only documented producer of the order body) sends http://carts/carts/{custId}/items; the path exists only on carts; carts Item has quantity and unitPrice. `cart` is treated as a stale example host."
+      },
+      {
+       "service": "carts/carts (alias `cart`)",
+       "endpoint": "GET /carts/{customerId}/items",
+       "fit": 0.52,
+       "why": "Same endpoint, but `cart` is also a live DNS alias for carts (its code package and Mongo collection are named cart). This would add `cart` to _aliases.json. No deployment file in the wikis states it."
+      },
+      {
+       "service": "external:cart",
+       "endpoint": "GET /carts/{id}/items",
+       "fit": 0.0,
+       "why": "An undocumented service or gateway named `cart` serves this path. No wiki evidence; least likely."
+      }
+     ]
+    }
+   ],
+   "verification": "warning"
+  },
+  {
+   "from": "front-end/front-end",
+   "to": "catalogue/catalogue",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "GET",
+     "caller_target": "http://catalogue",
+     "caller_path": "/catalogue{rest}",
+     "endpoint": "GET /catalogue | GET /catalogue/size | GET /catalogue/{id}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "wiki-review"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/architecture/overview.md#backend-service-addressing",
+       "code": "repo://api/endpoints.js#L6-L27",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/catalogue-and-cart.md#catalogue-routes-apisvc-bravoindexjs",
+       "code": "repo://api/catalogue/index.js#L10-L23",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#get-catalogue--list-socks",
+       "code": "repo://transport.go#L111-L134",
+       "repo": "catalogue"
+      },
+      {
+       "page": "openwiki/api/http-api.md#get-catalogue--list-socks",
+       "code": "repo://transport.go#L136-L142",
+       "repo": "catalogue"
+      },
+      {
+       "page": "openwiki/api/http-api.md#get-svc-bravosize--count-socks",
+       "code": "repo://endpoints.go#L94-L97",
+       "repo": "catalogue"
+      },
+      {
+       "page": "openwiki/api/http-api.md#get-svc-bravoid--get-one-sock",
+       "code": "repo://service.go#L150-L158",
+       "repo": "catalogue"
+      }
+     ],
+     "reason": "Wiki: proxies catalogueUrl + req.url for list/size/detail, so {rest} expands to the three served catalogue paths.",
+     "warning": "Port: caller uses default port 80; catalogue image listens on 8080 (compose/tests expect 80) - see catalogue wiki operations/build-deploy-observability.md#port-mismatch-to-be-aware-of.",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://catalogue",
+     "caller_path": "/catalogue/images/{path}",
+     "endpoint": "GET /catalogue/images/{file}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/catalogue-and-cart.md#catalogue-routes-apisvc-bravoindexjs",
+       "code": "repo://api/catalogue/index.js#L10-L23",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#static-images--svc-bravoimages",
+       "code": "repo://transport.go#L78-L81",
+       "repo": "catalogue"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; catalogue image listens on 8080 (compose/tests expect 80) - see catalogue wiki operations/build-deploy-observability.md#port-mismatch-to-be-aware-of.",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://catalogue/tags",
+     "caller_path": "/tags",
+     "endpoint": "GET /tags",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/architecture/overview.md#backend-service-addressing",
+       "code": "repo://api/endpoints.js#L6-L27",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#get-tags--list-tag-names",
+       "code": "repo://service.go#L17-L23",
+       "repo": "catalogue"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; catalogue image listens on 8080 (compose/tests expect 80) - see catalogue wiki operations/build-deploy-observability.md#port-mismatch-to-be-aware-of.",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://catalogue",
+     "caller_path": "/catalogue/{id}",
+     "endpoint": "GET /catalogue/{id}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/catalogue-and-cart.md#add--update-flow",
+       "code": "repo://api/cart/index.js#L65-L155",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#get-svc-bravoid--get-one-sock",
+       "code": "repo://service.go#L150-L158",
+       "repo": "catalogue"
+      }
+     ],
+     "reason": "Script tie-broke onto GET /catalogue/size; the call is the per-id price lookup, corrected to GET /catalogue/{id}.",
+     "warning": "Port: caller uses default port 80; catalogue image listens on 8080 (compose/tests expect 80) - see catalogue wiki operations/build-deploy-observability.md#port-mismatch-to-be-aware-of.",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    }
+   ],
+   "verification": "not-payload-checked"
+  },
+  {
+   "from": "front-end/front-end",
+   "to": "carts/carts",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "GET",
+     "caller_target": "http://carts/carts",
+     "caller_path": "/carts/{custId}/items",
+     "endpoint": "GET /carts/{customerId}/items",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "page": "openwiki/api/catalogue-and-cart.md#cart-routes-apicartindexjs",
+       "code": "repo://api/cart/index.js#L12-L62",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/architecture/overview.md#backend-service-addressing",
+       "code": "repo://api/endpoints.js#L6-L27",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L38-L42",
+       "repo": "carts"
+      }
+     ],
+     "verification": "not-payload-checked",
+     "verification_scenario": "S13 payload not decisive (only common fields)",
+     "verification_note": "Payload fits only on common fields; kept on name evidence."
+    },
+    {
+     "method": "POST",
+     "caller_target": "http://carts/carts",
+     "caller_path": "/carts/{custId}/items",
+     "endpoint": "POST /carts/{customerId}/items",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "page": "openwiki/api/catalogue-and-cart.md#add--update-flow",
+       "code": "repo://api/cart/index.js#L65-L155",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L44-L60",
+       "repo": "carts"
+      }
+     ],
+     "verification": "verified",
+     "verification_scenario": "S1 aligned",
+     "verification_note": "Name and payload pick the same service and endpoint."
+    },
+    {
+     "method": "PATCH",
+     "caller_target": "http://carts/carts",
+     "caller_path": "/carts/{custId}/items",
+     "endpoint": "PATCH /carts/{customerId}/items",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "page": "openwiki/api/catalogue-and-cart.md#add--update-flow",
+       "code": "repo://api/cart/index.js#L65-L155",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L75-L82",
+       "repo": "carts"
+      }
+     ],
+     "verification": "verified",
+     "verification_scenario": "S1 aligned",
+     "verification_note": "Name and payload pick the same service and endpoint."
+    },
+    {
+     "method": "DELETE",
+     "caller_target": "http://carts/carts",
+     "caller_path": "/carts/{custId}",
+     "endpoint": "DELETE /carts/{customerId}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/catalogue-and-cart.md#cart-routes-apicartindexjs",
+       "code": "repo://api/cart/index.js#L12-L62",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/rest-endpoints.md#cart-endpoints--cartscontroller",
+       "repo": "carts"
+      }
+     ],
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    },
+    {
+     "method": "DELETE",
+     "caller_target": "http://carts/carts",
+     "caller_path": "/carts/{custId}/items/{id}",
+     "endpoint": "DELETE /carts/{customerId}/items/{itemId}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/catalogue-and-cart.md#cart-routes-apicartindexjs",
+       "code": "repo://api/cart/index.js#L12-L62",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L62-L73",
+       "repo": "carts"
+      }
+     ],
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://carts/carts",
+     "caller_path": "/carts/{customerId}/merge?sessionId={sessionId}",
+     "endpoint": "GET /carts/{customerId}/merge",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/architecture/sessions-and-identity.md#anonymous-cart--customer-cart",
+       "code": "repo://api/user/index.js#L213-L229",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/user-and-orders.md#login-and-registration",
+       "code": "repo://api/user/index.js#L278-L295",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/rest-endpoints.md#cart-endpoints--cartscontroller",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L34-L42",
+       "repo": "carts"
+      }
+     ],
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    }
+   ],
+   "verification": "verified"
+  },
+  {
+   "from": "front-end/front-end",
+   "to": "orders/orders",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "GET",
+     "caller_target": "http://orders",
+     "caller_path": "/orders/search/customerId?sort=date&custId={id}",
+     "endpoint": "GET /orders/search/customerId",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#orders-apisvc-deltaindexjs",
+       "code": "repo://api/orders/index.js#L20-L41",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/architecture/persistence-and-rest-api.md#endpoints",
+       "code": "repo://src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java#L11-L15",
+       "repo": "orders"
+      }
+     ],
+     "verification": "not-payload-checked",
+     "verification_scenario": "S13 payload not decisive (only common fields)",
+     "verification_note": "S13: only `_embedded` is compared. front-end expects _embedded.customerOrders; the orders sample uses a placeholder rel `_embedded.<rel>`. The best fit, user GET /customers, is a common-field match only; edge not moved."
+    },
+    {
+     "method": "POST",
+     "caller_target": "http://orders",
+     "caller_path": "/orders",
+     "endpoint": "POST /orders",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#orders-apisvc-deltaindexjs",
+       "code": "repo://api/orders/index.js#L58-L143",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/workflows/order-creation.md#steps",
+       "code": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L49-L58",
+       "repo": "orders"
+      },
+      {
+       "page": "openwiki/architecture/persistence-and-rest-api.md#endpoints",
+       "repo": "orders"
+      }
+     ],
+     "verification": "verified",
+     "verification_scenario": "S1 aligned",
+     "verification_note": "Name and payload pick the same service and endpoint."
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://orders",
+     "caller_path": "/orders/{path}",
+     "endpoint": "GET /orders/{id}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#orders-apisvc-deltaindexjs",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/architecture/persistence-and-rest-api.md#endpoints",
+       "code": "repo://src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java#L11-L15",
+       "repo": "orders"
+      }
+     ],
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    }
+   ],
+   "verification": "verified"
+  },
+  {
+   "from": "front-end/front-end",
+   "to": "user/user",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "GET",
+     "caller_target": "http://user",
+     "caller_path": "/login",
+     "endpoint": "GET /login",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#login-and-registration",
+       "code": "repo://api/user/index.js#L250-L312",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      },
+      {
+       "page": "openwiki/api/http-api.md#request-decoding",
+       "code": "repo://api/transport.go#L117-L127",
+       "repo": "user"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "verified",
+     "verification_scenario": "S1 aligned",
+     "verification_note": "Name and payload pick the same service and endpoint."
+    },
+    {
+     "method": "POST",
+     "caller_target": "http://user",
+     "caller_path": "/register",
+     "endpoint": "POST /register",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#login-and-registration",
+       "code": "repo://api/user/index.js#L213-L229",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "verified",
+     "verification_scenario": "S3 payload weak",
+     "verification_note": "S3 explained: the front-end sample is a partial sender body (username/password/email). Its payload page says first/last name are also forwarded but their keys are undocumented; user accepts username, password, email, firstName, lastName. The best payload home is the mapped endpoint; no better home elsewhere."
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user",
+     "caller_path": "/customers/{custId}",
+     "endpoint": "GET /customers/{id}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#user-service-routes",
+       "code": "repo://api/user/index.js#L7-L9",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/user-and-orders.md#orders-apisvc-deltaindexjs",
+       "code": "repo://api/orders/index.js#L58-L143",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      },
+      {
+       "page": "openwiki/api/http-api.md#request-decoding",
+       "code": "repo://api/transport.go#L138-L159",
+       "repo": "user"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S13 payload not decisive (only common fields)",
+     "verification_note": "Payload fits only on common fields; kept on name evidence."
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user",
+     "caller_path": "/customers",
+     "endpoint": "GET /customers",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#user-service-routes",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user",
+     "caller_path": "/customers/{custId}/cards",
+     "endpoint": "GET /customers/{id}/cards",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#user-service-routes",
+       "code": "repo://api/user/index.js#L65-L86",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#response-shapes",
+       "code": "repo://api/endpoints.go#L75-L111",
+       "repo": "user"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user",
+     "caller_path": "/customers/{custId}/addresses",
+     "endpoint": "GET /customers/{id}/addresses",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#user-service-routes",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#response-shapes",
+       "code": "repo://api/endpoints.go#L75-L111",
+       "repo": "user"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user",
+     "caller_path": "/addresses",
+     "endpoint": "GET /addresses",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#user-service-routes",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    },
+    {
+     "method": "POST",
+     "caller_target": "http://user",
+     "caller_path": "/addresses",
+     "endpoint": "POST /addresses",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#user-service-routes",
+       "code": "repo://api/user/index.js#L109-L127",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "verified",
+     "verification_scenario": "S1 aligned",
+     "verification_note": "S1: front-end sends {userID} (partial sender body) and user POST /addresses accepts userID; name_fit 1.0. The script lists best=/register at fit 0.0 as a tie-break artefact; it is not a competing home."
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user",
+     "caller_path": "/cards",
+     "endpoint": "GET /cards",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#user-service-routes",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user",
+     "caller_path": "/cards/{id}",
+     "endpoint": "GET /cards/{id}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#user-service-routes",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    },
+    {
+     "method": "POST",
+     "caller_target": "http://user",
+     "caller_path": "/cards",
+     "endpoint": "POST /cards",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#user-service-routes",
+       "code": "repo://api/user/index.js#L45-L63",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "verified",
+     "verification_scenario": "S1 aligned",
+     "verification_note": "Name and payload pick the same service and endpoint."
+    },
+    {
+     "method": "POST",
+     "caller_target": "http://user",
+     "caller_path": "/customers",
+     "endpoint": "POST /customers",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#user-service-routes",
+       "repo": "front-end"
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      }
+     ],
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    },
+    {
+     "method": "DELETE",
+     "caller_target": "http://user",
+     "caller_path": "/{customers|addresses|cards}/{id}",
+     "endpoint": "DELETE /{entity}/{id}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:generic",
+      "wiki-review"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#user-service-routes",
+       "repo": "front-end"
+      },
+      {
+       "repo": "user",
+       "page": "openwiki/api/http-api.md#request-decoding"
+      },
+      {
+       "page": "openwiki/api/http-api.md#route-table",
+       "code": "repo://api/transport.go#L27-L100",
+       "repo": "user"
+      },
+      {
+       "page": "openwiki/api/http-api.md#request-decoding",
+       "code": "repo://api/transport.go#L138-L159",
+       "repo": "user"
+      }
+     ],
+     "reason": "user wiki: DELETE /{entity}/{id} uses the entity segment as the Mongo collection (customers, addresses, cards), exactly the paths front-end sends.",
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    },
+    {
+     "method": "GET",
+     "caller_target": "runtime",
+     "caller_path": null,
+     "endpoint": "GET /customers/{id}/addresses | GET /customers/{id}/cards",
+     "status": "proven",
+     "checks": [
+      "runtime-url-in-payload",
+      "host",
+      "path:exact",
+      "wiki-review"
+     ],
+     "payload_check": "not comparable",
+     "evidence": [
+      {
+       "page": "openwiki/api/user-and-orders.md#orders-apisvc-deltaindexjs",
+       "code": "repo://api/orders/index.js#L58-L143",
+       "repo": "front-end"
+      },
+      {
+       "repo": "front-end",
+       "page": "openwiki/api/user-and-orders.md#orders-apisvc-deltaindexjs",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "repo": "user",
+       "page": "openwiki/operations/configuration-and-deployment.md#docker-images",
+       "code": "HATEAOS=user -> links http://user/..."
+      },
+      {
+       "repo": "user",
+       "page": "openwiki/domain/accounts-and-data-model.md#hateoas-links-userslinksgo"
+      },
+      {
+       "page": "openwiki/api/http-api.md#response-shapes",
+       "code": "repo://api/endpoints.go#L75-L111",
+       "repo": "user"
+      },
+      {
+       "page": "openwiki/api/http-api.md#response-shapes",
+       "code": "repo://api/endpoints.go#L75-L111",
+       "repo": "user"
+      }
+     ],
+     "reason": "Script proposed orders on payload similarity only - rejected. Wiki: front-end follows the customer's _links.addresses/_links.cards from user; user renders them as http://user/customers/<id>/addresses|cards (HATEAOS=user).",
+     "warning": "Port: caller uses default port 80; user release image listens on 8080 and the dev image on 8084 (compose 8080:80 does not reach it).",
+     "verification": "not-payload-checked",
+     "verification_scenario": "S2 name-only (no payload to compare)",
+     "verification_note": "No body on either side; kept on name evidence."
+    }
+   ],
+   "verification": "verified"
+  },
+  {
+   "from": "shipping/shipping",
+   "to": "queue-master/queue-master",
+   "type": "queue",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "publish",
+     "caller_target": "RabbitMQ (host rabbitmq) default exchange, routing key shipping-task",
+     "endpoint": "queue shipping-task",
+     "status": "proven",
+     "checks": [
+      "queue-name",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "Publisher routing key shipping-task on the default exchange delivers to queue shipping-task, which queue-master listens on; both declare the same non-durable queue, topic exchange shipping-task-exchange and binding. Message Shipment {id, name}, payload fit 1.0.",
+     "warning": "Queue is non-durable and publish failures are swallowed (POST /shipping still returns 201), so shipments can be lost.",
+     "evidence": [
+      {
+       "page": "openwiki/integrations/rabbitmq-shipping-queue.md#message-format-and-publishing",
+       "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L42-L47",
+       "repo": "shipping"
+      },
+      {
+       "page": "openwiki/integrations/rabbitmq-shipping-queue.md#message-format-and-publishing",
+       "code": "repo://src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java#L38-L48",
+       "repo": "shipping"
+      },
+      {
+       "page": "openwiki/messaging/shipping-task-consumer.md#listener-pipeline",
+       "code": "repo://src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java#L33-L46",
+       "repo": "queue-master"
+      },
+      {
+       "page": "openwiki/messaging/shipping-task-consumer.md#topology",
+       "code": "repo://src/main/java/works/weave/socks/queuemaster/configuration/RabbitMqConfiguration.java#L56-L69",
+       "repo": "queue-master"
+      },
+      {
+       "page": "openwiki/messaging/shipping-task-consumer.md#message-conversion",
+       "code": "repo://src/main/java/works/weave/socks/queuemaster/configuration/RabbitMqConfiguration.java#L40-L54",
+       "repo": "queue-master"
+      }
+     ],
+     "verification": "verified",
+     "verification_scenario": "S1 aligned",
+     "verification_note": "Name and payload pick the same service and endpoint."
+    }
+   ],
+   "verification": "verified"
+  }
+ ],
+ "flows": [
+  {
+   "name": "Place order",
+   "entry": "front-end POST /orders",
+   "steps": [
+    "[browser] order() -> front-end POST /orders (requires logged_in cookie)",
+    "[front-end] GET user /customers/{custId} -> reads _links.customer, _links.addresses, _links.cards",
+    "[front-end] in parallel GET user /customers/{id}/addresses and /customers/{id}/cards (runtime HAL links) -> first self hrefs",
+    "[front-end] POST orders /orders {customer, address, card, items: http://carts/carts/{custId}/items}",
+    "[orders] 406 if any field missing; in parallel GET customer/address/card (user, HAL) and items (carts)",
+    "[orders] total = sum(quantity*unitPrice) + 4.99; POST payment /paymentAuth {address, card, customer, amount} -> 406 if not authorised",
+    "[orders] POST shipping /shipping {id: uuid, name: customerId}",
+    "[shipping] publish Shipment to queue shipping-task (failure swallowed, still 201) -> [queue-master] consumes and logs",
+    "[orders] save CustomerOrder snapshot in MongoDB orders-db -> 201",
+    "[browser] on 201 DELETE /cart -> front-end DELETE carts /carts/{custId}",
+    "Failure: per-wait 5 s timeout -> 500; no compensation (payment not reversed if shipment/save fails; shipment exists if save fails)"
+   ]
+  },
+  {
+   "name": "Login (and cart merge)",
+   "entry": "front-end GET /login",
+   "steps": [
+    "[front-end] forward Basic auth to user GET /login -> store user.id as session customerId",
+    "[front-end] GET carts /carts/{customerId}/merge?sessionId= (merge error only logged)",
+    "[front-end] set logged_in cookie, 200; 401 on failure"
+   ]
+  },
+  {
+   "name": "Register",
+   "entry": "front-end POST /register",
+   "steps": [
+    "[front-end] POST user /register -> body.id becomes session customerId",
+    "[front-end] GET carts /carts/{id}/merge?sessionId= (merge error fails the request -> 500)"
+   ]
+  },
+  {
+   "name": "Add / update cart item",
+   "entry": "front-end POST /cart, POST /cart/update",
+   "steps": [
+    "[front-end] GET catalogue /catalogue/{id} for the price",
+    "[front-end] POST (add, 201) or PATCH (update, 202) carts /carts/{custId}/items"
+   ]
+  },
+  {
+   "name": "Browse catalogue",
+   "entry": "front-end GET /catalogue*, /tags",
+   "steps": [
+    "[front-end] proxy to catalogue /catalogue, /catalogue/size, /catalogue/{id}, /tags; stream /catalogue/images/*",
+    "[catalogue] reads MySQL socksdb (catalogue-db)"
+   ]
+  },
+  {
+   "name": "List orders",
+   "entry": "front-end GET /orders",
+   "steps": [
+    "[front-end] GET orders /orders/search/customerId?sort=date&custId= -> returns _embedded.customerOrders (404 -> [])"
+   ]
+  }
+ ],
+ "open_questions": [
+  "orders order example uses items host 'cart' (http://cart/carts/{id}/items) while front-end sends http://carts/carts/{custId}/items; mapped to carts, but the deployed host name 'cart' is not tied to carts by any wiki.",
+  "Ports: callers address catalogue, user and payment on port 80, but catalogue's image listens on 8080, user's release image on 8080 (dev 8084) and payment's default is 8080 (Dockerfile missing). Which ports are reachable in deployment?",
+  "orders, shipping and queue-master state no hostname of their own; edges to orders and shipping rely on the caller's hostname equalling the service/application name.",
+  "edge-router appears only in front-end's e2e compose; its routes (presumably to front-end) are not described, so no edge is drawn to/from it.",
+  "Queue shipping-task: queue-master is the only documented consumer; any consumer outside the workspace is unknown. No consumer without publisher and no publisher without consumer found.",
+  "carts exports ItemRepository at /items/** via Spring Data REST; no caller in the workspace uses it.",
+  "orders PUT/PATCH/DELETE /orders/{id} (Spring Data REST) and shipping GET stubs have no documented caller.",
+  "orders optional HTTP proxy (proxy.host/proxy.port) may sit between orders and all its callees; no deployment value documented.",
+  "queue-master /health and /prometheus: no documented host or scraper."
+ ],
+ "verified_at": "2026-12-01"
+}

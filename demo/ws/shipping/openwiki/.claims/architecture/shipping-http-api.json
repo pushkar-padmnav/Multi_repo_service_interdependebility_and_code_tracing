@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b342678930dab607db9acfc6c22a05d909700f867b94dc3c980ac8bf8a26f0b0",
+  "claims": [
+    {
+      "id": "claim_c9af06768f60494a9169c7c7d82c707b",
+      "statement": "GET /shipping and GET /shipping/{id} are stubs that return fixed placeholder strings and perform no lookup; shipments are never persisted.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L26-L34",
+          "version": "repo-lines-v1:sha256:cdd8759b0990d6349f7ec752a55e4a20ff129f2968b8b581465d9bc504b506b0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYwZDEwOWJlMjU0YWQ4NjhlOTI2ZmU4OGM3MWUyZWU5OTY1YzM1ZmNmMGFlYWM0ZjU3NGIxMmUxNDM5YjFjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRkZjBkNDBhNmFhZWM3YzNjM2Y1YWY2Y2Y1YzA3N2U0YjIxMzc1MjRiZWYxODNiODFjNmMzYTcyMjdiOGQ1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGYyNDk0YzQ0YjIzM2Y4YmE0NDFjZTM0OGExNmFiNTgyMGYzYjRiMjViYWUxMGZmZDEzZGI3NjYyZTE4NTI4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_175bd2162d40489c8a8ec29e61a84cf0",
+      "statement": "POST /shipping publishes the shipment to RabbitMQ with routing key \"shipping-task\", swallows any publish exception, and still returns the shipment with HTTP 201 Created.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L36-L49",
+          "version": "repo-lines-v1:sha256:9fe6e38b2d38937a4d8bc7940accf502fd5ca2092de4591fe3537878dfcd0ddc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MGNjODJiMWZlMTVhY2ViZjgxZTY4YjQ0MThjMzFmOTFiMmUzZjlmNDRlMDgyMzE0YTc1MWRhM2JmMjEwMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZjViOTE2MDBlYWJkZjMwM2QxN2RkNTVkYzM5MGFjOTg3MDgzMmFjNjAxYzFlN2EwZjg1ZDhiNzU1MDgxN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkY2M4YTU0ZWVjNGI5NjA0MGEwM2MwYWY1YmE5NmJkNDVhZWRiMTI0ZjQ5ZmVkMjA2Y2Q1MGNmNjkyNjlmMGQifQ"
+        },
+        {
+          "resource": "repo://src/test/java/works/weave/socks/shipping/controllers/ITShippingController.java#L60-L67",
+          "version": "repo-lines-v1:sha256:d0e7c2dee03b8a30b1c8c51d37adbd200a288d0ae3bd29a57f0874d3568f636f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmMDllYjBjNTc0NGZiOTczMzFiOThmZjNmYmYwNWE2MDJiYTNmN2Y2N2U1ZGE1YmU5MDk1MDMzZjYyNTgyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM3NTcxY2Y4OWM0YzgyM2UwMmZiNTFhZDJiMjcyYTZkYzEyNTM4OWVhY2U2NDBmNzk3MDcyOWM4YjJhN2E0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5d29e94afa54e729ae79ce0a55bc373",
+      "statement": "GET /health always returns HTTP 200 with two HealthCheck entries (shipping-rabbitmq and shipping); the rabbitmq entry is set to \"err\" when querying the broker version via a ChannelCallback throws AmqpException, while the shipping entry is always OK.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L51-L80",
+          "version": "repo-lines-v1:sha256:eb2a1d6abe1e80eab97f6fe69a35067f0164d591db0f5dfea70c2895692ea008:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNDQxMzU2MDM1OGNlMDdkNDAyNGFjMGQxNmJkODY3Y2M1OTM0MTI2YjFhMTM4ODY5MDhmY2IwZTdhNjhhMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjZGIwYzUwNDE3MWZhNmY0M2I0ODE4N2Q0MDA5Yzg1MGVkY2MyNjQ1NTc0Y2U3OTFhODQyYzAwN2NkYjY1MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6091495c0bf14af58578408263ab0394",
+      "statement": "Shipment equality and hash code are based solely on the id field, and the no-arg constructor assigns a random UUID id.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/entities/Shipment.java#L9-L44",
+          "version": "repo-lines-v1:sha256:4a95feb8fc647f358c55c32f3fe3f31678e4478f872cc6f7cd12acf78f59b6c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZjU0OTNkMmQ4OTM5NzJkYjNlYjAwNzI0MTlkM2U2M2FkY2E5OTc0YzAyNDJlODAyNzhlMGExZjBmMmMzY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkOTkyYTc1NzNjYzY1M2YyODkyYjQzNjRjZDEyY2U5ZmM1ZmU5YTg2ZDJmY2U5MjRhMjg3ZmY4MTEyOWExYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiZTQyYjBkOTMyY2U0YjQ1NjEwZjllZDk4OGIxMWFiMWVkNjEwYzI2NTNmNGJiZDU4ZmM4NjUyY2MzM2NhNTMifQ"
+        },
+        {
+          "resource": "repo://src/test/java/works/weave/socks/shipping/entities/UnitPojo.java#L59-L71",
+          "version": "repo-lines-v1:sha256:f8b6367f5894c9e96d9d3e1b5300289d9266dec87f5027b587df80d358b1a230:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiZDM4ZDViZDZmMTE4YTQ4M2IzMGZmODk4ODU0YjJhMWFmMWVmMmZhNDdhOTk5OTQ2OTVjZjBkMzU1OTM0OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjNjE2ZjI2NmU4MTczMDFjNDRmOThiMmFjMzFiMzUwYjY1NjE0MjhlYjU5ZTc1YTM4MDE4OTk1NjI4OTVjZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e874b1b3376d44689350a1a8821ae5ca",
+      "statement": "HealthCheck serializes its date with the pattern yyyy-MM-dd'T'HH:mm:ss.SSSXXX and ignores unknown JSON properties.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/entities/HealthCheck.java#L9-L15",
+          "version": "repo-lines-v1:sha256:82ea5ccffaed6ecb4221f617c65ef5a3105eb1d3ffcbbc56c3461f0246e1abfc:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5MWYwYTA0MzRiNWNlMDc4YTBlMDJjZDU0Y2E3NjRmYzI2MThhYzYwOTQ2ODAwNTBiNWI4Yzk5YjVkYWJhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZkNDZjZWI4NWY5Njg4NjI4MGU3MjMwN2I5OTFhYTEzMzc3NGZhYWE2ZTcxOGY1YTA3ZGE1OGE5ODkwNzY0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDRiYWFjZjU0YTUwZTE2OGJmNTIzMDM2YmY5OGNhMzdkNDZkMTNjODlkNTQ4YWQ1MTYwM2E2NzliOTk4YjhjYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQ3MmQ3YWEyOTQ5Mzc2MWMyNmZjNGFmMmU2NzYzZjQ2ZjViNGJjM2Q2MDU0ZjgwZWQ1MjFmYWY5MjA5ZTI3ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_018f3052fe174d52874a4d861f60d644",
+      "statement": "UnitPojo asserts the entities package contains exactly two classes, so adding an entity requires updating EXPECTED_CLASS_COUNT.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/works/weave/socks/shipping/entities/UnitPojo.java#L22-L34",
+          "version": "repo-lines-v1:sha256:445c1c7a69e21ec0051cfffd0bfc15459afc6a8bf3b8134d1ccd96359b905c72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0NjM4MDQwYWY3ZDAwNzU4ODkzNjlkYmQyNjFlOTUwOTEzNTRmNzVjMDUxYjIyYTc3MWE4NTRkNzg0ZWU1MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0M2IxZDQ3Nzk2MWI4NDk3NDg3ZDUwODI1M2E4Yzc2N2VkOWFhOWNiM2ZjMWZjZmQ3ZTdjNGJhNWU4MjY2MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5NzZiZTQyNDdlZTBjZDhjNDUxZjA5YWQ0YzRkYTE3ZWY2NGQ4NmExYzJmYmMxNjE1YTZjMmU5NTBmMTIxNWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d005ec8e6424df583be543b75ee78c2",
+      "statement": "Spring Boot's actuator health endpoint is disabled, so /health is served by ShippingController.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L51-L52",
+          "version": "repo-lines-v1:sha256:bde0b28528956dd9baae2dbe0077d5cd05f64263c16e24aaf01f27fd5fd979c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM0NDEzNTYwMzU4Y2UwN2Q0MDI0YWMwZDE2YmQ4NjdjYzU5MzQxMjZiMWExMzg4NjkwOGZjYjBlN2E2OGEwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM2YjA4NmY1MjlkZmY1Y2RjYTAzZjMyM2ZhMTViMjk4ZjQ3YjkyNTllYTkwODhhYjRlODFmM2RmY2E1ZTZlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNkYjBjNTA0MTcxZmE2ZjQzYjQ4MTg3ZDQwMDljODUwZWRjYzI2NDU1NzRjZTc5MWE4NDJjMDA3Y2RiNjUzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTE0MmM0MTgxY2NmOTEyZGE4MmZmNWYxNTQxYmFmM2U3ZTZjYTE5Y2M0ZGIxMjQxMWY3MTgyOTI0OGUzZDk4MCJ9"
+        },
+        {
+          "resource": "repo://src/main/resources/application.properties#L3-L3",
+          "version": "repo-lines-v1:sha256:f9c0ceab98c1263fca8057dfe28b2fe927714c69e2c63aebf574cc080b8b0803:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjljMGNlYWI5OGMxMjYzZmNhODA1N2RmZTI4YjJmZTkyNzcxNGM2OWUyYzYzYWViZjU3NGNjMDgwYjhiMDgwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjljMGNlYWI5OGMxMjYzZmNhODA1N2RmZTI4YjJmZTkyNzcxNGM2OWUyYzYzYWViZjU3NGNjMDgwYjhiMDgwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDMwMmU3NTg1M2UzNTEzNzRmNjQ2MDZmZDRjZjcxMjM3MGNhMjk1ZGQ3OTMxOTgzNzVhYTViZWNiOGQ3ZTc3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWY4YzY5YzdmMGQxYzk2NjM5N2I3MDNkOTBlNTk3YWM4Y2M3NDM0MTZjYzhiZTczNDc1YmYwZTFhZDA0NDdjMiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:31.466Z"
+  }
+}

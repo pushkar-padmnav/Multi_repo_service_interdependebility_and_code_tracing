@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:50ed89e25511b49bbaa5ea19d62938bf4d7228519edfc173b9008910eb744484",
+  "claims": [
+    {
+      "id": "claim_afe5ca87388a43e88cdf568c649a6cb4",
+      "statement": "The README marks the orders repository as deprecated and documents building with mvn -DskipTests package and running with mvn spring-boot:run.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:97911da3135eb9e4f0be1f352396f2b8ac9d1b7ec9434dfa2a59427db839c06e"
+        }
+      ]
+    },
+    {
+      "id": "claim_28288bb21f7c4600aca04844b35e2920",
+      "statement": "Running locally serves on port 8082 by default and expects MongoDB at host orders-db unless the db property is overridden.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.properties#L1-L2",
+          "version": "repo-lines-v1:sha256:27b15263480c99b07504dd4c2524db241d40a57c18e5761a09edab25d7c14faa:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzNDZlMDNkMGU3M2YwYWUxYTlmMWZjMDM4YTI2ZDI0MmM4OGFjZjQ4N2JmODAyMTJkY2U5N2Q1NzBhMGRhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDczOWU3MzMxNWIwMTZhMTkyZjg1Mzk5OGI0MTQ1MTJjYjhhNDdjOGY0ZTAyZGNkZmJiNTdlYjFmMzgwNzFjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg4YTI4Mzg2Y2I5MWY0NTE2MzIxYzY5ODExYWRiNWU1OGE4ZDBhMmE0MzIxMTU5Yjc4OGU3YjA0YWNiMTIwOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c22902a09cb64c179e8cc31dc4cdf5d0",
+      "statement": "Unit tests are run by Maven surefire, which only picks up classes named Unit*.",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L88-L98",
+          "version": "repo-lines-v1:sha256:3644ca5a2bb34a7bbf11df389d8aa86246b0a85d82d43b0fe9a666f15f6fecc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOThjZjRmNzA4ODM3Zjk0OTAyYjZkYjU2M2Y5ZTRhN2ZhZmFjMzczYjZiOTNiYWM1ZjU4NDk1Yzg5MGMzMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiN2Y2NjY0ZjNiZjMzYWUxYTU4N2Y5ZTJiYTgxNDAwZjk3MjM4MzFkZjU5YmZmYWY3NTNlZTE3ZjRlY2VjMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNmI5MTQ2ZTE5ODllOTc2YzNmZDMwZTBkMThjMDYzMDRiODg0MDIyODQ4Mjg1ODQxMWI4MTJjYWNjNzBiZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjM2IzN2JhNjg0MTU2ZjUxNjIxODZhOTFkNzdkNWUxM2ZmZWFiNjgxY2E2OTc3NTNlZTlhYmJhZjE0NTRiYzQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:29:11.012Z"
+  }
+}

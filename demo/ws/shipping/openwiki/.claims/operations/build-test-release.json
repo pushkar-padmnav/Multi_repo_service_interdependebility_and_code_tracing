@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:09ecea3cd8401bba051369912f4fc661ebae755c60ca987236058cb41cf7df13",
+  "claims": [
+    {
+      "id": "claim_4da85cc9d40c411a86f8117c8674b8aa",
+      "statement": "Unit and integration tests are separated by class-name prefix: surefire runs only Unit* classes in the test phase and failsafe runs only IT* classes in integration-test/verify.",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L83-L115",
+          "version": "repo-lines-v1:sha256:3c619a7ae7182402577c5fd5654bf829fbf376220380a26194d1e72569a28ce4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZjA1MDYxZTExOWMxZjk0M2Q5OGI0NzhmNWJiNTNkN2NkZTRkYjdjMDlmNzA4N2ZkNDQzNGRlNGU2MDg3M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ZDk3NjEyNGRiYTU1NmNiMDkzN2MxMzQ5NzBhZGFmZDVhYWZjZGQyZDY5NWI3NzdmYjgyZGNjZDE1ODNhYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzZDczOTIyMmFhNmZlNzRlNjNiM2VjMjY3MTE1NjQ0ZTMyNWU1ZDdlMDgxN2JjMzRiMzIzMzUxMjQ2YTliZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkOGNiNGFmZDlhZWE5MDg1ZDBjMmI0M2NjOWQzYmVkZDI2NmI2NDE5NDQ5NDA3NTFlMTg1YjU2YTZhNzRkYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_abc1cbf223884059bb2507f506209b56",
+      "statement": "The project builds on the Spring Boot 1.4.0.RELEASE parent targeting Java 1.8 and produces a jar named shipping.",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L14-L23",
+          "version": "repo-lines-v1:sha256:bfffb916c4ba674bc3d08a6b97d92a676fd6acb838da7550dabb6b2fcb992f7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YzI1YWVlZDkyYTBhNzM2YzNhNDg3MDlhMDRkYmYxN2JjZTM0NDYyODg4MmNkNGM5N2MwOTZhMjVmN2ZlOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YzJmN2FjYzZkOWVlMGRhMWI1NjNlMzM0NGFiMjc4MDY3MWJlNzc3NDQxNDQ2YjI2ZGJlZmZkMmU4ZGRhNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNWM0ZmE5ZTBmZTU0NjUyNGVhM2M1ZTlhZjIxODZjZTIwYzc1NTQ4MjM3NTM1ODljZWU4OTgzYTY5MDA1NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NGUxZDgwOWRlMTc0ZDBmMzFmN2ZlY2Y1ODk0YWVhMjY1YzllNGRkNTU3OWE2YmU1MjI5N2U3MjU1MTc0NTUifQ"
+        },
+        {
+          "resource": "repo://pom.xml#L77-L77",
+          "version": "repo-lines-v1:sha256:ecb4834adb92389717aa5269bec06213be715e65af45cb7fbd562adb078ac5fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNiNDgzNGFkYjkyMzg5NzE3YWE1MjY5YmVjMDYyMTNiZTcxNWU2NWFmNDVjYjdmYmQ1NjJhZGIwNzhhYzVmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNiNDgzNGFkYjkyMzg5NzE3YWE1MjY5YmVjMDYyMTNiZTcxNWU2NWFmNDVjYjdmYmQ1NjJhZGIwNzhhYzVmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzFiMzA0YjVjNjk3YWMzOTU3Y2VhNDFmZjAxYTBiYjRmYWE5NjI0ZjZmZmVhMzI5YzQ4NWYwYjIwYmE3YmQwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzdmMDJmMWZkNDg3ODcxYzA2MzYyNGNmNjEwYzI1MmY5NmZmNWM1MWY1MDA5ODI5YmE2ODJjYjQzMGZkMjEwMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_511f276f0dc54ff589a1f905ea94aa31",
+      "statement": "The Docker image runs the jar from the weaveworksdemos/msd-java base as a non-root service user and starts it with --port=80.",
+      "evidence": [
+        {
+          "resource": "repo://docker/shipping/Dockerfile",
+          "version": "repo-file-v1:sha256:4601c887cfa4972bcbd5fe2e9b090f5395fabd2e9ba1041ddbaead1319484e1e"
+        }
+      ]
+    },
+    {
+      "id": "claim_123dc0ba79f24d948830d3e6d9bb2853",
+      "statement": "scripts/build.sh requires GROUP and COMMIT, packages the jar inside a maven:3.2-jdk-8 container, and builds each docker/*/ directory as ${GROUP}/<dir>:${COMMIT}.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build.sh#L10-L38",
+          "version": "repo-lines-v1:sha256:c53b65cf6eda92894236eec8f05bd325136fdc4cef125598030cc963e591d4c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiNTA3YWZmZDNiZWI0N2YyMzk3NDM3MGYxZGI0NjI0MmI3Mzg2NWRmMWJkODJiY2YzOTI0ZDI0NGMwZDI0MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzN2FmN2EzMzQ2MmNjZjhhMzI1NTUxMTE1MTVjYmVhM2EyOTQ5NTkzOTNmNjE3MjI3MDQ3YWYyYmY4YTUwOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlNjk1YzMwMWYzNjEzNzUxNWExYmU1MTI3Njc0Y2FkZWNiNzlkYWY3NTlmZTQxNzFiOTA5NTgzZDM1NDk0OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c2fbfafc2e44616980ac589c36d71eb",
+      "statement": "scripts/push.sh retries docker push until it succeeds and pushes master-<8-char commit> for master builds and the git tag plus latest for tagged builds.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/push.sh#L15-L52",
+          "version": "repo-lines-v1:sha256:9e027db9c89a437419feb2f3ac6ba9965272c31e38df293317c737d003f76991:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZDg2YmZhMDk0MGIwYmQ5NTkwNGIyYWY1ZDY5Y2MzMjEzMjdkMDc3NzM5ZTkyNDNlNjcyMjY2MmUxOGZlMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYWIxYTExMmM3NDg1ZTlmZjMzMzcxMDkyYjY0ZjNjYjNmYTlmNDI4MzNlMmM3OTJkMjI1MGQ4OWUxN2M0NjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4ODllNGI4NjQ4NGNmZmJhZjI2NWQyY2NlNjNmNzZhNjRiOTBiODMxZWQyM2QzODI2OGQ3ZDZjZDg5MmRkNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9689aa4eec4448d8b93cd2cbc5b6751",
+      "statement": "test/test.sh's final command has an unquoted semicolon, so python test/<file> runs in the host shell rather than inside test-container.",
+      "evidence": [
+        {
+          "resource": "repo://test/test.sh#L23-L34",
+          "version": "repo-lines-v1:sha256:d178813fd6611b87102a8d156ccb04a61e12c9f8845d34e46c8d8068aefb372c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZTUzYjQzNGZmOTYyYTI2OTNmYWZkMWZkNWVlYzUwOTE2MDA0Y2NhZjA0N2E2MmM5MzU1ODg0OTI4MWYyNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmM2I1YTI4ZTQyNWQyNzUyMmY4NGI5ZGQyMGI5MGEwNTY1NDU2MDk3NmZjNTA5ODcyMWQ2YTA0MTQwMWFhOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhNGY1NGVjOWMyZTg4MjFlZWJkOTg2ZGU2ODQ0ZmRlMGMyNGY0N2I5YjY2MjdhYTdjMDc3YmIwYTFkNzA2ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f86a48f44ec4539908a8367d017c525",
+      "statement": "The test/*.py scripts run Maven goals (test, integration-test, verify with jacoco and coveralls reports) inside maven:3.2-jdk-8 containers via util.Docker, which raises RuntimeError on non-zero exit.",
+      "evidence": [
+        {
+          "resource": "repo://test/component.py",
+          "version": "repo-file-v1:sha256:1b177c000d5710cfa4c03903cc38ddb61615434a83bdb6df06e184338daf887f"
+        },
+        {
+          "resource": "repo://test/coveralls.py",
+          "version": "repo-file-v1:sha256:3ba833579ab61f839940b5e5f7c65b5a7665569fd5dfdfd7572a4ecc728a45e5"
+        },
+        {
+          "resource": "repo://test/unit.py",
+          "version": "repo-file-v1:sha256:8b1299b391f4920f92004893a1515988511ba91380440648b0b3cbd426a92d75"
+        },
+        {
+          "resource": "repo://test/util/Docker.py#L24-L35",
+          "version": "repo-lines-v1:sha256:0dd1e066f2e22fcb73b809e6bd5146b155c0cca5443e19d6fa965512e760c944:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZTNiMzU5ODgwMzEyZDMwYzc3ZjY2ZTZlZDA0MjE5MWQwZTBiMDExMjU5MWQ1NDYxZDY0OWY2MzI4ZWRhY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2N2E0NWJmYTRhMjMyNWUzMGIyYTFmMTNhOGRjY2E5MGMxYzg2YzI4ZDAzYjc0OTIzNTFmMmJmNThmODhlMjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZDhlYmM3OWQ5ZmQ5YzAwODhmYmVmNWI3Yjc2NzlhM2YzZmNkOTUyMTEwOGRkM2QxMDU3NGI4ZTI1OWZjMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3MmM0MWFkNjEwZGQyYWJlMmNmNDdmOTc5OTBjZjdjZTI0NDkxZDNlMWViZjE4MTc2OGZmNmVmNmI0NTk1NDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_08c64f17e0504b55b8578ba9422159f6",
+      "statement": "GitHub Actions builds and tests with JDK 1.8, submits Coveralls, and pushes the Docker image to Docker Hub only for v* tags or the master branch.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/main.yml#L25-L63",
+          "version": "repo-lines-v1:sha256:d4172d33a0cee0121ad382d116eeac1bde30ce0fa22b7fe36387097ffafa164f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2ZGYzNTg4ZGNjZGY5NTdhOTk1OWFjZmFmYzI2MTQ3MDNjNzZlZGE2MmRlOGQyYjVmMDdkNzU3YjljOGE2NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNTcxYjMxYjk4Y2M3ODk5ZDY3ZWQ5ZDJhMDkyMTI1ZTBiN2I5NjU4ZjBjMGE1Yzc5M2VlNWJjY2FhMDkxNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3MWU5YWE3NjJjMTc3NDM3ZmY0MTg3MDBkYjk5NzNkODQ4Nzc2YTY4MzQ4YWFmMDFjMDdhNzY5NzQ4NGJmMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c35fdbc6531542c4b89e3be2ba5bdb30",
+      "statement": "Travis runs build.sh and the unit and component test scripts, then on success uploads coverage and pushes images unless DOCKER_PASS is absent.",
+      "evidence": [
+        {
+          "resource": "repo://.travis.yml#L10-L21",
+          "version": "repo-lines-v1:sha256:4d49f349028ce5712fddf7144526aa61a094232ccaf6d0d4d36eadfa64bc50f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5ODRhYjkyZGMwNWZkZGU5N2Q2MTMxN2JjZTExODk1MDUzZDg4ZDIzYmUzOTMyNDRkNzg3MWI1YWJmODE3Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNzM3OTJiYmFlODEwNDg4M2VmZTM0YWYwOTY5ZWE5MmEzNjkwNDkxNjJlMzkzZmYyZTdhZDg1NjQ5NGExNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1Y2VkZjhiNDlkMzRkNzE3NjZlZDhmZjg5MjgxYjRhMGQwMmU2MDc1OWEzMWIyYWRjZDYyZjU0YzA1Zjg5MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzOWI1MWUxZGUxZTgwN2YyNDBhMjc0NzM0NGI2NGExN2M4YTExOWYwYmMxMWMzZmU5ZjZiMWY3YzQ0ZmY2NDgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:31.466Z"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9f0c956945531eda0e97fcb6845e1f5f7af55fc75acb91e30cce7c8c9c64d807",
+  "claims": [
+    {
+      "id": "claim_cd617e1f1947469c940fe3658abb37e9",
+      "statement": "db package tests use a fake backend whose methods all return ErrFakeError to verify registry behavior and error forwarding by the facade.",
+      "evidence": [
+        {
+          "resource": "repo://db/db_test.go#L104-L159",
+          "version": "repo-lines-v1:sha256:5b765bbf5eb3200e59ab8e14506b3498e5300708024ba5a20a6f4699f06c451d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NTI1NDVjZGYwYmYyZTA3MWI0ZTA5ODJiZmQ3ZGVkNDA0ZDNlYmNlOWE4NDMzNjNhYjA5YmM0Mjk4ZGFlNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYzVkOGVjN2Q1M2E5MTkzMzI1NjYzZGMwZTdjYmZiZDgzZTg3ZGY3N2UxYzk2NmI2NjU3ZmU2NTc4NDBlMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://db/db_test.go#L11-L62",
+          "version": "repo-lines-v1:sha256:8a42f27c38af91b37959d25656db0bac7b123af6b5e75f4f90b629068273f1ee:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNDU2ZDM5ZjZmYWExMjhmZGQ5NzU3NWY0ZDEwMjk2MWExZDYyNTY2NjczZGE0ZTNiZTk4MGMwM2E3ZTlkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhZTJkMDUyZDFmNTU1MjhlMjAyZjk4ZGFiM2MzOTE0ZGQ4ZDkyNTRlOWRmZjk0ZTE1ZGUxOGFhOWIxOTFiMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3MDY0ZjBiZjE5ZTNhMzU0ODM2ODQxZjViNzA2Y2RjZjRiYTA5NDRmN2JjMWFlYWRjNzYzY2ZkN2E1YmEzODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_70bafee22139425cac9c22ff962cdc8f",
+      "statement": "MongoDB tests run against a throwaway mgo dbtest server, and verify that creating the same user twice fails with a duplicate key error.",
+      "evidence": [
+        {
+          "resource": "repo://db/mongodb/mongodb_test.go#L105-L116",
+          "version": "repo-lines-v1:sha256:f1200468318dc639ee9d85b2730e2ad41fce4dcfb9663c78c32ad865500dfd86:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYTJjZGRmNzg5NGQyZDliYmRkODI2YjkxMmY1NjYwNWJiM2Y0YzYxZmNlZmQ3YzQ2MDQxMGY5OTBjNjE2ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5MDczOWUzMGJlYWI0ODEzYmVhZjllODkxMTBiNjJlN2FlNThhM2U0MjhhNmFjNmFiNjgyMGM0ZmQ2YWZhMWIifQ"
+        },
+        {
+          "resource": "repo://db/mongodb/mongodb_test.go#L13-L44",
+          "version": "repo-lines-v1:sha256:6391d70f02a99b501998b3d9899bbc7e1baa2d5f118bc1771d0454c5cba63727:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNDU2ZDM5ZjZmYWExMjhmZGQ5NzU3NWY0ZDEwMjk2MWExZDYyNTY2NjczZGE0ZTNiZTk4MGMwM2E3ZTlkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4MzFkNjhhNzE2MTAxNmNjNTA2Y2I0MWM2ZDNhZDA1MzQ5NTc0NzZiZjc5ZjM1ODE5M2E1M2RkOGY2NWU0ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjYTViOGQzMWNkNzBhZDIwM2RhNjJhYjk1NWQ5NTZjMjYxOTRjOTIxZjhmYTRkZjc0ODU4Nzk3ZjBiOTY3NzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e9f9ba5bf034f9d86524a121273237d",
+      "statement": "In the api package only calculatePassHash is meaningfully tested, against seeded demo account salts and hashes; login, register, middleware and endpoint tests are empty placeholders.",
+      "evidence": [
+        {
+          "resource": "repo://api/endpoints_test.go",
+          "version": "repo-file-v1:sha256:8198d9afa9d97db68f83caa19f84114eb928ebb1c103853aa8b0d49b32a38a5b"
+        },
+        {
+          "resource": "repo://api/middlewares_test.go#L25-L26",
+          "version": "repo-lines-v1:sha256:71fd96e136aefa8b5faae42d7da056d619ac2b5d22b1523f9c606d754f00dbcf:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYyYzk5NTYyMjQyMDljMGQ4YTU3OTFjY2FjOGI0NzMzOTc1YTZmOTVmOGMyMGM2YzEzNzA1ZjU2MjdiMThiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU3ZDMxMGVlODc1YmIwYzYwMWQzZjZhOGFiMDk0OWRjZTBhNmM4NmMyMjhhMzM0OGI1YTk4OGEwYTJiNzBlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://api/service_test.go#L18-L39",
+          "version": "repo-lines-v1:sha256:bbad9ba8583613b3591ef6b55edc7f9a3bbb5c6ab6e4f7031b5cbb7daecc5110:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1NWU5Y2U1NWY1ODVkMThmZWZjNTZiNGNmOTIzOGQ0ZmU3NGJjMTVlODBlNjNkNTBiYjZiZTRiY2U2ZTkwY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4OWRiYzQzZmRhMTRkOGExMTNmODIwMTc5ODVhMDYxZmNiMjgxZjQ0NmRhZjQ3ZTc4YjQyZTg3ZWQ2NTE3NGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0199e6e2c9f446b083533ce0815277ee",
+      "statement": "make dockertest runs the container smoke test, then a Dredd-based openapi container against apispec/user.json with hooks.js, then cleans up containers.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile#L70-L76",
+          "version": "repo-lines-v1:sha256:886e414dcebc45fb3f0fa74d26f26f604bfc004e271d5e3dbb5f656902a86d4f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTliOWZiMWFhYmIyNzE3MDE5NzNmNGZiZWUzYjNiNjY0MDU0ZGQzNTU4MzJkOThmOTc4YTUyMDJlNzZlYzlhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRkNWViZTk2MGQ0NWEyYjVjMDlmYzEyZGJmZDUxMDQwYjdiYjNmYWY3YzQyMjgxN2ZmZTkzOTZmNTlkZWQ1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGI4MWQ5MDQ0MzQwZDlhZmZjODQ5NTUyZTg0YWE4MzFhZGIwMDQyNDA4ZDk2YzUzMTVjYzJhZmQwMWVjZTFjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJhZTE1ZjVhNmNiMTllM2YzZWY2NjVlMTllZGUyM2VjY2U0NDU5ODhlNTVlMmY0NmE3ZjMyZWI4MGVmYjUyMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7df4245f2d9848449395234ac046c716",
+      "statement": "The container smoke test requires GET /customers on localhost:8084 to return HTTP 200 after a 10 second wait.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/testcontainer.sh",
+          "version": "repo-file-v1:sha256:dc9c191220563e4770122a88422f135e28a50426f2ebd91dea2ddc50287d3222"
+        }
+      ]
+    },
+    {
+      "id": "claim_95b2b27368144658a836ff6cc793a8bc",
+      "statement": "make coverprofile generates per-package count coverage profiles merged by gover into cover.profile.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile#L29-L38",
+          "version": "repo-lines-v1:sha256:4777be1083d6e1e97dcc8baad60a7d49c56d79216fadec33155053921822b518:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlOTQyM2NmNGRkNGUxZWE4NWQ4YmY5NGQ1M2M4YTU4OGNkOTIwMGQ3NmYzYTc1NDc3MWIxMjJhNTk5NDdhNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkM2RmZTM0YWZmYzk0OTY5MjFkOTg0MWJiYjY3ZjJhNWY0NGRiYjE3MTUwYjgyYzU4ZWE0NTMyNTRlNzdlZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4ZmUwZjE0MWU4ZDk4MjE1MmIxYzEwMGNmM2MwYWRlNmEyOTRmZjYwNjRhNzJiN2FjYTg3OWI3OGY0OGNmNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1YjBjNjk4ZTRkMTdjNmEyYjE5MGJmNDY5MjRiMTQzNjZjYzkyYzZkOWVkNjU0ZTg2ZmE0ZDc2ZDBlZGUzM2MifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:31.481Z"
+  }
+}

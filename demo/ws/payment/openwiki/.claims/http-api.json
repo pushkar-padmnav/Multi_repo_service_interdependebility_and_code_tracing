@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f6906202f928a63cf69507eda8d1db323a1401b9c28c93b6848a95fe79ff2fd3",
+  "claims": [
+    {
+      "id": "claim_6dd7efdeca89494093b0ff7ac2f9e9e9",
+      "statement": "decodeAuthoriseRequest rejects a missing or zero amount with an UnmarshalKeyError before the request reaches the service.",
+      "evidence": [
+        {
+          "resource": "repo://transport.go#L58-L95",
+          "version": "repo-lines-v1:sha256:e5a433b82abd8f8dbdf7766ea9b6b35cb9e608d5a70407ff1a353eab2c9007ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MDlmZTY5OTI2NzQyNzkyMzU0ZDg5OWY2NThlNTRmNTRiYjk3OWE0MDQzZTMzZGVkZGM5Nzc0ZjVmNmFjMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzYzhjODdlNTc4NGY3YmM2ZDRhNTJkNTQ5YTdkZjQ3MGY5MmExNGNiYTdkNzkxNWI5ZWFjZWM5M2Y2NjUxNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0ZWE2NWI0MDZiMDViNGY4MTA0NWJiMzc4YmJiNTEzOTcxMjQzZTBjODQ5YWY2MzkxMTVjNDE2MDY5OTg1NmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_977282fcb20240d5be89b6034ed6f00d",
+      "statement": "All errors on the HTTP routes are encoded by encodeError as HTTP 500 with a JSON body containing error, status_code and status_text.",
+      "evidence": [
+        {
+          "resource": "repo://transport.go#L22-L56",
+          "version": "repo-lines-v1:sha256:dd566f31a0a9d8f0150aef6c85ac9741414a1a5c9c054a94a06f7ef356c0ef82:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYjUzNTAzYzk0ODc2MWEwOThlODcyY2E3ODIwOTUzY2I2N2Q2NDNmNGU0NWQ0NDJiNjkxYzYzM2JmNzBiNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4N2ZjMWU4ZWZkMjdjZDZiMDBjNDYwOTYwYzExN2I5NjgyMDc0OTM3ZDk0MGFmYjliN2IxYWMxYWEyN2IwN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhZDVlNzhmNWZiY2Q2MDZkYzdmMzEyYzc0NDM5MTZiM2Y5YWNjNjg0NzViZDg1YTk2MmM1OWNhNjM3MzIwODgifQ"
+        },
+        {
+          "resource": "repo://transport.go#L98-L105",
+          "version": "repo-lines-v1:sha256:cfa6d28c83776c872d697252af7841847ef61df520fba60fc0db2753b7a204b3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWVkNjEyZTVlMDY3NTZhMjVhOTM1ODViY2FmYjE5Y2Y5M2RhOWU4NzdiY2M4YjEzNTRhNzBjNzBjNWY1ZGFkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGUxMjdlNDJmY2VjYTY4NmUyN2RiMzcyMTM4YTZjNTcyMjQzMzU1NDQ2OTQ0MDJlMjRmOTBkNjU5ODJjOTFmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWY0MDM1YWQxOTVkYjBkYjYyYWMyNjE4YTI3ZGQwYTI3MTNhN2EwMjU1NDJkMGIzYTA5NGI2ODlkY2U1NzJkYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1abe12fd5d5845539fb80e1b27250938",
+      "statement": "A declined payment is returned as a successful response whose authorised field is false, not as an HTTP error.",
+      "evidence": [
+        {
+          "resource": "repo://service.go#L41-L60",
+          "version": "repo-lines-v1:sha256:94f57a7afc8042423ed7f630a30fb23890298d1e639f69f5a8d9ff4c69601a1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMGZiZGNkODMyNGU5N2QwNmVmMTExOWE0ZmRmMmM2MjA2MzYxMjdiNGU4MzBlM2MxNzMzNjdlODU1YzM4YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiOTRiNDI1NTMyMmQ5ZjY4YzE5NTRlYTQ1NDljMTYwMWY2M2Q1YTE3MmYyZjdiMWIwNzBhZWQ1YzMzMmEzNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlM2IyMzMyYzc3YjljOWI3M2YxYzAzMjMwNjA1MzU5NWU5YTAxMGRjZmE2MDc1ZTIxMTgyMmE4MDc5YjlmYWYifQ"
+        },
+        {
+          "resource": "repo://transport.go#L98-L105",
+          "version": "repo-lines-v1:sha256:cfa6d28c83776c872d697252af7841847ef61df520fba60fc0db2753b7a204b3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWVkNjEyZTVlMDY3NTZhMjVhOTM1ODViY2FmYjE5Y2Y5M2RhOWU4NzdiY2M4YjEzNTRhNzBjNzBjNWY1ZGFkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGUxMjdlNDJmY2VjYTY4NmUyN2RiMzcyMTM4YTZjNTcyMjQzMzU1NDQ2OTQ0MDJlMjRmOTBkNjU5ODJjOTFmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWY0MDM1YWQxOTVkYjBkYjYyYWMyNjE4YTI3ZGQwYTI3MTNhN2EwMjU1NDJkMGIzYTA5NGI2ODlkY2U1NzJkYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_40ac951a61944b64b4995c18feb74a52",
+      "statement": "The health endpoint always reports a single payment entry with status OK and the current time.",
+      "evidence": [
+        {
+          "resource": "repo://endpoints.go#L39-L48",
+          "version": "repo-lines-v1:sha256:a2a7a05408b2c57e1893fdedc5d491ae9b78a4a88ab9a0f743efd7d69d0433d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxZjNjZDQxNmRlNDQxNWMwM2NiZDc0Y2E0MjMxMzAxNWY3ZTQyZTUxZjhhZmQ3MGI1Mjg0MWVmNDRhOTc2YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MzU3YmNiYjdiZDcwOTBmYzFmMTliOTkyMzkwMGVkZTNiYTA3M2JkNTQ5YzlmZDZmODM5NWQ2OTA1YzZjYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1NjU3ZTJlMjEwYmU4MDBmODhhZmU2YjQyNTVkMDcyYjk3YjNmMTQ5NWIxZWZhMzJlMmQ5YjRlYjFmMTg5ZmQifQ"
+        },
+        {
+          "resource": "repo://service.go#L62-L67",
+          "version": "repo-lines-v1:sha256:303c90be2387ddf7f34ebda08b4fe0ae9341700f132a4298faa38fb18f3a4ef6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE2NjBmODNlMDVmZWQ2ZTQxMjU0NzY2OWNmNTQwY2EyZmQzZGI4YjY5NGE0MzM1NjVjN2Y4MTk4N2YzMDY0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U0ZTQyZjcwNDAxN2JmZjExZWI4NjE4NDVkMzJhMDQyNGE2Nzg4YmExZTc0NDI4YWIxMjYwMmM4YTNmYTJmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmMzYWYxMzUwYjBhM2YxYzIzYzE3YzBjNjMwYTQ5NWM2NzlmMzEyYzEzZTJlMGM2NzU0MGE4NDhlMTNlNmU2ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_52f15eb2f24043a6a4f5464d6687e97a",
+      "statement": "The Swagger spec defines GET /health and POST /paymentAuth responses, and the Dredd hook supplies a JSON body of amount 10.00 for the paymentAuth transaction.",
+      "evidence": [
+        {
+          "resource": "repo://api-spec/hooks.js",
+          "version": "repo-file-v1:sha256:79e2b459f99cda9fd03202de20866e94ce4eacbe82c1913a0338be5a312aaa91"
+        },
+        {
+          "resource": "repo://api-spec/payment.json",
+          "version": "repo-file-v1:sha256:e3f7ad1cf6ebd27af0a9d395252b331bea10c3ba99d69d2c2f16ad9ad7531c0e"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:30.975Z"
+  }
+}

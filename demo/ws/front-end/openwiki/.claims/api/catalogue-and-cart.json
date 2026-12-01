@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:270ba6d5214076ccb6e972dab4ad3519d468a280d67b9afaf89f3d80328aaa32",
+  "claims": [
+    {
+      "id": "claim_b4c7e7f07e1743cfb26c9eb0485d2b28",
+      "statement": "Catalogue image requests (/catalogue/images*) are streamed from the catalogue service via request.get(...).pipe(res), while other /catalogue* paths and /tags are proxied through helpers.simpleHttpRequest.",
+      "evidence": [
+        {
+          "resource": "repo://api/catalogue/index.js#L10-L23",
+          "version": "repo-lines-v1:sha256:0d5cacd262ab6a951ebc43a62298e299ae53bc102bf883b547aa7a4b6f69dc68:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3YjM1NmNlYzdlYzFhOTk3OTNlZDVhMDcwZjM4OWYyOWI2MGI4Y2Y5NmJmYWZmMTBiNmI3ZTM5YTNiODE4NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiOGUwZjhiYTJkOTFhMjBjMTA5YTc1OWFhYzcxOWMyZmE3ZjVlNTQwZTNlYTQ0NWI3N2U5MjBhNGU2NzcyOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1ZTlkMjYxYzA5ZDhlZmZmMjY5NzkwMDQ3NmEyNzhhYzUzZDRkYmJhMzM2NWYyNDI1MDAzNGVmMzM5NmIyOTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9cbdb27f21b46dd8575a6508145ca75",
+      "statement": "helpers.simpleHttpRequest responds with status 200 and the upstream body whenever the upstream request has no transport error, so upstream status codes are not forwarded.",
+      "evidence": [
+        {
+          "resource": "repo://helpers/index.js#L30-L33",
+          "version": "repo-lines-v1:sha256:4fa86eda7054f25910284cd48cf6ddbc720389a70cfa79dfcb0885c42619680c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYxYzFjNDJjZjY2NDRhYmJhNzdkNDE2Yzc4MWZmMDQxZDUyM2UxNzAxZTQ0ODRkYjRjMDhkZTFjZGIzZjExYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFmMGM1OWYxODA2NTE2MDIyMGQxNDBlZWQ5YzdlNDMxYWY5YjQ5ZWEwMGE5ZWNhNDMxZTBiNzk0NTdiNzM1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmVjOTUyN2I4NzU0NDNiMWEyNTg3OGFmZDdjNDUwYWU1ZGU3MzBlMGYyYzUyOGYyZjdiM2ZiYjRhOWRhMWQ1ZiJ9"
+        },
+        {
+          "resource": "repo://helpers/index.js#L82-L87",
+          "version": "repo-lines-v1:sha256:54c04ebfb18c404039a98e269a199443e44daf9755130611e9c71490dfe058bf:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQwZWI3YmQ1NzA3MTExMDJhNTQyNGE3MDI5MzIxNzRkMmRlMjRlMTAxY2QwYjA1OGRjNTc3YzFiZjk4ZjZjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFiMzRlYTQwNjNhMmIxMDQ3ZWE5M2RlMmJmZjlhMmFhNDAzNjVlM2UzNGJlZDg5YzgzNzExMjIxODlkNDc1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGUwNzE4MDk0ZjEwNTYxYWYyZDY5ZWU3YmYyY2RlMTViMzU1ODhiYTY1MmVhNzk3ZjNhOWY0NmQyMGNjZTU1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDEyOTgwNjYyZTBjM2ZiMWU5NGQ3ZGFiY2ViNTY0NTA0M2NiNjQyMmRkMmEzMWYyZGE2NjZmZWEyM2FmNjUyOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a978d7c13fdb47418c894eb589aab2a6",
+      "statement": "Adding or updating a cart item first fetches the item from the catalogue service and sends the catalogue's price as unitPrice to the carts service (POST for add, PATCH with parsed quantity for update).",
+      "evidence": [
+        {
+          "resource": "repo://api/cart/index.js#L65-L155",
+          "version": "repo-lines-v1:sha256:ae6d6c14a250fcf7170c24cacf1d5a8b320e010953c1d8276356cebf2ce48156:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlMGM2YmUwNzBmMjgzZjY0ZjA0YTFhZWIyMTE4OTFmODNlYjIxNDg5NDIxYWZhZDcxNmRiMDNmZGIyNDk4NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmMjFhYmIxYzgzMjFmNjMzMGZmMmFlZmY2ZjAyOWEzY2U2NzVkMDRkOTRlM2E2ZTA0MzY1ZTc2ZGQ2MTMxOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyMWU1ZTZmYzg0Yzk0MzQ0OGEwMzJhZmM3ZDU2ZmEzYmU5MjU0NTA5OGU3ZTY5MmNmNmRiZWU4MDE3NDQ1NmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fda40e06eccb4a11aac64f6033c23d7e",
+      "statement": "Cart add succeeds only on a 201 from carts and cart update only on a 202; any other status is turned into an error passed to the error handler.",
+      "evidence": [
+        {
+          "resource": "repo://api/cart/index.js#L146-L154",
+          "version": "repo-lines-v1:sha256:cb99c334b09f27f4390476e6dab4cc719068ca90c0a252fe7ac68239ccf2092c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNkNzA5YjNiMTU2N2IwNjlkNThkYmI1NzU5NTIzYzJiMGU5OWU3NDQzYzI0NjhjMWU5NThmYjEwYzJhODJlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzBmOTFmZjc5NGEyZWNkNzlhZDAwYjY3MzNmZGVmYTU0ODE1NjhlZTlkNDQ3NmVkYjY2MWJiYjBjZmU3MzI3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjcyOTNlYzE1OTkzZjFjZjcyNmIzNDQ1M2ZmNjgwMjQzZjk3Mjc0ODk5NjlkNTAyODI2OTMzYWY5YjJiOTE2ZiJ9"
+        },
+        {
+          "resource": "repo://api/cart/index.js#L98-L106",
+          "version": "repo-lines-v1:sha256:4605f0451b00dad0a854018d5e2006bb4d4fb4e215bfbc4cd9cfc33cad16e7c8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNkNzA5YjNiMTU2N2IwNjlkNThkYmI1NzU5NTIzYzJiMGU5OWU3NDQzYzI0NjhjMWU5NThmYjEwYzJhODJlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzBmOTFmZjc5NGEyZWNkNzlhZDAwYjY3MzNmZGVmYTU0ODE1NjhlZTlkNDQ3NmVkYjY2MWJiYjBjZmU3MzI3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTJmMDVhYWU3YjU5NjMwMjEzMmEyZThlYjMxNjg1YzFlMjYwZDNkMTVlYzRkYmZiZWViNmVmMjc1NTFkOTk5ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_408285b5f7e1452faddd70c35a95ab6d",
+      "statement": "Cart validation errors call next(new Error(...), 400), but the 400 argument is ignored and the error has no status, so the error handler responds with 500.",
+      "evidence": [
+        {
+          "resource": "repo://api/cart/index.js#L42-L45",
+          "version": "repo-lines-v1:sha256:4dd9f3592eb477e4eb444954d45ad7a3c9e7bbadde3fa73193188c7e064732fd:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWZhOGJhM2UzOTQ0Mzg2OTEwYTNjZGJlZjUxODgyZWUyNTk3Zjg4ZDU2NDhhN2Y1NTA0N2Y5NzA2ZTNkNjAxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjBhMjk0MTAyY2JmMGVmZDY2NGJjNjNhMjQyYTg2ZDhmZGUzZWJmYjQ1MTVmN2Y1NzdlNjMwYTNhMjg4MmY3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzAyMGNiMTRkMDU0YjUzYjBjNzNiM2Y5NTMyYTcwZTNjNGE4ODkxOWNjZDNjYjJlOGE4MTYxYWFlMmQxNjFiNSJ9"
+        },
+        {
+          "resource": "repo://api/cart/index.js#L68-L71",
+          "version": "repo-lines-v1:sha256:7cc1e5ec2facd8db788518d529be07f95b375388cf9e3173d30a702844ac89cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ1NzJjNjcxMmE3MDlhNTM3NzYzNjg2YWMzOWZhMmUyMWI5MTllYTY2OGFjMjc4NTFhMjc3MzNiODdkYmU4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDMyZjE5NWYyZTdmMzQyZWVkOGQwMGVkZTY4Y2VmOWRlMTMxZTIwZmIyNDc1MzkwZDZmZWFhNTgyNjUwNzA3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjViNjU0NjY0Y2NkOTMxMWM1YTczOWZjZjQxNjYxMDRhZmQ4YjUzNTliNjBmMDZjYTVjYzcwZDdmMWMxNTkxNyJ9"
+        },
+        {
+          "resource": "repo://helpers/index.js#L17-L24",
+          "version": "repo-lines-v1:sha256:dea565ab04a2abeca95f673b1f862a59d20ca10eb4db3e379ec38c8dfd32d6d0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc2MDc2OTk0Nzk5NTA5ODY4MDlkOTAyODY1ZGRkYTIyNWY0MzY1M2MyNmIyMDFjNWQwOTUxMGIxYWUyNTViMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDJjMTIwMGExZTg3YjMzNTVmZTA0MjNhMjdmY2Q3Y2JlZGI3ZDQ1NWMzYThiZGFkZTg5OGE4NTJkNmEwOTBjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzE0ZTZlNDdjMjg1YjI1NDY5NjdmZTBiZWZlOWQ5YzEzNjgxMDJkMDYzM2ZmZmQwNjI2ODRlNDE5M2JhMDVlNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_52439aa66d834725b634df9725c55d41",
+      "statement": "All cart routes key the carts-service cart by the id returned from helpers.getCustomerId.",
+      "evidence": [
+        {
+          "resource": "repo://api/cart/index.js#L12-L62",
+          "version": "repo-lines-v1:sha256:2045ab62b01cb7bcb178370a83a6ce9a63b00492f6b8edd172876f14609aa24b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkY2U4NzUyNDU2ZThkYjczYmExOTY2YzZhNjgxYzMxMDUyMTdlN2IyODNhODg1NmE3MGRmNTkyMjMwNjZmNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3NWFhYmIzYjUzZTU1ZDA2NGQwY2M4NDZkM2I1NTk1MmNhM2UyZDQyOGMwZjhhZDE5NDFiMmExMDlmOWFhMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYWYxZDUxNDkwYWI3MGJjYzk2OGZkNGZjMjc5MjZmY2ZmYWE0MDJjNThmNmFiYTdkNWE2ODVlZGNiY2UzYmMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:33:13.254Z"
+  }
+}

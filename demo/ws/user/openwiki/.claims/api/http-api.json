@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9550311dd1bcfa9733ab2633b448af4f1a73609f39f823f99711050dc17c307b",
+  "claims": [
+    {
+      "id": "claim_91da91d7966e46e2a755c1b7e4a38a92",
+      "statement": "MakeHTTPHandler mounts GET /login, POST /register, prefix GET /customers, /cards, /addresses, POST /customers, /addresses, /cards, prefix DELETE /, prefix GET /health and /metrics (Prometheus) on a gorilla/mux router.",
+      "evidence": [
+        {
+          "resource": "repo://api/transport.go#L27-L100",
+          "version": "repo-lines-v1:sha256:443af102e729e57ba24a6afa4ecd8191eae872b1fb866d39dedb30c71ecf0260:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZWU0N2RkMDQ3NDk5NzliYzA5YTZmZGJjZGQ5OGJjZGMyMWQ2Y2E5ODQ3OWFiMDhkYmI0YTg4OGNhNWE4NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4N2ZjMWU4ZWZkMjdjZDZiMDBjNDYwOTYwYzExN2I5NjgyMDc0OTM3ZDk0MGFmYjliN2IxYWMxYWEyN2IwN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhNDhlZTRmNTg3NTJjZWY2MTViZGE1OGRmYmUwOWU2MGJiOTIwODFiMDQwZTMzODBlNzUzZjBmZWU3MGJkZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e97b226153e54d40b53969ff3fa91db7",
+      "statement": "Login credentials are read only from HTTP Basic Auth; a missing header fails decoding with ErrUnauthorized.",
+      "evidence": [
+        {
+          "resource": "repo://api/transport.go#L117-L127",
+          "version": "repo-lines-v1:sha256:0de417cec9f789a9ec221c73e3f4824afb1a2a1160b9dddfa623906d2e358557:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2Y2RmMDNmMjM1ZmEwMGEwZjE2ODAzZjE1N2I0NDI2MmUwMjFlMmVmNGY5ZDM0YjNmNDgxMTk0MTM1NWJlMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzYzhjODdlNTc4NGY3YmM2ZDRhNTJkNTQ5YTdkZjQ3MGY5MmExNGNiYTdkNzkxNWI5ZWFjZWM5M2Y2NjUxNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzMmQ5MWRkNzIxYmFmMWI5NWY5ZTlmNTk1YjYyMTQ0MDFiODBkMTQzNGUxNmNhMDYyZTIzZGYwODlkNzZiMzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c26e35c3252483c9f58c5adec343b83",
+      "statement": "GET routes decode the ID from path segment 2 and an optional attribute (addresses/cards) from segment 3; DELETE requires exactly /<entity>/<id> or returns ErrInvalidRequest.",
+      "evidence": [
+        {
+          "resource": "repo://api/transport.go#L138-L159",
+          "version": "repo-lines-v1:sha256:160008d7350d6bfb56e041ff335ed6bf645d2c268cc7cd40edd44c465c4f0934:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5ZTQxYjYzMTY1ZTI2YWNmODVhN2JlNzg1YzEwM2NkYTRhZDdkZDZiYTZmYzFjZDdhODU2ZDg2YTQyNzk2ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1OWY4Yzg0Y2Y0ZjYxNTNkYzFmZTA5MTgxNTZlZDRiNmVkNzM1MjdhNjg5OGM2ZjI1MWNlODdhNTc0YzEyZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliZDVjYTZlNmEwNmJiOTVmMmNhYTVlOWM5MTgyOTE2NWJhNzcxNDU5NGJmMmMzOGYxYmRmZDIxOWVmYmE2MTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1092dc65a604d38b8934b27970128c0",
+      "statement": "encodeError maps ErrUnauthorized to 401 and all other errors to 500 with an error/status_code/status_text JSON body; Content-Type is set after WriteHeader so it is not applied.",
+      "evidence": [
+        {
+          "resource": "repo://api/transport.go#L102-L115",
+          "version": "repo-lines-v1:sha256:93475fe1511c6b8aab8944a15420d406ccedb31cc6cb415153456a85202bd751:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiM2VjMjc4ZWZiYzEyYTA3MjkyMWQ5NDRmZDBiM2I4ZDZmNTBlZDAwNjZmZWJmYjMzNjQ1ZTk3ZGZjMWY3ZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5Y2Q5N2ZhMWVlMmNiNDgzYWVlNDk1MGU5MzZmYjQxNmU0MDJmYjQwMzRiMjU3M2FjMGRmZTQ1ZjNhMDM0ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMDg5NTAwZmM3Y2U0MzQ3ZDFjYTAxMGUwYWYxNTRlOWE2M2NkZDY2N2UxNWEwOGUyMjhjYTM0YTc4Yzc4N2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bfb0e94222a4c1c9efc86621cddec09",
+      "statement": "List responses wrap results in an _embedded envelope keyed customer/address/card, while single-item requests return the bare object; GET /customers/{id}/addresses|cards returns that user's attributes in an _embedded envelope.",
+      "evidence": [
+        {
+          "resource": "repo://api/endpoints.go#L232-L289",
+          "version": "repo-lines-v1:sha256:7d6c594cf317484a9ccd2bd6865aa4271470af7d6eebf77bb47f4485021ab0e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NjA0MTA2MDI0NzYzNTA1NWM5ZTA1MGNjMjgzZjliZDUwODVkYzY1N2JkMTIzZWQxMGQ3OWRhZjZmYzAxYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlN2Y1YTgyYzNjNzM3NjE3NThhNzg1NDY3NzU3ODg2MDYyZWIyZjZkOWIyOWU5YWNjODdmMGJjZWNhZTc4YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://api/endpoints.go#L75-L111",
+          "version": "repo-lines-v1:sha256:5f2b713e23e04d61331ac31bc852f5c49e3bf821c058226db570f1a7b91cb6a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYTgwMmJkNjU3NmU2N2YyYjBkNDBjM2FjYjQ1Njc0MGM5ZjI2YjY1ZTNiYjE0NWQ3Mjg0MWZhYzNhODA0ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjYjMzYzcwMjE5OGUxMGYxZWI0ZTg5ZjMwNWVlMzkwZGI5NDUwMDNmYWMwNDFjZWIwNDBjNTYyNmRmYmYzNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwZTg3ODFkMDJhMDk1ZDEwYTM2ODBhMDA2MDExMTlhYzllYjM3ZjRjMWRjZDQ5YThjNmE0MjU0ODAzMWE5MjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbd81efdf6954a94871eab85d73d725e",
+      "statement": "Successful responses are JSON-encoded with Content-Type application/hal+json.",
+      "evidence": [
+        {
+          "resource": "repo://api/transport.go#L199-L203",
+          "version": "repo-lines-v1:sha256:85c04ec17bfcc0a964599203967671727b905f7a524fa59ba7956d8bbfa33204:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcwZjZiZGE2YjZjZjIyM2I0NDFjYThlM2MxZWI4ZDg3ODFkMGM1ODgwZTAyYWIxNjRlYzkyNGVlZjk1NDUxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2UzMjcxZTVjNTA3NzFlZjRkN2U3YjEzNjBlN2Q0ZmRiYTExNzc0NWJhZGVhYTI0YzFjNmE5MTdjYzA4OTIwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a96e8d2d12a34222a06fc6341821781c",
+      "statement": "The Dredd hooks skip the /login transaction and inject JSON bodies for /register, /addresses and /cards POSTs.",
+      "evidence": [
+        {
+          "resource": "repo://apispec/hooks.js",
+          "version": "repo-file-v1:sha256:87f124ff144c15bb9090c08efea488b9618a6c6dde7c79a9e92b5855d9adc648"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:26:31.481Z"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9e279fc92d776fc56fabb9f0388a417c138de9a9504b08b6e4842b40f872ba49",
+  "claims": [
+    {
+      "id": "claim_bdc5e2edb7a24ccebdef4a9891c9d48d",
+      "statement": "queue-master is a deprecated Sock Shop service that reads from the shipping queue and originally spawned Docker containers to simulate shipping.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L5-L10",
+          "version": "repo-lines-v1:sha256:38cb14869cabf23d47f5fce3ce9eb2281a10143e40a8313ad4e8e99be54610f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzcwMjhjZjQ5ZWQ4YmFiMWNiNWUyNjg2NjBmYjJhMzYxZmJiODgwNTkwMjQ0YWQzMTczNTg2Yzc4MmYzMTFlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDcxZDU3MGJmNDFlZGVjNjA4OThmYmJmMWZhMWE0NDA2ZjA1NTQ0MTVmMmNkOTY2ODMzOTJlM2UyOGU4NWU4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzk4ODgwMGQwYTE4YWYzYzI3YjhiNzc4Yjk1NGZlYTAxMmRlMWI2N2UwMjc4YWRlYjFlYWI0OGMxN2I0MWFkYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6c3903308bc46a9969dbe80dca47313",
+      "statement": "The service consumes from the RabbitMQ queue 'shipping-task' via a listener container delegating to ShippingTaskHandler.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java#L33-L46",
+          "version": "repo-lines-v1:sha256:a7ef1662de286e8815bb41b1943fc25308988da41a475fdc8706754599b7b3e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMWM3NjAzYTEzYzMyYzU0MWZkNTVmMmNkM2UxMTJiNWMxZWZmNmQ0ODA1OGFhNmYxMzc5ZWVmMjE3NGYxYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiYmY5ZjEyZGRlZjY4MWQ5Mzk2NTVmOTI4ZDhjNjE1MzgwMjgzMDkwZWU5YzFhZDQxMWNlYTRkYzFmNTIwYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2bff44149ec428ba331ce9907c56b03",
+      "statement": "Builds and tests are driven by scripts/build.sh and test/test.sh with unit.py or component.py, as documented in the README.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L14-L24",
+          "version": "repo-lines-v1:sha256:db50dbc96a115bcb43fb83358ac99e974214c73f20fa8dbc1b3139197d173a85:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNDVkNmQwZDBiYTg0ODYzYzViZjM3NmRmODQ0MTdjNDc0MDhmZDlhMjA5MThmNDJkYTQ2MzYyZmMzNzFmN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5ODg4MDBkMGExOGFmM2MyN2I4Yjc3OGI5NTRmZWEwMTJkZTFiNjdlMDI3OGFkZWIxZWFiNDhjMTdiNDFhZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzY2VkOGNmZDI2YjIyMDBhYzNhYmZmZDYxZGNjODA2NzU4YjNlN2E0NjU1YWRkMzAzNGFkMDM3ODFiMGJkMDYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:29:48.485Z"
+  }
+}

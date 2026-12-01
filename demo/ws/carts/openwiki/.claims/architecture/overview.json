@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4d3736c399e5847424487ac618f9630e89223b12d945e5a64521625ef6e81555",
+  "claims": [
+    {
+      "id": "claim_8a80840c7d92460ea082a188d38696db",
+      "statement": "BeanConfiguration adapts the Spring Data CartRepository and ItemRepository into the CartDAO and ItemDAO interfaces, so controllers and resources depend only on the DAO interfaces.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/configuration/BeanConfiguration.java#L17-L57",
+          "version": "repo-lines-v1:sha256:5cca6ff51ab1d2bf09ca6039a1c0cfc4e0e651348d5d74c80d045af4552e3edd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZTU5MDY5YzNmMzg3NzE5ZWZlZDI1NmM2YzRiZjIxOWNjYzRmNmU0YjQxYWJmZDQ0NzYxZDQ1NDkyMTRkMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0ZmU0NjhhYjJjMTg0ZWZkYmI4OWRjN2YzYmI3MmI0YmIxNWQxMGM5ZmUzNmVmZTAyYzY5ZGU4Y2NlNzBkNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a781fb860a084ff79c50a6915eb67128",
+      "statement": "CartDAO and ItemDAO each provide a nested in-memory HashMap-backed Fake implementation used as a substitute for MongoDB in unit tests.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/cart/CartDAO.java#L17-L39",
+          "version": "repo-lines-v1:sha256:7d9d23c6c4bd93782503a2367a98e3df661f4c25da88323c8226c785f7dace61:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwZGQ5NWNkM2Q5YWQyOTUyZDYyNTQzMzYwMDE0YWQwMDEzOWJkZDVkMzMzOGFhOTZhNGEyNzBjOThlMGRlMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1ZjM1YTdmOTk1NGI5OGViNDg2OWI5NWM5NWNmM2QxMjE4ZGI2MmU3YjgxMmZmMmQ0ZGZiZjRhMzJlZDEyNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/item/ItemDAO.java#L15-L34",
+          "version": "repo-lines-v1:sha256:fbbfe2fbe710363562130eb4df771d3bd9fea872b9e8f47cf9360e36d710eb5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MDA5NDAyMzgyMDI3YjBmZDg3MTBiODkyMjFiMmE5Y2VlN2MzZDRlNWFiNWQ5MGUzYWZhMmQ4OTM3OTBmMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyYjVkMjBkZjgyODhmZTIwMmQyNTgzMzdlNWM2MTIwOWMxNzRiZDlkOTM3NzExMWIwNzE1ODhmZmUzMTliYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/test/java/works/weave/socks/cart/controllers/UnitItemsController.java#L53-L74",
+          "version": "repo-lines-v1:sha256:802e5885f66405979b5b228dd2c92cbf98b11a6eec8f12c2eb8f1084c219bfef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZDZjNjFhZWZjY2VkOWU0MzRkZmJlYjliYWFkOTVjNTNkMmQ2ZDkzZTY4YjcyYWE0Njk3M2MzYWY1MjIxMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxNDBlMDZhNWI2ZWZkMmExZDZkNTg3OWNkNjU2YjRhZjJmN2E1MDc2YTQyMWIzMDhlOGMxODQ3YThkN2IzZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjYjExZWI2MzgzMDFmYWQ0ZjI0ZTliYzBlMmNiMjAyMjU1YmNiM2E1ZWMzMDMzMGUzMWVkNjVkNWMyMGYzY2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_75c0a26f90bb47569c4ab92e3256088b",
+      "statement": "ItemsController obtains cart contents by calling the injected CartsController.get, reusing its lazy cart creation.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L38-L42",
+          "version": "repo-lines-v1:sha256:00eede7248124c97a27215b35192bc9c8caac8ac7845aabbc239fc7193d32974:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM0NDEzNTYwMzU4Y2UwN2Q0MDI0YWMwZDE2YmQ4NjdjYzU5MzQxMjZiMWExMzg4NjkwOGZjYjBlN2E2OGEwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Q5YTg4NTRiNTQwYjg2ZDM1NzJmOWZmZDk4NWMyN2Q2ZGE5YjE1M2Y3Nzc4ZTAwOTE5YTIwMjkxNTg2MDdmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODdlNjU5MDQzMTFjNzVmMzA1NzQxY2E3N2RlMWU1NDA0OTdjMjBkMjIxMjZkODI0ZGU0MjJkYWFiNGJhMTJlMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a411b63e60ce4519a0c3ddd75cb643ba",
+      "statement": "The application is a Spring Boot 2.0.4 service whose main class enables the Prometheus endpoint.",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L14-L18",
+          "version": "repo-lines-v1:sha256:cd74740762fc627c0005290a6e537c21ff39c366ef326b73e4cf150a9a5fd2c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRjMjVhZWVkOTJhMGE3MzZjM2E0ODcwOWEwNGRiZjE3YmNlMzQ0NjI4ODgyY2Q0Yzk3YzA5NmEyNWY3ZmU4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM2YjFmMTE2ZGM0NmRmMjc1ODZiYzU0MTRjYzg3YmJjOGNlOWYzNjM1NmU4YmRkOTBjMmQyNWQ0MGQ3NWZmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFlOGRmMzI2MjRhZTRjNTY5NzBiMjZlZGE5NGI4MjE2ZjVhZDg3OWI4Yjk5ZmFlYjIwYTBkM2NlNjU1YTU1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Y3YmNjYjkxMTNlOWFmN2Q4OTUzNjFiMGE1NjVkYmM1YTMyMjFhMTA0ZTk1YjUzMTNmNWYwNzA0MjNhMmEzNCJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/CartApplication.java#L7-L13",
+          "version": "repo-lines-v1:sha256:7851e839aa385fdc5eb9cad54535ed6e11cb248540833d3f7d02c64e4671b7d6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFjMDQwY2VjYTE5ZGQ1NzFiODhlOWQ2MDA5YTViNTY5MzJkYWMxNTEyZDUyNDg1Y2MyYTljNDQ0MGZkOWJkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAxZmQ3MGZmMzdjMmM2MDMyOTQyYmI0NDM3NmUyNTcxMDI1ZGYyN2RkZmQ1YTNmNTc0ODIzMzYxOTViYzE5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e25bbc90d7c54480b31acf6e2d061bef",
+      "statement": "HTTPMonitoringInterceptor is registered for all paths via a MappedInterceptor on /**.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/configuration/WebMvcConfig.java#L8-L19",
+          "version": "repo-lines-v1:sha256:b634c1a132f20d4549438834f6b241d045b96bc8ec78526a76c4f2528dfc4b4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMTQ3NjJhYWFkNThkMTM4NDRjZjJlYzU0NzQwYTRkOTdmNWUwN2VlNTE2ZDMyMGQ2MDM2YzFjN2NlNDJkZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmMjA0Mzg3ODVhODQ3YjY2M2FhMjQ3OTAxYTMxZWZlNTU0NDY3YWQxZjllZjAyY2RmNzY5MGI5YzFlNGUxYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f38f486649fb4d72b266030a1bc52c15",
+      "statement": "Cart mutations are read-modify-write of the whole cart document via CartDAO.save, with no transactions or concurrency control.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/cart/cart/CartContentsResource.java#L28-L42",
+          "version": "repo-lines-v1:sha256:5c69f017fce095bc7e8aedfc88851cac6c239bf5994176391c587ca3d82fec05:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiN2YwMzU2YjVhY2NlMDlhYTc5NDA4M2IzNzFkODgwNmU3MzJkOGZmMDIxMGNiNjVmOGFjOTRlMDBiYjU4NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkYTE2OTNkZmVkN2VhMGJmOWNjODVlYjBiZWZjNTI3ZGU1ZjA5ZGU3NzY5NDhjYTk1NDZiNWM2OTI5Y2I0YjAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:31:12.377Z"
+  }
+}

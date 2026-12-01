@@ -1,130 +1,375 @@
 {
  "mapped": [
   {
-   "caller": "storefront/front-end",
-   "callee": "inventory-svc/inventory",
+   "caller": "orders/orders",
+   "callee": "payment/payment",
+   "type": "http",
+   "method": "POST",
+   "path": "/paymentAuth",
+   "target": "http://payment[.domain]/paymentAuth",
+   "endpoint": "POST /paymentAuth",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 3.58,
+   "best": {
+    "service": "payment/payment",
+    "endpoint": "POST /paymentAuth",
+    "fit": 1.0,
+    "weight": 3.58
+   },
+   "alternatives": [
+    {
+     "service": "user/user",
+     "endpoint": "POST /addresses",
+     "fit": 0.0,
+     "weight": 11.52
+    },
+    {
+     "service": "carts/carts",
+     "endpoint": "POST /carts/{customerId}/items",
+     "fit": 0.0,
+     "weight": 6.47
+    }
+   ],
+   "scenario": "S1 aligned",
+   "verification": "verified",
+   "decision": "kept",
+   "reason": "Name and payload pick the same service and endpoint.",
+   "evidence": []
+  },
+  {
+   "caller": "orders/orders",
+   "callee": "shipping/shipping",
+   "type": "http",
+   "method": "POST",
+   "path": "/shipping",
+   "target": "http://shipping[.domain]/shipping",
+   "endpoint": "POST /shipping",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 2.54,
+   "best": {
+    "service": "shipping/shipping",
+    "endpoint": "POST /shipping",
+    "fit": 1.0,
+    "weight": 2.54
+   },
+   "alternatives": [
+    {
+     "service": "carts/carts",
+     "endpoint": "POST /carts/{customerId}/items",
+     "fit": 0.26,
+     "weight": 2.54
+    },
+    {
+     "service": "front-end/front-end",
+     "endpoint": "POST /register",
+     "fit": 0.06,
+     "weight": 5.11
+    }
+   ],
+   "scenario": "S1 aligned",
+   "verification": "verified",
+   "decision": "kept",
+   "reason": "Name and payload pick the same service and endpoint.",
+   "evidence": []
+  },
+  {
+   "caller": "orders/orders",
+   "callee": "user/user",
    "type": "http",
    "method": "GET",
-   "path": "/inventory/images/{path}",
-   "target": "http://inventory",
-   "endpoint": "GET /inventory/images/{file}",
+   "path": "http://user/customers/{id}",
+   "target": "runtime",
+   "endpoint": "GET /customers/{id}",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 0.94,
+   "best": {
+    "service": "user/user",
+    "endpoint": "GET /customers/{id}",
+    "fit": 1.0,
+    "weight": 0.94
+   },
+   "alternatives": [
+    {
+     "service": "front-end/front-end",
+     "endpoint": "GET /customers/{id}",
+     "fit": 1.0,
+     "weight": 0.94
+    },
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}",
+     "fit": 0.0,
+     "weight": 0.94
+    }
+   ],
+   "scenario": "S13 payload not decisive (only common fields)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "S13: ties with front-end GET /customers/{id} on common HAL fields (front-end proxies user, a lookalike). The URL host user comes from user HATEOAS links; edge not moved.",
+   "evidence": [
+    "orders openwiki/workflows/order-creation.md#request",
+    "user payloads GET /customers/{id}"
+   ]
+  },
+  {
+   "caller": "orders/orders",
+   "callee": "user/user",
+   "type": "http",
+   "method": "GET",
+   "path": "http://user/addresses/{id}",
+   "target": "runtime",
+   "endpoint": "GET /addresses/{id}",
+   "status": "proven",
+   "name_fit": 0.0,
+   "weight": 0.94,
+   "best": {
+    "service": "user/user",
+    "endpoint": "GET /customers/{id}",
+    "fit": 1.0,
+    "weight": 0.94
+   },
+   "alternatives": [
+    {
+     "service": "front-end/front-end",
+     "endpoint": "GET /customers/{id}",
+     "fit": 1.0,
+     "weight": 0.94
+    },
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}",
+     "fit": 0.0,
+     "weight": 0.94
+    }
+   ],
+   "scenario": "S13 payload not decisive (only common fields)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "S13: only common HAL fields (_links.self.href). name_fit 0.0 is a payload-sample gap: the user GET /addresses/{id} body contains _links.self.href but its field list names only `_links`. The best fit, /customers/{id}, is a common-field tie and is not used to move the edge.",
+   "evidence": [
+    "user payloads GET /addresses/{id}",
+    "orders openwiki/workflows/order-creation.md#request"
+   ]
+  },
+  {
+   "caller": "orders/orders",
+   "callee": "user/user",
+   "type": "http",
+   "method": "GET",
+   "path": "http://user/cards/{id}",
+   "target": "runtime",
+   "endpoint": "GET /cards/{id}",
+   "status": "proven",
+   "name_fit": 0.0,
+   "weight": 0.94,
+   "best": {
+    "service": "user/user",
+    "endpoint": "GET /customers/{id}",
+    "fit": 1.0,
+    "weight": 0.94
+   },
+   "alternatives": [
+    {
+     "service": "front-end/front-end",
+     "endpoint": "GET /customers/{id}",
+     "fit": 1.0,
+     "weight": 0.94
+    },
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}",
+     "fit": 0.0,
+     "weight": 0.94
+    }
+   ],
+   "scenario": "S13 payload not decisive (only common fields)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "S13: same as the address call; the user GET /cards/{id} field list omits _links.self.href. Common-field tie only; edge not moved.",
+   "evidence": [
+    "user payloads GET /cards/{id}",
+    "orders openwiki/workflows/order-creation.md#request"
+   ]
+  },
+  {
+   "caller": "orders/orders",
+   "callee": "carts/carts",
+   "type": "http",
+   "method": "GET",
+   "path": "http://cart/carts/{id}/items",
+   "target": "runtime",
+   "endpoint": "GET /carts/{customerId}/items",
+   "status": "proven",
+   "name_fit": 0.52,
+   "weight": 5.96,
+   "best": {
+    "service": "carts/carts",
+    "endpoint": "GET /carts/{customerId}/items",
+    "fit": 0.52,
+    "weight": 5.96
+   },
+   "alternatives": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /login",
+     "fit": 0.0,
+     "weight": 5.96
+    },
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /catalogue",
+     "fit": 0.0,
+     "weight": 5.96
+    }
+   ],
+   "scenario": "S3 payload weak",
+   "verification": "warning",
+   "decision": "kept",
+   "reason": "S3: fit 0.52 because orders names only quantity and unitPrice of List<Item> (partial expected body); both exist on carts Item {id,itemId,quantity,unitPrice} and no other service fits. Edge kept on carts: front-end, the producer of the order body, builds the items URL as http://carts/carts/{custId}/items. Warning: the orders wiki example uses host `cart`, which no wiki ties to carts (carts's own wiki uses `cart` only as a Java package / Mongo collection name).",
+   "evidence": [
+    "orders openwiki/workflows/order-creation.md#request",
+    "orders openwiki/architecture/overview.md",
+    "front-end openwiki/api/user-and-orders.md",
+    "carts openwiki/api/rest-endpoints.md",
+    "carts openwiki/architecture/persistence.md"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "callee": "catalogue/catalogue",
+   "type": "http",
+   "method": "GET",
+   "path": "/catalogue{rest}",
+   "target": "http://catalogue",
+   "endpoint": "GET /catalogue | GET /catalogue/size | GET /catalogue/{id}",
    "status": "proven",
    "name_fit": null,
    "weight": 0.0,
    "best": null,
    "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "inventory-svc/inventory",
+   "caller": "front-end/front-end",
+   "callee": "catalogue/catalogue",
    "type": "http",
    "method": "GET",
-   "path": "/inventory/{path}",
-   "target": "http://inventory",
-   "endpoint": "GET /inventory/size",
+   "path": "/catalogue/images/{path}",
+   "target": "http://catalogue",
+   "endpoint": "GET /catalogue/images/{file}",
    "status": "proven",
    "name_fit": null,
    "weight": 0.0,
    "best": null,
    "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "inventory-svc/inventory",
-   "type": "http",
-   "method": "GET",
-   "path": "/inventory/{id}",
-   "target": "http://inventory",
-   "endpoint": "GET /inventory/{id}",
-   "status": "proven",
-   "name_fit": null,
-   "weight": 0.0,
-   "best": null,
-   "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
-  },
-  {
-   "caller": "storefront/front-end",
-   "callee": "inventory-svc/inventory",
+   "caller": "front-end/front-end",
+   "callee": "catalogue/catalogue",
    "type": "http",
    "method": "GET",
    "path": "/tags",
-   "target": "http://inventory/tags",
+   "target": "http://catalogue/tags",
    "endpoint": "GET /tags",
    "status": "proven",
    "name_fit": null,
    "weight": 0.0,
    "best": null,
    "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "basket-svc/baskets",
+   "caller": "front-end/front-end",
+   "callee": "catalogue/catalogue",
    "type": "http",
    "method": "GET",
-   "path": "/baskets/{custId}/items",
-   "target": "http://baskets/baskets",
-   "endpoint": "GET /baskets/{customerId}/items",
+   "path": "/catalogue/{id}",
+   "target": "http://catalogue",
+   "endpoint": "GET /catalogue/{id}",
    "status": "proven",
    "name_fit": null,
    "weight": 0.0,
    "best": null,
    "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "basket-svc/baskets",
+   "caller": "front-end/front-end",
+   "callee": "carts/carts",
    "type": "http",
-   "method": "DELETE",
-   "path": "/baskets/{custId}",
-   "target": "http://baskets/baskets",
-   "endpoint": "DELETE /baskets/{customerId}",
+   "method": "GET",
+   "path": "/carts/{custId}/items",
+   "target": "http://carts/carts",
+   "endpoint": "GET /carts/{customerId}/items",
    "status": "proven",
-   "name_fit": null,
-   "weight": 0.0,
-   "best": null,
-   "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "name_fit": 1.0,
+   "weight": 1.28,
+   "best": {
+    "service": "carts/carts",
+    "endpoint": "GET /carts/{customerId}/items",
+    "fit": 1.0,
+    "weight": 1.28
+   },
+   "alternatives": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /login",
+     "fit": 0.0,
+     "weight": 1.28
+    },
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders",
+     "fit": 0.0,
+     "weight": 1.28
+    }
+   ],
+   "scenario": "S13 payload not decisive (only common fields)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "Payload fits only on common fields; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "basket-svc/baskets",
-   "type": "http",
-   "method": "DELETE",
-   "path": "/baskets/{custId}/items/{id}",
-   "target": "http://baskets/baskets",
-   "endpoint": "DELETE /baskets/{customerId}/items/{itemId}",
-   "status": "proven",
-   "name_fit": null,
-   "weight": 0.0,
-   "best": null,
-   "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
-  },
-  {
-   "caller": "storefront/front-end",
-   "callee": "basket-svc/baskets",
+   "caller": "front-end/front-end",
+   "callee": "carts/carts",
    "type": "http",
    "method": "POST",
-   "path": "/baskets/{custId}/items",
-   "target": "http://baskets/baskets",
-   "endpoint": "POST /baskets/{customerId}/items",
+   "path": "/carts/{custId}/items",
+   "target": "http://carts/carts",
+   "endpoint": "POST /carts/{customerId}/items",
    "status": "proven",
    "name_fit": 1.0,
    "weight": 3.07,
    "best": {
-    "service": "basket-svc/baskets",
-    "endpoint": "POST /baskets/{customerId}/items",
+    "service": "carts/carts",
+    "endpoint": "POST /carts/{customerId}/items",
     "fit": 1.0,
     "weight": 3.07
    },
    "alternatives": [
     {
-     "service": "identity/user",
+     "service": "user/user",
      "endpoint": "POST /addresses",
      "fit": 0.0,
      "weight": 9.73
@@ -136,45 +381,142 @@
      "weight": 7.17
     }
    ],
-   "scenario": "S1 aligned"
+   "scenario": "S1 aligned",
+   "verification": "verified",
+   "decision": "kept",
+   "reason": "Name and payload pick the same service and endpoint.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "basket-svc/baskets",
+   "caller": "front-end/front-end",
+   "callee": "carts/carts",
    "type": "http",
    "method": "PATCH",
-   "path": "/baskets/{custId}/items",
-   "target": "http://baskets/baskets",
-   "endpoint": "PATCH /baskets/{customerId}/items",
+   "path": "/carts/{custId}/items",
+   "target": "http://carts/carts",
+   "endpoint": "PATCH /carts/{customerId}/items",
    "status": "proven",
    "name_fit": 1.0,
-   "weight": 4.35,
+   "weight": 2.56,
    "best": {
-    "service": "basket-svc/baskets",
-    "endpoint": "PATCH /baskets/{customerId}/items",
+    "service": "carts/carts",
+    "endpoint": "PATCH /carts/{customerId}/items",
     "fit": 1.0,
-    "weight": 4.35
+    "weight": 2.56
    },
-   "alternatives": [],
-   "scenario": "S1 aligned"
+   "alternatives": [
+    {
+     "service": "orders/orders",
+     "endpoint": "PATCH /orders/{id}",
+     "fit": 0.0,
+     "weight": 20.99
+    }
+   ],
+   "scenario": "S1 aligned",
+   "verification": "verified",
+   "decision": "kept",
+   "reason": "Name and payload pick the same service and endpoint.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "basket-svc/baskets",
+   "caller": "front-end/front-end",
+   "callee": "carts/carts",
    "type": "http",
-   "method": "GET",
-   "path": "/baskets/{custId}/merge?sessionId={sessionId}",
-   "target": "http://baskets/baskets",
-   "endpoint": "GET /baskets/{customerId}/merge",
+   "method": "DELETE",
+   "path": "/carts/{custId}",
+   "target": "http://carts/carts",
+   "endpoint": "DELETE /carts/{customerId}",
    "status": "proven",
    "name_fit": null,
    "weight": 0.0,
    "best": null,
    "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
+   "caller": "front-end/front-end",
+   "callee": "carts/carts",
+   "type": "http",
+   "method": "DELETE",
+   "path": "/carts/{custId}/items/{id}",
+   "target": "http://carts/carts",
+   "endpoint": "DELETE /carts/{customerId}/items/{itemId}",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
+  },
+  {
+   "caller": "front-end/front-end",
+   "callee": "carts/carts",
+   "type": "http",
+   "method": "GET",
+   "path": "/carts/{customerId}/merge?sessionId={sessionId}",
+   "target": "http://carts/carts",
+   "endpoint": "GET /carts/{customerId}/merge",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
+  },
+  {
+   "caller": "front-end/front-end",
+   "callee": "orders/orders",
+   "type": "http",
+   "method": "GET",
+   "path": "/orders/search/customerId?sort=date&custId={id}",
+   "target": "http://orders",
+   "endpoint": "GET /orders/search/customerId",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 1.28,
+   "best": {
+    "service": "user/user",
+    "endpoint": "GET /customers",
+    "fit": 1.0,
+    "weight": 1.28
+   },
+   "alternatives": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers",
+     "fit": 1.0,
+     "weight": 1.28
+    },
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}",
+     "fit": 0.0,
+     "weight": 1.28
+    }
+   ],
+   "scenario": "S13 payload not decisive (only common fields)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "S13: only `_embedded` is compared. front-end expects _embedded.customerOrders; the orders sample uses a placeholder rel `_embedded.<rel>`. The best fit, user GET /customers, is a common-field match only; edge not moved.",
+   "evidence": [
+    "front-end openwiki/api/user-and-orders.md",
+    "orders payloads GET /orders/search/customerId"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
    "callee": "orders/orders",
    "type": "http",
    "method": "POST",
@@ -182,65 +524,36 @@
    "target": "http://orders",
    "endpoint": "POST /orders",
    "status": "proven",
-   "name_fit": 1.0,
-   "weight": 7.17,
+   "name_fit": 0.85,
+   "weight": 8.45,
    "best": {
     "service": "orders/orders",
     "endpoint": "POST /orders",
-    "fit": 1.0,
-    "weight": 7.17
+    "fit": 0.85,
+    "weight": 8.45
    },
    "alternatives": [
     {
-     "service": "identity/user",
+     "service": "payment/payment",
+     "endpoint": "POST /paymentAuth",
+     "fit": 0.42,
+     "weight": 3.07
+    },
+    {
+     "service": "user/user",
      "endpoint": "POST /addresses",
      "fit": 0.0,
-     "weight": 9.73
-    },
-    {
-     "service": "basket-svc/baskets",
-     "endpoint": "POST /baskets/{customerId}/items",
-     "fit": 0.0,
-     "weight": 4.35
+     "weight": 11.01
     }
    ],
-   "scenario": "S1 aligned"
+   "scenario": "S1 aligned",
+   "verification": "verified",
+   "decision": "kept",
+   "reason": "Name and payload pick the same service and endpoint.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "orders/orders",
-   "type": "http",
-   "method": "GET",
-   "path": "/orders/search/customerId?sort=date&custId={custId}",
-   "target": "http://orders",
-   "endpoint": "GET /orders/search/customerId",
-   "status": "proven",
-   "name_fit": 1.0,
-   "weight": 2.56,
-   "best": {
-    "service": "identity/user",
-    "endpoint": "GET /customers/{id}/addresses",
-    "fit": 1.0,
-    "weight": 2.56
-   },
-   "alternatives": [
-    {
-     "service": "identity/user",
-     "endpoint": "GET /customers/{id}/addresses",
-     "fit": 1.0,
-     "weight": 2.56
-    },
-    {
-     "service": "inventory-svc/inventory",
-     "endpoint": "GET /inventory",
-     "fit": 0.0,
-     "weight": 2.56
-    }
-   ],
-   "scenario": "S1 aligned"
-  },
-  {
-   "caller": "storefront/front-end",
+   "caller": "front-end/front-end",
    "callee": "orders/orders",
    "type": "http",
    "method": "GET",
@@ -252,21 +565,25 @@
    "weight": 0.0,
    "best": null,
    "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
+   "caller": "front-end/front-end",
+   "callee": "user/user",
    "type": "http",
    "method": "GET",
    "path": "/login",
-   "target": "http://user/login",
+   "target": "http://user",
    "endpoint": "GET /login",
    "status": "proven",
    "name_fit": 1.0,
    "weight": 1.79,
    "best": {
-    "service": "identity/user",
+    "service": "user/user",
     "endpoint": "GET /login",
     "fit": 1.0,
     "weight": 1.79
@@ -279,222 +596,187 @@
      "weight": 1.79
     },
     {
-     "service": "inventory-svc/inventory",
-     "endpoint": "GET /inventory",
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}",
      "fit": 0.0,
      "weight": 1.79
     }
    ],
-   "scenario": "S1 aligned"
+   "scenario": "S1 aligned",
+   "verification": "verified",
+   "decision": "kept",
+   "reason": "Name and payload pick the same service and endpoint.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
+   "caller": "front-end/front-end",
+   "callee": "user/user",
    "type": "http",
    "method": "POST",
    "path": "/register",
-   "target": "http://user/register",
+   "target": "http://user",
    "endpoint": "POST /register",
    "status": "proven",
-   "name_fit": 0.7,
-   "weight": 9.48,
+   "name_fit": 0.59,
+   "weight": 7.06,
    "best": {
-    "service": "identity/user",
+    "service": "user/user",
     "endpoint": "POST /register",
-    "fit": 0.7,
-    "weight": 9.48
+    "fit": 0.59,
+    "weight": 7.06
    },
    "alternatives": [
     {
-     "service": "dispatch-svc/dispatch",
-     "endpoint": "POST /dispatch",
-     "fit": 0.04,
-     "weight": 4.2
+     "service": "shipping/shipping",
+     "endpoint": "POST /shipping",
+     "fit": 0.07,
+     "weight": 4.49
     },
     {
-     "service": "orders/orders",
-     "endpoint": "POST /orders",
-     "fit": 0.02,
-     "weight": 10.24
+     "service": "carts/carts",
+     "endpoint": "POST /carts/{customerId}/items",
+     "fit": 0.04,
+     "weight": 7.89
     }
    ],
-   "scenario": "S1 aligned"
+   "scenario": "S3 payload weak",
+   "verification": "verified",
+   "decision": "kept",
+   "reason": "S3 explained: the front-end sample is a partial sender body (username/password/email). Its payload page says first/last name are also forwarded but their keys are undocumented; user accepts username, password, email, firstName, lastName. The best payload home is the mapped endpoint; no better home elsewhere.",
+   "evidence": [
+    "front-end openwiki/api/user-and-orders.md#login-and-registration",
+    "user openwiki/api/http-api.md (payloads POST /register)"
+   ]
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
+   "caller": "front-end/front-end",
+   "callee": "user/user",
    "type": "http",
    "method": "GET",
    "path": "/customers/{custId}",
-   "target": "http://user/customers",
+   "target": "http://user",
    "endpoint": "GET /customers/{id}",
    "status": "proven",
-   "name_fit": 0.35,
-   "weight": 2.74,
-   "best": {
-    "service": "identity/user",
-    "endpoint": "GET /customers/{id}",
-    "fit": 0.35,
-    "weight": 2.74
-   },
-   "alternatives": [
-    {
-     "service": "orders/orders",
-     "endpoint": "GET /orders",
-     "fit": 0.35,
-     "weight": 2.74
-    },
-    {
-     "service": "inventory-svc/inventory",
-     "endpoint": "GET /inventory",
-     "fit": 0.0,
-     "weight": 2.74
-    }
-   ],
-   "scenario": "S3 payload weak"
-  },
-  {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
-   "type": "http",
-   "method": "GET",
-   "path": "/customers/{custId}/cards",
-   "target": "http://user/customers",
-   "endpoint": "GET /customers/{id}/cards",
-   "status": "proven",
-   "name_fit": 0.31,
-   "weight": 4.17,
-   "best": {
-    "service": "identity/user",
-    "endpoint": "GET /customers/{id}/addresses",
-    "fit": 0.31,
-    "weight": 4.17
-   },
-   "alternatives": [
-    {
-     "service": "orders/orders",
-     "endpoint": "GET /orders",
-     "fit": 0.31,
-     "weight": 4.17
-    },
-    {
-     "service": "inventory-svc/inventory",
-     "endpoint": "GET /inventory",
-     "fit": 0.0,
-     "weight": 4.17
-    }
-   ],
-   "scenario": "S3 payload weak"
-  },
-  {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
-   "type": "http",
-   "method": "GET",
-   "path": "/customers/{custId}/addresses",
-   "target": "http://user/customers",
-   "endpoint": "GET /customers/{id}/addresses",
-   "status": "proven",
    "name_fit": 1.0,
-   "weight": 1.28,
+   "weight": 0.94,
    "best": {
-    "service": "identity/user",
-    "endpoint": "GET /customers/{id}/addresses",
+    "service": "user/user",
+    "endpoint": "GET /customers/{id}",
     "fit": 1.0,
-    "weight": 1.28
+    "weight": 0.94
    },
    "alternatives": [
     {
      "service": "orders/orders",
-     "endpoint": "GET /orders",
+     "endpoint": "GET /orders/{id}",
      "fit": 1.0,
-     "weight": 1.28
+     "weight": 0.94
     },
     {
-     "service": "inventory-svc/inventory",
-     "endpoint": "GET /inventory",
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}",
      "fit": 0.0,
-     "weight": 1.28
+     "weight": 0.94
     }
    ],
-   "scenario": "S13 payload not decisive (only common fields)"
+   "scenario": "S13 payload not decisive (only common fields)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "Payload fits only on common fields; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
+   "caller": "front-end/front-end",
+   "callee": "user/user",
    "type": "http",
    "method": "GET",
    "path": "/customers",
-   "target": "http://user/customers",
+   "target": "http://user",
    "endpoint": "GET /customers",
    "status": "proven",
    "name_fit": null,
    "weight": 0.0,
    "best": null,
    "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
+   "caller": "front-end/front-end",
+   "callee": "user/user",
    "type": "http",
-   "method": "POST",
-   "path": "/customers",
-   "target": "http://user/customers",
-   "endpoint": "POST /customers",
+   "method": "GET",
+   "path": "/customers/{custId}/cards",
+   "target": "http://user",
+   "endpoint": "GET /customers/{id}/cards",
    "status": "proven",
    "name_fit": null,
    "weight": 0.0,
    "best": null,
    "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
+   "caller": "front-end/front-end",
+   "callee": "user/user",
    "type": "http",
-   "method": "DELETE",
-   "path": "/customers/{id}",
-   "target": "http://user/customers",
-   "endpoint": "DELETE /{entity}/{id}",
+   "method": "GET",
+   "path": "/customers/{custId}/addresses",
+   "target": "http://user",
+   "endpoint": "GET /customers/{id}/addresses",
    "status": "proven",
    "name_fit": null,
    "weight": 0.0,
    "best": null,
    "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
+   "caller": "front-end/front-end",
+   "callee": "user/user",
    "type": "http",
    "method": "GET",
    "path": "/addresses",
-   "target": "http://user/addresses",
+   "target": "http://user",
    "endpoint": "GET /addresses",
    "status": "proven",
    "name_fit": null,
    "weight": 0.0,
    "best": null,
    "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
+   "caller": "front-end/front-end",
+   "callee": "user/user",
    "type": "http",
    "method": "POST",
    "path": "/addresses",
-   "target": "http://user/addresses",
+   "target": "http://user",
    "endpoint": "POST /addresses",
    "status": "proven",
    "name_fit": 1.0,
    "weight": 1.28,
    "best": {
-    "service": "orders/orders",
-    "endpoint": "POST /orders",
+    "service": "user/user",
+    "endpoint": "POST /register",
     "fit": 0.0,
-    "weight": 7.17
+    "weight": 7.43
    },
    "alternatives": [
     {
@@ -504,75 +786,75 @@
      "weight": 7.17
     },
     {
-     "service": "basket-svc/baskets",
-     "endpoint": "POST /baskets/{customerId}/items",
+     "service": "carts/carts",
+     "endpoint": "POST /carts/{customerId}/items",
      "fit": 0.0,
-     "weight": 4.35
+     "weight": 4.68
     }
    ],
-   "scenario": "S1 aligned"
+   "scenario": "S1 aligned",
+   "verification": "verified",
+   "decision": "kept",
+   "reason": "S1: front-end sends {userID} (partial sender body) and user POST /addresses accepts userID; name_fit 1.0. The script lists best=/register at fit 0.0 as a tie-break artefact; it is not a competing home.",
+   "evidence": [
+    "front-end payloads POST /addresses",
+    "user payloads POST /addresses"
+   ]
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
-   "type": "http",
-   "method": "DELETE",
-   "path": "/addresses/{id}",
-   "target": "http://user/addresses",
-   "endpoint": "DELETE /{entity}/{id}",
-   "status": "proven",
-   "name_fit": null,
-   "weight": 0.0,
-   "best": null,
-   "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
-  },
-  {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
+   "caller": "front-end/front-end",
+   "callee": "user/user",
    "type": "http",
    "method": "GET",
    "path": "/cards",
-   "target": "http://user/cards",
+   "target": "http://user",
    "endpoint": "GET /cards",
    "status": "proven",
    "name_fit": null,
    "weight": 0.0,
    "best": null,
    "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
+   "caller": "front-end/front-end",
+   "callee": "user/user",
    "type": "http",
    "method": "GET",
    "path": "/cards/{id}",
-   "target": "http://user/cards",
+   "target": "http://user",
    "endpoint": "GET /cards/{id}",
    "status": "proven",
    "name_fit": null,
    "weight": 0.0,
    "best": null,
    "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
+   "caller": "front-end/front-end",
+   "callee": "user/user",
    "type": "http",
    "method": "POST",
    "path": "/cards",
-   "target": "http://user/cards",
+   "target": "http://user",
    "endpoint": "POST /cards",
    "status": "proven",
    "name_fit": 1.0,
-   "weight": 1.28,
+   "weight": 5.12,
    "best": {
-    "service": "orders/orders",
-    "endpoint": "POST /orders",
-    "fit": 0.0,
-    "weight": 7.17
+    "service": "user/user",
+    "endpoint": "POST /cards",
+    "fit": 1.0,
+    "weight": 5.12
    },
    "alternatives": [
     {
@@ -582,326 +864,178 @@
      "weight": 7.17
     },
     {
-     "service": "basket-svc/baskets",
-     "endpoint": "POST /baskets/{customerId}/items",
+     "service": "carts/carts",
+     "endpoint": "POST /carts/{customerId}/items",
      "fit": 0.0,
-     "weight": 4.35
+     "weight": 4.68
     }
    ],
-   "scenario": "S1 aligned"
+   "scenario": "S1 aligned",
+   "verification": "verified",
+   "decision": "kept",
+   "reason": "Name and payload pick the same service and endpoint.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
+   "caller": "front-end/front-end",
+   "callee": "user/user",
+   "type": "http",
+   "method": "POST",
+   "path": "/customers",
+   "target": "http://user",
+   "endpoint": "POST /customers",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
+  },
+  {
+   "caller": "front-end/front-end",
+   "callee": "user/user",
    "type": "http",
    "method": "DELETE",
-   "path": "/cards/{id}",
-   "target": "http://user/cards",
+   "path": "/{customers|addresses|cards}/{id}",
+   "target": "http://user",
    "endpoint": "DELETE /{entity}/{id}",
    "status": "proven",
    "name_fit": null,
    "weight": 0.0,
    "best": null,
    "alternatives": [],
-   "scenario": "S2 name-only (no payload to compare)"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
+   "caller": "front-end/front-end",
+   "callee": "user/user",
    "type": "http",
    "method": "GET",
-   "path": "/customers/{custId}/addresses",
-   "target": "runtime: customer _links.addresses.href",
-   "endpoint": "GET /customers/{id}/addresses",
-   "status": "likely",
-   "name_fit": 1.0,
-   "weight": 1.28,
-   "best": {
-    "service": "identity/user",
-    "endpoint": "GET /customers/{id}/addresses",
-    "fit": 1.0,
-    "weight": 1.28
-   },
-   "alternatives": [
-    {
-     "service": "orders/orders",
-     "endpoint": "GET /orders",
-     "fit": 1.0,
-     "weight": 1.28
-    },
-    {
-     "service": "inventory-svc/inventory",
-     "endpoint": "GET /inventory",
-     "fit": 0.0,
-     "weight": 1.28
-    }
-   ],
-   "scenario": "S13 payload not decisive (only common fields)"
-  },
-  {
-   "caller": "storefront/front-end",
-   "callee": "identity/user",
-   "type": "http",
-   "method": "GET",
-   "path": "/customers/{custId}/cards",
-   "target": "runtime: customer _links.cards.href",
-   "endpoint": "GET /customers/{id}/cards",
-   "status": "likely",
-   "name_fit": 0.31,
-   "weight": 4.17,
-   "best": {
-    "service": "identity/user",
-    "endpoint": "GET /customers/{id}/addresses",
-    "fit": 0.31,
-    "weight": 4.17
-   },
-   "alternatives": [
-    {
-     "service": "orders/orders",
-     "endpoint": "GET /orders",
-     "fit": 0.31,
-     "weight": 4.17
-    },
-    {
-     "service": "inventory-svc/inventory",
-     "endpoint": "GET /inventory",
-     "fit": 0.0,
-     "weight": 4.17
-    }
-   ],
-   "scenario": "S3 payload weak"
-  },
-  {
-   "caller": "orders/orders",
-   "callee": "billing-svc/billing",
-   "type": "http",
-   "method": "POST",
-   "path": "/billingAuth",
-   "target": "http://billing[.domain]/billingAuth",
-   "endpoint": "POST /billingAuth",
-   "status": "proven",
-   "name_fit": 1.0,
-   "weight": 4.86,
-   "best": {
-    "service": "billing-svc/billing",
-    "endpoint": "POST /billingAuth",
-    "fit": 1.0,
-    "weight": 4.86
-   },
-   "alternatives": [
-    {
-     "service": "storefront/front-end",
-     "endpoint": "POST /orders",
-     "fit": 0.42,
-     "weight": 3.07
-    },
-    {
-     "service": "identity/user",
-     "endpoint": "POST /addresses",
-     "fit": 0.0,
-     "weight": 12.8
-    }
-   ],
-   "scenario": "S1 aligned"
-  },
-  {
-   "caller": "orders/orders",
-   "callee": "dispatch-svc/dispatch",
-   "type": "http",
-   "method": "POST",
-   "path": "/dispatch",
-   "target": "http://dispatch[.domain]/dispatch",
-   "endpoint": "POST /dispatch",
-   "status": "proven",
-   "name_fit": 1.0,
-   "weight": 2.25,
-   "best": {
-    "service": "dispatch-svc/dispatch",
-    "endpoint": "POST /dispatch",
-    "fit": 1.0,
-    "weight": 2.25
-   },
-   "alternatives": [
-    {
-     "service": "identity/user",
-     "endpoint": "POST /customers",
-     "fit": 0.04,
-     "weight": 4.97
-    },
-    {
-     "service": "basket-svc/baskets",
-     "endpoint": "POST /baskets/{customerId}/items",
-     "fit": 0.03,
-     "weight": 5.48
-    }
-   ],
-   "scenario": "S1 aligned"
-  },
-  {
-   "caller": "orders/orders",
-   "callee": "identity/user",
-   "type": "http",
-   "method": "GET",
-   "path": "/customers/{id}",
+   "path": null,
    "target": "runtime",
-   "endpoint": "GET /customers/{id}",
-   "status": "likely",
-   "name_fit": 0.45,
-   "weight": 10.57,
+   "endpoint": "GET /customers/{id}/addresses | GET /customers/{id}/cards",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
    "best": {
-    "service": "identity/user",
+    "service": "user/user",
     "endpoint": "GET /customers/{id}",
-    "fit": 0.45,
-    "weight": 10.57
-   },
-   "alternatives": [
-    {
-     "service": "storefront/front-end",
-     "endpoint": "GET /customers/{id}",
-     "fit": 0.33,
-     "weight": 10.57
-    },
-    {
-     "service": "inventory-svc/inventory",
-     "endpoint": "GET /inventory",
-     "fit": 0.0,
-     "weight": 10.57
-    }
-   ],
-   "scenario": "S3 payload weak"
-  },
-  {
-   "caller": "orders/orders",
-   "callee": "identity/user",
-   "type": "http",
-   "method": "GET",
-   "path": "/addresses/{id}",
-   "target": "runtime",
-   "endpoint": "GET /addresses/{id}",
-   "status": "likely",
-   "name_fit": 1.0,
-   "weight": 9.39,
-   "best": {
-    "service": "identity/user",
-    "endpoint": "GET /addresses/{id}",
     "fit": 1.0,
-    "weight": 9.39
+    "weight": 0.94
    },
    "alternatives": [
     {
-     "service": "storefront/front-end",
-     "endpoint": "GET /card",
-     "fit": 0.14,
-     "weight": 9.39
+     "service": "orders/orders",
+     "endpoint": "GET /orders/{id}",
+     "fit": 1.0,
+     "weight": 0.94
     },
     {
-     "service": "inventory-svc/inventory",
-     "endpoint": "GET /inventory",
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}",
      "fit": 0.0,
-     "weight": 9.39
+     "weight": 0.94
     }
    ],
-   "scenario": "S1 aligned"
+   "scenario": "S2 name-only (no payload to compare)",
+   "verification": "not-payload-checked",
+   "decision": "kept",
+   "reason": "No body on either side; kept on name evidence.",
+   "evidence": []
   },
   {
-   "caller": "orders/orders",
-   "callee": "identity/user",
-   "type": "http",
-   "method": "GET",
-   "path": "/cards/{id}",
-   "target": "runtime",
-   "endpoint": "GET /cards/{id}",
-   "status": "likely",
-   "name_fit": 1.0,
-   "weight": 6.32,
-   "best": {
-    "service": "identity/user",
-    "endpoint": "GET /cards/{id}",
-    "fit": 1.0,
-    "weight": 6.32
-   },
-   "alternatives": [
-    {
-     "service": "storefront/front-end",
-     "endpoint": "GET /orders",
-     "fit": 0.15,
-     "weight": 6.32
-    },
-    {
-     "service": "inventory-svc/inventory",
-     "endpoint": "GET /inventory",
-     "fit": 0.0,
-     "weight": 6.32
-    }
-   ],
-   "scenario": "S1 aligned"
-  },
-  {
-   "caller": "orders/orders",
-   "callee": "basket-svc/baskets",
-   "type": "http",
-   "method": "GET",
-   "path": "/carts/{id}/items",
-   "target": "runtime",
-   "endpoint": "GET /baskets/{customerId}/items",
-   "status": "likely",
-   "name_fit": 1.0,
-   "weight": 6.33,
-   "best": {
-    "service": "basket-svc/baskets",
-    "endpoint": "GET /baskets/{customerId}/items",
-    "fit": 1.0,
-    "weight": 6.33
-   },
-   "alternatives": [
-    {
-     "service": "storefront/front-end",
-     "endpoint": "GET /basket",
-     "fit": 0.2,
-     "weight": 6.33
-    },
-    {
-     "service": "identity/user",
-     "endpoint": "GET /customers/{id}",
-     "fit": 0.03,
-     "weight": 6.33
-    }
-   ],
-   "scenario": "S1 aligned"
-  },
-  {
-   "caller": "dispatch-svc/dispatch",
-   "callee": "fulfil-worker/fulfil-worker",
+   "caller": "shipping/shipping",
+   "callee": "queue-master/queue-master",
    "type": "queue",
    "method": "publish",
    "path": null,
-   "target": "RabbitMQ default exchange, routing key dispatch-task",
-   "endpoint": "queue dispatch-task (bound to topic exchange dispatch-task-exchange, key dispatch-task)",
+   "target": "RabbitMQ (host rabbitmq) default exchange, routing key shipping-task",
+   "endpoint": "queue shipping-task",
    "status": "proven",
    "name_fit": 1.0,
-   "weight": 1.13,
+   "weight": 1.27,
    "alternatives": [],
-   "scenario": "S1 aligned"
+   "scenario": "S1 aligned",
+   "verification": "verified",
+   "decision": "kept",
+   "reason": "Name and payload pick the same service and endpoint.",
+   "evidence": []
   }
  ],
  "unresolved": [],
  "swaps": [],
  "uncalled_endpoints": [
-  "inventory-svc/inventory GET /inventory",
-  "basket-svc/baskets * /items/**",
-  "storefront/front-end GET /inventory/{path}",
-  "storefront/front-end GET /basket",
-  "storefront/front-end POST /basket",
-  "storefront/front-end POST /basket/update",
-  "storefront/front-end POST /orders",
-  "storefront/front-end GET /orders",
-  "storefront/front-end POST /register",
-  "storefront/front-end GET /customers/{id}",
-  "storefront/front-end GET /card",
-  "storefront/front-end GET /address",
-  "storefront/front-end POST /addresses",
-  "storefront/front-end POST /cards"
+  "catalogue/catalogue GET /catalogue",
+  "catalogue/catalogue GET /catalogue/size",
+  "front-end/front-end GET /cart",
+  "front-end/front-end POST /cart",
+  "front-end/front-end POST /cart/update",
+  "front-end/front-end POST /register",
+  "front-end/front-end GET /customers/{id}",
+  "front-end/front-end POST /addresses",
+  "front-end/front-end GET /address",
+  "front-end/front-end POST /cards",
+  "front-end/front-end GET /card",
+  "front-end/front-end POST /orders"
  ],
  "queue_name_mismatches": [],
- "human_review": []
+ "human_review": [
+  {
+   "caller": "orders/orders",
+   "method": "GET",
+   "target": "runtime",
+   "path": "http://cart/carts/{id}/items",
+   "callee": "carts/carts",
+   "endpoint": "GET /carts/{customerId}/items",
+   "scenario": "S3 payload weak (host label conflict)",
+   "question": "Is `cart` a real deployed hostname for carts, or a stale example in the orders wiki? The edge stays on carts either way. The answer decides whether to record the alias and whether clients that follow the orders example can reach the service.",
+   "options": [
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}/items",
+     "fit": 0.52,
+     "why": "Current mapping. front-end (the only documented producer of the order body) sends http://carts/carts/{custId}/items; the path exists only on carts; carts Item has quantity and unitPrice. `cart` is treated as a stale example host."
+    },
+    {
+     "service": "carts/carts (alias `cart`)",
+     "endpoint": "GET /carts/{customerId}/items",
+     "fit": 0.52,
+     "why": "Same endpoint, but `cart` is also a live DNS alias for carts (its code package and Mongo collection are named cart). This would add `cart` to _aliases.json. No deployment file in the wikis states it."
+    },
+    {
+     "service": "external:cart",
+     "endpoint": "GET /carts/{id}/items",
+     "fit": 0.0,
+     "why": "An undocumented service or gateway named `cart` serves this path. No wiki evidence; least likely."
+    }
+   ],
+   "decision": "kept",
+   "reason": "The callee is decided by wiki evidence (front-end builds the URL with host carts). Only the `cart` hostname is undecided, so the edge is kept with a warning and sent for confirmation.",
+   "evidence": [
+    "orders openwiki/workflows/order-creation.md#request",
+    "orders openwiki/architecture/overview.md",
+    "front-end openwiki/api/user-and-orders.md",
+    "carts openwiki/architecture/persistence.md"
+   ],
+   "settle": "The deployment/compose file that defines the carts container, or a DNS/service record for `cart`."
+  }
+ ],
+ "summary": {
+  "scenario_counts": {
+   "S1 aligned": 9,
+   "S13 payload not decisive (only common fields)": 6,
+   "S3 payload weak": 2,
+   "S2 name-only (no payload to compare)": 17
+  },
+  "corrections": 0,
+  "human_review_items": 1
+ }
 }

@@ -1,0 +1,534 @@
+{
+ "generated_at": "2026-12-01T13:30:00Z",
+ "source": "openwiki-files",
+ "items": [
+  {
+   "service_id": "carts/carts",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/carts/{customerId}",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "customerId": "someone"
+    },
+    "notes": [
+     "customerId is an opaque string, never validated; anonymous session ids and logged-in customer ids share the keyspace."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-endpoints--cartscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L22-L26"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "Cart",
+    "body": {
+     "customerId": "someone"
+    },
+    "fields": [
+     {
+      "path": "customerId",
+      "type": "string",
+      "source": "model",
+      "note": "only public field; id and items have no bean getters so Jackson does not serialize them"
+     }
+    ],
+    "notes": [
+     "HTTP 200. Cart is created and persisted if missing, so never 404.",
+     "Cart id and items are NOT in the JSON; matches Swagger definition Getcartresponse. Clients read lines via GET /carts/{customerId}/items."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-endpoints--cartscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L22-L26"
+     },
+     {
+      "page": "openwiki/architecture/persistence.md#documents"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "carts/carts",
+   "kind": "serves",
+   "method": "DELETE",
+   "path": "/carts/{customerId}",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "customerId": "someone"
+    },
+    "notes": [
+     "Deleting a missing cart first creates it, then deletes it. Item documents are left orphaned."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-endpoints--cartscontroller"
+     }
+    ]
+   },
+   "returns": {
+    "status": "unknown",
+    "body": null,
+    "notes": [
+     "HTTP 202; the wiki does not describe a response body."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-endpoints--cartscontroller"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "carts/carts",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/carts/{customerId}/merge",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "customerId": "customer-42"
+    },
+    "query_params": {
+     "sessionId": "session-abc"
+    },
+    "notes": [
+     "sessionId is a required query parameter.",
+     "GET with side effects: copies session cart lines into the customer cart (appended as-is, not combined), then deletes the session cart."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-endpoints--cartscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L34-L42"
+     },
+     {
+      "page": "openwiki/domain/cart-and-item-resources.md#cartresource--lazy-creation"
+     }
+    ]
+   },
+   "returns": {
+    "status": "unknown",
+    "body": null,
+    "notes": [
+     "HTTP 202; the wiki does not describe a response body."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-endpoints--cartscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L34-L42"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "carts/carts",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/carts/{customerId}/items",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "customerId": "someone"
+    },
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L38-L42"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "List<Item>",
+    "body": [
+     {
+      "id": "5f1c2b3a4d5e6f7a8b9c0d1e",
+      "itemId": "sock-1",
+      "quantity": 1,
+      "unitPrice": 9.5
+     }
+    ],
+    "fields": [
+     {
+      "path": "[].id",
+      "type": "string",
+      "source": "model",
+      "note": "Mongo ObjectId (@Id), assigned on first save"
+     },
+     {
+      "path": "[].itemId",
+      "type": "string",
+      "source": "model",
+      "note": "catalogue product id; @NotNull"
+     },
+     {
+      "path": "[].quantity",
+      "type": "integer",
+      "source": "model",
+      "note": "int, defaults to 1"
+     },
+     {
+      "path": "[].unitPrice",
+      "type": "number",
+      "source": "model",
+      "note": "float, defaults to 0"
+     }
+    ],
+    "notes": [
+     "HTTP 200. Auto-creates the cart if missing (then the list is empty).",
+     "After a merge the same itemId may appear on more than one line."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L38-L42"
+     },
+     {
+      "page": "openwiki/architecture/persistence.md#documents",
+      "code": "repo://src/main/java/works/weave/socks/cart/entities/Item.java"
+     },
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "carts/carts",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/carts/{customerId}/items/{itemId}",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "customerId": "someone",
+     "itemId": "sock-1"
+    },
+    "notes": [
+     "itemId is the product itemId (matched via Item.equals on itemId), not the Mongo id. Ids may contain dots (.* regex)."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L32-L36"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "Item",
+    "body": {
+     "id": "5f1c2b3a4d5e6f7a8b9c0d1e",
+     "itemId": "sock-1",
+     "quantity": 1,
+     "unitPrice": 9.5
+    },
+    "fields": [
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model",
+      "note": "Mongo ObjectId (@Id), assigned on first save"
+     },
+     {
+      "path": "itemId",
+      "type": "string",
+      "source": "model",
+      "note": "catalogue product id; @NotNull"
+     },
+     {
+      "path": "quantity",
+      "type": "integer",
+      "source": "model",
+      "note": "int, defaults to 1"
+     },
+     {
+      "path": "unitPrice",
+      "type": "number",
+      "source": "model",
+      "note": "float, defaults to 0"
+     }
+    ],
+    "notes": [
+     "HTTP 200. Unknown itemId gives HTTP 500 (FoundItem IllegalArgumentException 'Cannot find item in cart'), not 404."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L32-L36"
+     },
+     {
+      "page": "openwiki/architecture/persistence.md#documents",
+      "code": "repo://src/main/java/works/weave/socks/cart/entities/Item.java"
+     },
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "carts/carts",
+   "kind": "serves",
+   "method": "POST",
+   "path": "/carts/{customerId}/items",
+   "accepts": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "Item",
+    "body": {
+     "itemId": "sock-1",
+     "quantity": 1,
+     "unitPrice": 9.5
+    },
+    "path_params": {
+     "customerId": "someone"
+    },
+    "fields": [
+     {
+      "path": "itemId",
+      "type": "string",
+      "source": "example",
+      "required": true,
+      "note": "@NotNull; a body without itemId is rejected at save by ValidatingMongoEventListener (ConstraintViolationException)"
+     },
+     {
+      "path": "quantity",
+      "type": "integer",
+      "source": "model",
+      "note": "defaults to 1; ignored when a line with this itemId already exists (incremented by 1 instead)"
+     },
+     {
+      "path": "unitPrice",
+      "type": "number",
+      "source": "example",
+      "note": "float, defaults to 0"
+     },
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model",
+      "note": "Item JSON field (Mongo id); not in the sample since clients normally omit it and it is assigned on save"
+     }
+    ],
+    "notes": [
+     "Quickstart curl example body: {\"itemId\":\"sock-1\",\"unitPrice\":9.5}.",
+     "Receiver ignores posted quantity on the increment path.",
+     "Receiver adds a Mongo id on save."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L44-L60"
+     },
+     {
+      "page": "openwiki/quickstart.md#build-run-check"
+     },
+     {
+      "page": "openwiki/architecture/persistence.md#documents",
+      "code": "repo://src/main/java/works/weave/socks/cart/entities/Item.java"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "Item",
+    "body": {
+     "id": "5f1c2b3a4d5e6f7a8b9c0d1e",
+     "itemId": "sock-1",
+     "quantity": 1,
+     "unitPrice": 9.5
+    },
+    "fields": [
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model",
+      "note": "Mongo id; whether it is present in the echo of a newly added line is not stated"
+     },
+     {
+      "path": "itemId",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "quantity",
+      "type": "integer",
+      "source": "model",
+      "note": "existing line: stored quantity + 1"
+     },
+     {
+      "path": "unitPrice",
+      "type": "number",
+      "source": "model"
+     }
+    ],
+    "notes": [
+     "HTTP 201. New line: request body echoed back. Existing line: updated item (quantity + 1) returned."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L44-L60"
+     },
+     {
+      "page": "openwiki/domain/cart-and-item-resources.md#end-to-end-behaviors"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "carts/carts",
+   "kind": "serves",
+   "method": "PATCH",
+   "path": "/carts/{customerId}/items",
+   "accepts": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "Item",
+    "body": {
+     "itemId": "sock-1",
+     "quantity": 3
+    },
+    "path_params": {
+     "customerId": "someone"
+    },
+    "fields": [
+     {
+      "path": "itemId",
+      "type": "string",
+      "source": "model",
+      "note": "finds the existing line; unknown itemId gives HTTP 500"
+     },
+     {
+      "path": "quantity",
+      "type": "integer",
+      "source": "model",
+      "note": "new quantity for the line"
+     }
+    ],
+    "notes": [
+     "Only itemId and quantity are read; any id/unitPrice sent is ignored (ItemResource.merge keeps stored id and unitPrice).",
+     "Body type taken as Item: the wiki speaks of 'the body's itemId' and 'the body's quantity', and ItemResource.merge takes an Item."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L75-L82"
+     },
+     {
+      "page": "openwiki/domain/cart-and-item-resources.md#itemresource"
+     }
+    ]
+   },
+   "returns": {
+    "status": "unknown",
+    "body": null,
+    "notes": [
+     "HTTP 202; the wiki does not describe a response body.",
+     "Swagger spec documents 200; controller returns 202; Dredd skips this transaction."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L75-L82"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "carts/carts",
+   "kind": "serves",
+   "method": "DELETE",
+   "path": "/carts/{customerId}/items/{itemId}",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "customerId": "someone",
+     "itemId": "sock-1"
+    },
+    "notes": [
+     "Unknown itemId gives HTTP 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L62-L73"
+     }
+    ]
+   },
+   "returns": {
+    "status": "unknown",
+    "body": null,
+    "notes": [
+     "HTTP 202; the wiki does not describe a response body."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#cart-item-endpoints--itemscontroller",
+      "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L62-L73"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "carts/carts",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/items/{path}",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "path": "5f1c2b3a4d5e6f7a8b9c0d1e"
+    },
+    "notes": [
+     "Exact Spring Data REST paths and methods are not stated by the wiki."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#operational-endpoints",
+      "code": "repo://src/main/java/works/weave/socks/cart/repositories/ItemRepository.java#L7-L9"
+     }
+    ]
+   },
+   "returns": {
+    "status": "type-only",
+    "type_name": "Item (Spring Data REST resource)",
+    "body": null,
+    "notes": [
+     "Exposes the raw item collection. HAL browser is on the classpath, but the wiki does not name the HAL or paging envelope fields, so no body is given. Underlying Item fields: id, itemId, quantity, unitPrice."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/api/rest-endpoints.md#operational-endpoints"
+     },
+     {
+      "page": "openwiki/architecture/overview.md#key-dependencies-pomxml"
+     }
+    ]
+   }
+  }
+ ],
+ "open_questions": [
+  "carts GET /items/{path} (Spring Data REST): which methods and paths are exported, and what the HAL/paging envelope looks like (including whether Item.id is exposed or only appears as a self link). The wiki is silent.",
+  "carts DELETE /carts/{customerId}, GET merge, PATCH items and DELETE items/{itemId} return 202: is there any response body? The wiki is silent.",
+  "carts POST /carts/{customerId}/items: does the 201 echo of a newly added line include the Mongo-generated id? The wiki only says the request body is echoed.",
+  "carts PATCH /carts/{customerId}/items: the wiki does not name the request DTO explicitly; taken as Item.",
+  "carts: the wiki does not state Item's Jackson naming rules beyond 'Item JSON fields are id, itemId, quantity and unitPrice'; field names are kept as written."
+ ]
+}

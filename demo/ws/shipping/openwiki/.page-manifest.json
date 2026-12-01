@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/shipping-http-api.md": {
+      "pageVersion": "sha256:b342678930dab607db9acfc6c22a05d909700f867b94dc3c980ac8bf8a26f0b0",
+      "completedBy": "claude-code",
+      "completedRunId": "309cfce4-fa1d-4b73-8dbe-1cf88f0e4960",
+      "gitHead": "2388e112faa6499df6954dc604fcb9180aafa84f",
+      "sourceFingerprint": "sha256:81a6b6605aa8f8b2688cba5fd851137d731c5fe1bc6bab8ac13fff0ad71da7d6"
+    },
+    "/openwiki/integrations/rabbitmq-shipping-queue.md": {
+      "pageVersion": "sha256:4fe86b1270f3b50b12a3e9d23e2c03f3b986b0f38bcd4c28c969a48e3e8e6558",
+      "completedBy": "claude-code",
+      "completedRunId": "309cfce4-fa1d-4b73-8dbe-1cf88f0e4960",
+      "gitHead": "2388e112faa6499df6954dc604fcb9180aafa84f",
+      "sourceFingerprint": "sha256:81a6b6605aa8f8b2688cba5fd851137d731c5fe1bc6bab8ac13fff0ad71da7d6"
+    },
+    "/openwiki/operations/build-test-release.md": {
+      "pageVersion": "sha256:09ecea3cd8401bba051369912f4fc661ebae755c60ca987236058cb41cf7df13",
+      "completedBy": "claude-code",
+      "completedRunId": "309cfce4-fa1d-4b73-8dbe-1cf88f0e4960",
+      "gitHead": "2388e112faa6499df6954dc604fcb9180aafa84f",
+      "sourceFingerprint": "sha256:81a6b6605aa8f8b2688cba5fd851137d731c5fe1bc6bab8ac13fff0ad71da7d6"
+    },
+    "/openwiki/operations/observability-and-configuration.md": {
+      "pageVersion": "sha256:86cce8da1675d8724a657819ab27374cca27fdb8a1d5aef7a3afdd75bafb2a8f",
+      "completedBy": "claude-code",
+      "completedRunId": "309cfce4-fa1d-4b73-8dbe-1cf88f0e4960",
+      "gitHead": "2388e112faa6499df6954dc604fcb9180aafa84f",
+      "sourceFingerprint": "sha256:81a6b6605aa8f8b2688cba5fd851137d731c5fe1bc6bab8ac13fff0ad71da7d6"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:1122fbf6039f2046299823888584754d563fe6804b2bd46bc02876dd1b4d0429",
+      "completedBy": "claude-code",
+      "completedRunId": "309cfce4-fa1d-4b73-8dbe-1cf88f0e4960",
+      "gitHead": "2388e112faa6499df6954dc604fcb9180aafa84f",
+      "sourceFingerprint": "sha256:81a6b6605aa8f8b2688cba5fd851137d731c5fe1bc6bab8ac13fff0ad71da7d6"
+    }
+  }
+}

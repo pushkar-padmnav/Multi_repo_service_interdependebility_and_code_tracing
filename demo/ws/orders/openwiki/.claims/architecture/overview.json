@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:978b7a17dd31546806e42420014f963e42d41b7fdd61bf0156b5ba3c2c184dec",
+  "claims": [
+    {
+      "id": "claim_daaf957e95b940d29fc44b59f4548388",
+      "statement": "OrderApplication enables Spring's @Async support so AsyncGetService methods execute asynchronously and return Futures.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/OrderApplication.java#L7-L13",
+          "version": "repo-lines-v1:sha256:029439346c5dc17aad8173364ac7a7d1066e9a588252ff3a6ae1fa7665279fb9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFjMDQwY2VjYTE5ZGQ1NzFiODhlOWQ2MDA5YTViNTY5MzJkYWMxNTEyZDUyNDg1Y2MyYTljNDQ0MGZkOWJkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjUzYzQ2ODE1YjgzYTc2MDEyN2ZkMTVlMDEwYzZmMTg3NWIyZDRiOTJmZDU1NmQ2NjI2ZDdlNjc3NjM0ZDg2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L54-L92",
+          "version": "repo-lines-v1:sha256:7ffaaa0bdcdd75ff02d3f850c26b5c45f8f61ca2794b2a1b9e6f7918d5559ba6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NzVlOWNjMWQzMDg4OGU1OTI3OWEwMDVhZTYyNTc0NWVkODZiZmQ5NWYyZjg3NmI4MzVlMTI1OGE1NTIyYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExYzQxNTI0YmE4ODE4MmFlZTI4ZGQ1MDJhYTk3ZmNkODMyMzYzNjI3NGQ2YzFjMGUzYjBjZWE3NjlkMGYwMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6eedc102b0742b6b233b081a057c7bc",
+      "statement": "Customer, address, card and items locations are taken as absolute URIs from the order request body rather than from service configuration, while payment and shipping URIs are derived from fixed host names 'payment' and 'shipping' plus an optional domain.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java#L11-L17",
+          "version": "repo-lines-v1:sha256:0fc1558b0952d365dbe0db644d5d478a7dde1c4523967edc123f5b62b5ee7ad3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZmMTFjNDRhMTMwYzI2NDZkY2EwYjc4NzA5ODJkMDhkM2E3MDEyYzQxNzkxMDE2ODYzZjUzMzRhMTYxN2ZmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2YwOGE0MTkxMGU4ODRiMmRlM2I3OTQ0NTE2YzE3ZmVhZTMzOTQ4NzlmY2U0ZjA3ZGQwNzE0MjA0Njg4NTVlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWYzMzNiOTIyYzU2YTdiYjk1ZmI1MzYxZWE3YjM2MmUyMjYwYzAwMzg0ZjlkYTI3MGVjNGQ0ZWRkMWFiMjJkOSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/resources/NewOrderResource.java",
+          "version": "repo-file-v1:sha256:74f4390f137dd2eb954a47c0909221ff03dfcacc5a558b54dacd28fc045ee0c5"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b9032c2b1914438b1aa5fe5184a1c01",
+      "statement": "All AsyncGetService calls use the shared RestTemplate from RestProxyTemplate; the separately constructed HAL halTemplate is never used by any method.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L38-L92",
+          "version": "repo-lines-v1:sha256:fe552400330cefb77315640069a9ae5b694fa7e7151cd9483cc4b23749c835bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MDUzM2Y3ZTA0YzY3YzhkY2U4NjQ1YjdkNTEwNjU0NTA0YTk4NWEwNjczZmY3MjRiZDVlOWMyZWJlZGEzZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4YTk3YmNhMTU1ZDMxZWJhY2RmMzQxNGJhNWNkMGE4YWJlNjYxYjc4Nzk2NTk5MDUwMzE2NmY2YmVhNGRlYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_824196b8c5334245bd55f15d713dddcf",
+      "statement": "OrdersController uses the PaymentRequest/PaymentResponse classes from the values package, although duplicates exist in the resources package.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L19-L20",
+          "version": "repo-lines-v1:sha256:daff4631cd01b4c4cf221353090ded68c0d2be38a599f9f1cf3e2d9de9a354ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YyOGU0MTI4YzA2YTViYzAyM2VkODgxZGFmYzA0MGU4NzFhODMwOGRkY2IzYTZlZGEyM2VlYzU3MTRjYzQ0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIxYWUzNzA5ZjViYTJmNzU4NzI0YmQ1OTRiNDVmOGZiZmRiY2I2ZDhiNDM0MjkzZTgyZjM4YjNkOTBkMjZkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTQ0ZDI3NTJlMWU1ZmUyYjMwYWZhMzZlM2MwNmYzNTMxZWViMzc0NWZiZjA4ZjhkMmI3ZTc2ZmNkZTdjZmQ4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDNhMWIyMWI2ZGQzODVjYzkxYWQyNmYzOGJjNjMxZGNlZTI3OGUzNDVlN2NiZjQyYTAyZjMyZTNmZGM2Nzc3NCJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/orders/resources/PaymentRequest.java",
+          "version": "repo-file-v1:sha256:3bc5ffb32902f997383b4adad81de6b2613ba001baf07dbd8563429df3138644"
+        }
+      ]
+    },
+    {
+      "id": "claim_5bc713e6622944ccaf9f46dab873f398",
+      "statement": "The service is built on spring-boot-starter-parent 1.4.4.RELEASE targeting Java 1.8.",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L14-L23",
+          "version": "repo-lines-v1:sha256:aa768741ec2191189794dd89cf07e5b8f72861cdce29d50412bb77a996b28493:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YzI1YWVlZDkyYTBhNzM2YzNhNDg3MDlhMDRkYmYxN2JjZTM0NDYyODg4MmNkNGM5N2MwOTZhMjVmN2ZlOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YzJmN2FjYzZkOWVlMGRhMWI1NjNlMzM0NGFiMjc4MDY3MWJlNzc3NDQxNDQ2YjI2ZGJlZmZkMmU4ZGRhNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyOTI2Y2EyN2Y3YjQzYWUzMmMyYmVhODQxNzc2NzZmNDIxZGJiZjczMDg2MzliNjEwYjYwNDVjNjY1NDU0MmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NGUxZDgwOWRlMTc0ZDBmMzFmN2ZlY2Y1ODk0YWVhMjY1YzllNGRkNTU3OWE2YmU1MjI5N2U3MjU1MTc0NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:29:11.012Z"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:29b2ae921a0abeee006942488e613060d1f0b25d1764c2c929bcd4ce9fc65ed5",
+  "claims": [
+    {
+      "id": "claim_6f3488193b3d476f92b69e5f68345a50",
+      "statement": "The service is a Spring Boot 1.4.0 application on Java 1.8 started from QueueMasterApplication, packaged as queue-master.jar.",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L14-L22",
+          "version": "repo-lines-v1:sha256:822da7a56f77dc70f625f8fe10c57238aae62d3f3fe7e0db960383a06315d9d5:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRjMjVhZWVkOTJhMGE3MzZjM2E0ODcwOWEwNGRiZjE3YmNlMzQ0NjI4ODgyY2Q0Yzk3YzA5NmEyNWY3ZmU4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZlNTcyZjE3OGRlNjhlZDc1MzA1YjNjZTY4YzM4ZTFjOWRjYjE5Mzk4OTg1MDYzZTJhODM3YjMxYjczNDBhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjkwZGQzNzQxN2I0MWFhMzAwZjcyYTIzMjU3ZjNmOWE2ZDA0MmI0NWY5ODNlODA4OTYyMDkzNWQ0MmNiMTM2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQ0ZTFkODA5ZGUxNzRkMGYzMWY3ZmVjZjU4OTRhZWEyNjVjOWU0ZGQ1NTc5YTZiZTUyMjk3ZTcyNTUxNzQ1NSJ9"
+        },
+        {
+          "resource": "repo://pom.xml#L72-L73",
+          "version": "repo-lines-v1:sha256:f53318cf8232a4ffa67a5cef61d2e1d0d29e96e14998f7a7f9ad4dcc77495c3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU5ZjI2Mjk4NWQ1OWM1Mzk5YzRiZDQ5ZjIzNTdiNWY5MDM5NDAxMjE2YmI2OWVjZDRkNjkzNGVjMWQxNzA4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNmMDUwNjFlMTE5YzFmOTQzZDk4YjQ3OGY1YmI1M2Q3Y2RlNGRiN2MwOWY3MDg3ZmQ0NDM0ZGU0ZTYwODczYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzkyZDEwMTIxZTlkNGY4NjMwZWU0YzMxOGM4NmU3ZDI2MWI5NWIzYmYxOWQxNzYxMTZiNzRjNDAzYWIzNzc4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNkNzM5MjIyYWE2ZmU3NGU2M2IzZWMyNjcxMTU2NDRlMzI1ZTVkN2UwODE3YmMzNGIzMjMzNTEyNDZhOWJlNiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/QueueMasterApplication.java#L6-L11",
+          "version": "repo-lines-v1:sha256:0033f287bf25920b6258083030fe5d8cc9b894c1723ae2a2e1b3181d3a98a6f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFjMDQwY2VjYTE5ZGQ1NzFiODhlOWQ2MDA5YTViNTY5MzJkYWMxNTEyZDUyNDg1Y2MyYTljNDQ0MGZkOWJkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAxZmQ3MGZmMzdjMmM2MDMyOTQyYmI0NDM3NmUyNTcxMDI1ZGYyN2RkZmQ1YTNmNTc0ODIzMzYxOTViYzE5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9080e10f47874570a93f0213c0f187bd",
+      "statement": "application.properties sets the HTTP port from the 'port' property defaulting to 8080, points RabbitMQ at host 'rabbitmq', and disables the actuator health endpoint.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.properties#L1-L3",
+          "version": "repo-lines-v1:sha256:32e43227f8ab64b17e5a4a5a43f7ee4a0dee241ad6ff8508221ad59bf8e198ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFhMmU0NjE1OWFmYmViOWQ2YjE0YzMxN2ZhNzRkNjQyNzA0ZTcyOTMzZDVlOTg3YmI5NTM0Yjc0ZWJmZjZjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjljMGNlYWI5OGMxMjYzZmNhODA1N2RmZTI4YjJmZTkyNzcxNGM2OWUyYzYzYWViZjU3NGNjMDgwYjhiMDgwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_43eca979d0dc4d71a5a7ea7ca1bdec64",
+      "statement": "Incoming shipping-task messages are only logged by ShippingTaskHandler; the DockerSpawner init/spawn calls are commented out.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/works/weave/socks/queuemaster/ShippingTaskHandler.java#L13-L17",
+          "version": "repo-lines-v1:sha256:a433642169203cdd57f8454fe54217993022962d9f29b66b390e6659d6e1a085:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2VmYTRkNTU5NGNmZTExMzRjNDQwYWY1ZTdmZDdlNDViYmNjM2YwOGExOWI3ZjQzNTAxMzMwNDNhZGJlNzExMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDZjMmJiY2I0OGE0ZGY1MjkyMjYxM2VmNDRjNGEzN2U1ZGI4YzU2NWQ0NmVjMTIwMjI0NDQ4YzA4MjVmNjhiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d6c2fdb12ff447ba99a06e22da8f34b",
+      "statement": "The README marks the service as deprecated and plans a redesign that removes container-spawning behaviour.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L5-L34",
+          "version": "repo-lines-v1:sha256:8b182d6b7b902ce83bc23d0bb8dd95cd0ece2e2f5c14a477c74b2f6b5bfa3792:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MDI4Y2Y0OWVkOGJhYjFjYjVlMjY4NjYwZmIyYTM2MWZiYjg4MDU5MDI0NGFkMzE3MzU4NmM3ODJmMzExZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYTQ0NWVhOTEwYjJhMDI1OWM0YjVkODgwMzU4YjhhZDU2YTg0ZWRiYTRkOWRmZWE3NjZmZTA5ZDI1YTFhMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MWQ1NzBiZjQxZWRlYzYwODk4ZmJiZjFmYTFhNDQwNmYwNTU0NDE1ZjJjZDk2NjgzMzkyZTNlMjhlODVlODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:29:48.485Z"
+  }
+}

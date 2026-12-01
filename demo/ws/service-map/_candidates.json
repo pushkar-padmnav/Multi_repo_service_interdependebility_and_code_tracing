@@ -1,0 +1,2198 @@
+{
+ "calls": [
+  {
+   "caller": "orders/orders",
+   "method": "POST",
+   "target": "http://payment[.domain]/paymentAuth",
+   "path": "/paymentAuth",
+   "host": "payment",
+   "host_match": [
+    {
+     "service": "payment/payment",
+     "how": "hostname"
+    },
+    {
+     "service": "payment/payment",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "payment/payment",
+     "endpoint": "POST /paymentAuth",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": 0.25,
+     "response_fit": 1.0,
+     "payload_fit": 0.62
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "payment/payment",
+   "endpoint": "POST /paymentAuth",
+   "payload_fit": 0.62,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "host",
+    "path:exact",
+    "payload"
+   ]
+  },
+  {
+   "caller": "orders/orders",
+   "method": "POST",
+   "target": "http://shipping[.domain]/shipping",
+   "path": "/shipping",
+   "host": "shipping",
+   "host_match": [
+    {
+     "service": "shipping/shipping",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "shipping/shipping",
+     "endpoint": "POST /shipping",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": 1.0,
+     "response_fit": 1.0,
+     "payload_fit": 1.0
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "shipping/shipping",
+   "endpoint": "POST /shipping",
+   "payload_fit": 1.0,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "host",
+    "path:exact",
+    "payload"
+   ]
+  },
+  {
+   "caller": "orders/orders",
+   "method": "GET",
+   "target": "runtime",
+   "path": "http://user/customers/{id}",
+   "host": null,
+   "host_match": [],
+   "runtime_hints": [
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "user/user GET /login returns"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "user/user GET /login returns"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "user/user GET /customers returns"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "user/user GET /customers returns"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "user/user GET /customers/{id} returns"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "user/user GET /customers/{id} returns"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "orders/orders POST /orders accepts"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "orders/orders POST /orders returns"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "orders/orders GET /orders returns"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "orders/orders GET /orders/{id} returns"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "orders/orders GET /orders/search/customerId returns"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "orders/orders PUT /orders/{id} accepts"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "orders/orders PATCH /orders/{id} accepts"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "orders/orders POST /paymentAuth sends"
+    },
+    {
+     "url": "http://user/customers/57a98d98e4b00679b4a830af",
+     "host": "user",
+     "path": [
+      "customers",
+      "57a98d98e4b00679b4a830af"
+     ],
+     "from": "orders/orders GET http://user/customers/{id} expects"
+    },
+    {
+     "url": "http://user/customers/cust-0001",
+     "host": "user",
+     "path": [
+      "customers",
+      "cust-0001"
+     ],
+     "from": "front-end/front-end GET /customers/{id} returns"
+    },
+    {
+     "url": "http://user/customers/cust-0001",
+     "host": "user",
+     "path": [
+      "customers",
+      "cust-0001"
+     ],
+     "from": "front-end/front-end POST /orders sends"
+    },
+    {
+     "url": "http://user/customers/cust-0001",
+     "host": "user",
+     "path": [
+      "customers",
+      "cust-0001"
+     ],
+     "from": "front-end/front-end GET /customers/{custId} expects"
+    }
+   ],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers/{id}",
+     "path": "suffix",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 1.0,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /login",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    }
+   ],
+   "status": "likely",
+   "resolved_to": "user/user",
+   "endpoint": "GET /customers/{id}",
+   "payload_fit": 1.0,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "runtime-url-in-payload",
+    "path:suffix",
+    "payload"
+   ]
+  },
+  {
+   "caller": "orders/orders",
+   "method": "GET",
+   "target": "runtime",
+   "path": "http://user/addresses/{id}",
+   "host": null,
+   "host_match": [],
+   "runtime_hints": [
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830b0",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830b0"
+     ],
+     "from": "user/user GET /customers/{id}/addresses returns"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830b0",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830b0"
+     ],
+     "from": "user/user GET /customers/{id}/addresses returns"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830b0",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830b0"
+     ],
+     "from": "user/user GET /addresses returns"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830b0",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830b0"
+     ],
+     "from": "user/user GET /addresses returns"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830b0",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830b0"
+     ],
+     "from": "user/user GET /addresses/{id} returns"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830b0",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830b0"
+     ],
+     "from": "user/user GET /addresses/{id} returns"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830ad",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830ad"
+     ],
+     "from": "orders/orders POST /orders accepts"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830ad",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830ad"
+     ],
+     "from": "orders/orders POST /orders returns"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830ad",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830ad"
+     ],
+     "from": "orders/orders GET /orders returns"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830ad",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830ad"
+     ],
+     "from": "orders/orders GET /orders/{id} returns"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830ad",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830ad"
+     ],
+     "from": "orders/orders GET /orders/search/customerId returns"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830ad",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830ad"
+     ],
+     "from": "orders/orders PUT /orders/{id} accepts"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830ad",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830ad"
+     ],
+     "from": "orders/orders PATCH /orders/{id} accepts"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830ad",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830ad"
+     ],
+     "from": "orders/orders POST /paymentAuth sends"
+    },
+    {
+     "url": "http://user/addresses/57a98d98e4b00679b4a830ad",
+     "host": "user",
+     "path": [
+      "addresses",
+      "57a98d98e4b00679b4a830ad"
+     ],
+     "from": "orders/orders GET http://user/addresses/{id} expects"
+    },
+    {
+     "url": "http://user/addresses/addr-1",
+     "host": "user",
+     "path": [
+      "addresses",
+      "addr-1"
+     ],
+     "from": "front-end/front-end POST /orders sends"
+    },
+    {
+     "url": "http://user/addresses/addr-1",
+     "host": "user",
+     "path": [
+      "addresses",
+      "addr-1"
+     ],
+     "from": "front-end/front-end GET  expects"
+    }
+   ],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers/{id}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 1.0,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /addresses/{id}",
+     "path": "suffix",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /login",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    }
+   ],
+   "status": "likely",
+   "resolved_to": "user/user",
+   "endpoint": "GET /customers/{id}",
+   "payload_fit": 1.0,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "runtime-url-in-payload",
+    "payload"
+   ]
+  },
+  {
+   "caller": "orders/orders",
+   "method": "GET",
+   "target": "runtime",
+   "path": "http://user/cards/{id}",
+   "host": null,
+   "host_match": [],
+   "runtime_hints": [
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830b1",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830b1"
+     ],
+     "from": "user/user GET /customers/{id}/cards returns"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830b1",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830b1"
+     ],
+     "from": "user/user GET /customers/{id}/cards returns"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830b1",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830b1"
+     ],
+     "from": "user/user GET /cards returns"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830b1",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830b1"
+     ],
+     "from": "user/user GET /cards returns"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830b1",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830b1"
+     ],
+     "from": "user/user GET /cards/{id} returns"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830b1",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830b1"
+     ],
+     "from": "user/user GET /cards/{id} returns"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830ae",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830ae"
+     ],
+     "from": "orders/orders POST /orders accepts"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830ae",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830ae"
+     ],
+     "from": "orders/orders POST /orders returns"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830ae",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830ae"
+     ],
+     "from": "orders/orders GET /orders returns"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830ae",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830ae"
+     ],
+     "from": "orders/orders GET /orders/{id} returns"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830ae",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830ae"
+     ],
+     "from": "orders/orders GET /orders/search/customerId returns"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830ae",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830ae"
+     ],
+     "from": "orders/orders PUT /orders/{id} accepts"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830ae",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830ae"
+     ],
+     "from": "orders/orders PATCH /orders/{id} accepts"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830ae",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830ae"
+     ],
+     "from": "orders/orders POST /paymentAuth sends"
+    },
+    {
+     "url": "http://user/cards/57a98d98e4b00679b4a830ae",
+     "host": "user",
+     "path": [
+      "cards",
+      "57a98d98e4b00679b4a830ae"
+     ],
+     "from": "orders/orders GET http://user/cards/{id} expects"
+    },
+    {
+     "url": "http://user/cards/card-1",
+     "host": "user",
+     "path": [
+      "cards",
+      "card-1"
+     ],
+     "from": "front-end/front-end POST /orders sends"
+    }
+   ],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers/{id}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 1.0,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /cards/{id}",
+     "path": "suffix",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /login",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    }
+   ],
+   "status": "likely",
+   "resolved_to": "user/user",
+   "endpoint": "GET /customers/{id}",
+   "payload_fit": 1.0,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "runtime-url-in-payload",
+    "payload"
+   ]
+  },
+  {
+   "caller": "orders/orders",
+   "method": "GET",
+   "target": "runtime",
+   "path": "http://cart/carts/{id}/items",
+   "host": null,
+   "host_match": [],
+   "runtime_hints": [
+    {
+     "url": "http://cart/carts/579f21ae98684924944651bf/items",
+     "host": "cart",
+     "path": [
+      "carts",
+      "579f21ae98684924944651bf",
+      "items"
+     ],
+     "from": "orders/orders POST /orders accepts"
+    },
+    {
+     "url": "http://carts/carts/cust-0001/items",
+     "host": "carts",
+     "path": [
+      "carts",
+      "cust-0001",
+      "items"
+     ],
+     "from": "front-end/front-end POST /orders sends"
+    }
+   ],
+   "best": [
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}/items",
+     "path": "suffix",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.52,
+     "payload_fit": 0.52
+    },
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}/items/{itemId}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.52,
+     "payload_fit": 0.52
+    },
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    }
+   ],
+   "status": "likely",
+   "resolved_to": "carts/carts",
+   "endpoint": "GET /carts/{customerId}/items",
+   "payload_fit": 0.52,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "runtime-url-in-payload",
+    "path:suffix",
+    "payload"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://catalogue",
+   "path": "/catalogue{rest}",
+   "host": "catalogue",
+   "host_match": [
+    {
+     "service": "catalogue/catalogue",
+     "how": "service-name"
+    },
+    {
+     "service": "catalogue/catalogue",
+     "how": "hostname"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /catalogue",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /catalogue/size",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /catalogue/{id}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "candidate",
+   "resolved_to": "catalogue/catalogue",
+   "endpoint": "GET /catalogue",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://catalogue",
+   "path": "/catalogue/images/{path}",
+   "host": "catalogue",
+   "host_match": [
+    {
+     "service": "catalogue/catalogue",
+     "how": "service-name"
+    },
+    {
+     "service": "catalogue/catalogue",
+     "how": "hostname"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /catalogue/images/{file}",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /catalogue",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /catalogue/size",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "catalogue/catalogue",
+   "endpoint": "GET /catalogue/images/{file}",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://catalogue/tags",
+   "path": "/tags",
+   "host": "catalogue",
+   "host_match": [
+    {
+     "service": "catalogue/catalogue",
+     "how": "service-name"
+    },
+    {
+     "service": "catalogue/catalogue",
+     "how": "hostname"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /tags",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /catalogue",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /catalogue/size",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "catalogue/catalogue",
+   "endpoint": "GET /tags",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://catalogue",
+   "path": "/catalogue/{id}",
+   "host": "catalogue",
+   "host_match": [
+    {
+     "service": "catalogue/catalogue",
+     "how": "service-name"
+    },
+    {
+     "service": "catalogue/catalogue",
+     "how": "hostname"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /catalogue/size",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /catalogue/{id}",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /catalogue",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "catalogue/catalogue",
+   "endpoint": "GET /catalogue/size",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://carts/carts",
+   "path": "/carts/{custId}/items",
+   "host": "carts",
+   "host_match": [
+    {
+     "service": "carts/carts",
+     "how": "service-name"
+    },
+    {
+     "service": "carts/carts",
+     "how": "hostname"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}/items",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 1.0,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}/items/{itemId}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 1.0,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "carts/carts",
+   "endpoint": "GET /carts/{customerId}/items",
+   "payload_fit": 1.0,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "host",
+    "path:exact",
+    "payload"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "POST",
+   "target": "http://carts/carts",
+   "path": "/carts/{custId}/items",
+   "host": "carts",
+   "host_match": [
+    {
+     "service": "carts/carts",
+     "how": "service-name"
+    },
+    {
+     "service": "carts/carts",
+     "how": "hostname"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "carts/carts",
+     "endpoint": "POST /carts/{customerId}/items",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": 0.66,
+     "response_fit": null,
+     "payload_fit": 0.66
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "carts/carts",
+   "endpoint": "POST /carts/{customerId}/items",
+   "payload_fit": 0.66,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "host",
+    "path:exact",
+    "payload"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "PATCH",
+   "target": "http://carts/carts",
+   "path": "/carts/{custId}/items",
+   "host": "carts",
+   "host_match": [
+    {
+     "service": "carts/carts",
+     "how": "service-name"
+    },
+    {
+     "service": "carts/carts",
+     "how": "hostname"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "carts/carts",
+     "endpoint": "PATCH /carts/{customerId}/items",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": 1.0,
+     "response_fit": null,
+     "payload_fit": 1.0
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "carts/carts",
+   "endpoint": "PATCH /carts/{customerId}/items",
+   "payload_fit": 1.0,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "host",
+    "path:exact",
+    "payload"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "DELETE",
+   "target": "http://carts/carts",
+   "path": "/carts/{custId}",
+   "host": "carts",
+   "host_match": [
+    {
+     "service": "carts/carts",
+     "how": "service-name"
+    },
+    {
+     "service": "carts/carts",
+     "how": "hostname"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "carts/carts",
+     "endpoint": "DELETE /carts/{customerId}",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "carts/carts",
+     "endpoint": "DELETE /carts/{customerId}/items/{itemId}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "carts/carts",
+   "endpoint": "DELETE /carts/{customerId}",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "DELETE",
+   "target": "http://carts/carts",
+   "path": "/carts/{custId}/items/{id}",
+   "host": "carts",
+   "host_match": [
+    {
+     "service": "carts/carts",
+     "how": "service-name"
+    },
+    {
+     "service": "carts/carts",
+     "how": "hostname"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "carts/carts",
+     "endpoint": "DELETE /carts/{customerId}/items/{itemId}",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "carts/carts",
+     "endpoint": "DELETE /carts/{customerId}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "carts/carts",
+   "endpoint": "DELETE /carts/{customerId}/items/{itemId}",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://carts/carts",
+   "path": "/carts/{customerId}/merge?sessionId={sessionId}",
+   "host": "carts",
+   "host_match": [
+    {
+     "service": "carts/carts",
+     "how": "service-name"
+    },
+    {
+     "service": "carts/carts",
+     "how": "hostname"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}/merge",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "carts/carts",
+     "endpoint": "GET /carts/{customerId}/items",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "carts/carts",
+   "endpoint": "GET /carts/{customerId}/merge",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://orders",
+   "path": "/orders/search/customerId?sort=date&custId={id}",
+   "host": "orders",
+   "host_match": [
+    {
+     "service": "orders/orders",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders/search/customerId",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 1.0,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 1.0,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders/{id}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "orders/orders",
+   "endpoint": "GET /orders/search/customerId",
+   "payload_fit": 1.0,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "host",
+    "path:exact",
+    "payload"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "POST",
+   "target": "http://orders",
+   "path": "/orders",
+   "host": "orders",
+   "host_match": [
+    {
+     "service": "orders/orders",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "orders/orders",
+     "endpoint": "POST /orders",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": 1.0,
+     "response_fit": 0.0,
+     "payload_fit": 0.5
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "orders/orders",
+   "endpoint": "POST /orders",
+   "payload_fit": 0.5,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "host",
+    "path:exact",
+    "payload"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://orders",
+   "path": "/orders/{path}",
+   "host": "orders",
+   "host_match": [
+    {
+     "service": "orders/orders",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders/{id}",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders/search/customerId",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "orders/orders",
+   "endpoint": "GET /orders/{id}",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://user",
+   "path": "/login",
+   "host": "user",
+   "host_match": [
+    {
+     "service": "user/user",
+     "how": "hostname"
+    },
+    {
+     "service": "user/user",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /login",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 1.0,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers/{id}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "user/user",
+   "endpoint": "GET /login",
+   "payload_fit": 1.0,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "host",
+    "path:exact",
+    "payload"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "POST",
+   "target": "http://user",
+   "path": "/register",
+   "host": "user",
+   "host_match": [
+    {
+     "service": "user/user",
+     "how": "hostname"
+    },
+    {
+     "service": "user/user",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "POST /register",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": 1.0,
+     "response_fit": 0.1,
+     "payload_fit": 0.55
+    },
+    {
+     "service": "user/user",
+     "endpoint": "POST /customers",
+     "path": null,
+     "method_ok": true,
+     "request_fit": 0.67,
+     "response_fit": 0.1,
+     "payload_fit": 0.39
+    },
+    {
+     "service": "user/user",
+     "endpoint": "POST /addresses",
+     "path": null,
+     "method_ok": true,
+     "request_fit": 0.0,
+     "response_fit": 0.1,
+     "payload_fit": 0.05
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "user/user",
+   "endpoint": "POST /register",
+   "payload_fit": 0.55,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "host",
+    "path:exact",
+    "payload"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://user",
+   "path": "/customers/{custId}",
+   "host": "user",
+   "host_match": [
+    {
+     "service": "user/user",
+     "how": "hostname"
+    },
+    {
+     "service": "user/user",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers/{id}",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 1.0,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /login",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "user/user",
+   "endpoint": "GET /customers/{id}",
+   "payload_fit": 1.0,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "host",
+    "path:exact",
+    "payload"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://user",
+   "path": "/customers",
+   "host": "user",
+   "host_match": [
+    {
+     "service": "user/user",
+     "how": "hostname"
+    },
+    {
+     "service": "user/user",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /login",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers/{id}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "user/user",
+   "endpoint": "GET /customers",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://user",
+   "path": "/customers/{custId}/cards",
+   "host": "user",
+   "host_match": [
+    {
+     "service": "user/user",
+     "how": "hostname"
+    },
+    {
+     "service": "user/user",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers/{id}/cards",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /cards",
+     "path": "suffix",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /login",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "user/user",
+   "endpoint": "GET /customers/{id}/cards",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://user",
+   "path": "/customers/{custId}/addresses",
+   "host": "user",
+   "host_match": [
+    {
+     "service": "user/user",
+     "how": "hostname"
+    },
+    {
+     "service": "user/user",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers/{id}/addresses",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /addresses",
+     "path": "suffix",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /login",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "user/user",
+   "endpoint": "GET /customers/{id}/addresses",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://user",
+   "path": "/addresses",
+   "host": "user",
+   "host_match": [
+    {
+     "service": "user/user",
+     "how": "hostname"
+    },
+    {
+     "service": "user/user",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /addresses",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers/{id}/addresses",
+     "path": "suffix",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /login",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "user/user",
+   "endpoint": "GET /addresses",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "POST",
+   "target": "http://user",
+   "path": "/addresses",
+   "host": "user",
+   "host_match": [
+    {
+     "service": "user/user",
+     "how": "hostname"
+    },
+    {
+     "service": "user/user",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "POST /addresses",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": 1.0,
+     "response_fit": null,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "POST /cards",
+     "path": null,
+     "method_ok": true,
+     "request_fit": 1.0,
+     "response_fit": null,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "POST /register",
+     "path": null,
+     "method_ok": true,
+     "request_fit": 0.0,
+     "response_fit": null,
+     "payload_fit": 0.0
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "user/user",
+   "endpoint": "POST /addresses",
+   "payload_fit": 1.0,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "host",
+    "path:exact",
+    "payload"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://user",
+   "path": "/cards",
+   "host": "user",
+   "host_match": [
+    {
+     "service": "user/user",
+     "how": "hostname"
+    },
+    {
+     "service": "user/user",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /cards",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers/{id}/cards",
+     "path": "suffix",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /login",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "user/user",
+   "endpoint": "GET /cards",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "http://user",
+   "path": "/cards/{id}",
+   "host": "user",
+   "host_match": [
+    {
+     "service": "user/user",
+     "how": "hostname"
+    },
+    {
+     "service": "user/user",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "GET /cards/{id}",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /login",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "user/user",
+   "endpoint": "GET /cards/{id}",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "POST",
+   "target": "http://user",
+   "path": "/cards",
+   "host": "user",
+   "host_match": [
+    {
+     "service": "user/user",
+     "how": "hostname"
+    },
+    {
+     "service": "user/user",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "POST /cards",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": 1.0,
+     "response_fit": null,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "POST /addresses",
+     "path": null,
+     "method_ok": true,
+     "request_fit": 0.13,
+     "response_fit": null,
+     "payload_fit": 0.13
+    },
+    {
+     "service": "user/user",
+     "endpoint": "POST /register",
+     "path": null,
+     "method_ok": true,
+     "request_fit": 0.0,
+     "response_fit": null,
+     "payload_fit": 0.0
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "user/user",
+   "endpoint": "POST /cards",
+   "payload_fit": 1.0,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "host",
+    "path:exact",
+    "payload"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "POST",
+   "target": "http://user",
+   "path": "/customers",
+   "host": "user",
+   "host_match": [
+    {
+     "service": "user/user",
+     "how": "hostname"
+    },
+    {
+     "service": "user/user",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "POST /customers",
+     "path": "exact",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "POST /register",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    },
+    {
+     "service": "user/user",
+     "endpoint": "POST /addresses",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "proven",
+   "resolved_to": "user/user",
+   "endpoint": "POST /customers",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:exact"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "DELETE",
+   "target": "http://user",
+   "path": "/{customers|addresses|cards}/{id}",
+   "host": "user",
+   "host_match": [
+    {
+     "service": "user/user",
+     "how": "hostname"
+    },
+    {
+     "service": "user/user",
+     "how": "service-name"
+    }
+   ],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "user/user",
+     "endpoint": "DELETE /{entity}/{id}",
+     "path": "generic",
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": null,
+     "payload_fit": null
+    }
+   ],
+   "status": "likely",
+   "resolved_to": "user/user",
+   "endpoint": "DELETE /{entity}/{id}",
+   "payload_fit": null,
+   "payload_check": "not comparable",
+   "resolved_by": [
+    "host",
+    "path:generic"
+   ]
+  },
+  {
+   "caller": "front-end/front-end",
+   "method": "GET",
+   "target": "runtime",
+   "path": null,
+   "host": null,
+   "host_match": [],
+   "runtime_hints": [],
+   "best": [
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders/{id}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 1.0,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "user/user",
+     "endpoint": "GET /customers/{id}",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 1.0,
+     "payload_fit": 1.0
+    },
+    {
+     "service": "catalogue/catalogue",
+     "endpoint": "GET /catalogue",
+     "path": null,
+     "method_ok": true,
+     "request_fit": null,
+     "response_fit": 0.0,
+     "payload_fit": 0.0
+    }
+   ],
+   "status": "candidate",
+   "resolved_to": "orders/orders",
+   "endpoint": "GET /orders/{id}",
+   "payload_fit": 1.0,
+   "payload_check": "confirms",
+   "resolved_by": [
+    "payload"
+   ]
+  }
+ ],
+ "messaging": [
+  {
+   "publisher": "shipping/shipping",
+   "consumer": "queue-master/queue-master",
+   "destination": "shipping-task",
+   "destination_match": true,
+   "payload_fit": 1.0,
+   "status": "proven"
+  }
+ ],
+ "unmatched_publishers": [],
+ "field_rarity": {
+  "id": 6,
+  "_links.href": 3,
+  "name": 3,
+  "password": 2,
+  "username": 2,
+  "email": 2,
+  "_embedded": 2,
+  "longnum": 2,
+  "ccv": 2,
+  "expires": 2,
+  "number": 2,
+  "userid": 2,
+  "message": 2,
+  "customerid": 2,
+  "quantity": 2,
+  "itemid": 2,
+  "user._links": 1,
+  "user.id": 1,
+  "user": 1,
+  "user.firstname": 1,
+  "user.lastname": 1,
+  "user.username": 1,
+  "user._links.href": 1,
+  "firstname": 1,
+  "lastname": 1
+ }
+}

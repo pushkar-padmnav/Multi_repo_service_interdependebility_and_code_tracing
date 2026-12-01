@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-01T13:30:00Z",
+  "source": "openwiki-files",
+  "items": [
+    {
+      "service_id": "payment/payment",
+      "kind": "serves",
+      "method": "POST",
+      "path": "/paymentAuth",
+      "accepts": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "AuthoriseRequest",
+        "body": {"amount": 40},
+        "fields": [
+          {
+            "path": "amount",
+            "type": "number",
+            "source": "example",
+            "required": true,
+            "note": "Go float32 (AuthoriseRequest.Amount). Missing or 0 -> HTTP 500 UnmarshalKeyError; negative -> HTTP 500 'Invalid payment amount'. Key is matched case-insensitively, so 'Amount' (README form) is also accepted. Other wiki examples: 10.00 (Dredd hook), 9.99 (component test)."
+          }
+        ],
+        "path_params": {},
+        "query_params": {},
+        "notes": [
+          "The Swagger spec api-spec/payment.json defines no request body; the Dredd hook injects {\"amount\": 10.00}.",
+          "Only the amount key is read; the wiki documents no other request fields."
+        ],
+        "evidence": [
+          {"page": "openwiki/http-api.md#post-paymentauth", "code": "repo://transport.go#L58-L95"},
+          {"page": "openwiki/architecture.md", "code": "repo://endpoints.go"},
+          {"page": "openwiki/quickstart.md"},
+          {"page": "openwiki/build-test-ci.md", "code": "repo://api-spec/hooks.js"}
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json; charset=utf-8",
+        "type_name": "Authorisation",
+        "body": {"authorised": true, "message": "Payment authorised"},
+        "fields": [
+          {
+            "path": "authorised",
+            "type": "boolean",
+            "source": "example",
+            "note": "Required in the Swagger response schema. false when amount > -decline limit (default 105); an amount equal to the limit is authorised."
+          },
+          {
+            "path": "message",
+            "type": "string",
+            "source": "example",
+            "note": "'Payment authorised' or 'Payment declined: amount exceeds <limit formatted %.2f>'."
+          }
+        ],
+        "notes": [
+          "Declined example (also HTTP 200): {\"authorised\": false, \"message\": \"Payment declined: amount exceeds 105.00\"}.",
+          "Errors do not use this body: every error is HTTP 500 with {\"error\": string, \"status_code\": 500, \"status_text\": \"Internal Server Error\"}; the JSON Content-Type header is not actually set on error responses.",
+          "Internally carried as AuthoriseResponse{Authorisation, Err}; Err is not part of the success body (encodeAuthoriseResponse routes it to encodeError).",
+          "Swagger describes the 200 response as a 'paymentAuth' object with required boolean 'authorised'; this sample follows the wiki's JSON examples (unwrapped)."
+        ],
+        "evidence": [
+          {"page": "openwiki/http-api.md#post-paymentauth", "code": "repo://transport.go#L22-L56"},
+          {"page": "openwiki/architecture.md#service-layer-servicego", "code": "repo://service.go#L41-L60"},
+          {"page": "openwiki/http-api.md#contract-spec-and-dredd-hooks", "code": "repo://api-spec/payment.json"}
+        ]
+      }
+    }
+  ],
+  "open_questions": [
+    "payment POST /paymentAuth: the Swagger spec names the 200 response a 'paymentAuth' object; the wiki does not say whether that is only a schema name or a wrapper key in the JSON. The wiki's examples show an unwrapped {authorised, message} body.",
+    "payment POST /paymentAuth: the wiki does not give Go json struct tags for AuthoriseRequest or Authorisation; field names come from the wiki's JSON examples (amount, authorised, message)."
+  ]
+}

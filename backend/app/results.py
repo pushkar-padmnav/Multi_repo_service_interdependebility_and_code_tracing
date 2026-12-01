@@ -116,7 +116,8 @@ def build_view(res: dict, decisions: dict) -> dict:
                        "options": opts[:4], "decided": decisions.get(key)})
 
     for i, x in enumerate(ver.get("human_review", [])):
-        if (x.get("decision") or "needs-human") in ("kept", "corrected", "verified"): continue
+        # a kept/corrected entry is settled unless it still asks a human a question (e.g. edge kept, hostname undecided)
+        if (x.get("decision") or "needs-human") in ("kept", "corrected", "verified") and not x.get("question"): continue
         opts = []
         if x.get("callee"):
             opts.append({"service": x["callee"], "endpoint": x.get("endpoint"), "fit": x.get("name_fit"), "why": "current mapping (name/host/path)"})

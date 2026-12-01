@@ -1,0 +1,205 @@
+{
+  "generated_at": "2026-12-01T13:30:00Z",
+  "source": "openwiki-files",
+  "items": [
+    {
+      "service_id": "shipping/shipping",
+      "kind": "serves",
+      "method": "POST",
+      "path": "/shipping",
+      "accepts": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Shipment",
+        "body": {
+          "id": "3f6c2a9e-8b1d-4c57-9e0a-2d4b7f1c8a65",
+          "name": "order-1"
+        },
+        "fields": [
+          {
+            "path": "id",
+            "type": "string",
+            "source": "model",
+            "note": "Optional. If omitted, the no-arg constructor assigns a random UUID string; a supplied id overrides it through the setter. Shipment equality uses only id."
+          },
+          {
+            "path": "name",
+            "type": "string",
+            "source": "example",
+            "note": "Quickstart curl example sends {\"name\":\"order-1\"}."
+          }
+        ],
+        "notes": [
+          "Body is bound to Shipment by Spring/Jackson (plain getter/setter POJO).",
+          "The wiki states no validation, so no field is marked required; the quickstart example omits id.",
+          "The service adds id (random UUID) when the client does not send one."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/architecture/shipping-http-api.md#post-shipping-flow",
+            "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L36-L49"
+          },
+          {
+            "page": "openwiki/architecture/shipping-http-api.md#shipment",
+            "code": "repo://src/main/java/works/weave/socks/shipping/entities/Shipment.java#L9-L44"
+          },
+          {
+            "page": "openwiki/quickstart.md#build-run-check"
+          }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Shipment",
+        "body": {
+          "id": "3f6c2a9e-8b1d-4c57-9e0a-2d4b7f1c8a65",
+          "name": "order-1"
+        },
+        "fields": [
+          {
+            "path": "id",
+            "type": "string",
+            "source": "traced",
+            "note": "Echo of the request id, or the server-generated UUID when the request had none."
+          },
+          {
+            "path": "name",
+            "type": "string",
+            "source": "traced",
+            "note": "Echo of the request name."
+          }
+        ],
+        "notes": [
+          "HTTP 201 Created; the same Shipment object that was deserialized is returned.",
+          "Returned with 201 even when the RabbitMQ publish fails, so the response does not prove delivery."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/architecture/shipping-http-api.md#post-shipping-flow",
+            "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L36-L49"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "shipping/shipping",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/shipping",
+      "accepts": {
+        "status": "none",
+        "body": null,
+        "notes": ["GET: no request body, no path or query parameters documented."],
+        "evidence": [
+          {
+            "page": "openwiki/architecture/shipping-http-api.md#endpoints",
+            "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L26-L34"
+          }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "type_name": "String",
+        "body": "GET ALL Shipping Resource.",
+        "fields": [],
+        "notes": [
+          "Stub: returns a fixed placeholder string, not a JSON object. Nothing is looked up.",
+          "The wiki does not state the response content type."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/architecture/shipping-http-api.md#endpoints",
+            "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L26-L34"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "shipping/shipping",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/shipping/{id}",
+      "accepts": {
+        "status": "none",
+        "body": null,
+        "path_params": { "id": "3f6c2a9e-8b1d-4c57-9e0a-2d4b7f1c8a65" },
+        "notes": ["GET: no request body. The id type is not stated; it is only concatenated into the response string."],
+        "evidence": [
+          {
+            "page": "openwiki/architecture/shipping-http-api.md#endpoints",
+            "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L26-L34"
+          }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "type_name": "String",
+        "body": "GET Shipping Resource with id: 3f6c2a9e-8b1d-4c57-9e0a-2d4b7f1c8a65",
+        "fields": [],
+        "notes": [
+          "Stub: returns \"GET Shipping Resource with id: \" + id. Shipments are never stored, so a posted shipment cannot be read back.",
+          "The wiki does not state the response content type."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/architecture/shipping-http-api.md#endpoints",
+            "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L26-L34"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "shipping/shipping",
+      "kind": "messaging",
+      "direction": "publishes",
+      "destination": "shipping-task",
+      "message": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Shipment",
+        "body": {
+          "id": "3f6c2a9e-8b1d-4c57-9e0a-2d4b7f1c8a65",
+          "name": "order-1"
+        },
+        "fields": [
+          {
+            "path": "id",
+            "type": "string",
+            "source": "example",
+            "note": "Always present: client-supplied id or the UUID generated when the POST body had none."
+          },
+          {
+            "path": "name",
+            "type": "string",
+            "source": "example",
+            "note": "Taken from the POST /shipping body."
+          }
+        ],
+        "notes": [
+          "Published with rabbitTemplate.convertAndSend(\"shipping-task\", shipment) through Jackson2JsonMessageConverter: JSON body {\"id\": ..., \"name\": ...}.",
+          "The message also carries Spring AMQP type-id headers; the wiki names neither the header key nor its value.",
+          "Routing key shipping-task on the default (nameless) exchange, delivered straight to the non-durable queue shipping-task. The declared topic exchange shipping-task-exchange is not on the publish path.",
+          "The shipment object is the deserialized POST /shipping body (traced), published one message per accepted POST.",
+          "Publish failures are swallowed; messages posted while the broker is down are lost."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/integrations/rabbitmq-shipping-queue.md#message-format-and-publishing",
+            "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L42-L47"
+          },
+          {
+            "page": "openwiki/integrations/rabbitmq-shipping-queue.md#message-format-and-publishing",
+            "code": "repo://src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java#L38-L48"
+          }
+        ]
+      }
+    }
+  ],
+  "open_questions": [
+    "shipping POST /shipping: does the service reject any body (for example a missing name, or unknown fields)? The wiki states no validation, and only HealthCheck is documented as ignoring unknown properties; Shipment's handling of unknown JSON fields is not stated.",
+    "shipping messaging shipping-task: what are the Spring AMQP type-id header key and value (likely the Shipment class name)? A consumer in another repo may depend on them, but the wiki does not give them.",
+    "shipping GET /shipping and GET /shipping/{id}: what is the response content type of the stub strings (text/plain or a JSON string)? The wiki does not say.",
+    "shipping GET /shipping/{id}: what is the type of the id path variable? The wiki does not state it."
+  ]
+}

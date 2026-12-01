@@ -1,5 +1,5 @@
 .env
-data/
+/data/
 node_modules/
 frontend/dist/
 __pycache__/

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:efc0e92658b9ee7bc13abae69908f54056edcc939c0775424b810348de300ab4",
+  "claims": [
+    {
+      "id": "claim_036e78219f724600834326b9a3e2b6a3",
+      "statement": "Storefront pages set a JSON content type for AJAX and inject the shared topbar, navbar and footer partials with jQuery .load().",
+      "evidence": [
+        {
+          "resource": "repo://public/basket.html#L310-L319",
+          "version": "repo-lines-v1:sha256:9d9a3b9853809b9d6867203591f6d42d4b6305a42b0db8ab3efca9f814395cbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0OGQzYmVkYTI3NmRlOWU5YzZmNzQ3N2QxZjY4M2IxOTFiMjlhZmUxMzQ2YzA5NWYwOTQ4MDUxYTRmYWVjZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NzVlOTRhOTA0YWM0OWIzMTU0ZDQ2NzJhNjZlODYyOWI4NmRhYzc0ZTNlMjkzN2JlNjkyN2FlM2RhMTFjNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjMmYyNDE0N2FiOTc1ODA3ZmE3OGFkZTFmZDA2NmM4ZDdkOTU0MTE3ODE3YjBhMjZmNDVlZjY3MDQxMjQ4N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhNjI0ZmU4NTY5ZWRmYzJlZDk4ZDgwNDkyYzc5ZjIyODVjMmU0ZjllNTczYTVkODQxZTY2MmUyYmUxMjg1NWMifQ"
+        },
+        {
+          "resource": "repo://public/index.html#L177-L184",
+          "version": "repo-lines-v1:sha256:dc753025c0c8a2d916a08644187fb65142a8b316b4e42e83d761b34d3db89b5b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTYxY2UxM2EyYWE5OWZiNzE1NjE4Zjg3NmZlNTRjZDMzOTc4Y2UyMzk4MjJhNzdhNmYyNzM1MTAzNDEyNzUwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTM5MTZjNDk3YTk5ZDgyMzBiYTJmZmQ5OWVmNzhlMzVkYWMwYzA5MThkZjc5YTMyMWQ2N2JhYWM0NmQ0NzAyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTNkZTgwZmI3ODFhNjZhMzdlZDkwZTE4OWUyYjVhM2IzODA4ZjNmNjYwZTk3ZmU1ZjYwZTA3ZjIyODNlY2EzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRiMzE4YzEzNTE1ZTkwMTk0M2YyMWJiNWZiYzNkODhiNDVkMDI5ZjQ2YTI4N2ZjOGUxMmQzMzY3YWJlZTNhYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9cd01f8dc5f94db98c97479720997473",
+      "statement": "The login function sends GET login with an HTTP Basic Authorization header built from the entered username and password.",
+      "evidence": [
+        {
+          "resource": "repo://public/js/client.js#L1-L27",
+          "version": "repo-lines-v1:sha256:245abf264f40ccf09b9bce48189685aaff18241f85d4ab5a93418b57028c9853:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYzJjODVkY2UzMDdkMTg0YzZhMjQ3NjBkODA2MWYxZDBiNzNhNGNhZTc3Y2NmODZlZDg2M2IyOWM2MWJmODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZTgzMjg1YzVmZDNmZjg2MjgwZDY0MDZjNmM2MWZmZDhiYjIzZGNiMGJjYTc3NTA0MjAzY2U5MmU4OGJiZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd1182e38df74a0584ae65fdb744587c",
+      "statement": "order() refuses to submit without the logged_in cookie, treats HTTP 201 as success and then deletes the cart, and shows the server message on a 406.",
+      "evidence": [
+        {
+          "resource": "repo://public/js/client.js#L87-L131",
+          "version": "repo-lines-v1:sha256:3d6d1325428d303c1b88d12c8d1190985fb6529409e0b7dae9a61813ea2df665:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMTRlM2UzZTk4OTcyMDU4NjU0YjhiYmI4MDA1MzRjOWE0MmVjMTk2YWJiODRjOGExNTdjNThiZTRmMmIyNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2ZTcxNmM1NjliODRiZDk4Mzc2ODZjYmY2NmYyZGZiMjNjZmRlNjYzNzI1YjAzMzJmMDBlMmExMzZiMWIzYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzODQ2Zjk4MDc2MDdjNmFjNGViZGU5OTRjYTkzMTZiZTYzZmUzYjE2OGVkMzNmYThmOTNiZDdiNDk3NjA5OTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d217580f0ee14b40a37aa80095430d89",
+      "statement": "addToCart posts only the item id to the cart endpoint; the browser never sends a price.",
+      "evidence": [
+        {
+          "resource": "repo://public/js/client.js#L133-L147",
+          "version": "repo-lines-v1:sha256:915ddba41879fe4f92a50579f057a80c7442d576f26b51439c14bba7faf984d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZmVmNTYwMTA0ZjY2OWM5MDBhZjdhYjEwMWY0OWJlMzA3Zjg0ZDVmYWRlMjM1YTViZTliYTlkOGNlYjU0ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmYWI3MTBkZGY3ODU5ZTU3NTc2NGE5MTNhMDAyYzc0NTg1ZmZhNzAwMTUxMGNiODgxMWRhODNkMmNmNzRiMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMjY2YWFhNWMxZGJiNGM3YzBhZGM3ODkwZWFmNjYxZGUyMDRhNmJjYWQ0ZmYyZGEyOWNjZmYwNzJkNDBjMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_807f4a6b609a434d9428ad8aba31e842",
+      "statement": "The topbar fetches the user's name via the customers endpoint using the logged_in cookie value, and the navbar renders the mini-cart from GET /cart plus per-item catalogue lookups.",
+      "evidence": [
+        {
+          "resource": "repo://public/navbar.html#L205-L220",
+          "version": "repo-lines-v1:sha256:71699d57eb965b8e4ae4966f8a7cec3e0642854a3d1958c6a3a19e9245cd06a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MWNlMTNhMmFhOTlmYjcxNTYxOGY4NzZmZTU0Y2QzMzk3OGNlMjM5ODIyYTc3YTZmMjczNTEwMzQxMjc1MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNTI3NjhlYTFiZTM1NWY3Y2ZhZjQwZmFiMjE1ODFlYWZhYmFmNmIyNjVjOTBiODM5N2FmYjc5MWMzZDM2YWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5NzU5YjgyYjRkZTdlNjhiMmI0NjE1NTczYzY1MGEwMzJkOWFiZGZjZWY3N2Y1MzdhNDM0NWMyNTU3MGVkZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiYjIzMzdjOGExNWQ2YTcxMWI2Mjk5NGI3YTkzZjMzOWMzMTZhNTM1NWZiYzY1ZjZlNjcxN2E0MWI4ZDYyNGYifQ"
+        },
+        {
+          "resource": "repo://public/topbar.html#L126-L135",
+          "version": "repo-lines-v1:sha256:1fc7ac5d43363c89b35a37d30063c5aa7802b918b91b0621ecae978a317a99d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MWNlMTNhMmFhOTlmYjcxNTYxOGY4NzZmZTU0Y2QzMzk3OGNlMjM5ODIyYTc3YTZmMjczNTEwMzQxMjc1MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjM2E5NzIxZjAyYmZiNDQ2MjBiMWYzNTA3YWQzZDU1M2ZjNmIwOGQ3NGQ3YWVkOWQ0NDQwMTJlYWVjMjUwZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzZGU4MGZiNzgxYTY2YTM3ZWQ5MGUxODllMmI1YTNiMzgwOGYzZjY2MGU5N2ZlNWY2MGUwN2YyMjgzZWNhMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwY2UxMGZkY2JjNGNkYWQwMGNiYWNlMjM3MzJkMjMwZWUzNGFlYzk0MDk3ZmM5MTY1ZGQyN2U4YWY0NGI2NjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_04414f15fd7843709a24e080b2931025",
+      "statement": "The category page paginates and filters products using /catalogue/size, /tags and /catalogue with page, size and tags query parameters.",
+      "evidence": [
+        {
+          "resource": "repo://public/category.html#L185-L240",
+          "version": "repo-lines-v1:sha256:177dfcdd35eab3d54f3179371c0125974aa8bd73521815614aafd4dbf44b4897:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyYzJlZTZmNmNjYzAxYTJhNThhMjJlMDBkZTFiZTgwZDg1OTY1OWQ0NGZhZTE2NDRkNTgyMjVlNDlkZTM0NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjODZkNjQzZWQzMmViZGNlY2MxZjUyOGJmY2U3MjhlNTkyNzBiMDM3NWZlMDg1NGU1ZWE2OTBlNzA1YWI3MzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxZDdkMzljNjQyYWE1MTYyZTBiMzY0OGIyY2VmZWUwMTUxZDNkNGQxNTc1M2I4MTM3OGZjYzIyOWNhZjBlNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjYjVlMGU5YTA2MDM2NGYwYzljMTU4ZjM0ODFhZGMyYWZkY2I4ZTU2OTUyYjQwZDRhM2RkNDkzNzE3ZjdmMzYifQ"
+        },
+        {
+          "resource": "repo://public/js/client.js#L71-L85",
+          "version": "repo-lines-v1:sha256:93d817a6baabe6908f4bcb543f84551686bfbba3a1225663c19c954f67ed7cc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiNDQ1ZDQwYzc2ZjQ3MDA1ZmMxODYzOGU0ZDhkN2RjNWRiNWExNjM4MDdkNzlkYWE5ODJlZWQwYmMxMGJmYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjMTQzOTliNDVkNmU3MjUyOWIxMDhlZjY2NjM1NjBmMDU1N2NiNGE0M2M3YWM5MmZhMmRkYTlhMWRjM2RlYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxZDljZDEyYjgxYTRkNGU3ZjgyYTdhZmZmY2Y1ZTljOTAwODVkN2E3YzBlMTMzMjhjYzhiZmE2YjI4NTU2MmEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-01T12:33:13.254Z"
+  }
+}
