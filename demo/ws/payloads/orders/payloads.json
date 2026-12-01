@@ -1,0 +1,1779 @@
+{
+  "generated_at": "2026-11-30T00:00:00Z",
+  "items": [
+    {
+      "service_id": "orders/orders",
+      "kind": "serves",
+      "method": "POST",
+      "path": "/orders",
+      "accepts": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "NewOrderResource",
+        "body": {
+          "customer": "http://user/customers/57a98d98e4b00679b4a830af",
+          "address": "http://user/addresses/57a98d98e4b00679b4a830ad",
+          "card": "http://user/cards/57a98d98e4b00679b4a830ae",
+          "items": "http://carts/carts/579f21ae98684924944651bf/items"
+        },
+        "fields": [
+          {
+            "path": "customer",
+            "type": "string",
+            "source": "example",
+            "required": true,
+            "note": "URI (@URL, not enforced); must resolve to a HAL customer with _links.self"
+          },
+          {
+            "path": "address",
+            "type": "string",
+            "source": "example",
+            "required": true,
+            "note": "URI (@URL, not enforced)"
+          },
+          {
+            "path": "card",
+            "type": "string",
+            "source": "example",
+            "required": true,
+            "note": "URI (@URL, not enforced)"
+          },
+          {
+            "path": "items",
+            "type": "string",
+            "source": "example",
+            "required": true,
+            "note": "URI of a JSON array of items"
+          }
+        ],
+        "notes": [
+          "Any null link -> InvalidOrderException -> 406 Not Acceptable.",
+          "@URL annotations are not enforced because the parameter is not @Valid.",
+          "Client sends links, not data; the service dereferences them (no host allow-list).",
+          "Quickstart curl example uses other hosts: http://localhost:8080/customer/1, /address/1, /card/1, http://localhost:8081/baskets/1/items."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/workflows/order-placement.md#request",
+            "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L56-L58"
+          },
+          {
+            "page": "openwiki/concepts/order-data-model.md#request-and-billing-value-objects",
+            "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L169-L174"
+          },
+          {
+            "page": "openwiki/quickstart.md#build-and-run"
+          }
+        ]
+      },
+      "returns": {
+        "status": "partial",
+        "content_type": "application/json",
+        "type_name": "CustomerOrder",
+        "body": {
+          "id": "5c1a2b3c4d5e6f7a8b9c0d1e",
+          "customerId": "57a98d98e4b00679b4a830af",
+          "customer": {
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "username": "jdoe",
+            "addresses": [],
+            "cards": []
+          },
+          "address": {
+            "number": "246",
+            "street": "Whitelees Road",
+            "city": "Glasgow",
+            "postcode": "G67 3DL",
+            "country": "United Kingdom"
+          },
+          "card": {
+            "longNum": "4111111111111111",
+            "expires": "08/27",
+            "ccv": "958"
+          },
+          "items": [
+            {
+              "itemId": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b",
+              "quantity": 2,
+              "unitPrice": 12.0
+            },
+            {
+              "itemId": "510a0d7e-8e83-4193-b483-e27e09ddc34d",
+              "quantity": 1,
+              "unitPrice": 7.5
+            }
+          ],
+          "shipment": {
+            "id": "f3c1b8a2-6d0e-4b7a-9a4e-2c1d5e8f7a90",
+            "name": "57a98d98e4b00679b4a830af"
+          },
+          "date": "2026-11-30T12:00:00.000+0000",
+          "total": 36.49
+        },
+        "fields": [
+          {
+            "path": "id",
+            "type": "string",
+            "source": "model",
+            "note": "Mongo-generated on save (null passed to constructor)"
+          },
+          {
+            "path": "customerId",
+            "type": "string",
+            "source": "traced",
+            "note": "trailing [\\w-]+ segment of the customer resource's _links.self.href"
+          },
+          {
+            "path": "customer",
+            "type": "object",
+            "source": "traced",
+            "note": "Customer snapshot fetched from the customer URI"
+          },
+          {
+            "path": "customer.firstName",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "customer.lastName",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "customer.username",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "customer.addresses",
+            "type": "array",
+            "source": "model",
+            "note": "@DBRef(lazy = true); element shape and serialised form not stated"
+          },
+          {
+            "path": "customer.cards",
+            "type": "array",
+            "source": "model",
+            "note": "@DBRef(lazy = true); element shape and serialised form not stated"
+          },
+          {
+            "path": "address",
+            "type": "object",
+            "source": "traced",
+            "note": "Address snapshot fetched from the address URI"
+          },
+          {
+            "path": "address.number",
+            "type": "string",
+            "source": "model",
+            "note": "type not stated by wiki"
+          },
+          {
+            "path": "address.street",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "address.city",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "address.postcode",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "address.country",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "card",
+            "type": "object",
+            "source": "traced",
+            "note": "Card snapshot fetched from the card URI; full PAN and CCV"
+          },
+          {
+            "path": "card.longNum",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "card.expires",
+            "type": "string",
+            "source": "model",
+            "note": "format not stated"
+          },
+          {
+            "path": "card.ccv",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "items",
+            "type": "array",
+            "source": "traced",
+            "note": "list fetched from the items URI"
+          },
+          {
+            "path": "items[].itemId",
+            "type": "string",
+            "source": "model",
+            "note": "@NotNull"
+          },
+          {
+            "path": "items[].quantity",
+            "type": "integer",
+            "source": "model",
+            "note": "default 1"
+          },
+          {
+            "path": "items[].unitPrice",
+            "type": "number",
+            "source": "model"
+          },
+          {
+            "path": "shipment",
+            "type": "object",
+            "source": "traced",
+            "note": "dispatch service response"
+          },
+          {
+            "path": "shipment.id",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "shipment.name",
+            "type": "string",
+            "source": "model",
+            "note": "= customerId"
+          },
+          {
+            "path": "date",
+            "type": "string",
+            "source": "model",
+            "note": "creation time; JSON date format not stated in wiki"
+          },
+          {
+            "path": "total",
+            "type": "number",
+            "source": "traced",
+            "note": "float: sum(quantity*unitPrice) + 4.99"
+          }
+        ],
+        "notes": [
+          "201 Created with the saved order.",
+          "Service adds: id (Mongo), customerId (parsed), shipment (from dispatch), date, total.",
+          "Partial: date format, Customer.addresses/cards element shape and whether the 201 body is plain JSON or HAL are not stated in the wiki (api-spec/orders.json names the schema 'Order' but its fields are not in the wiki).",
+          "Errors: 406 on missing link or declined billing; 500 on timeout / downstream error / unparsable customer href. Error body shape not documented."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/workflows/order-placement.md#step-by-step",
+            "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L105-L117"
+          },
+          {
+            "page": "openwiki/concepts/order-data-model.md#customerorder--the-only-aggregate-the-service-owns",
+            "code": "repo://src/main/java/works/acme/lamps/orders/entities/CustomerOrder.java#L18-L55"
+          },
+          {
+            "page": "openwiki/architecture/service-overview.md#http-surface",
+            "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L33-L53"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "orders/orders",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/orders",
+      "accepts": {
+        "status": "none",
+        "query_params": {},
+        "notes": [
+          "No request body. Paging query parameters are not listed in the wiki."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/architecture/service-overview.md#http-surface",
+            "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+          }
+        ]
+      },
+      "returns": {
+        "status": "partial",
+        "content_type": "application/hal+json",
+        "type_name": "paged HAL collection of CustomerOrder (Swagger 'OrdersList')",
+        "body": {
+          "_embedded": {
+            "customerOrders": [
+              {
+                "id": "5c1a2b3c4d5e6f7a8b9c0d1e",
+                "customerId": "57a98d98e4b00679b4a830af",
+                "customer": {
+                  "firstName": "Jane",
+                  "lastName": "Doe",
+                  "username": "jdoe",
+                  "addresses": [],
+                  "cards": []
+                },
+                "address": {
+                  "number": "246",
+                  "street": "Whitelees Road",
+                  "city": "Glasgow",
+                  "postcode": "G67 3DL",
+                  "country": "United Kingdom"
+                },
+                "card": {
+                  "longNum": "4111111111111111",
+                  "expires": "08/27",
+                  "ccv": "958"
+                },
+                "items": [
+                  {
+                    "itemId": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b",
+                    "quantity": 2,
+                    "unitPrice": 12.0
+                  },
+                  {
+                    "itemId": "510a0d7e-8e83-4193-b483-e27e09ddc34d",
+                    "quantity": 1,
+                    "unitPrice": 7.5
+                  }
+                ],
+                "shipment": {
+                  "id": "f3c1b8a2-6d0e-4b7a-9a4e-2c1d5e8f7a90",
+                  "name": "57a98d98e4b00679b4a830af"
+                },
+                "date": "2026-11-30T12:00:00.000+0000",
+                "total": 36.49,
+                "_links": {
+                  "self": {
+                    "href": "http://orders/orders/5c1a2b3c4d5e6f7a8b9c0d1e"
+                  },
+                  "order": {
+                    "href": "http://orders/orders/5c1a2b3c4d5e6f7a8b9c0d1e"
+                  }
+                }
+              }
+            ]
+          },
+          "_links": {
+            "self": {
+              "href": "http://orders/orders"
+            }
+          },
+          "page": {
+            "size": 20,
+            "totalElements": 1,
+            "totalPages": 1,
+            "number": 0
+          }
+        },
+        "fields": [
+          {
+            "path": "_embedded",
+            "type": "object",
+            "source": "inferred",
+            "note": "HAL collection wrapper"
+          },
+          {
+            "path": "_embedded.customerOrders",
+            "type": "array",
+            "source": "inferred",
+            "note": "collection rel NOT stated in wiki; 'customerOrders' is the Spring Data REST default for type CustomerOrder"
+          },
+          {
+            "path": "_embedded.customerOrders[].id",
+            "type": "string",
+            "source": "model",
+            "note": "Mongo-generated on save (null passed to constructor)"
+          },
+          {
+            "path": "_embedded.customerOrders[].customerId",
+            "type": "string",
+            "source": "traced",
+            "note": "trailing [\\w-]+ segment of the customer resource's _links.self.href"
+          },
+          {
+            "path": "_embedded.customerOrders[].customer",
+            "type": "object",
+            "source": "traced",
+            "note": "Customer snapshot fetched from the customer URI"
+          },
+          {
+            "path": "_embedded.customerOrders[].customer.firstName",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].customer.lastName",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].customer.username",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].customer.addresses",
+            "type": "array",
+            "source": "model",
+            "note": "@DBRef(lazy = true); element shape and serialised form not stated"
+          },
+          {
+            "path": "_embedded.customerOrders[].customer.cards",
+            "type": "array",
+            "source": "model",
+            "note": "@DBRef(lazy = true); element shape and serialised form not stated"
+          },
+          {
+            "path": "_embedded.customerOrders[].address",
+            "type": "object",
+            "source": "traced",
+            "note": "Address snapshot fetched from the address URI"
+          },
+          {
+            "path": "_embedded.customerOrders[].address.number",
+            "type": "string",
+            "source": "model",
+            "note": "type not stated by wiki"
+          },
+          {
+            "path": "_embedded.customerOrders[].address.street",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].address.city",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].address.postcode",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].address.country",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].card",
+            "type": "object",
+            "source": "traced",
+            "note": "Card snapshot fetched from the card URI; full PAN and CCV"
+          },
+          {
+            "path": "_embedded.customerOrders[].card.longNum",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].card.expires",
+            "type": "string",
+            "source": "model",
+            "note": "format not stated"
+          },
+          {
+            "path": "_embedded.customerOrders[].card.ccv",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].items",
+            "type": "array",
+            "source": "traced",
+            "note": "list fetched from the items URI"
+          },
+          {
+            "path": "_embedded.customerOrders[].items[].itemId",
+            "type": "string",
+            "source": "model",
+            "note": "@NotNull"
+          },
+          {
+            "path": "_embedded.customerOrders[].items[].quantity",
+            "type": "integer",
+            "source": "model",
+            "note": "default 1"
+          },
+          {
+            "path": "_embedded.customerOrders[].items[].unitPrice",
+            "type": "number",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].shipment",
+            "type": "object",
+            "source": "traced",
+            "note": "dispatch service response"
+          },
+          {
+            "path": "_embedded.customerOrders[].shipment.id",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].shipment.name",
+            "type": "string",
+            "source": "model",
+            "note": "= customerId"
+          },
+          {
+            "path": "_embedded.customerOrders[].date",
+            "type": "string",
+            "source": "model",
+            "note": "creation time; JSON date format not stated in wiki"
+          },
+          {
+            "path": "_embedded.customerOrders[].total",
+            "type": "number",
+            "source": "traced",
+            "note": "float: sum(quantity*unitPrice) + 4.99"
+          },
+          {
+            "path": "_embedded.customerOrders[]._links.self.href",
+            "type": "string",
+            "source": "inferred",
+            "note": "HAL self link"
+          },
+          {
+            "path": "_embedded.customerOrders[]._links.order.href",
+            "type": "string",
+            "source": "traced",
+            "note": "from itemResourceRel = \"order\""
+          },
+          {
+            "path": "_links.self.href",
+            "type": "string",
+            "source": "inferred"
+          },
+          {
+            "path": "page",
+            "type": "object",
+            "source": "inferred",
+            "note": "wiki says 'paged HAL collection'; page metadata field names come from the Spring Data REST paging convention, not from the wiki"
+          },
+          {
+            "path": "page.size",
+            "type": "integer",
+            "source": "inferred"
+          },
+          {
+            "path": "page.totalElements",
+            "type": "integer",
+            "source": "inferred"
+          },
+          {
+            "path": "page.totalPages",
+            "type": "integer",
+            "source": "inferred"
+          },
+          {
+            "path": "page.number",
+            "type": "integer",
+            "source": "inferred"
+          }
+        ],
+        "notes": [
+          "Spring Data REST HAL representation of CustomerOrder (itemResourceRel = \"order\").",
+          "_links.self follows the HAL convention the wiki uses for HAL documents; _links.order is traced from itemResourceRel = \"order\". Exact link set not listed in wiki.",
+          "Whether 'id' appears in the HAL body (Spring Data REST normally moves it to _links unless ids are exposed) is not stated in the wiki.",
+          "Collection rel name and page block are framework conventions; confirm against api-spec/orders.json ('OrdersList')."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/architecture/service-overview.md#http-surface",
+            "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+          },
+          {
+            "page": "openwiki/concepts/order-data-model.md#repository-and-http-exposure",
+            "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "orders/orders",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/orders/{id}",
+      "accepts": {
+        "status": "none",
+        "path_params": {
+          "id": "5c1a2b3c4d5e6f7a8b9c0d1e"
+        },
+        "notes": [
+          "id is the Mongo-generated CustomerOrder id (String repository key)."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/architecture/service-overview.md#http-surface",
+            "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+          }
+        ]
+      },
+      "returns": {
+        "status": "partial",
+        "content_type": "application/hal+json",
+        "type_name": "CustomerOrder (HAL)",
+        "body": {
+          "id": "5c1a2b3c4d5e6f7a8b9c0d1e",
+          "customerId": "57a98d98e4b00679b4a830af",
+          "customer": {
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "username": "jdoe",
+            "addresses": [],
+            "cards": []
+          },
+          "address": {
+            "number": "246",
+            "street": "Whitelees Road",
+            "city": "Glasgow",
+            "postcode": "G67 3DL",
+            "country": "United Kingdom"
+          },
+          "card": {
+            "longNum": "4111111111111111",
+            "expires": "08/27",
+            "ccv": "958"
+          },
+          "items": [
+            {
+              "itemId": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b",
+              "quantity": 2,
+              "unitPrice": 12.0
+            },
+            {
+              "itemId": "510a0d7e-8e83-4193-b483-e27e09ddc34d",
+              "quantity": 1,
+              "unitPrice": 7.5
+            }
+          ],
+          "shipment": {
+            "id": "f3c1b8a2-6d0e-4b7a-9a4e-2c1d5e8f7a90",
+            "name": "57a98d98e4b00679b4a830af"
+          },
+          "date": "2026-11-30T12:00:00.000+0000",
+          "total": 36.49,
+          "_links": {
+            "self": {
+              "href": "http://orders/orders/5c1a2b3c4d5e6f7a8b9c0d1e"
+            },
+            "order": {
+              "href": "http://orders/orders/5c1a2b3c4d5e6f7a8b9c0d1e"
+            }
+          }
+        },
+        "fields": [
+          {
+            "path": "id",
+            "type": "string",
+            "source": "model",
+            "note": "Mongo-generated on save (null passed to constructor)"
+          },
+          {
+            "path": "customerId",
+            "type": "string",
+            "source": "traced",
+            "note": "trailing [\\w-]+ segment of the customer resource's _links.self.href"
+          },
+          {
+            "path": "customer",
+            "type": "object",
+            "source": "traced",
+            "note": "Customer snapshot fetched from the customer URI"
+          },
+          {
+            "path": "customer.firstName",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "customer.lastName",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "customer.username",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "customer.addresses",
+            "type": "array",
+            "source": "model",
+            "note": "@DBRef(lazy = true); element shape and serialised form not stated"
+          },
+          {
+            "path": "customer.cards",
+            "type": "array",
+            "source": "model",
+            "note": "@DBRef(lazy = true); element shape and serialised form not stated"
+          },
+          {
+            "path": "address",
+            "type": "object",
+            "source": "traced",
+            "note": "Address snapshot fetched from the address URI"
+          },
+          {
+            "path": "address.number",
+            "type": "string",
+            "source": "model",
+            "note": "type not stated by wiki"
+          },
+          {
+            "path": "address.street",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "address.city",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "address.postcode",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "address.country",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "card",
+            "type": "object",
+            "source": "traced",
+            "note": "Card snapshot fetched from the card URI; full PAN and CCV"
+          },
+          {
+            "path": "card.longNum",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "card.expires",
+            "type": "string",
+            "source": "model",
+            "note": "format not stated"
+          },
+          {
+            "path": "card.ccv",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "items",
+            "type": "array",
+            "source": "traced",
+            "note": "list fetched from the items URI"
+          },
+          {
+            "path": "items[].itemId",
+            "type": "string",
+            "source": "model",
+            "note": "@NotNull"
+          },
+          {
+            "path": "items[].quantity",
+            "type": "integer",
+            "source": "model",
+            "note": "default 1"
+          },
+          {
+            "path": "items[].unitPrice",
+            "type": "number",
+            "source": "model"
+          },
+          {
+            "path": "shipment",
+            "type": "object",
+            "source": "traced",
+            "note": "dispatch service response"
+          },
+          {
+            "path": "shipment.id",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "shipment.name",
+            "type": "string",
+            "source": "model",
+            "note": "= customerId"
+          },
+          {
+            "path": "date",
+            "type": "string",
+            "source": "model",
+            "note": "creation time; JSON date format not stated in wiki"
+          },
+          {
+            "path": "total",
+            "type": "number",
+            "source": "traced",
+            "note": "float: sum(quantity*unitPrice) + 4.99"
+          },
+          {
+            "path": "_links.self.href",
+            "type": "string",
+            "source": "inferred",
+            "note": "HAL self link"
+          },
+          {
+            "path": "_links.order.href",
+            "type": "string",
+            "source": "traced",
+            "note": "from itemResourceRel = \"order\""
+          }
+        ],
+        "notes": [
+          "Spring Data REST HAL representation of CustomerOrder (itemResourceRel = \"order\").",
+          "_links.self follows the HAL convention the wiki uses for HAL documents; _links.order is traced from itemResourceRel = \"order\". Exact link set not listed in wiki.",
+          "Whether 'id' appears in the HAL body (Spring Data REST normally moves it to _links unless ids are exposed) is not stated in the wiki."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/architecture/service-overview.md#http-surface",
+            "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+          },
+          {
+            "page": "openwiki/concepts/order-data-model.md#repository-and-http-exposure",
+            "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "orders/orders",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/orders/search/customerId",
+      "accepts": {
+        "status": "none",
+        "query_params": {
+          "custId": "57a98d98e4b00679b4a830af"
+        },
+        "notes": [
+          "custId maps to findByCustomerId; compared with CustomerOrder.customerId (the id parsed from the customer self href). Used by front ends."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/concepts/order-data-model.md#repository-and-http-exposure",
+            "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+          },
+          {
+            "page": "openwiki/architecture/service-overview.md#http-surface",
+            "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+          }
+        ]
+      },
+      "returns": {
+        "status": "partial",
+        "content_type": "application/hal+json",
+        "type_name": "HAL collection of CustomerOrder",
+        "body": {
+          "_embedded": {
+            "customerOrders": [
+              {
+                "id": "5c1a2b3c4d5e6f7a8b9c0d1e",
+                "customerId": "57a98d98e4b00679b4a830af",
+                "customer": {
+                  "firstName": "Jane",
+                  "lastName": "Doe",
+                  "username": "jdoe",
+                  "addresses": [],
+                  "cards": []
+                },
+                "address": {
+                  "number": "246",
+                  "street": "Whitelees Road",
+                  "city": "Glasgow",
+                  "postcode": "G67 3DL",
+                  "country": "United Kingdom"
+                },
+                "card": {
+                  "longNum": "4111111111111111",
+                  "expires": "08/27",
+                  "ccv": "958"
+                },
+                "items": [
+                  {
+                    "itemId": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b",
+                    "quantity": 2,
+                    "unitPrice": 12.0
+                  },
+                  {
+                    "itemId": "510a0d7e-8e83-4193-b483-e27e09ddc34d",
+                    "quantity": 1,
+                    "unitPrice": 7.5
+                  }
+                ],
+                "shipment": {
+                  "id": "f3c1b8a2-6d0e-4b7a-9a4e-2c1d5e8f7a90",
+                  "name": "57a98d98e4b00679b4a830af"
+                },
+                "date": "2026-11-30T12:00:00.000+0000",
+                "total": 36.49,
+                "_links": {
+                  "self": {
+                    "href": "http://orders/orders/5c1a2b3c4d5e6f7a8b9c0d1e"
+                  },
+                  "order": {
+                    "href": "http://orders/orders/5c1a2b3c4d5e6f7a8b9c0d1e"
+                  }
+                }
+              }
+            ]
+          },
+          "_links": {
+            "self": {
+              "href": "http://orders/orders/search/customerId?custId=57a98d98e4b00679b4a830af"
+            }
+          }
+        },
+        "fields": [
+          {
+            "path": "_embedded",
+            "type": "object",
+            "source": "inferred"
+          },
+          {
+            "path": "_embedded.customerOrders",
+            "type": "array",
+            "source": "inferred",
+            "note": "collection rel NOT stated in wiki (Spring Data REST default)"
+          },
+          {
+            "path": "_embedded.customerOrders[].id",
+            "type": "string",
+            "source": "model",
+            "note": "Mongo-generated on save (null passed to constructor)"
+          },
+          {
+            "path": "_embedded.customerOrders[].customerId",
+            "type": "string",
+            "source": "traced",
+            "note": "trailing [\\w-]+ segment of the customer resource's _links.self.href"
+          },
+          {
+            "path": "_embedded.customerOrders[].customer",
+            "type": "object",
+            "source": "traced",
+            "note": "Customer snapshot fetched from the customer URI"
+          },
+          {
+            "path": "_embedded.customerOrders[].customer.firstName",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].customer.lastName",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].customer.username",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].customer.addresses",
+            "type": "array",
+            "source": "model",
+            "note": "@DBRef(lazy = true); element shape and serialised form not stated"
+          },
+          {
+            "path": "_embedded.customerOrders[].customer.cards",
+            "type": "array",
+            "source": "model",
+            "note": "@DBRef(lazy = true); element shape and serialised form not stated"
+          },
+          {
+            "path": "_embedded.customerOrders[].address",
+            "type": "object",
+            "source": "traced",
+            "note": "Address snapshot fetched from the address URI"
+          },
+          {
+            "path": "_embedded.customerOrders[].address.number",
+            "type": "string",
+            "source": "model",
+            "note": "type not stated by wiki"
+          },
+          {
+            "path": "_embedded.customerOrders[].address.street",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].address.city",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].address.postcode",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].address.country",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].card",
+            "type": "object",
+            "source": "traced",
+            "note": "Card snapshot fetched from the card URI; full PAN and CCV"
+          },
+          {
+            "path": "_embedded.customerOrders[].card.longNum",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].card.expires",
+            "type": "string",
+            "source": "model",
+            "note": "format not stated"
+          },
+          {
+            "path": "_embedded.customerOrders[].card.ccv",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].items",
+            "type": "array",
+            "source": "traced",
+            "note": "list fetched from the items URI"
+          },
+          {
+            "path": "_embedded.customerOrders[].items[].itemId",
+            "type": "string",
+            "source": "model",
+            "note": "@NotNull"
+          },
+          {
+            "path": "_embedded.customerOrders[].items[].quantity",
+            "type": "integer",
+            "source": "model",
+            "note": "default 1"
+          },
+          {
+            "path": "_embedded.customerOrders[].items[].unitPrice",
+            "type": "number",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].shipment",
+            "type": "object",
+            "source": "traced",
+            "note": "dispatch service response"
+          },
+          {
+            "path": "_embedded.customerOrders[].shipment.id",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_embedded.customerOrders[].shipment.name",
+            "type": "string",
+            "source": "model",
+            "note": "= customerId"
+          },
+          {
+            "path": "_embedded.customerOrders[].date",
+            "type": "string",
+            "source": "model",
+            "note": "creation time; JSON date format not stated in wiki"
+          },
+          {
+            "path": "_embedded.customerOrders[].total",
+            "type": "number",
+            "source": "traced",
+            "note": "float: sum(quantity*unitPrice) + 4.99"
+          },
+          {
+            "path": "_embedded.customerOrders[]._links.self.href",
+            "type": "string",
+            "source": "inferred",
+            "note": "HAL self link"
+          },
+          {
+            "path": "_embedded.customerOrders[]._links.order.href",
+            "type": "string",
+            "source": "traced",
+            "note": "from itemResourceRel = \"order\""
+          },
+          {
+            "path": "_links.self.href",
+            "type": "string",
+            "source": "inferred"
+          }
+        ],
+        "notes": [
+          "Spring Data REST HAL representation of CustomerOrder (itemResourceRel = \"order\").",
+          "_links.self follows the HAL convention the wiki uses for HAL documents; _links.order is traced from itemResourceRel = \"order\". Exact link set not listed in wiki.",
+          "Whether 'id' appears in the HAL body (Spring Data REST normally moves it to _links unless ids are exposed) is not stated in the wiki.",
+          "Whether search results are paged is not stated."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/concepts/order-data-model.md#repository-and-http-exposure",
+            "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "orders/orders",
+      "kind": "calls",
+      "method": "POST",
+      "path": "/billingAuth",
+      "target": "http://billing[.domain]/billingAuth",
+      "sends": {
+        "status": "partial",
+        "content_type": "application/json",
+        "type_name": "values.BillingRequest",
+        "body": {
+          "address": {
+            "number": "246",
+            "street": "Whitelees Road",
+            "city": "Glasgow",
+            "postcode": "G67 3DL",
+            "country": "United Kingdom"
+          },
+          "card": {
+            "longNum": "4111111111111111",
+            "expires": "08/27",
+            "ccv": "958"
+          },
+          "customer": {
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "username": "jdoe",
+            "addresses": [],
+            "cards": []
+          },
+          "amount": 36.49
+        },
+        "fields": [
+          {
+            "path": "customer",
+            "type": "object",
+            "source": "traced",
+            "note": "Customer snapshot fetched from the customer URI"
+          },
+          {
+            "path": "customer.firstName",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "customer.lastName",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "customer.username",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "customer.addresses",
+            "type": "array",
+            "source": "model",
+            "note": "@DBRef(lazy = true); element shape and serialised form not stated"
+          },
+          {
+            "path": "customer.cards",
+            "type": "array",
+            "source": "model",
+            "note": "@DBRef(lazy = true); element shape and serialised form not stated"
+          },
+          {
+            "path": "address",
+            "type": "object",
+            "source": "traced",
+            "note": "Address snapshot fetched from the address URI"
+          },
+          {
+            "path": "address.number",
+            "type": "string",
+            "source": "model",
+            "note": "type not stated by wiki"
+          },
+          {
+            "path": "address.street",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "address.city",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "address.postcode",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "address.country",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "card",
+            "type": "object",
+            "source": "traced",
+            "note": "Card snapshot fetched from the card URI; full PAN and CCV"
+          },
+          {
+            "path": "card.longNum",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "card.expires",
+            "type": "string",
+            "source": "model",
+            "note": "format not stated"
+          },
+          {
+            "path": "card.ccv",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "amount",
+            "type": "number",
+            "source": "traced",
+            "note": "float order total incl. 4.99 dispatch fee"
+          }
+        ],
+        "notes": [
+          "Built as new BillingRequest(address, card, customer, amount) from the fetched snapshots.",
+          "Partial: nested Customer.addresses/cards serialisation not stated; serializer for BillingRequest not stated (field names kept as the wiki writes them).",
+          "Whole request (incl. card longNum/ccv) is logged at INFO.",
+          "An identical copy of BillingRequest in the resources package is dead code."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/concepts/order-data-model.md#request-and-billing-value-objects",
+            "code": "repo://src/main/java/works/acme/lamps/orders/values/BillingRequest.java#L23-L30"
+          },
+          {
+            "page": "openwiki/workflows/order-placement.md#step-by-step",
+            "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L79-L97"
+          },
+          {
+            "page": "openwiki/integrations/downstream-services.md#billing-and-dispatch-uri-construction",
+            "code": "repo://src/main/java/works/acme/lamps/orders/config/OrdersConfigurationProperties.java#L9-L74"
+          }
+        ]
+      },
+      "expects": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "values.BillingResponse",
+        "body": {
+          "authorised": true,
+          "message": "Payment authorised"
+        },
+        "fields": [
+          {
+            "path": "authorised",
+            "type": "boolean",
+            "source": "example",
+            "required": true,
+            "note": "false -> BillingDeclinedException(message) -> 406; null body -> 406"
+          },
+          {
+            "path": "message",
+            "type": "string",
+            "source": "model",
+            "note": "optional in mock; used as decline reason"
+          }
+        ],
+        "notes": [
+          "Mock contract: POST /billingAuth returns {\"authorised\": true} (optionally with message)."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/workflows/order-placement.md#step-by-step",
+            "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L162-L167"
+          },
+          {
+            "page": "openwiki/integrations/downstream-services.md#contracts-expected-from-downstream-services",
+            "code": "repo://test/json-server/server.py#L109-L166"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "orders/orders",
+      "kind": "calls",
+      "method": "POST",
+      "path": "/dispatch",
+      "target": "http://dispatch[.domain]/dispatch",
+      "sends": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Shipment",
+        "body": {
+          "id": "f3c1b8a2-6d0e-4b7a-9a4e-2c1d5e8f7a90",
+          "name": "57a98d98e4b00679b4a830af"
+        },
+        "fields": [
+          {
+            "path": "id",
+            "type": "string",
+            "source": "model",
+            "note": "random UUID generated by Shipment(name) constructor"
+          },
+          {
+            "path": "name",
+            "type": "string",
+            "source": "traced",
+            "note": "customerId parsed from the customer self href"
+          }
+        ],
+        "notes": [
+          "Sent as new Shipment(customerId)."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/workflows/order-placement.md#step-by-step",
+            "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L128-L135"
+          },
+          {
+            "page": "openwiki/concepts/order-data-model.md#embedded--supporting-entities",
+            "code": "repo://src/main/java/works/acme/lamps/orders/entities/Shipment.java#L9-L20"
+          },
+          {
+            "page": "openwiki/integrations/downstream-services.md#billing-and-dispatch-uri-construction",
+            "code": "repo://src/main/java/works/acme/lamps/orders/config/OrdersConfigurationProperties.java#L9-L74"
+          }
+        ]
+      },
+      "expects": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Shipment",
+        "body": {
+          "id": "f3c1b8a2-6d0e-4b7a-9a4e-2c1d5e8f7a90",
+          "name": "57a98d98e4b00679b4a830af"
+        },
+        "fields": [
+          {
+            "path": "id",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "name",
+            "type": "string",
+            "source": "model"
+          }
+        ],
+        "notes": [
+          "Response is stored as CustomerOrder.shipment. Test mock echoes the posted shipment JSON.",
+          "No field is checked; any response body is stored as-is after deserialisation to Shipment."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/workflows/order-placement.md#step-by-step",
+            "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L105-L117"
+          },
+          {
+            "page": "openwiki/integrations/downstream-services.md#contracts-expected-from-downstream-services",
+            "code": "repo://test/json-server/server.py#L109-L166"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "orders/orders",
+      "kind": "calls",
+      "method": "GET",
+      "path": "/customers/{id}",
+      "target": "runtime",
+      "sends": {
+        "status": "none",
+        "path_params": {
+          "id": "57a98d98e4b00679b4a830af"
+        },
+        "notes": [
+          "GET, no body. Accept: application/hal+json."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+            "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+          }
+        ]
+      },
+      "expects": {
+        "status": "partial",
+        "content_type": "application/hal+json",
+        "type_name": "Resource<Customer>",
+        "body": {
+          "firstName": "Jane",
+          "lastName": "Doe",
+          "username": "jdoe",
+          "addresses": [],
+          "cards": [],
+          "_links": {
+            "self": {
+              "href": "http://user/customers/57a98d98e4b00679b4a830af"
+            }
+          }
+        },
+        "fields": [
+          {
+            "path": "firstName",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "lastName",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "username",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "addresses",
+            "type": "array",
+            "source": "model",
+            "note": "@DBRef(lazy); not stated whether the user service includes it"
+          },
+          {
+            "path": "cards",
+            "type": "array",
+            "source": "model",
+            "note": "@DBRef(lazy); not stated whether the user service includes it"
+          },
+          {
+            "path": "_links.self.href",
+            "type": "string",
+            "source": "model",
+            "note": "mock contract: HAL documents with _links.self",
+            "required": true
+          }
+        ],
+        "notes": [
+          "One services.json calls entry (target 'runtime', user resources) split into customer/address/card items because each has its own shape.",
+          "URI comes from the POST /orders body; host is runtime-supplied. Wiki example host http://user/..., mock contract paths /customers/{id}, /addresses/{id}, /cards/{id}.",
+          "Read via getResource as HATEOAS Resource<T> with Accept: application/hal+json.",
+          "_links.self.href is required in practice: its trailing [\\w-]+ segment becomes customerId; unparsable -> 500.",
+          "Unknown fields: Customer entity's ignoreUnknown setting is not stated (only CustomerOrder is documented as ignoreUnknown)."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+            "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+          },
+          {
+            "page": "openwiki/integrations/downstream-services.md#contracts-expected-from-downstream-services",
+            "code": "repo://test/json-server/server.py#L109-L166"
+          },
+          {
+            "page": "openwiki/workflows/order-placement.md#request"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "orders/orders",
+      "kind": "calls",
+      "method": "GET",
+      "path": "/addresses/{id}",
+      "target": "runtime",
+      "sends": {
+        "status": "none",
+        "path_params": {
+          "id": "57a98d98e4b00679b4a830ad"
+        },
+        "notes": [
+          "GET, no body. Accept: application/hal+json."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+            "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+          }
+        ]
+      },
+      "expects": {
+        "status": "partial",
+        "content_type": "application/hal+json",
+        "type_name": "Resource<Address>",
+        "body": {
+          "number": "246",
+          "street": "Whitelees Road",
+          "city": "Glasgow",
+          "postcode": "G67 3DL",
+          "country": "United Kingdom",
+          "_links": {
+            "self": {
+              "href": "http://user/addresses/57a98d98e4b00679b4a830ad"
+            }
+          }
+        },
+        "fields": [
+          {
+            "path": "number",
+            "type": "string",
+            "source": "model",
+            "note": "type not stated"
+          },
+          {
+            "path": "street",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "city",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "postcode",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "country",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_links.self.href",
+            "type": "string",
+            "source": "model",
+            "note": "mock contract: HAL documents with _links.self"
+          }
+        ],
+        "notes": [
+          "One services.json calls entry (target 'runtime', user resources) split into customer/address/card items because each has its own shape.",
+          "URI comes from the POST /orders body; host is runtime-supplied. Wiki example host http://user/..., mock contract paths /customers/{id}, /addresses/{id}, /cards/{id}.",
+          "Read via getResource as HATEOAS Resource<T> with Accept: application/hal+json.",
+          "Content copied into the order and billing request."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+            "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+          },
+          {
+            "page": "openwiki/integrations/downstream-services.md#contracts-expected-from-downstream-services",
+            "code": "repo://test/json-server/server.py#L109-L166"
+          },
+          {
+            "page": "openwiki/workflows/order-placement.md#request"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "orders/orders",
+      "kind": "calls",
+      "method": "GET",
+      "path": "/cards/{id}",
+      "target": "runtime",
+      "sends": {
+        "status": "none",
+        "path_params": {
+          "id": "57a98d98e4b00679b4a830ae"
+        },
+        "notes": [
+          "GET, no body. Accept: application/hal+json."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+            "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+          }
+        ]
+      },
+      "expects": {
+        "status": "partial",
+        "content_type": "application/hal+json",
+        "type_name": "Resource<Card>",
+        "body": {
+          "longNum": "4111111111111111",
+          "expires": "08/27",
+          "ccv": "958",
+          "_links": {
+            "self": {
+              "href": "http://user/cards/57a98d98e4b00679b4a830ae"
+            }
+          }
+        },
+        "fields": [
+          {
+            "path": "longNum",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "expires",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "ccv",
+            "type": "string",
+            "source": "model"
+          },
+          {
+            "path": "_links.self.href",
+            "type": "string",
+            "source": "model",
+            "note": "mock contract: HAL documents with _links.self"
+          }
+        ],
+        "notes": [
+          "One services.json calls entry (target 'runtime', user resources) split into customer/address/card items because each has its own shape.",
+          "URI comes from the POST /orders body; host is runtime-supplied. Wiki example host http://user/..., mock contract paths /customers/{id}, /addresses/{id}, /cards/{id}.",
+          "Read via getResource as HATEOAS Resource<T> with Accept: application/hal+json.",
+          "Full card number and CCV are read, persisted and sent to billing."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+            "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+          },
+          {
+            "page": "openwiki/integrations/downstream-services.md#contracts-expected-from-downstream-services",
+            "code": "repo://test/json-server/server.py#L109-L166"
+          },
+          {
+            "page": "openwiki/workflows/order-placement.md#request"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "orders/orders",
+      "kind": "calls",
+      "method": "GET",
+      "path": "/carts/{id}/items",
+      "target": "runtime",
+      "sends": {
+        "status": "none",
+        "path_params": {
+          "id": "579f21ae98684924944651bf"
+        },
+        "notes": [
+          "GET, no body. Accept: application/json. Wiki example http://carts/carts/{id}/items; mock contract /baskets/{id}/items."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+            "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+          }
+        ]
+      },
+      "expects": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "List<Item>",
+        "body": [
+          {
+            "id": "57a98d98e4b00679b4a830b0",
+            "itemId": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b",
+            "quantity": 2,
+            "unitPrice": 12.0
+          },
+          {
+            "id": "57a98d98e4b00679b4a830b1",
+            "itemId": "510a0d7e-8e83-4193-b483-e27e09ddc34d",
+            "quantity": 1,
+            "unitPrice": 7.5
+          }
+        ],
+        "fields": [
+          {
+            "path": "[]",
+            "type": "array",
+            "source": "example",
+            "note": "plain JSON array, not HAL"
+          },
+          {
+            "path": "[].id",
+            "type": "string",
+            "source": "example",
+            "note": "in mock contract shape {id, itemId, quantity, unitPrice}; NOT in the Item model the wiki lists, so orders may drop it"
+          },
+          {
+            "path": "[].itemId",
+            "type": "string",
+            "source": "model",
+            "note": "@NotNull on Item"
+          },
+          {
+            "path": "[].quantity",
+            "type": "integer",
+            "source": "model",
+            "note": "default 1 if absent"
+          },
+          {
+            "path": "[].unitPrice",
+            "type": "number",
+            "source": "model",
+            "note": "used in total"
+          }
+        ],
+        "notes": [
+          "Read via getDataList(URI, ParameterizedTypeReference<List<Item>>).",
+          "Orders reads itemId, quantity, unitPrice; total = sum(quantity*unitPrice) + 4.99."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+            "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+          },
+          {
+            "page": "openwiki/integrations/downstream-services.md#contracts-expected-from-downstream-services",
+            "code": "repo://test/json-server/server.py#L109-L166"
+          },
+          {
+            "page": "openwiki/concepts/order-data-model.md#embedded--supporting-entities",
+            "code": "repo://src/main/java/works/acme/lamps/orders/entities/Item.java#L23-L37"
+          }
+        ]
+      }
+    }
+  ],
+  "open_questions": [
+    "orders: GET /orders collection rel under _embedded is not stated in the wiki (sample uses the Spring Data REST default 'customerOrders'); check api-spec/orders.json 'OrdersList'.",
+    "orders: are order ids exposed in Spring Data REST bodies, or only via _links.self? Wiki silent.",
+    "orders: JSON serialisation format of CustomerOrder.date (timestamp vs ISO string) is not stated.",
+    "orders: fields of the Swagger 'Order' and 'OrdersList' schemas in api-spec/orders.json are not reproduced in the wiki.",
+    "orders: is the POST /orders 201 body plain JSON or HAL (controller is a @RepositoryRestController)?",
+    "orders: Item model lists itemId/quantity/unitPrice only, but the cart mock returns an extra 'id'. Does Item have an id field / ignore unknown properties?",
+    "orders: do the user service's customer documents include addresses/cards, and how are Customer.addresses/cards (@DBRef lazy) serialised into the order and the BillingRequest?",
+    "orders: JSON types of Address.number and Card.expires are not stated (samples use strings).",
+    "orders: error response body for 406/500 is not documented.",
+    "orders: paging query parameters accepted by GET /orders are not documented."
+  ]
+}

@@ -1,0 +1,623 @@
+{
+  "generated_at": "2026-11-30T00:00:00Z",
+  "items": [
+    {
+      "service_id": "basket-svc/baskets",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/baskets/{customerId}",
+      "accepts": {
+        "status": "none",
+        "path_params": {
+          "customerId": "579f21ae98684924944651bf"
+        },
+        "notes": [
+          "No request body (GET). Unknown customerId is never 404: an empty basket is created and persisted."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#get-basketscustomerid",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/BasketsController.java#L22-L26"
+          }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Basket",
+        "body": {
+          "customerId": "579f21ae98684924944651bf"
+        },
+        "fields": [
+          {
+            "path": "customerId",
+            "type": "string",
+            "source": "example",
+            "note": "Only public field of Basket; id and items are private without getters and are not serialized."
+          }
+        ],
+        "notes": [
+          "HTTP 200.",
+          "Basket contents are NOT in this response; clients must call GET /baskets/{customerId}/items.",
+          "Matches Swagger definition Getcartresponse (customerId only)."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#get-basketscustomerid",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/BasketsController.java#L22-L26"
+          },
+          {
+            "page": "openwiki/api/rest-endpoints.md#swagger-contract-api-spec",
+            "code": "repo://api-spec/baskets.json"
+          },
+          {
+            "page": "openwiki/architecture/persistence.md#basket-entitiesbasketjava",
+            "code": "repo://src/main/java/works/acme/lamps/basket/entities/Basket.java#L11-L18"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "basket-svc/baskets",
+      "kind": "serves",
+      "method": "DELETE",
+      "path": "/baskets/{customerId}",
+      "accepts": {
+        "status": "none",
+        "path_params": {
+          "customerId": "579f21ae98684924944651bf"
+        },
+        "notes": [
+          "No request body. Missing basket is created then deleted (destroy() calls value())."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#delete-basketscustomerid"
+          }
+        ]
+      },
+      "returns": {
+        "status": "none",
+        "notes": [
+          "HTTP 202 Accepted, no body. Referenced item documents are not deleted."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#delete-basketscustomerid"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "basket-svc/baskets",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/baskets/{customerId}/merge",
+      "accepts": {
+        "status": "none",
+        "path_params": {
+          "customerId": "579f21ae98684924944651bf"
+        },
+        "query_params": {
+          "sessionId": "anon-session-1234"
+        },
+        "notes": [
+          "No request body. sessionId is the customerId key of the anonymous session basket (same key space as customers).",
+          "GET with side effects: appends every session item to the customer basket (no de-duplication) and deletes the session basket.",
+          "Not described in api-spec/baskets.json."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#get-basketscustomeridmergesessionidsessionid",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/BasketsController.java#L34-L42"
+          }
+        ]
+      },
+      "returns": {
+        "status": "none",
+        "notes": [
+          "HTTP 202, no body."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#get-basketscustomeridmergesessionidsessionid",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/BasketsController.java#L34-L42"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "basket-svc/baskets",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/baskets/{customerId}/items",
+      "accepts": {
+        "status": "none",
+        "path_params": {
+          "customerId": "579f21ae98684924944651bf"
+        },
+        "notes": [
+          "No request body. Creates the basket if missing, so an unknown customer gets []."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#get-basketscustomeriditems"
+          }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Item[]",
+        "body": [
+          {
+            "id": "5c1f0e2a9a1b2c3d4e5f6a7b",
+            "itemId": "sku-1",
+            "quantity": 1,
+            "unitPrice": 9.5
+          }
+        ],
+        "fields": [
+          {
+            "path": "[]",
+            "type": "array",
+            "source": "model",
+            "note": "basket.contents(): list of Item"
+          },
+          {
+            "path": "[].id",
+            "type": "string",
+            "source": "model",
+            "note": "Mongo @Id of the basket line, assigned on first save (persistence.md)."
+          },
+          {
+            "path": "[].itemId",
+            "type": "string",
+            "source": "model",
+            "note": "Catalogue item id; @NotNull; basket identity (Item.equals compares only itemId)."
+          },
+          {
+            "path": "[].quantity",
+            "type": "integer",
+            "source": "model"
+          },
+          {
+            "path": "[].unitPrice",
+            "type": "number",
+            "source": "model",
+            "note": "Java float, defaults to 0."
+          }
+        ],
+        "notes": [
+          "HTTP 200.",
+          "Field names follow the Item entity; the wiki says Item's JavaBean getters/setters exist for Jackson, so all four fields are assumed serialized.",
+          "Duplicated itemIds are possible after a merge."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#get-basketscustomeriditems"
+          },
+          {
+            "page": "openwiki/architecture/persistence.md#item-entitiesitemjava",
+            "code": "repo://src/main/java/works/acme/lamps/basket/entities/Item.java#L63-L71"
+          },
+          {
+            "page": "openwiki/architecture/overview.md#end-to-end-flow-adding-an-item",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L44-L60"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "basket-svc/baskets",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/baskets/{customerId}/items/{itemId}",
+      "accepts": {
+        "status": "none",
+        "path_params": {
+          "customerId": "579f21ae98684924944651bf",
+          "itemId": "sku-1"
+        },
+        "notes": [
+          "No request body. itemId is the catalogue itemId (not the Mongo id); path regex allows dots."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#get-basketscustomeriditemsitemid",
+            "code": "repo://src/main/java/works/acme/lamps/basket/item/FoundItem.java#L21-L27"
+          }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Item",
+        "body": {
+          "id": "5c1f0e2a9a1b2c3d4e5f6a7b",
+          "itemId": "sku-1",
+          "quantity": 1,
+          "unitPrice": 9.5
+        },
+        "fields": [
+          {
+            "path": "id",
+            "type": "string",
+            "source": "model",
+            "note": "Mongo @Id of the basket line, assigned on first save (persistence.md)."
+          },
+          {
+            "path": "itemId",
+            "type": "string",
+            "source": "model",
+            "note": "Catalogue item id; @NotNull; basket identity (Item.equals compares only itemId)."
+          },
+          {
+            "path": "quantity",
+            "type": "integer",
+            "source": "model"
+          },
+          {
+            "path": "unitPrice",
+            "type": "number",
+            "source": "model",
+            "note": "Java float, defaults to 0."
+          }
+        ],
+        "notes": [
+          "HTTP 200 with the first basket line whose itemId matches.",
+          "Missing item: IllegalArgumentException('Cannot find item in basket') with no handler -> Spring Boot default server error, not 404."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#get-basketscustomeriditemsitemid",
+            "code": "repo://src/main/java/works/acme/lamps/basket/item/FoundItem.java#L21-L27"
+          },
+          {
+            "page": "openwiki/architecture/persistence.md#item-entitiesitemjava",
+            "code": "repo://src/main/java/works/acme/lamps/basket/entities/Item.java#L63-L71"
+          },
+          {
+            "page": "openwiki/architecture/overview.md#end-to-end-flow-adding-an-item",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L44-L60"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "basket-svc/baskets",
+      "kind": "serves",
+      "method": "POST",
+      "path": "/baskets/{customerId}/items",
+      "accepts": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Item",
+        "path_params": {
+          "customerId": "c1"
+        },
+        "body": {
+          "itemId": "sku-1",
+          "quantity": 1,
+          "unitPrice": 9.5
+        },
+        "fields": [
+          {
+            "path": "itemId",
+            "type": "string",
+            "source": "example",
+            "note": "Catalogue item id. @NotNull: saving an Item with null itemId fails bean validation.",
+            "required": true
+          },
+          {
+            "path": "quantity",
+            "type": "integer",
+            "source": "example",
+            "note": "Ignored when itemId is already in the basket (stored quantity is incremented by 1 instead)."
+          },
+          {
+            "path": "unitPrice",
+            "type": "number",
+            "source": "example",
+            "note": "Java float, defaults to 0."
+          }
+        ],
+        "notes": [
+          "Body example taken verbatim from overview.md.",
+          "Receiver ignores the posted quantity (and unitPrice) when the itemId already exists in the basket.",
+          "Receiver adds a Mongo id on save."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#post-basketscustomeriditems",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L44-L60"
+          },
+          {
+            "page": "openwiki/architecture/overview.md#end-to-end-flow-adding-an-item",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L44-L60"
+          },
+          {
+            "page": "openwiki/architecture/persistence.md#validation-and-client-options",
+            "code": "repo://src/main/java/works/acme/lamps/basket/configuration/ValidationConfiguration.java#L8-L19"
+          }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Item",
+        "body": {
+          "id": "5c1f0e2a9a1b2c3d4e5f6a7b",
+          "itemId": "sku-1",
+          "quantity": 1,
+          "unitPrice": 9.5
+        },
+        "fields": [
+          {
+            "path": "id",
+            "type": "string",
+            "source": "model",
+            "note": "Assigned by the Mongo save onto the echoed instance (resource-abstraction.md: first save assigns the id onto the instance); model field."
+          },
+          {
+            "path": "itemId",
+            "type": "string",
+            "source": "traced",
+            "note": "Catalogue item id; @NotNull; basket identity (Item.equals compares only itemId)."
+          },
+          {
+            "path": "quantity",
+            "type": "integer",
+            "source": "traced",
+            "note": "New item: echoed from request. Existing item: stored quantity + 1."
+          },
+          {
+            "path": "unitPrice",
+            "type": "number",
+            "source": "traced",
+            "note": "Java float, defaults to 0."
+          }
+        ],
+        "notes": [
+          "HTTP 201.",
+          "New item: the request body is echoed back (now carrying the generated id).",
+          "Existing item: the incremented stored item is returned (stored id, itemId, unitPrice)."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#post-basketscustomeriditems",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L44-L60"
+          },
+          {
+            "page": "openwiki/architecture/resource-abstraction.md#evaluation-pitfalls",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L49-L53"
+          },
+          {
+            "page": "openwiki/architecture/persistence.md#item-entitiesitemjava",
+            "code": "repo://src/main/java/works/acme/lamps/basket/entities/Item.java#L63-L71"
+          },
+          {
+            "page": "openwiki/architecture/overview.md#end-to-end-flow-adding-an-item",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L44-L60"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "basket-svc/baskets",
+      "kind": "serves",
+      "method": "PATCH",
+      "path": "/baskets/{customerId}/items",
+      "accepts": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Item",
+        "path_params": {
+          "customerId": "579f21ae98684924944651bf"
+        },
+        "body": {
+          "itemId": "sku-1",
+          "quantity": 3,
+          "unitPrice": 9.5
+        },
+        "fields": [
+          {
+            "path": "id",
+            "type": "string",
+            "source": "model",
+            "note": "Ignored: ItemResource.merge keeps the stored id."
+          },
+          {
+            "path": "itemId",
+            "type": "string",
+            "source": "model",
+            "note": "Used to find the existing basket line; missing/unknown -> 'Cannot find item in basket' error."
+          },
+          {
+            "path": "quantity",
+            "type": "integer",
+            "source": "model",
+            "note": "The only value applied (new quantity)."
+          },
+          {
+            "path": "unitPrice",
+            "type": "number",
+            "source": "model",
+            "note": "Ignored: stored unitPrice is kept."
+          }
+        ],
+        "notes": [
+          "Body is an Item (same type as POST); field names from the Item model.",
+          "Receiver reads only itemId (lookup) and quantity (applied); id and unitPrice are ignored."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#patch-basketscustomeriditems",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L75-L82"
+          },
+          {
+            "page": "openwiki/architecture/resource-abstraction.md#itemresource--one-item-document",
+            "code": "repo://src/main/java/works/acme/lamps/basket/item/ItemResource.java#L32-L35"
+          },
+          {
+            "page": "openwiki/architecture/persistence.md#item-entitiesitemjava",
+            "code": "repo://src/main/java/works/acme/lamps/basket/entities/Item.java#L63-L71"
+          },
+          {
+            "page": "openwiki/architecture/overview.md#end-to-end-flow-adding-an-item",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L44-L60"
+          }
+        ]
+      },
+      "returns": {
+        "status": "none",
+        "notes": [
+          "HTTP 202, no body. Swagger spec says 200; Dredd skips this transaction."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#patch-basketscustomeriditems",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L75-L82"
+          },
+          {
+            "page": "openwiki/api/rest-endpoints.md#swagger-contract-api-spec",
+            "code": "repo://api-spec/baskets.json#L104-L134"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "basket-svc/baskets",
+      "kind": "serves",
+      "method": "DELETE",
+      "path": "/baskets/{customerId}/items/{itemId}",
+      "accepts": {
+        "status": "none",
+        "path_params": {
+          "customerId": "579f21ae98684924944651bf",
+          "itemId": "sku-1"
+        },
+        "notes": [
+          "No request body. itemId is the catalogue itemId."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#delete-basketscustomeriditemsitemid",
+            "code": "repo://src/main/java/works/acme/lamps/basket/item/FoundItem.java#L21-L27"
+          }
+        ]
+      },
+      "returns": {
+        "status": "none",
+        "notes": [
+          "HTTP 202, no body. Missing item fails with the FoundItem error (server error)."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#delete-basketscustomeriditemsitemid"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "basket-svc/baskets",
+      "kind": "serves",
+      "method": "*",
+      "path": "/items/**",
+      "accepts": {
+        "status": "partial",
+        "content_type": "application/json",
+        "type_name": "Item",
+        "body": {
+          "itemId": "sku-1",
+          "quantity": 1,
+          "unitPrice": 9.5
+        },
+        "fields": [
+          {
+            "path": "itemId",
+            "type": "string",
+            "source": "model",
+            "note": "@NotNull; save fails bean validation without it.",
+            "required": true
+          },
+          {
+            "path": "quantity",
+            "type": "integer",
+            "source": "model"
+          },
+          {
+            "path": "unitPrice",
+            "type": "number",
+            "source": "model",
+            "note": "Java float, defaults to 0."
+          }
+        ],
+        "notes": [
+          "Spring Data REST CRUD over ItemRepository (MongoRepository<Item, String>); applies to POST/PUT/PATCH only.",
+          "Wiki does not list the exact exported routes or methods; internal/debug surface that bypasses basket bookkeeping."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#spring-data-rest-export",
+            "code": "repo://src/main/java/works/acme/lamps/basket/repositories/ItemRepository.java#L7-L9"
+          },
+          {
+            "page": "openwiki/architecture/persistence.md#item-entitiesitemjava",
+            "code": "repo://src/main/java/works/acme/lamps/basket/entities/Item.java#L63-L71"
+          },
+          {
+            "page": "openwiki/architecture/overview.md#end-to-end-flow-adding-an-item",
+            "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L44-L60"
+          }
+        ]
+      },
+      "returns": {
+        "status": "partial",
+        "content_type": "application/hal+json",
+        "type_name": "Item (HAL)",
+        "body": {
+          "itemId": "sku-1",
+          "quantity": 1,
+          "unitPrice": 9.5
+        },
+        "fields": [
+          {
+            "path": "itemId",
+            "type": "string",
+            "source": "model",
+            "note": "Catalogue item id; @NotNull; basket identity (Item.equals compares only itemId)."
+          },
+          {
+            "path": "quantity",
+            "type": "integer",
+            "source": "model"
+          },
+          {
+            "path": "unitPrice",
+            "type": "number",
+            "source": "model",
+            "note": "Java float, defaults to 0."
+          }
+        ],
+        "notes": [
+          "Wiki says the export is HAL but does not describe link names, the collection envelope or paging; those are omitted rather than invented.",
+          "Whether the Mongo id appears as a property is not stated."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/api/rest-endpoints.md#spring-data-rest-export",
+            "code": "repo://src/main/java/works/acme/lamps/basket/repositories/ItemRepository.java#L7-L9"
+          }
+        ]
+      }
+    }
+  ],
+  "open_questions": [
+    "basket-svc: does Jackson serialize Item.id in responses? The wiki says Item's JavaBean getters/setters exist for Jackson but does not list them field by field.",
+    "basket-svc: /items/** (Spring Data REST) \u2014 which routes/methods are exported, and what are the HAL _links/_embedded/page envelopes? The wiki only says 'HAL CRUD endpoints'.",
+    "basket-svc: what error body does Spring Boot's default handler return for the unhandled 'Cannot find item in basket' IllegalArgumentException (status/fields not described)?",
+    "basket-svc: is quantity required/validated on POST or PATCH? Only itemId is stated as @NotNull.",
+    "basket-svc: inventory lists no calls or messaging (wiki: no outbound calls), so no sends/expects/message payloads were produced."
+  ]
+}

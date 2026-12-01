@@ -1,0 +1,409 @@
+{
+  "generated_at": "2026-11-30T00:00:00Z",
+  "items": [
+    {
+      "service_id": "inventory-svc/inventory",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/inventory",
+      "accepts": {
+        "status": "none",
+        "query_params": {
+          "page": "1",
+          "size": "10",
+          "sort": "id",
+          "tags": "blue,skin"
+        },
+        "notes": [
+          "No request body (GET).",
+          "page: 1-indexed, default 1; size: default 10; non-numeric page/size parse to 0 and yield [].",
+          "sort: default id, lowercased; bound as SQL parameter so it does not change ordering.",
+          "tags: optional, comma-separated; matches lamps with ANY listed tag.",
+          "Query parameters are not declared in the Swagger spec."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/reference/http-api.md#get-inventory--list-lamps",
+            "code": "repo://transport.go#L111-L134"
+          }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json; charset=utf-8",
+        "type_name": "[]Lamp (listResponse unwrapped)",
+        "body": [
+          {
+            "id": "a0a4f044-b040-410d-8ead-4de0446aec7e",
+            "name": "Nerd leg",
+            "description": "...",
+            "imageUrl": [
+              "/inventory/images/bit_of_leg_1.jpeg",
+              "/inventory/images/bit_of_leg_2.jpeg"
+            ],
+            "price": 7.99,
+            "count": 115,
+            "tag": [
+              "blue",
+              "skin"
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "path": "[].id",
+            "type": "string",
+            "source": "example",
+            "note": "lamp.lamp_id varchar(40); Swagger requires all seven lamp fields"
+          },
+          {
+            "path": "[].name",
+            "type": "string",
+            "source": "example"
+          },
+          {
+            "path": "[].description",
+            "type": "string",
+            "source": "example",
+            "note": "wiki example value elided as \"...\""
+          },
+          {
+            "path": "[].imageUrl",
+            "type": "array",
+            "source": "example",
+            "note": "always two entries; server-relative paths under /inventory/images/ (folded from image_url_1/image_url_2)"
+          },
+          {
+            "path": "[].imageUrl[]",
+            "type": "string",
+            "source": "example"
+          },
+          {
+            "path": "[].price",
+            "type": "number",
+            "source": "example",
+            "note": "DB column float"
+          },
+          {
+            "path": "[].count",
+            "type": "integer",
+            "source": "example",
+            "note": "DB column int"
+          },
+          {
+            "path": "[].tag",
+            "type": "array",
+            "source": "example",
+            "note": "Go field Tags, JSON name tag (singular); split from GROUP_CONCAT tag_name"
+          },
+          {
+            "path": "[].tag[]",
+            "type": "string",
+            "source": "example"
+          }
+        ],
+        "notes": [
+          "Bare JSON array, not the wrapping listResponse object (encodeListResponse).",
+          "Pages beyond the end return [].",
+          "With a tags filter, each lamp's tag array lists only the matched tags.",
+          "Errors are written as {\"error\", \"status_code\", \"status_text\"}: ErrNotFound -> 404, others (database connection error, open circuit breaker) -> 500; Content-Type header is not actually applied to error responses.",
+          "Raw DB fields ImageURL_1, ImageURL_2 and TagString are tagged json:\"-\" and never appear in responses.",
+          "A lamp with no tags is never returned (inner join)."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/reference/http-api.md#lamp-object",
+            "code": "repo://api-spec/inventory.json#L111-L151"
+          },
+          {
+            "page": "openwiki/architecture/request-pipeline.md#response-encoding",
+            "code": "repo://transport.go#L136-L142"
+          },
+          {
+            "page": "openwiki/architecture/catalog-queries.md#the-lamp-model-and-field-mapping",
+            "code": "repo://service.go#L101-L104"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "inventory-svc/inventory",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/inventory/size",
+      "accepts": {
+        "status": "none",
+        "query_params": {
+          "tags": "blue,skin"
+        },
+        "notes": [
+          "No request body (GET).",
+          "tags optional, comma-separated, ANY semantics."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/reference/http-api.md#get-inventorysize--count-lamps",
+            "code": "repo://transport.go#L144-L152"
+          }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json; charset=utf-8",
+        "type_name": "countResponse",
+        "body": {
+          "size": 10,
+          "err": null
+        },
+        "fields": [
+          {
+            "path": "size",
+            "type": "integer",
+            "source": "example",
+            "note": "COUNT(DISTINCT lamp.lamp_id); required by Swagger spec"
+          },
+          {
+            "path": "err",
+            "type": "null",
+            "source": "example",
+            "note": "null on success; on failure the error encoder is used instead"
+          }
+        ],
+        "notes": [
+          "Errors are written as {\"error\", \"status_code\", \"status_text\"}: ErrNotFound -> 404, others (database connection error, open circuit breaker) -> 500; Content-Type header is not actually applied to error responses."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/reference/http-api.md#get-inventorysize--count-lamps",
+            "code": "repo://endpoints.go#L94-L97"
+          },
+          {
+            "page": "openwiki/architecture/request-pipeline.md#response-encoding"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "inventory-svc/inventory",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/inventory/{id}",
+      "accepts": {
+        "status": "none",
+        "path_params": {
+          "id": "a0a4f044-b040-410d-8ead-4de0446aec7e"
+        },
+        "notes": [
+          "No request body (GET).",
+          "'size' is never treated as an id (/inventory/size registered first)."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/reference/http-api.md#get-inventoryid--one-lamp",
+            "code": "repo://transport.go#L162-L169"
+          }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json; charset=utf-8",
+        "type_name": "Lamp",
+        "body": {
+          "id": "a0a4f044-b040-410d-8ead-4de0446aec7e",
+          "name": "Nerd leg",
+          "description": "...",
+          "imageUrl": [
+            "/inventory/images/bit_of_leg_1.jpeg",
+            "/inventory/images/bit_of_leg_2.jpeg"
+          ],
+          "price": 7.99,
+          "count": 115,
+          "tag": [
+            "blue",
+            "skin"
+          ]
+        },
+        "fields": [
+          {
+            "path": "id",
+            "type": "string",
+            "source": "example",
+            "note": "lamp.lamp_id varchar(40); Swagger requires all seven lamp fields"
+          },
+          {
+            "path": "name",
+            "type": "string",
+            "source": "example"
+          },
+          {
+            "path": "description",
+            "type": "string",
+            "source": "example",
+            "note": "wiki example value elided as \"...\""
+          },
+          {
+            "path": "imageUrl",
+            "type": "array",
+            "source": "example",
+            "note": "always two entries; server-relative paths under /inventory/images/ (folded from image_url_1/image_url_2)"
+          },
+          {
+            "path": "imageUrl[]",
+            "type": "string",
+            "source": "example"
+          },
+          {
+            "path": "price",
+            "type": "number",
+            "source": "example",
+            "note": "DB column float"
+          },
+          {
+            "path": "count",
+            "type": "integer",
+            "source": "example",
+            "note": "DB column int"
+          },
+          {
+            "path": "tag",
+            "type": "array",
+            "source": "example",
+            "note": "Go field Tags, JSON name tag (singular); split from GROUP_CONCAT tag_name"
+          },
+          {
+            "path": "tag[]",
+            "type": "string",
+            "source": "example"
+          }
+        ],
+        "notes": [
+          "Bare lamp object.",
+          "Not found OR any database failure -> 404 {\"error\": \"not found\", \"status_code\": 404, \"status_text\": \"Not Found\"}.",
+          "404s count as circuit-breaker failures; >5 consecutive open the Get breaker for 30s (then 500).",
+          "Raw DB fields ImageURL_1, ImageURL_2 and TagString are tagged json:\"-\" and never appear in responses.",
+          "A lamp with no tags is never returned (inner join)."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/reference/http-api.md#get-inventoryid--one-lamp",
+            "code": "repo://transport.go#L162-L169"
+          },
+          {
+            "page": "openwiki/reference/http-api.md#lamp-object",
+            "code": "repo://service.go#L29-L40"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "inventory-svc/inventory",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/tags",
+      "accepts": {
+        "status": "none",
+        "notes": [
+          "No request body or parameters."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/reference/http-api.md#get-tags--all-tag-names",
+            "code": "repo://service.go#L15-L23"
+          }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json; charset=utf-8",
+        "type_name": "tagsResponse",
+        "body": {
+          "tags": [
+            "brown",
+            "geek",
+            "blue",
+            "skin"
+          ],
+          "err": null
+        },
+        "fields": [
+          {
+            "path": "tags",
+            "type": "array",
+            "source": "example",
+            "note": "SELECT name FROM tag; required by Swagger spec"
+          },
+          {
+            "path": "tags[]",
+            "type": "string",
+            "source": "example"
+          },
+          {
+            "path": "err",
+            "type": "null",
+            "source": "example"
+          }
+        ],
+        "notes": [
+          "Rows that fail to scan are skipped.",
+          "Errors are written as {\"error\", \"status_code\", \"status_text\"}: ErrNotFound -> 404, others (database connection error, open circuit breaker) -> 500; Content-Type header is not actually applied to error responses."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/reference/http-api.md#get-tags--all-tag-names",
+            "code": "repo://service.go#L15-L23"
+          },
+          {
+            "page": "openwiki/architecture/request-pipeline.md#response-encoding"
+          }
+        ]
+      }
+    },
+    {
+      "service_id": "inventory-svc/inventory",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/inventory/images/{file}",
+      "accepts": {
+        "status": "none",
+        "path_params": {
+          "file": "bit_of_leg_1.jpeg"
+        },
+        "notes": [
+          "No request body (GET)."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/reference/http-api.md#get-inventoryimagesfile--static-images",
+            "code": "repo://transport.go#L78-L93"
+          }
+        ]
+      },
+      "returns": {
+        "status": "none",
+        "content_type": "image/jpeg",
+        "body": null,
+        "notes": [
+          "Binary file from the -images directory via http.FileServer; no JSON body.",
+          "Content type image/jpeg is what the container test asserts for every lamp imageUrl.",
+          "File names are those referenced by Lamp.imageUrl (e.g. bit_of_leg_1.jpeg); some seed rows reference .jpg files."
+        ],
+        "evidence": [
+          {
+            "page": "openwiki/reference/http-api.md#get-inventoryimagesfile--static-images",
+            "code": "repo://transport.go#L78-L93"
+          },
+          {
+            "page": "openwiki/testing/test-strategy.md#container-tests-testcontainerpy",
+            "code": "repo://test/container.py#L19-L65"
+          }
+        ]
+      }
+    }
+  ],
+  "open_questions": [
+    "inventory-svc: the wiki gives the lamp description only as \"...\"; actual description strings are not shown.",
+    "inventory-svc: is the `err` field in /inventory/size and /tags responses ever non-null in a 2xx response, and if so what is its shape? The wiki only shows null (errors go through encodeError).",
+    "inventory-svc: /inventory/images/{file} serves .jpg as well as .jpeg seed references; images/ is not tracked in the repo, so the available file set is unknown.",
+    "inventory-svc: which port does the deployed inventory service listen on - 8080 (image command) or 80 (binary default, compose/container-test target)? (carried from step 1)"
+  ]
+}

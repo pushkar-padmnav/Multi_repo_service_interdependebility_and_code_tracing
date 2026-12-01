@@ -1,0 +1,13 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+sqlalchemy>=2.0.36
+psycopg[binary]>=3.2
+bcrypt>=4.2
+PyJWT>=2.9
+python-multipart>=0.0.19
+# LangChain Deep Agents (runs the 4 skills) and model providers
+deepagents==0.7.43
+langchain-anthropic>=1.7.13
+langchain-openai>=1.1
+langchain-google-genai>=4.4.3
+langsmith>=0.16.2

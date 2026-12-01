@@ -1,0 +1,1725 @@
+{
+ "generated_at": "2026-11-30T00:00:00Z",
+ "inputs": {
+  "services": "service-inventory/services.json",
+  "payloads": "payloads/*/payloads.json",
+  "aliases": "service-map/_aliases.json",
+  "candidates": "service-map/_candidates.json"
+ },
+ "nodes": [
+  {
+   "id": "basket-svc/baskets",
+   "repo": "basket-svc",
+   "kind": "http-api",
+   "hostnames": [
+    "baskets"
+   ],
+   "listen_ports": [
+    80,
+    8081
+   ],
+   "data_stores": [
+    "baskets-db"
+   ]
+  },
+  {
+   "id": "billing-svc/billing",
+   "repo": "billing-svc",
+   "kind": "http-api",
+   "hostnames": [
+    "billing"
+   ],
+   "listen_ports": [
+    80,
+    8080
+   ],
+   "data_stores": []
+  },
+  {
+   "id": "dispatch-svc/dispatch",
+   "repo": "dispatch-svc",
+   "kind": "http-api",
+   "hostnames": [
+    "dispatch"
+   ],
+   "listen_ports": [
+    80,
+    8080
+   ],
+   "data_stores": []
+  },
+  {
+   "id": "fulfil-worker/fulfil-worker",
+   "repo": "fulfil-worker",
+   "kind": "worker",
+   "hostnames": [
+    "fulfil-worker"
+   ],
+   "listen_ports": [
+    80,
+    8080
+   ],
+   "data_stores": []
+  },
+  {
+   "id": "identity/user",
+   "repo": "identity",
+   "kind": "http-api",
+   "hostnames": [
+    "user"
+   ],
+   "listen_ports": [
+    8080,
+    8084
+   ],
+   "data_stores": [
+    "user-db"
+   ]
+  },
+  {
+   "id": "inventory-svc/inventory",
+   "repo": "inventory-svc",
+   "kind": "http-api",
+   "hostnames": [
+    "inventory"
+   ],
+   "listen_ports": [
+    80,
+    8080
+   ],
+   "data_stores": [
+    "inventory-db"
+   ]
+  },
+  {
+   "id": "orders/orders",
+   "repo": "orders",
+   "kind": "http-api",
+   "hostnames": [
+    "orders"
+   ],
+   "listen_ports": [
+    80,
+    8082
+   ],
+   "data_stores": [
+    "orders-db"
+   ]
+  },
+  {
+   "id": "storefront/front-end",
+   "repo": "storefront",
+   "kind": "web-frontend",
+   "hostnames": [
+    "front-end"
+   ],
+   "listen_ports": [
+    8079,
+    8080
+   ],
+   "data_stores": [
+    "session-db"
+   ]
+  },
+  {
+   "id": "external:rabbitmq",
+   "kind": "external",
+   "hostnames": [
+    "rabbitmq"
+   ],
+   "note": "RabbitMQ broker used by dispatch (publisher) and fulfil-worker (consumer); no repo builds it.",
+   "referenced_by": [
+    "dispatch-svc",
+    "fulfil-worker"
+   ]
+  },
+  {
+   "id": "external:edge-router",
+   "kind": "external",
+   "hostnames": [
+    "edge-router"
+   ],
+   "note": "Named only in storefront's test/docker-compose.yml; no wiki describes it or says what it routes.",
+   "referenced_by": [
+    "storefront"
+   ]
+  },
+  {
+   "id": "external:zipkin",
+   "kind": "external",
+   "hostnames": [
+    "zipkin"
+   ],
+   "note": "Optional tracing collector (port 9411) used by every service except fulfil-worker/front-end.",
+   "referenced_by": [
+    "basket-svc",
+    "billing-svc",
+    "dispatch-svc",
+    "identity",
+    "inventory-svc",
+    "orders"
+   ]
+  },
+  {
+   "id": "external:baskets-db",
+   "kind": "external",
+   "hostnames": [
+    "baskets-db"
+   ],
+   "note": "MongoDB owned by baskets",
+   "referenced_by": [
+    "basket-svc"
+   ]
+  },
+  {
+   "id": "external:orders-db",
+   "kind": "external",
+   "hostnames": [
+    "orders-db"
+   ],
+   "note": "MongoDB owned by orders",
+   "referenced_by": [
+    "orders"
+   ]
+  },
+  {
+   "id": "external:user-db",
+   "kind": "external",
+   "hostnames": [
+    "user-db"
+   ],
+   "note": "MongoDB (database users) owned by user",
+   "referenced_by": [
+    "identity"
+   ]
+  },
+  {
+   "id": "external:inventory-db",
+   "kind": "external",
+   "hostnames": [
+    "inventory-db"
+   ],
+   "note": "MySQL 5.7 (lampsdb) owned by inventory",
+   "referenced_by": [
+    "inventory-svc"
+   ]
+  },
+  {
+   "id": "external:session-db",
+   "kind": "external",
+   "hostnames": [
+    "session-db"
+   ],
+   "note": "Redis session store owned by front-end (when SESSION_REDIS is set)",
+   "referenced_by": [
+    "storefront"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "storefront/front-end",
+   "to": "inventory-svc/inventory",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "GET",
+     "caller_target": "http://inventory",
+     "caller_path": "/inventory/images/{path}",
+     "endpoint": "GET /inventory/images/{file}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py: host, path:exact",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/inventory/index.js#L10-L19"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/architecture/backend-service-endpoints.md"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/inventory/index.js#L10-L19"
+      },
+      {
+       "repo": "inventory-svc",
+       "page": "openwiki/reference/http-api.md#get-inventoryimagesfile--static-images",
+       "code": "repo://transport.go#L78-L93"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://inventory",
+     "caller_path": "/inventory/{path}",
+     "endpoint": "GET /inventory/size",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "reason": "Pass-through of /inventory* (inventoryUrl + req.url); covers GET /inventory, /inventory/size and /inventory/{id}, all served by inventory.",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/inventory/index.js#L17-L23"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/frontend/static-storefront-ui.md"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/inventory/index.js#L17-L23"
+      },
+      {
+       "repo": "inventory-svc",
+       "page": "openwiki/reference/http-api.md#get-inventorysize--count-lamps",
+       "code": "repo://transport.go#L144-L152"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://inventory",
+     "caller_path": "/inventory/{id}",
+     "endpoint": "GET /inventory/{id}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "match.py: host, path:exact, payload",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/basket/index.js#L110-L155"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/basket/index.js#L110-L155"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/basket/index.js#L65-L107"
+      },
+      {
+       "repo": "inventory-svc",
+       "page": "openwiki/reference/http-api.md#get-inventoryid--one-lamp",
+       "code": "repo://transport.go#L162-L169"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://inventory/tags",
+     "caller_path": "/tags",
+     "endpoint": "GET /tags",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py: host, path:exact",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/architecture/backend-service-endpoints.md",
+       "code": "repo://test/api/endpoints_test.js#L7-L60"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md"
+      },
+      {
+       "repo": "inventory-svc",
+       "page": "openwiki/reference/http-api.md#get-tags--all-tag-names",
+       "code": "repo://service.go#L15-L23"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "proven": 4
+   }
+  },
+  {
+   "from": "storefront/front-end",
+   "to": "basket-svc/baskets",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "GET",
+     "caller_target": "http://baskets/baskets",
+     "caller_path": "/baskets/{custId}/items",
+     "endpoint": "GET /baskets/{customerId}/items",
+     "status": "proven",
+     "checks": [
+      "host",
+      "alias",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py: host, alias, path:exact",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/basket/index.js#L12-L22"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/concepts/customer-identity-and-sessions.md"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/basket/index.js#L12-L22"
+      },
+      {
+       "repo": "basket-svc",
+       "page": "openwiki/api/rest-endpoints.md#get-basketscustomeriditems"
+      }
+     ]
+    },
+    {
+     "method": "DELETE",
+     "caller_target": "http://baskets/baskets",
+     "caller_path": "/baskets/{custId}",
+     "endpoint": "DELETE /baskets/{customerId}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "alias",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py: host, alias, path:exact",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md"
+      },
+      {
+       "repo": "basket-svc",
+       "page": "openwiki/api/rest-endpoints.md#delete-basketscustomerid"
+      }
+     ]
+    },
+    {
+     "method": "DELETE",
+     "caller_target": "http://baskets/baskets",
+     "caller_path": "/baskets/{custId}/items/{id}",
+     "endpoint": "DELETE /baskets/{customerId}/items/{itemId}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "alias",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py: host, alias, path:exact",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md"
+      },
+      {
+       "repo": "basket-svc",
+       "page": "openwiki/api/rest-endpoints.md#delete-basketscustomeriditemsitemid",
+       "code": "repo://src/main/java/works/acme/lamps/basket/item/FoundItem.java#L21-L27"
+      }
+     ]
+    },
+    {
+     "method": "POST",
+     "caller_target": "http://baskets/baskets",
+     "caller_path": "/baskets/{custId}/items",
+     "endpoint": "POST /baskets/{customerId}/items",
+     "status": "proven",
+     "checks": [
+      "host",
+      "alias",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "match.py: host, alias, path:exact, payload",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/basket/index.js#L146-L154"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/basket/index.js#L110-L155"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/basket/index.js#L146-L154"
+      },
+      {
+       "repo": "basket-svc",
+       "page": "openwiki/api/rest-endpoints.md#post-basketscustomeriditems",
+       "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L44-L60"
+      }
+     ]
+    },
+    {
+     "method": "PATCH",
+     "caller_target": "http://baskets/baskets",
+     "caller_path": "/baskets/{custId}/items",
+     "endpoint": "PATCH /baskets/{customerId}/items",
+     "status": "proven",
+     "checks": [
+      "host",
+      "alias",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "match.py: host, alias, path:exact, payload",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/basket/index.js#L98-L106"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/basket/index.js#L65-L107"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/catalogue-and-basket.md",
+       "code": "repo://api/basket/index.js#L98-L106"
+      },
+      {
+       "repo": "basket-svc",
+       "page": "openwiki/api/rest-endpoints.md#patch-basketscustomeriditems",
+       "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L75-L82"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://baskets/baskets",
+     "caller_path": "/baskets/{custId}/merge?sessionId={sessionId}",
+     "endpoint": "GET /baskets/{customerId}/merge",
+     "status": "proven",
+     "checks": [
+      "host",
+      "alias",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py: host, alias, path:exact",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L213-L247"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L213-L247"
+      },
+      {
+       "repo": "basket-svc",
+       "page": "openwiki/api/rest-endpoints.md#get-basketscustomeridmergesessionidsessionid",
+       "code": "repo://src/main/java/works/acme/lamps/basket/controllers/BasketsController.java#L34-L42"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "proven": 6
+   }
+  },
+  {
+   "from": "storefront/front-end",
+   "to": "orders/orders",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "POST",
+     "caller_target": "http://orders",
+     "caller_path": "/orders",
+     "endpoint": "POST /orders",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "match.py: host, path:exact, payload",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/architecture/service-overview.md#http-surface",
+       "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L33-L53"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/workflows/order-placement.md",
+       "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L162-L167"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://orders",
+     "caller_path": "/orders/search/customerId?sort=date&custId={custId}",
+     "endpoint": "GET /orders/search/customerId",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "match.py: host, path:exact, payload",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md",
+       "code": "repo://api/orders/index.js#L20-L40"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md",
+       "code": "repo://api/orders/index.js#L20-L40"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/architecture/service-overview.md#http-surface",
+       "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://orders",
+     "caller_path": "/orders/{path}",
+     "endpoint": "GET /orders/{id}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py: host, path:exact",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md",
+       "code": "repo://api/orders/index.js#L43-L46"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md",
+       "code": "repo://api/orders/index.js#L43-L46"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/architecture/service-overview.md#http-surface",
+       "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "proven": 3
+   }
+  },
+  {
+   "from": "storefront/front-end",
+   "to": "identity/user",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "GET",
+     "caller_target": "http://user/login",
+     "caller_path": "/login",
+     "endpoint": "GET /login",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "match.py: host, path:exact, payload",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L250-L276"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L250-L276"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#route-table",
+       "code": "repo://api/transport.go#L117-L127"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/concepts/authentication.md",
+       "code": "repo://api/service.go#L48-L60"
+      }
+     ]
+    },
+    {
+     "method": "POST",
+     "caller_target": "http://user/register",
+     "caller_path": "/register",
+     "endpoint": "POST /register",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "match.py: host, path:exact, payload",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L278-L296"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L278-L296"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#route-table",
+       "code": "repo://api/service.go#L62-L92"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user/customers",
+     "caller_path": "/customers/{custId}",
+     "endpoint": "GET /customers/{id}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "wiki-review"
+     ],
+     "payload_check": "confirms",
+     "reason": "Payload score weak (0.35) only because the sampler wrote the read fields as _links.*.href; front-end reads _links.customer/addresses/cards.href and the identity sample returns all of them. Confirmed in review.",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L7-L9"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+       "code": "repo://api/endpoints.go#L75-L111"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user/customers",
+     "caller_path": "/customers/{custId}/cards",
+     "endpoint": "GET /customers/{id}/cards",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "wiki-review"
+     ],
+     "payload_check": "weak",
+     "reason": "Host and path match. Front-end returns {number: last 4 digits} of the first card; identity returns _embedded.card[].longNum (no 'number' field). 'number' is the front-end's own output field; which input field it reads is not stated.",
+     "warning": "Field naming not confirmed: identity cards carry longNum, the front-end output is 'number'. If the front-end reads a 'number' field from identity the result is empty.",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L65-L107"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L65-L107"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+       "code": "repo://api/endpoints.go#L75-L111"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user/customers",
+     "caller_path": "/customers/{custId}/addresses",
+     "endpoint": "GET /customers/{id}/addresses",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "match.py: host, path:exact, payload",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L65-L107"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L65-L107"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+       "code": "repo://api/endpoints.go#L75-L111"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user/customers",
+     "caller_path": "/customers",
+     "endpoint": "GET /customers",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py: host, path:exact",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#route-table",
+       "code": "repo://api/transport.go#L149-L159"
+      }
+     ]
+    },
+    {
+     "method": "POST",
+     "caller_target": "http://user/customers",
+     "caller_path": "/customers",
+     "endpoint": "POST /customers",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py: host, path:exact",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L129-L178"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L129-L178"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#route-table"
+      }
+     ]
+    },
+    {
+     "method": "DELETE",
+     "caller_target": "http://user/customers",
+     "caller_path": "/customers/{id}",
+     "endpoint": "DELETE /{entity}/{id}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:generic",
+      "wiki-review"
+     ],
+     "payload_check": "not comparable",
+     "reason": "Generic DELETE /{entity}/{id}: identity wiki (architecture/http-api.md, architecture/persistence.md) uses the entity segment as the Mongo collection name and special-cases 'customers'; collections are customers, addresses, cards.",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L24-L43"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L24-L43"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#request-decoding",
+       "code": "repo://api/transport.go#L138-L147"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/persistence.md"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#request-decoding"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user/addresses",
+     "caller_path": "/addresses",
+     "endpoint": "GET /addresses",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py: host, path:exact",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#route-table",
+       "code": "repo://api/transport.go#L149-L159"
+      }
+     ]
+    },
+    {
+     "method": "POST",
+     "caller_target": "http://user/addresses",
+     "caller_path": "/addresses",
+     "endpoint": "POST /addresses",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "match.py: host, path:exact, payload",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#route-table",
+       "code": "repo://db/mongodb/mongodb.go#L319-L342"
+      }
+     ]
+    },
+    {
+     "method": "DELETE",
+     "caller_target": "http://user/addresses",
+     "caller_path": "/addresses/{id}",
+     "endpoint": "DELETE /{entity}/{id}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:generic",
+      "wiki-review"
+     ],
+     "payload_check": "not comparable",
+     "reason": "Generic DELETE /{entity}/{id}: entity segment 'addresses' is an identity Mongo collection (architecture/persistence.md#data-layout); delete also $pulls the id from every customer.",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L24-L43"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L24-L43"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#request-decoding",
+       "code": "repo://api/transport.go#L138-L147"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/persistence.md"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#request-decoding"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user/cards",
+     "caller_path": "/cards",
+     "endpoint": "GET /cards",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py: host, path:exact",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#route-table",
+       "code": "repo://api/transport.go#L149-L159"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "http://user/cards",
+     "caller_path": "/cards/{id}",
+     "endpoint": "GET /cards/{id}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py: host, path:exact",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#route-table",
+       "code": "repo://api/transport.go#L50-L67"
+      }
+     ]
+    },
+    {
+     "method": "POST",
+     "caller_target": "http://user/cards",
+     "caller_path": "/cards",
+     "endpoint": "POST /cards",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "match.py: host, path:exact, payload",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#route-table",
+       "code": "repo://db/mongodb/mongodb.go#L375-L398"
+      }
+     ]
+    },
+    {
+     "method": "DELETE",
+     "caller_target": "http://user/cards",
+     "caller_path": "/cards/{id}",
+     "endpoint": "DELETE /{entity}/{id}",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:generic",
+      "wiki-review"
+     ],
+     "payload_check": "not comparable",
+     "reason": "Generic DELETE /{entity}/{id}: entity segment 'cards' is an identity Mongo collection (architecture/persistence.md#data-layout); delete also $pulls the id from every customer.",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L24-L43"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/user-accounts-and-auth.md",
+       "code": "repo://api/user/index.js#L24-L43"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#request-decoding",
+       "code": "repo://api/transport.go#L138-L147"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/persistence.md"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#request-decoding"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "runtime: customer _links.addresses.href",
+     "caller_path": "/customers/{custId}/addresses",
+     "endpoint": "GET /customers/{id}/addresses",
+     "status": "likely",
+     "checks": [
+      "runtime-url-in-payload",
+      "path:exact",
+      "wiki-review"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py left this unresolved (no host). The URL is the customer's _links.addresses returned by identity GET /customers/{id}: http://<link-domain>/customers/<id>/addresses, link-domain=user in the images (identity concepts/domain-model-and-hateoas.md). Host 'user' = identity; path served exactly.",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+       "code": "repo://api/endpoints.go#L75-L111"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "runtime: customer _links.cards.href",
+     "caller_path": "/customers/{custId}/cards",
+     "endpoint": "GET /customers/{id}/cards",
+     "status": "likely",
+     "checks": [
+      "runtime-url-in-payload",
+      "path:exact",
+      "wiki-review"
+     ],
+     "payload_check": "not comparable",
+     "reason": "match.py left this unresolved (no host). The URL is the customer's _links.cards returned by identity GET /customers/{id}: http://<link-domain>/customers/<id>/cards, link-domain=user in the images (identity concepts/domain-model-and-hateoas.md). Host 'user' = identity; path served exactly.",
+     "evidence": [
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+       "code": "repo://api/endpoints.go#L75-L111"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "proven": 15,
+    "likely": 2
+   }
+  },
+  {
+   "from": "orders/orders",
+   "to": "billing-svc/billing",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "POST",
+     "caller_target": "http://billing[.domain]/billingAuth",
+     "caller_path": "/billingAuth",
+     "endpoint": "POST /billingAuth",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "match.py: host, path:exact, payload",
+     "warning": "Orders sends the whole BillingRequest (address, full card number + CCV, customer, amount); billing reads only 'amount'. Handling of the extra keys is not stated; card data is logged at INFO by orders.",
+     "evidence": [
+      {
+       "repo": "orders",
+       "page": "openwiki/concepts/order-data-model.md#request-and-billing-value-objects",
+       "code": "repo://src/main/java/works/acme/lamps/orders/values/BillingRequest.java#L23-L30"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/workflows/order-placement.md#step-by-step",
+       "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L79-L97"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#billing-and-dispatch-uri-construction",
+       "code": "repo://src/main/java/works/acme/lamps/orders/config/OrdersConfigurationProperties.java#L9-L74"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/workflows/order-placement.md#step-by-step",
+       "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L162-L167"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#contracts-expected-from-downstream-services",
+       "code": "repo://test/json-server/server.py#L109-L166"
+      },
+      {
+       "repo": "billing-svc",
+       "page": "openwiki/architecture/request-pipeline.md#routes",
+       "code": "repo://transport.go#L22-L45"
+      },
+      {
+       "repo": "billing-svc",
+       "page": "openwiki/concepts/billing-authorisation.md",
+       "code": "repo://service.go#L41-L69"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "proven": 1
+   }
+  },
+  {
+   "from": "orders/orders",
+   "to": "dispatch-svc/dispatch",
+   "type": "http",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "POST",
+     "caller_target": "http://dispatch[.domain]/dispatch",
+     "caller_path": "/dispatch",
+     "endpoint": "POST /dispatch",
+     "status": "proven",
+     "checks": [
+      "host",
+      "path:exact",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "match.py: host, path:exact, payload",
+     "evidence": [
+      {
+       "repo": "orders",
+       "page": "openwiki/workflows/order-placement.md#step-by-step",
+       "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L128-L135"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/concepts/order-data-model.md#embedded--supporting-entities",
+       "code": "repo://src/main/java/works/acme/lamps/orders/entities/Shipment.java#L9-L20"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#billing-and-dispatch-uri-construction",
+       "code": "repo://src/main/java/works/acme/lamps/orders/config/OrdersConfigurationProperties.java#L9-L74"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/workflows/order-placement.md#step-by-step",
+       "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L105-L117"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#contracts-expected-from-downstream-services",
+       "code": "repo://test/json-server/server.py#L109-L166"
+      },
+      {
+       "repo": "dispatch-svc",
+       "page": "openwiki/api/http-endpoints.md#post-dispatch--enqueue-a-shipment",
+       "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L36-L49"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "proven": 1
+   }
+  },
+  {
+   "from": "orders/orders",
+   "to": "identity/user",
+   "type": "http",
+   "status": "likely",
+   "calls": [
+    {
+     "method": "GET",
+     "caller_target": "runtime",
+     "caller_path": "/customers/{id}",
+     "endpoint": "GET /customers/{id}",
+     "status": "likely",
+     "checks": [
+      "runtime-url-in-payload",
+      "path:exact",
+      "wiki-review"
+     ],
+     "payload_check": "weak",
+     "reason": "Customer URI comes from the POST /orders body. Its producer is storefront (http://user/customers/<id>, from identity's _links.customer); identity serves GET /customers/{id} and emits that link (link-domain=user in the images).",
+     "warning": "Orders' Customer model expects addresses/cards arrays; identity does not serialise them on User (sub-resource links only), so orders stores empty lists. Required _links.self.href is present.",
+     "evidence": [
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+       "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+       "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#contracts-expected-from-downstream-services",
+       "code": "repo://test/json-server/server.py#L109-L166"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/workflows/order-placement.md#request"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+       "code": "repo://api/endpoints.go#L75-L111"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "runtime",
+     "caller_path": "/addresses/{id}",
+     "endpoint": "GET /addresses/{id}",
+     "status": "likely",
+     "checks": [
+      "runtime-url-in-payload",
+      "path:exact",
+      "payload",
+      "wiki-review"
+     ],
+     "payload_check": "confirms",
+     "reason": "Address URI produced by storefront from identity's first address _links.self.href (http://user/addresses/<id>); identity serves GET /addresses/{id}.",
+     "evidence": [
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+       "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+       "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#contracts-expected-from-downstream-services",
+       "code": "repo://test/json-server/server.py#L109-L166"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/workflows/order-placement.md#request"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#route-table",
+       "code": "repo://api/transport.go#L50-L67"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "caller_target": "runtime",
+     "caller_path": "/cards/{id}",
+     "endpoint": "GET /cards/{id}",
+     "status": "likely",
+     "checks": [
+      "runtime-url-in-payload",
+      "path:exact",
+      "payload",
+      "wiki-review"
+     ],
+     "payload_check": "confirms",
+     "reason": "Card URI produced by storefront from identity's first card _links.self.href (http://user/cards/<id>); identity serves GET /cards/{id}.",
+     "evidence": [
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+       "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+       "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#contracts-expected-from-downstream-services",
+       "code": "repo://test/json-server/server.py#L109-L166"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/workflows/order-placement.md#request"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/architecture/http-api.md#route-table",
+       "code": "repo://api/transport.go#L50-L67"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md"
+      },
+      {
+       "repo": "identity",
+       "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "likely": 3
+   }
+  },
+  {
+   "from": "orders/orders",
+   "to": "basket-svc/baskets",
+   "type": "http",
+   "status": "likely",
+   "calls": [
+    {
+     "method": "GET",
+     "caller_target": "runtime",
+     "caller_path": "/carts/{id}/items",
+     "endpoint": "GET /baskets/{customerId}/items",
+     "status": "likely",
+     "checks": [
+      "runtime-url-in-payload",
+      "alias",
+      "path:exact",
+      "payload",
+      "wiki-review"
+     ],
+     "payload_check": "confirms",
+     "reason": "The items URI is produced by storefront's POST /orders body: http://baskets/baskets/<custId>/items (storefront api/orders-and-checkout.md). Host 'baskets' = basket-svc (service name + alias); path /baskets/{customerId}/items served exactly; orders' own test mock serves /baskets/{id}/items; response [{id,itemId,quantity,unitPrice}] fits 1.0.",
+     "warning": "Orders wiki example uses the stale name http://carts/carts/{id}/items; no current service or alias is called 'carts'. Preferred the storefront-produced baskets URL.",
+     "evidence": [
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+       "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#asyncgetservice",
+       "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#contracts-expected-from-downstream-services",
+       "code": "repo://test/json-server/server.py#L109-L166"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/concepts/order-data-model.md#embedded--supporting-entities",
+       "code": "repo://src/main/java/works/acme/lamps/orders/entities/Item.java#L23-L37"
+      },
+      {
+       "repo": "basket-svc",
+       "page": "openwiki/api/rest-endpoints.md#get-basketscustomeriditems"
+      },
+      {
+       "repo": "storefront",
+       "page": "openwiki/api/orders-and-checkout.md",
+       "code": "repo://api/orders/index.js#L58-L143"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/integrations/downstream-services.md#contracts-expected-from-downstream-services",
+       "code": "repo://test/json-server/server.py#L109-L166"
+      },
+      {
+       "repo": "orders",
+       "page": "openwiki/workflows/order-placement.md#request"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "likely": 1
+   }
+  },
+  {
+   "from": "dispatch-svc/dispatch",
+   "to": "fulfil-worker/fulfil-worker",
+   "type": "queue",
+   "status": "proven",
+   "calls": [
+    {
+     "method": "publish",
+     "caller_target": "RabbitMQ default exchange, routing key dispatch-task",
+     "endpoint": "queue dispatch-task (bound to topic exchange dispatch-task-exchange, key dispatch-task)",
+     "status": "proven",
+     "checks": [
+      "queue-name",
+      "payload"
+     ],
+     "payload_check": "confirms",
+     "reason": "Publisher convertAndSend(\"dispatch-task\", Shipment) on the default exchange lands in queue dispatch-task, which the consumer listens on; message Shipment {id, name} fits 1.0.",
+     "warning": "Queue is declared non-durable on both sides and dispatch returns 201 even when the publish fails, so shipments can be lost silently.",
+     "evidence": [
+      {
+       "repo": "dispatch-svc",
+       "page": "openwiki/integrations/rabbitmq-messaging.md#publishing-path",
+       "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L43-L43"
+      },
+      {
+       "repo": "dispatch-svc",
+       "page": "openwiki/integrations/rabbitmq-messaging.md#publishing-path",
+       "code": "repo://src/main/java/works/acme/lamps/dispatch/configuration/RabbitMqConfiguration.java#L43-L48"
+      },
+      {
+       "repo": "fulfil-worker",
+       "page": "openwiki/architecture/dispatch-queue-consumer.md#consumption-flow",
+       "code": "repo://src/main/java/works/acme/lamps/fulfilworker/configuration/DispatchConsumerConfiguration.java#L33-L46"
+      },
+      {
+       "repo": "fulfil-worker",
+       "page": "openwiki/architecture/dispatch-queue-consumer.md#broker-topology",
+       "code": "repo://src/main/java/works/acme/lamps/fulfilworker/configuration/RabbitMqConfiguration.java#L56-L69"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "proven": 1
+   }
+  }
+ ],
+ "flows": [
+  {
+   "name": "Place order (checkout)",
+   "entry": "storefront/front-end POST /orders",
+   "steps": [
+    "[front-end] POST /orders (browser, needs logged_in cookie) \u2192 GET http://user/customers/<custId> (identity) and read _links.customer/addresses/cards",
+    "[front-end] in parallel GET the customer's _links.addresses and _links.cards (identity) \u2192 take the first entry's _links.self.href (null if none)",
+    "[front-end] POST http://orders/orders with {customer, address, card, items=http://baskets/baskets/<custId>/items}",
+    "[orders] null link \u2192 406. Otherwise 4 parallel GETs: customer/address/card from identity (HAL), items from baskets (JSON list)",
+    "[orders] total = \u03a3 quantity\u00d7unitPrice + 4.99",
+    "[orders] POST http://billing/billingAuth (billing) \u2192 authorised=false or null body \u2192 406 (message relayed to browser)",
+    "[orders] POST http://dispatch/dispatch with Shipment{id=UUID, name=customerId} (dispatch)",
+    "  \u21b3 async: [dispatch] publish Shipment to queue dispatch-task \u2192 [fulfil-worker] consumes it (handler only; Docker spawner dormant)",
+    "[orders] save CustomerOrder in orders-db (Mongo) \u2192 201, relayed unchanged by front-end",
+    "[browser] clears the basket after success (DELETE /basket \u2192 front-end \u2192 DELETE http://baskets/baskets/<custId>); the server does not",
+    "Failure handling: each Future waits http.timeout (5 s) separately \u2192 500 on timeout; no compensation (an authorised payment is not reversed if dispatch/save fails; a dispatched shipment can exist without an order); retries repeat billing and dispatch (no idempotency key)."
+   ]
+  },
+  {
+   "name": "Add to basket",
+   "entry": "storefront/front-end POST /basket",
+   "steps": [
+    "[front-end] GET http://inventory/inventory/<id> (inventory) for the unit price",
+    "[front-end] POST http://baskets/baskets/<custId>/items {itemId, unitPrice} (baskets) \u2192 expects 201; baskets increments quantity if the item exists",
+    "POST /basket/update is the same with PATCH {itemId, quantity, unitPrice} \u2192 expects 202"
+   ]
+  },
+  {
+   "name": "Login / register with basket merge",
+   "entry": "storefront/front-end GET /login, POST /register",
+   "steps": [
+    "[front-end] GET http://user/login (forwards Basic Authorization) or POST http://user/register (identity)",
+    "[front-end] sets the logged_in cookie / session customerId (Redis session-db when configured)",
+    "[front-end] GET http://baskets/baskets/<custId>/merge?sessionId=<sessionId> (baskets) \u2192 merges the anonymous basket and deletes it (202)"
+   ]
+  },
+  {
+   "name": "Browse catalogue",
+   "entry": "storefront/front-end GET /inventory*, /tags",
+   "steps": [
+    "[front-end] pass-through GET http://inventory/inventory[/size|/<id>][?query], GET http://inventory/tags, and streams images from /inventory/images/* (inventory \u2192 inventory-db MySQL)"
+   ]
+  },
+  {
+   "name": "Order history",
+   "entry": "storefront/front-end GET /orders",
+   "steps": [
+    "[front-end] GET http://orders/orders/search/customerId?sort=date&custId=<custId> (orders \u2192 orders-db)",
+    "[front-end] GET /orders/* streams http://orders/orders/<id>"
+   ]
+  },
+  {
+   "name": "Account details",
+   "entry": "storefront/front-end GET /card, /address, POST /addresses, /cards",
+   "steps": [
+    "[front-end] GET http://user/customers/<custId>/cards|addresses \u2192 first entry (identity)",
+    "[front-end] POST http://user/addresses|cards with userID (identity \u2192 user-db)"
+   ]
+  }
+ ],
+ "open_questions": [
+  "front-end GET /card: identity returns cards with longNum; the front-end answers {number: <last 4>}. The wiki does not say which identity field it reads; confirm it is longNum.",
+  "orders: the items URI in the orders wiki example is http://carts/carts/{id}/items, but no service is named 'carts' and storefront sends http://baskets/baskets/<custId>/items. Is 'carts' only a leftover name in the example (assumed here)?",
+  "orders \u2192 identity/baskets: these targets are runtime URLs from the request body with no allow-list; any deployment where a client other than front-end calls POST /orders may point orders elsewhere.",
+  "orders: Customer model expects addresses/cards arrays that identity does not serialise; are empty lists in stored orders and billing requests expected?",
+  "Ports: the wikis disagree about the in-container listen port for billing (8080 vs 80), user (8084 vs 8080 vs compose 80) and inventory (80 vs 8080). Callers use the default HTTP port 80 (no port in any URL), so only the variants listening on 80 are reachable as documented.",
+  "Is a --domain suffix used in any deployment (front-end and orders both support one)? Edges here assume bare hostnames.",
+  "edge-router: named in storefront's test/docker-compose.yml, but no wiki describes it or builds it. Does it sit in front of front-end (and so is the real external entry point)?",
+  "front-end production hostname/port is not stated (dev: front-end:8080; image default 8079).",
+  "fulfil-worker: deployment hostname not stated (only matters for monitoring; it serves only /health and /prometheus).",
+  "dispatch \u2192 fulfil-worker: queue is non-durable and dispatch returns 201 even if publishing fails. Is message loss acceptable?",
+  "billing: orders sends full card data that billing ignores (it only reads amount); is that intended?"
+ ]
+}

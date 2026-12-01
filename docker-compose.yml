@@ -1,0 +1,57 @@
+# docker compose up -d --build      ->  http://localhost:8000
+# Everything runs in containers: Postgres, the web app and the trace worker.
+# Data lives in two named volumes, so it survives restarts, rebuilds and reboots
+# (only `docker compose down -v` deletes it).
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mri}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mri}
+      POSTGRES_DB: ${POSTGRES_DB:-mri}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    image: multirepo-interdependency:latest
+    init: true
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-mri}:${POSTGRES_PASSWORD:-mri}@db:5432/${POSTGRES_DB:-mri}
+      WORKER_MODE: external
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - appdata:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    image: multirepo-interdependency:latest
+    init: true
+    restart: unless-stopped
+    command: ["python", "-m", "app.worker"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-mri}:${POSTGRES_PASSWORD:-mri}@db:5432/${POSTGRES_DB:-mri}
+      WORKER_MODE: external
+    volumes:
+      - appdata:/data
+    depends_on:
+      db:
+        condition: service_healthy
+      app:
+        condition: service_started
+
+volumes:
+  pgdata:
+  appdata:

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenWiki payload samples",
+  "type": "object",
+  "required": ["generated_at", "items", "open_questions"],
+  "$defs": {
+    "evidence": { "type": "array", "items": { "type": "object", "required": ["page"], "properties": { "page": {"type": "string"}, "code": {"type": "string"} } } },
+    "field": {
+      "type": "object", "required": ["path", "type", "source"],
+      "properties": {
+        "path": { "type": "string", "description": "Dotted JSON path, [] for arrays, e.g. items[].unitPrice" },
+        "type": { "type": "string", "description": "string, number, integer, boolean, object, array, null" },
+        "source": { "enum": ["example", "model", "traced", "inferred"] },
+        "required": { "type": "boolean" },
+        "note": { "type": "string" }
+      }
+    },
+    "payload": {
+      "type": "object", "required": ["status", "evidence"],
+      "properties": {
+        "status": { "enum": ["complete", "partial", "type-only", "none", "unknown"] },
+        "content_type": { "type": "string" },
+        "type_name": { "type": "string", "description": "Class/struct/DTO name the wiki gives" },
+        "body": { "description": "Sample JSON value, or null" },
+        "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
+        "path_params": { "type": "object" },
+        "query_params": { "type": "object" },
+        "notes": { "type": "array", "items": { "type": "string" } },
+        "evidence": { "$ref": "#/$defs/evidence" }
+      }
+    }
+  },
+  "properties": {
+    "generated_at": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["service_id", "kind"],
+        "properties": {
+          "service_id": { "type": "string", "description": "id from services.json" },
+          "kind": { "enum": ["serves", "calls", "messaging"] },
+          "method": { "type": "string" },
+          "path": { "type": "string" },
+          "target": { "type": "string", "description": "calls: target as in services.json" },
+          "destination": { "type": "string", "description": "messaging: queue/topic" },
+          "direction": { "enum": ["publishes", "consumes"] },
+          "accepts": { "$ref": "#/$defs/payload" },
+          "returns": { "$ref": "#/$defs/payload" },
+          "sends": { "$ref": "#/$defs/payload" },
+          "expects": { "$ref": "#/$defs/payload" },
+          "message": { "$ref": "#/$defs/payload" }
+        }
+      }
+    },
+    "open_questions": { "type": "array", "items": { "type": "string" } }
+  }
+}

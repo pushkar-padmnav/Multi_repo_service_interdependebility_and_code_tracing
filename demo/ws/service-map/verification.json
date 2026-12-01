@@ -1,0 +1,907 @@
+{
+ "mapped": [
+  {
+   "caller": "storefront/front-end",
+   "callee": "inventory-svc/inventory",
+   "type": "http",
+   "method": "GET",
+   "path": "/inventory/images/{path}",
+   "target": "http://inventory",
+   "endpoint": "GET /inventory/images/{file}",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "inventory-svc/inventory",
+   "type": "http",
+   "method": "GET",
+   "path": "/inventory/{path}",
+   "target": "http://inventory",
+   "endpoint": "GET /inventory/size",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "inventory-svc/inventory",
+   "type": "http",
+   "method": "GET",
+   "path": "/inventory/{id}",
+   "target": "http://inventory",
+   "endpoint": "GET /inventory/{id}",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "inventory-svc/inventory",
+   "type": "http",
+   "method": "GET",
+   "path": "/tags",
+   "target": "http://inventory/tags",
+   "endpoint": "GET /tags",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "basket-svc/baskets",
+   "type": "http",
+   "method": "GET",
+   "path": "/baskets/{custId}/items",
+   "target": "http://baskets/baskets",
+   "endpoint": "GET /baskets/{customerId}/items",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "basket-svc/baskets",
+   "type": "http",
+   "method": "DELETE",
+   "path": "/baskets/{custId}",
+   "target": "http://baskets/baskets",
+   "endpoint": "DELETE /baskets/{customerId}",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "basket-svc/baskets",
+   "type": "http",
+   "method": "DELETE",
+   "path": "/baskets/{custId}/items/{id}",
+   "target": "http://baskets/baskets",
+   "endpoint": "DELETE /baskets/{customerId}/items/{itemId}",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "basket-svc/baskets",
+   "type": "http",
+   "method": "POST",
+   "path": "/baskets/{custId}/items",
+   "target": "http://baskets/baskets",
+   "endpoint": "POST /baskets/{customerId}/items",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 3.07,
+   "best": {
+    "service": "basket-svc/baskets",
+    "endpoint": "POST /baskets/{customerId}/items",
+    "fit": 1.0,
+    "weight": 3.07
+   },
+   "alternatives": [
+    {
+     "service": "identity/user",
+     "endpoint": "POST /addresses",
+     "fit": 0.0,
+     "weight": 9.73
+    },
+    {
+     "service": "orders/orders",
+     "endpoint": "POST /orders",
+     "fit": 0.0,
+     "weight": 7.17
+    }
+   ],
+   "scenario": "S1 aligned"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "basket-svc/baskets",
+   "type": "http",
+   "method": "PATCH",
+   "path": "/baskets/{custId}/items",
+   "target": "http://baskets/baskets",
+   "endpoint": "PATCH /baskets/{customerId}/items",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 4.35,
+   "best": {
+    "service": "basket-svc/baskets",
+    "endpoint": "PATCH /baskets/{customerId}/items",
+    "fit": 1.0,
+    "weight": 4.35
+   },
+   "alternatives": [],
+   "scenario": "S1 aligned"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "basket-svc/baskets",
+   "type": "http",
+   "method": "GET",
+   "path": "/baskets/{custId}/merge?sessionId={sessionId}",
+   "target": "http://baskets/baskets",
+   "endpoint": "GET /baskets/{customerId}/merge",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "orders/orders",
+   "type": "http",
+   "method": "POST",
+   "path": "/orders",
+   "target": "http://orders",
+   "endpoint": "POST /orders",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 7.17,
+   "best": {
+    "service": "orders/orders",
+    "endpoint": "POST /orders",
+    "fit": 1.0,
+    "weight": 7.17
+   },
+   "alternatives": [
+    {
+     "service": "identity/user",
+     "endpoint": "POST /addresses",
+     "fit": 0.0,
+     "weight": 9.73
+    },
+    {
+     "service": "basket-svc/baskets",
+     "endpoint": "POST /baskets/{customerId}/items",
+     "fit": 0.0,
+     "weight": 4.35
+    }
+   ],
+   "scenario": "S1 aligned"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "orders/orders",
+   "type": "http",
+   "method": "GET",
+   "path": "/orders/search/customerId?sort=date&custId={custId}",
+   "target": "http://orders",
+   "endpoint": "GET /orders/search/customerId",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 2.56,
+   "best": {
+    "service": "identity/user",
+    "endpoint": "GET /customers/{id}/addresses",
+    "fit": 1.0,
+    "weight": 2.56
+   },
+   "alternatives": [
+    {
+     "service": "identity/user",
+     "endpoint": "GET /customers/{id}/addresses",
+     "fit": 1.0,
+     "weight": 2.56
+    },
+    {
+     "service": "inventory-svc/inventory",
+     "endpoint": "GET /inventory",
+     "fit": 0.0,
+     "weight": 2.56
+    }
+   ],
+   "scenario": "S1 aligned"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "orders/orders",
+   "type": "http",
+   "method": "GET",
+   "path": "/orders/{path}",
+   "target": "http://orders",
+   "endpoint": "GET /orders/{id}",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "GET",
+   "path": "/login",
+   "target": "http://user/login",
+   "endpoint": "GET /login",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 1.79,
+   "best": {
+    "service": "identity/user",
+    "endpoint": "GET /login",
+    "fit": 1.0,
+    "weight": 1.79
+   },
+   "alternatives": [
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders",
+     "fit": 0.0,
+     "weight": 1.79
+    },
+    {
+     "service": "inventory-svc/inventory",
+     "endpoint": "GET /inventory",
+     "fit": 0.0,
+     "weight": 1.79
+    }
+   ],
+   "scenario": "S1 aligned"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "POST",
+   "path": "/register",
+   "target": "http://user/register",
+   "endpoint": "POST /register",
+   "status": "proven",
+   "name_fit": 0.7,
+   "weight": 9.48,
+   "best": {
+    "service": "identity/user",
+    "endpoint": "POST /register",
+    "fit": 0.7,
+    "weight": 9.48
+   },
+   "alternatives": [
+    {
+     "service": "dispatch-svc/dispatch",
+     "endpoint": "POST /dispatch",
+     "fit": 0.04,
+     "weight": 4.2
+    },
+    {
+     "service": "orders/orders",
+     "endpoint": "POST /orders",
+     "fit": 0.02,
+     "weight": 10.24
+    }
+   ],
+   "scenario": "S1 aligned"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "GET",
+   "path": "/customers/{custId}",
+   "target": "http://user/customers",
+   "endpoint": "GET /customers/{id}",
+   "status": "proven",
+   "name_fit": 0.35,
+   "weight": 2.74,
+   "best": {
+    "service": "identity/user",
+    "endpoint": "GET /customers/{id}",
+    "fit": 0.35,
+    "weight": 2.74
+   },
+   "alternatives": [
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders",
+     "fit": 0.35,
+     "weight": 2.74
+    },
+    {
+     "service": "inventory-svc/inventory",
+     "endpoint": "GET /inventory",
+     "fit": 0.0,
+     "weight": 2.74
+    }
+   ],
+   "scenario": "S3 payload weak"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "GET",
+   "path": "/customers/{custId}/cards",
+   "target": "http://user/customers",
+   "endpoint": "GET /customers/{id}/cards",
+   "status": "proven",
+   "name_fit": 0.31,
+   "weight": 4.17,
+   "best": {
+    "service": "identity/user",
+    "endpoint": "GET /customers/{id}/addresses",
+    "fit": 0.31,
+    "weight": 4.17
+   },
+   "alternatives": [
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders",
+     "fit": 0.31,
+     "weight": 4.17
+    },
+    {
+     "service": "inventory-svc/inventory",
+     "endpoint": "GET /inventory",
+     "fit": 0.0,
+     "weight": 4.17
+    }
+   ],
+   "scenario": "S3 payload weak"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "GET",
+   "path": "/customers/{custId}/addresses",
+   "target": "http://user/customers",
+   "endpoint": "GET /customers/{id}/addresses",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 1.28,
+   "best": {
+    "service": "identity/user",
+    "endpoint": "GET /customers/{id}/addresses",
+    "fit": 1.0,
+    "weight": 1.28
+   },
+   "alternatives": [
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders",
+     "fit": 1.0,
+     "weight": 1.28
+    },
+    {
+     "service": "inventory-svc/inventory",
+     "endpoint": "GET /inventory",
+     "fit": 0.0,
+     "weight": 1.28
+    }
+   ],
+   "scenario": "S13 payload not decisive (only common fields)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "GET",
+   "path": "/customers",
+   "target": "http://user/customers",
+   "endpoint": "GET /customers",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "POST",
+   "path": "/customers",
+   "target": "http://user/customers",
+   "endpoint": "POST /customers",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "DELETE",
+   "path": "/customers/{id}",
+   "target": "http://user/customers",
+   "endpoint": "DELETE /{entity}/{id}",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "GET",
+   "path": "/addresses",
+   "target": "http://user/addresses",
+   "endpoint": "GET /addresses",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "POST",
+   "path": "/addresses",
+   "target": "http://user/addresses",
+   "endpoint": "POST /addresses",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 1.28,
+   "best": {
+    "service": "orders/orders",
+    "endpoint": "POST /orders",
+    "fit": 0.0,
+    "weight": 7.17
+   },
+   "alternatives": [
+    {
+     "service": "orders/orders",
+     "endpoint": "POST /orders",
+     "fit": 0.0,
+     "weight": 7.17
+    },
+    {
+     "service": "basket-svc/baskets",
+     "endpoint": "POST /baskets/{customerId}/items",
+     "fit": 0.0,
+     "weight": 4.35
+    }
+   ],
+   "scenario": "S1 aligned"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "DELETE",
+   "path": "/addresses/{id}",
+   "target": "http://user/addresses",
+   "endpoint": "DELETE /{entity}/{id}",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "GET",
+   "path": "/cards",
+   "target": "http://user/cards",
+   "endpoint": "GET /cards",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "GET",
+   "path": "/cards/{id}",
+   "target": "http://user/cards",
+   "endpoint": "GET /cards/{id}",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "POST",
+   "path": "/cards",
+   "target": "http://user/cards",
+   "endpoint": "POST /cards",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 1.28,
+   "best": {
+    "service": "orders/orders",
+    "endpoint": "POST /orders",
+    "fit": 0.0,
+    "weight": 7.17
+   },
+   "alternatives": [
+    {
+     "service": "orders/orders",
+     "endpoint": "POST /orders",
+     "fit": 0.0,
+     "weight": 7.17
+    },
+    {
+     "service": "basket-svc/baskets",
+     "endpoint": "POST /baskets/{customerId}/items",
+     "fit": 0.0,
+     "weight": 4.35
+    }
+   ],
+   "scenario": "S1 aligned"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "DELETE",
+   "path": "/cards/{id}",
+   "target": "http://user/cards",
+   "endpoint": "DELETE /{entity}/{id}",
+   "status": "proven",
+   "name_fit": null,
+   "weight": 0.0,
+   "best": null,
+   "alternatives": [],
+   "scenario": "S2 name-only (no payload to compare)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "GET",
+   "path": "/customers/{custId}/addresses",
+   "target": "runtime: customer _links.addresses.href",
+   "endpoint": "GET /customers/{id}/addresses",
+   "status": "likely",
+   "name_fit": 1.0,
+   "weight": 1.28,
+   "best": {
+    "service": "identity/user",
+    "endpoint": "GET /customers/{id}/addresses",
+    "fit": 1.0,
+    "weight": 1.28
+   },
+   "alternatives": [
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders",
+     "fit": 1.0,
+     "weight": 1.28
+    },
+    {
+     "service": "inventory-svc/inventory",
+     "endpoint": "GET /inventory",
+     "fit": 0.0,
+     "weight": 1.28
+    }
+   ],
+   "scenario": "S13 payload not decisive (only common fields)"
+  },
+  {
+   "caller": "storefront/front-end",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "GET",
+   "path": "/customers/{custId}/cards",
+   "target": "runtime: customer _links.cards.href",
+   "endpoint": "GET /customers/{id}/cards",
+   "status": "likely",
+   "name_fit": 0.31,
+   "weight": 4.17,
+   "best": {
+    "service": "identity/user",
+    "endpoint": "GET /customers/{id}/addresses",
+    "fit": 0.31,
+    "weight": 4.17
+   },
+   "alternatives": [
+    {
+     "service": "orders/orders",
+     "endpoint": "GET /orders",
+     "fit": 0.31,
+     "weight": 4.17
+    },
+    {
+     "service": "inventory-svc/inventory",
+     "endpoint": "GET /inventory",
+     "fit": 0.0,
+     "weight": 4.17
+    }
+   ],
+   "scenario": "S3 payload weak"
+  },
+  {
+   "caller": "orders/orders",
+   "callee": "billing-svc/billing",
+   "type": "http",
+   "method": "POST",
+   "path": "/billingAuth",
+   "target": "http://billing[.domain]/billingAuth",
+   "endpoint": "POST /billingAuth",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 4.86,
+   "best": {
+    "service": "billing-svc/billing",
+    "endpoint": "POST /billingAuth",
+    "fit": 1.0,
+    "weight": 4.86
+   },
+   "alternatives": [
+    {
+     "service": "storefront/front-end",
+     "endpoint": "POST /orders",
+     "fit": 0.42,
+     "weight": 3.07
+    },
+    {
+     "service": "identity/user",
+     "endpoint": "POST /addresses",
+     "fit": 0.0,
+     "weight": 12.8
+    }
+   ],
+   "scenario": "S1 aligned"
+  },
+  {
+   "caller": "orders/orders",
+   "callee": "dispatch-svc/dispatch",
+   "type": "http",
+   "method": "POST",
+   "path": "/dispatch",
+   "target": "http://dispatch[.domain]/dispatch",
+   "endpoint": "POST /dispatch",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 2.25,
+   "best": {
+    "service": "dispatch-svc/dispatch",
+    "endpoint": "POST /dispatch",
+    "fit": 1.0,
+    "weight": 2.25
+   },
+   "alternatives": [
+    {
+     "service": "identity/user",
+     "endpoint": "POST /customers",
+     "fit": 0.04,
+     "weight": 4.97
+    },
+    {
+     "service": "basket-svc/baskets",
+     "endpoint": "POST /baskets/{customerId}/items",
+     "fit": 0.03,
+     "weight": 5.48
+    }
+   ],
+   "scenario": "S1 aligned"
+  },
+  {
+   "caller": "orders/orders",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "GET",
+   "path": "/customers/{id}",
+   "target": "runtime",
+   "endpoint": "GET /customers/{id}",
+   "status": "likely",
+   "name_fit": 0.45,
+   "weight": 10.57,
+   "best": {
+    "service": "identity/user",
+    "endpoint": "GET /customers/{id}",
+    "fit": 0.45,
+    "weight": 10.57
+   },
+   "alternatives": [
+    {
+     "service": "storefront/front-end",
+     "endpoint": "GET /customers/{id}",
+     "fit": 0.33,
+     "weight": 10.57
+    },
+    {
+     "service": "inventory-svc/inventory",
+     "endpoint": "GET /inventory",
+     "fit": 0.0,
+     "weight": 10.57
+    }
+   ],
+   "scenario": "S3 payload weak"
+  },
+  {
+   "caller": "orders/orders",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "GET",
+   "path": "/addresses/{id}",
+   "target": "runtime",
+   "endpoint": "GET /addresses/{id}",
+   "status": "likely",
+   "name_fit": 1.0,
+   "weight": 9.39,
+   "best": {
+    "service": "identity/user",
+    "endpoint": "GET /addresses/{id}",
+    "fit": 1.0,
+    "weight": 9.39
+   },
+   "alternatives": [
+    {
+     "service": "storefront/front-end",
+     "endpoint": "GET /card",
+     "fit": 0.14,
+     "weight": 9.39
+    },
+    {
+     "service": "inventory-svc/inventory",
+     "endpoint": "GET /inventory",
+     "fit": 0.0,
+     "weight": 9.39
+    }
+   ],
+   "scenario": "S1 aligned"
+  },
+  {
+   "caller": "orders/orders",
+   "callee": "identity/user",
+   "type": "http",
+   "method": "GET",
+   "path": "/cards/{id}",
+   "target": "runtime",
+   "endpoint": "GET /cards/{id}",
+   "status": "likely",
+   "name_fit": 1.0,
+   "weight": 6.32,
+   "best": {
+    "service": "identity/user",
+    "endpoint": "GET /cards/{id}",
+    "fit": 1.0,
+    "weight": 6.32
+   },
+   "alternatives": [
+    {
+     "service": "storefront/front-end",
+     "endpoint": "GET /orders",
+     "fit": 0.15,
+     "weight": 6.32
+    },
+    {
+     "service": "inventory-svc/inventory",
+     "endpoint": "GET /inventory",
+     "fit": 0.0,
+     "weight": 6.32
+    }
+   ],
+   "scenario": "S1 aligned"
+  },
+  {
+   "caller": "orders/orders",
+   "callee": "basket-svc/baskets",
+   "type": "http",
+   "method": "GET",
+   "path": "/carts/{id}/items",
+   "target": "runtime",
+   "endpoint": "GET /baskets/{customerId}/items",
+   "status": "likely",
+   "name_fit": 1.0,
+   "weight": 6.33,
+   "best": {
+    "service": "basket-svc/baskets",
+    "endpoint": "GET /baskets/{customerId}/items",
+    "fit": 1.0,
+    "weight": 6.33
+   },
+   "alternatives": [
+    {
+     "service": "storefront/front-end",
+     "endpoint": "GET /basket",
+     "fit": 0.2,
+     "weight": 6.33
+    },
+    {
+     "service": "identity/user",
+     "endpoint": "GET /customers/{id}",
+     "fit": 0.03,
+     "weight": 6.33
+    }
+   ],
+   "scenario": "S1 aligned"
+  },
+  {
+   "caller": "dispatch-svc/dispatch",
+   "callee": "fulfil-worker/fulfil-worker",
+   "type": "queue",
+   "method": "publish",
+   "path": null,
+   "target": "RabbitMQ default exchange, routing key dispatch-task",
+   "endpoint": "queue dispatch-task (bound to topic exchange dispatch-task-exchange, key dispatch-task)",
+   "status": "proven",
+   "name_fit": 1.0,
+   "weight": 1.13,
+   "alternatives": [],
+   "scenario": "S1 aligned"
+  }
+ ],
+ "unresolved": [],
+ "swaps": [],
+ "uncalled_endpoints": [
+  "inventory-svc/inventory GET /inventory",
+  "basket-svc/baskets * /items/**",
+  "storefront/front-end GET /inventory/{path}",
+  "storefront/front-end GET /basket",
+  "storefront/front-end POST /basket",
+  "storefront/front-end POST /basket/update",
+  "storefront/front-end POST /orders",
+  "storefront/front-end GET /orders",
+  "storefront/front-end POST /register",
+  "storefront/front-end GET /customers/{id}",
+  "storefront/front-end GET /card",
+  "storefront/front-end GET /address",
+  "storefront/front-end POST /addresses",
+  "storefront/front-end POST /cards"
+ ],
+ "queue_name_mismatches": [],
+ "human_review": []
+}

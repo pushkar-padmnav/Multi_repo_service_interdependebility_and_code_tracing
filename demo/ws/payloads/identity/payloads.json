@@ -1,0 +1,1402 @@
+{
+ "generated_at": "2026-11-30T00:00:00Z",
+ "source": "openwiki-files",
+ "items": [
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/login",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "notes": [
+     "No body. Credentials go in an HTTP Basic Authorization header (example: curl -u Eve_Berger:eve). A missing or malformed header gives 401 before the endpoint runs.",
+     "Unknown username gives 500 (lookup error returned as-is); a wrong password gives 401."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L117-L127"
+     },
+     {
+      "page": "openwiki/concepts/authentication.md#login-flow-get-login",
+      "code": "repo://api/service.go#L48-L60"
+     },
+     {
+      "page": "openwiki/quickstart.md#run-it"
+     }
+    ]
+   },
+   "returns": {
+    "status": "partial",
+    "content_type": "application/hal+json",
+    "type_name": "userResponse{user: users.User}",
+    "body": {
+     "user": {
+      "firstName": "Eve",
+      "lastName": "Berger",
+      "username": "Eve_Berger",
+      "id": "57a98d98e4b00679b4a830af",
+      "_links": {
+       "customer": {
+        "href": "http://user/customers/57a98d98e4b00679b4a830af"
+       },
+       "self": {
+        "href": "http://user/customers/57a98d98e4b00679b4a830af"
+       },
+       "addresses": {
+        "href": "http://user/customers/57a98d98e4b00679b4a830af/addresses"
+       },
+       "cards": {
+        "href": "http://user/customers/57a98d98e4b00679b4a830af/cards"
+       }
+      }
+     }
+    },
+    "fields": [
+     {
+      "path": "user.firstName",
+      "type": "string",
+      "source": "model",
+      "note": "JSON key spelling not stated for users.User; taken from the /register field names on the authentication page"
+     },
+     {
+      "path": "user.lastName",
+      "type": "string",
+      "source": "model",
+      "note": "JSON key spelling not stated for users.User; taken from the /register field names on the authentication page"
+     },
+     {
+      "path": "user.username",
+      "type": "string",
+      "source": "model",
+      "note": "JSON key spelling not stated for users.User; taken from the /register field names on the authentication page"
+     },
+     {
+      "path": "user.id",
+      "type": "string",
+      "source": "model",
+      "note": "UserID, JSON tag id; hex of Mongo _id"
+     },
+     {
+      "path": "user._links.customer.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "user._links.self.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "user._links.addresses.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "user._links.cards.href",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "notes": [
+     "The service loads addresses/cards and masks card numbers, but users.User.Addresses/Cards are not JSON-serialised per the field table, so they are not shown here.",
+     "Email, password and salt are never returned.",
+     "Each _links value serialises as {\"href\": url} only on Go < 1.10 (the images build with Go 1.7); a newer toolchain would emit empty link objects.",
+     "Link URLs look like http://<link-domain>/<collection>/<id>; the Docker images set link-domain=user.",
+     "Errors: body {\"error\", \"status_code\", \"status_text\"}; 401 only for ErrUnauthorized, every other error (including not-found, invalid hex id, duplicate key, decode failure) is 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+      "code": "repo://api/endpoints.go"
+     },
+     {
+      "page": "openwiki/concepts/authentication.md#login-flow-get-login",
+      "code": "repo://api/service.go#L48-L60"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#types-and-field-exposure",
+      "code": "repo://users/users.go#L17-L28"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links",
+      "code": "repo://users/links.go#L9-L44"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "POST",
+   "path": "/register",
+   "accepts": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "register request (decodeRegisterRequest)",
+    "body": {
+     "username": "Eve_Berger",
+     "password": "eve",
+     "email": "eve@example.com",
+     "firstName": "Eve",
+     "lastName": "Berger"
+    },
+    "fields": [
+     {
+      "path": "username",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "password",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "email",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "firstName",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "lastName",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "notes": [
+     "No validation: User.Validate is not called, so no field is required and empty values are accepted.",
+     "A duplicate username is rejected by the unique index on customers.username and returns 500.",
+     "email is stored but never returned by any endpoint.",
+     "The service adds a salt and stores the salted SHA-1 hash of password."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/concepts/authentication.md#registration-flows",
+      "code": "repo://api/service.go#L62-L92"
+     },
+     {
+      "page": "openwiki/architecture/http-api.md#route-table"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "type_name": "postResponse",
+    "body": {
+     "id": "57a98d98e4b00679b4a830b0"
+    },
+    "fields": [
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model",
+      "note": "new Mongo ObjectId (hex), generated by the service"
+     }
+    ],
+    "notes": [
+     "Errors: body {\"error\", \"status_code\", \"status_text\"}; 401 only for ErrUnauthorized, every other error (including not-found, invalid hex id, duplicate key, decode failure) is 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping"
+     },
+     {
+      "page": "openwiki/concepts/authentication.md#registration-flows"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/customers",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L50-L67"
+     }
+    ],
+    "notes": [
+     "No body; the path is split on '/': segment 2 is the ID and segment 3 is the attribute."
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "type_name": "EmbedStruct (customer list)",
+    "body": {
+     "_embedded": {
+      "customer": [
+       {
+        "firstName": "Eve",
+        "lastName": "Berger",
+        "username": "Eve_Berger",
+        "id": "57a98d98e4b00679b4a830af",
+        "_links": {
+         "customer": {
+          "href": "http://user/customers/57a98d98e4b00679b4a830af"
+         },
+         "self": {
+          "href": "http://user/customers/57a98d98e4b00679b4a830af"
+         },
+         "addresses": {
+          "href": "http://user/customers/57a98d98e4b00679b4a830af/addresses"
+         },
+         "cards": {
+          "href": "http://user/customers/57a98d98e4b00679b4a830af/cards"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "fields": [
+     {
+      "path": "_embedded.customer[].firstName",
+      "type": "string",
+      "source": "model",
+      "note": "JSON key spelling not stated for users.User; taken from the /register field names on the authentication page"
+     },
+     {
+      "path": "_embedded.customer[].lastName",
+      "type": "string",
+      "source": "model",
+      "note": "JSON key spelling not stated for users.User; taken from the /register field names on the authentication page"
+     },
+     {
+      "path": "_embedded.customer[].username",
+      "type": "string",
+      "source": "model",
+      "note": "JSON key spelling not stated for users.User; taken from the /register field names on the authentication page"
+     },
+     {
+      "path": "_embedded.customer[].id",
+      "type": "string",
+      "source": "model",
+      "note": "UserID, JSON tag id; hex of Mongo _id"
+     },
+     {
+      "path": "_embedded.customer[]._links.customer.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.customer[]._links.self.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.customer[]._links.addresses.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.customer[]._links.cards.href",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "notes": [
+     "The whole collection is returned; there is no pagination.",
+     "Each _links value serialises as {\"href\": url} only on Go < 1.10 (the images build with Go 1.7); a newer toolchain would emit empty link objects.",
+     "Link URLs look like http://<link-domain>/<collection>/<id>; the Docker images set link-domain=user.",
+     "Errors: body {\"error\", \"status_code\", \"status_text\"}; 401 only for ErrUnauthorized, every other error (including not-found, invalid hex id, duplicate key, decode failure) is 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+      "code": "repo://api/endpoints.go#L127-L145"
+     },
+     {
+      "page": "openwiki/architecture/persistence.md#reads"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#types-and-field-exposure",
+      "code": "repo://users/users.go#L17-L28"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links",
+      "code": "repo://users/links.go#L9-L44"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/customers/{id}",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L50-L67"
+     }
+    ],
+    "path_params": {
+     "id": "57a98d98e4b00679b4a830af"
+    },
+    "notes": [
+     "No body; the path is split on '/': segment 2 is the ID and segment 3 is the attribute.",
+     "id must be a 24-char hex ObjectId, otherwise 'Invalid Id Hex' gives 500."
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "type_name": "users.User",
+    "body": {
+     "firstName": "Eve",
+     "lastName": "Berger",
+     "username": "Eve_Berger",
+     "id": "57a98d98e4b00679b4a830af",
+     "_links": {
+      "customer": {
+       "href": "http://user/customers/57a98d98e4b00679b4a830af"
+      },
+      "self": {
+       "href": "http://user/customers/57a98d98e4b00679b4a830af"
+      },
+      "addresses": {
+       "href": "http://user/customers/57a98d98e4b00679b4a830af/addresses"
+      },
+      "cards": {
+       "href": "http://user/customers/57a98d98e4b00679b4a830af/cards"
+      }
+     }
+    },
+    "fields": [
+     {
+      "path": "firstName",
+      "type": "string",
+      "source": "model",
+      "note": "JSON key spelling not stated for users.User; taken from the /register field names on the authentication page"
+     },
+     {
+      "path": "lastName",
+      "type": "string",
+      "source": "model",
+      "note": "JSON key spelling not stated for users.User; taken from the /register field names on the authentication page"
+     },
+     {
+      "path": "username",
+      "type": "string",
+      "source": "model",
+      "note": "JSON key spelling not stated for users.User; taken from the /register field names on the authentication page"
+     },
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model",
+      "note": "UserID, JSON tag id; hex of Mongo _id"
+     },
+     {
+      "path": "_links.customer.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_links.self.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_links.addresses.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_links.cards.href",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "notes": [
+     "Returns {} (empty object) when the service finds no result.",
+     "The endpoint resolves addresses/cards via db.GetUserAttributes, but they are not JSON-serialised on User; use the sub-resource links.",
+     "Each _links value serialises as {\"href\": url} only on Go < 1.10 (the images build with Go 1.7); a newer toolchain would emit empty link objects.",
+     "Link URLs look like http://<link-domain>/<collection>/<id>; the Docker images set link-domain=user.",
+     "Errors: body {\"error\", \"status_code\", \"status_text\"}; 401 only for ErrUnauthorized, every other error (including not-found, invalid hex id, duplicate key, decode failure) is 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+      "code": "repo://api/endpoints.go#L75-L111"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#types-and-field-exposure",
+      "code": "repo://users/users.go#L17-L28"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links",
+      "code": "repo://users/links.go#L9-L44"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/customers/{id}/addresses",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L50-L67"
+     }
+    ],
+    "path_params": {
+     "id": "57a98d98e4b00679b4a830af"
+    },
+    "notes": [
+     "No body; the path is split on '/': segment 2 is the ID and segment 3 is the attribute."
+    ]
+   },
+   "returns": {
+    "status": "partial",
+    "content_type": "application/hal+json",
+    "type_name": "EmbedStruct (address list)",
+    "body": {
+     "_embedded": {
+      "address": [
+       {
+        "street": "Whitelees Road",
+        "number": "246",
+        "country": "United Kingdom",
+        "city": "Glasgow",
+        "postcode": "G67 3DL",
+        "id": "57a98d98e4b00679b4a830ad",
+        "_links": {
+         "address": {
+          "href": "http://user/addresses/57a98d98e4b00679b4a830ad"
+         },
+         "self": {
+          "href": "http://user/addresses/57a98d98e4b00679b4a830ad"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "fields": [
+     {
+      "path": "_embedded.address",
+      "type": "array",
+      "source": "inferred",
+      "note": "The wiki says only the addresses list is returned inside _embedded; it names the list keys customer/address/card but not the key used for this attribute."
+     },
+     {
+      "path": "_embedded.address[].street",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].number",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].country",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].city",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].postcode",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].id",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[]._links.address.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[]._links.self.href",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "notes": [
+     "When the customer is not found, an empty embedded list is returned.",
+     "Each _links value serialises as {\"href\": url} only on Go < 1.10 (the images build with Go 1.7); a newer toolchain would emit empty link objects.",
+     "Link URLs look like http://<link-domain>/<collection>/<id>; the Docker images set link-domain=user.",
+     "Errors: body {\"error\", \"status_code\", \"status_text\"}; 401 only for ErrUnauthorized, every other error (including not-found, invalid hex id, duplicate key, decode failure) is 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+      "code": "repo://api/endpoints.go#L75-L111"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#types-and-field-exposure",
+      "code": "repo://users/users.go#L17-L28"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links",
+      "code": "repo://users/links.go#L9-L44"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/customers/{id}/cards",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L50-L67"
+     }
+    ],
+    "path_params": {
+     "id": "57a98d98e4b00679b4a830af"
+    },
+    "notes": [
+     "No body; the path is split on '/': segment 2 is the ID and segment 3 is the attribute."
+    ]
+   },
+   "returns": {
+    "status": "partial",
+    "content_type": "application/hal+json",
+    "type_name": "EmbedStruct (card list)",
+    "body": {
+     "_embedded": {
+      "card": [
+       {
+        "longNum": "5544154011345918",
+        "expires": "08/19",
+        "ccv": "958",
+        "id": "57a98d98e4b00679b4a830ae",
+        "_links": {
+         "card": {
+          "href": "http://user/cards/57a98d98e4b00679b4a830ae"
+         },
+         "self": {
+          "href": "http://user/cards/57a98d98e4b00679b4a830ae"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "fields": [
+     {
+      "path": "_embedded.card",
+      "type": "array",
+      "source": "inferred",
+      "note": "The wiki says only the cards list is returned inside _embedded; it names the list keys customer/address/card but not the key used for this attribute."
+     },
+     {
+      "path": "_embedded.card[].longNum",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[].expires",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[].ccv",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[].id",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[]._links.card.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[]._links.self.href",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "notes": [
+     "When the customer is not found, an empty embedded list is returned.",
+     "Card numbers are NOT masked here (only /login masks).",
+     "Each _links value serialises as {\"href\": url} only on Go < 1.10 (the images build with Go 1.7); a newer toolchain would emit empty link objects.",
+     "Link URLs look like http://<link-domain>/<collection>/<id>; the Docker images set link-domain=user.",
+     "Errors: body {\"error\", \"status_code\", \"status_text\"}; 401 only for ErrUnauthorized, every other error (including not-found, invalid hex id, duplicate key, decode failure) is 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+      "code": "repo://api/endpoints.go#L75-L111"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#types-and-field-exposure",
+      "code": "repo://users/users.go#L17-L28"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links",
+      "code": "repo://users/links.go#L9-L44"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/cards",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L50-L67"
+     }
+    ],
+    "notes": [
+     "No body; the path is split on '/': segment 2 is the ID and segment 3 is the attribute."
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "type_name": "EmbedStruct (card list)",
+    "body": {
+     "_embedded": {
+      "card": [
+       {
+        "longNum": "5544154011345918",
+        "expires": "08/19",
+        "ccv": "958",
+        "id": "57a98d98e4b00679b4a830ae",
+        "_links": {
+         "card": {
+          "href": "http://user/cards/57a98d98e4b00679b4a830ae"
+         },
+         "self": {
+          "href": "http://user/cards/57a98d98e4b00679b4a830ae"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "fields": [
+     {
+      "path": "_embedded.card[].longNum",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[].expires",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[].ccv",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[].id",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[]._links.card.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.card[]._links.self.href",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "notes": [
+     "longNum is returned unmasked.",
+     "The whole collection is returned; there is no pagination.",
+     "Each _links value serialises as {\"href\": url} only on Go < 1.10 (the images build with Go 1.7); a newer toolchain would emit empty link objects.",
+     "Link URLs look like http://<link-domain>/<collection>/<id>; the Docker images set link-domain=user.",
+     "Errors: body {\"error\", \"status_code\", \"status_text\"}; 401 only for ErrUnauthorized, every other error (including not-found, invalid hex id, duplicate key, decode failure) is 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+      "code": "repo://api/endpoints.go#L127-L145"
+     },
+     {
+      "page": "openwiki/architecture/persistence.md#reads"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#types-and-field-exposure",
+      "code": "repo://users/users.go#L17-L28"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links",
+      "code": "repo://users/links.go#L9-L44"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/cards/{id}",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L50-L67"
+     }
+    ],
+    "path_params": {
+     "id": "57a98d98e4b00679b4a830ae"
+    },
+    "notes": [
+     "No body; the path is split on '/': segment 2 is the ID and segment 3 is the attribute."
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "type_name": "users.Card",
+    "body": {
+     "longNum": "5544154011345918",
+     "expires": "08/19",
+     "ccv": "958",
+     "id": "57a98d98e4b00679b4a830ae",
+     "_links": {
+      "card": {
+       "href": "http://user/cards/57a98d98e4b00679b4a830ae"
+      },
+      "self": {
+       "href": "http://user/cards/57a98d98e4b00679b4a830ae"
+      }
+     }
+    },
+    "fields": [
+     {
+      "path": "longNum",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "expires",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "ccv",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_links.card.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_links.self.href",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "notes": [
+     "Returns {} when not found by the service; longNum is unmasked; links are added by the service layer (db.GetCard returns none).",
+     "Each _links value serialises as {\"href\": url} only on Go < 1.10 (the images build with Go 1.7); a newer toolchain would emit empty link objects.",
+     "Link URLs look like http://<link-domain>/<collection>/<id>; the Docker images set link-domain=user.",
+     "Errors: body {\"error\", \"status_code\", \"status_text\"}; 401 only for ErrUnauthorized, every other error (including not-found, invalid hex id, duplicate key, decode failure) is 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping"
+     },
+     {
+      "page": "openwiki/architecture/persistence.md#the-db-package-registry-and-facade",
+      "code": "repo://db/db.go#L79-L161"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#types-and-field-exposure",
+      "code": "repo://users/users.go#L17-L28"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links",
+      "code": "repo://users/links.go#L9-L44"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/addresses",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L50-L67"
+     }
+    ],
+    "notes": [
+     "No body; the path is split on '/': segment 2 is the ID and segment 3 is the attribute."
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "type_name": "EmbedStruct (address list)",
+    "body": {
+     "_embedded": {
+      "address": [
+       {
+        "street": "Whitelees Road",
+        "number": "246",
+        "country": "United Kingdom",
+        "city": "Glasgow",
+        "postcode": "G67 3DL",
+        "id": "57a98d98e4b00679b4a830ad",
+        "_links": {
+         "address": {
+          "href": "http://user/addresses/57a98d98e4b00679b4a830ad"
+         },
+         "self": {
+          "href": "http://user/addresses/57a98d98e4b00679b4a830ad"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "fields": [
+     {
+      "path": "_embedded.address[].street",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].number",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].country",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].city",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].postcode",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[].id",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[]._links.address.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_embedded.address[]._links.self.href",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "notes": [
+     "The whole collection is returned; there is no pagination.",
+     "Each _links value serialises as {\"href\": url} only on Go < 1.10 (the images build with Go 1.7); a newer toolchain would emit empty link objects.",
+     "Link URLs look like http://<link-domain>/<collection>/<id>; the Docker images set link-domain=user.",
+     "Errors: body {\"error\", \"status_code\", \"status_text\"}; 401 only for ErrUnauthorized, every other error (including not-found, invalid hex id, duplicate key, decode failure) is 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+      "code": "repo://api/endpoints.go#L127-L145"
+     },
+     {
+      "page": "openwiki/architecture/persistence.md#reads"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#types-and-field-exposure",
+      "code": "repo://users/users.go#L17-L28"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links",
+      "code": "repo://users/links.go#L9-L44"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "GET",
+   "path": "/addresses/{id}",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L50-L67"
+     }
+    ],
+    "path_params": {
+     "id": "57a98d98e4b00679b4a830ad"
+    },
+    "notes": [
+     "No body; the path is split on '/': segment 2 is the ID and segment 3 is the attribute."
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "type_name": "users.Address",
+    "body": {
+     "street": "Whitelees Road",
+     "number": "246",
+     "country": "United Kingdom",
+     "city": "Glasgow",
+     "postcode": "G67 3DL",
+     "id": "57a98d98e4b00679b4a830ad",
+     "_links": {
+      "address": {
+       "href": "http://user/addresses/57a98d98e4b00679b4a830ad"
+      },
+      "self": {
+       "href": "http://user/addresses/57a98d98e4b00679b4a830ad"
+      }
+     }
+    },
+    "fields": [
+     {
+      "path": "street",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "number",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "country",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "city",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "postcode",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_links.address.href",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "_links.self.href",
+      "type": "string",
+      "source": "model"
+     }
+    ],
+    "notes": [
+     "Returns {} when not found by the service.",
+     "Each _links value serialises as {\"href\": url} only on Go < 1.10 (the images build with Go 1.7); a newer toolchain would emit empty link objects.",
+     "Link URLs look like http://<link-domain>/<collection>/<id>; the Docker images set link-domain=user.",
+     "Errors: body {\"error\", \"status_code\", \"status_text\"}; 401 only for ErrUnauthorized, every other error (including not-found, invalid hex id, duplicate key, decode failure) is 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#types-and-field-exposure",
+      "code": "repo://users/users.go#L17-L28"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#hateoas-links",
+      "code": "repo://users/links.go#L9-L44"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "POST",
+   "path": "/customers",
+   "accepts": {
+    "status": "partial",
+    "content_type": "application/json",
+    "type_name": "users.User",
+    "body": {
+     "firstName": "Eve",
+     "lastName": "Berger",
+     "username": "Eve_Berger"
+    },
+    "fields": [
+     {
+      "path": "firstName",
+      "type": "string",
+      "source": "model",
+      "note": "JSON key spelling not stated for users.User; taken from the /register field names on the authentication page"
+     },
+     {
+      "path": "lastName",
+      "type": "string",
+      "source": "model",
+      "note": "JSON key spelling not stated for users.User; taken from the /register field names on the authentication page"
+     },
+     {
+      "path": "username",
+      "type": "string",
+      "source": "model",
+      "note": "JSON key spelling not stated for users.User; taken from the /register field names on the authentication page"
+     }
+    ],
+    "notes": [
+     "The wiki says the body is the 'full users.User JSON' and that PostUser hashes the supplied password and stores embedded addresses/cards. But per the field table, password, email, addresses and cards are json:\"-\" / not serialised, so they cannot be decoded from JSON. They are left out of the sample (see the open questions).",
+     "id and _links are JSON fields of User, but the service generates a new ObjectId, so a client-supplied id is not used.",
+     "The salt is regenerated by the service. No validation, and a duplicate username gives 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#route-table"
+     },
+     {
+      "page": "openwiki/concepts/authentication.md#registration-flows",
+      "code": "repo://api/service.go#L87-L92"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#user",
+      "code": "repo://users/users.go#L17-L28"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "type_name": "postResponse",
+    "body": {
+     "id": "57a98d98e4b00679b4a830b0"
+    },
+    "fields": [
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model",
+      "note": "new Mongo ObjectId (hex), generated by the service"
+     }
+    ],
+    "notes": [
+     "Errors: body {\"error\", \"status_code\", \"status_text\"}; 401 only for ErrUnauthorized, every other error (including not-found, invalid hex id, duplicate key, decode failure) is 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "POST",
+   "path": "/addresses",
+   "accepts": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "users.Address + userID",
+    "body": {
+     "street": "Whitelees Road",
+     "number": "246",
+     "country": "United Kingdom",
+     "city": "Glasgow",
+     "postcode": "G67 3DL",
+     "userID": "57a98d98e4b00679b4a830af"
+    },
+    "fields": [
+     {
+      "path": "street",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "number",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "country",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "city",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "postcode",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "userID",
+      "type": "string",
+      "source": "model",
+      "note": "owning customer id (hex), optional"
+     }
+    ],
+    "notes": [
+     "userID is optional: if it is empty, an unowned record is created. If it is non-empty it must be hex (otherwise 500), and the new id is $addToSet onto that customer.",
+     "The http-api page spells the field userID while the persistence page writes userid. The exact JSON tag is unconfirmed.",
+     "users.Address also has id and _links JSON fields. They are not meaningful on input because Mongo generates the _id."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#request-decoding"
+     },
+     {
+      "page": "openwiki/architecture/persistence.md#writes",
+      "code": "repo://db/mongodb/mongodb.go#L319-L342"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#types-and-field-exposure",
+      "code": "repo://users/users.go#L17-L28"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "type_name": "postResponse",
+    "body": {
+     "id": "57a98d98e4b00679b4a830b0"
+    },
+    "fields": [
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model",
+      "note": "new Mongo ObjectId (hex), generated by the service"
+     }
+    ],
+    "notes": [
+     "Errors: body {\"error\", \"status_code\", \"status_text\"}; 401 only for ErrUnauthorized, every other error (including not-found, invalid hex id, duplicate key, decode failure) is 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "POST",
+   "path": "/cards",
+   "accepts": {
+    "status": "complete",
+    "content_type": "application/json",
+    "type_name": "users.Card + userID",
+    "body": {
+     "longNum": "5544154011345918",
+     "expires": "08/19",
+     "ccv": "958",
+     "userID": "57a98d98e4b00679b4a830af"
+    },
+    "fields": [
+     {
+      "path": "longNum",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "expires",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "ccv",
+      "type": "string",
+      "source": "model"
+     },
+     {
+      "path": "userID",
+      "type": "string",
+      "source": "model",
+      "note": "owning customer id (hex), optional"
+     }
+    ],
+    "notes": [
+     "userID is optional: if it is empty, an unowned record is created. If it is non-empty it must be hex (otherwise 500), and the new id is $addToSet onto that customer.",
+     "The http-api page spells the field userID while the persistence page writes userid. The exact JSON tag is unconfirmed.",
+     "users.Card also has id and _links JSON fields. They are not meaningful on input because Mongo generates the _id.",
+     "The logging middleware masks longNum before logging it."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#request-decoding"
+     },
+     {
+      "page": "openwiki/architecture/persistence.md#writes",
+      "code": "repo://db/mongodb/mongodb.go#L375-L398"
+     },
+     {
+      "page": "openwiki/concepts/domain-model-and-hateoas.md#types-and-field-exposure",
+      "code": "repo://users/users.go#L17-L28"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "type_name": "postResponse",
+    "body": {
+     "id": "57a98d98e4b00679b4a830b0"
+    },
+    "fields": [
+     {
+      "path": "id",
+      "type": "string",
+      "source": "model",
+      "note": "new Mongo ObjectId (hex), generated by the service"
+     }
+    ],
+    "notes": [
+     "Errors: body {\"error\", \"status_code\", \"status_text\"}; 401 only for ErrUnauthorized, every other error (including not-found, invalid hex id, duplicate key, decode failure) is 500."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping"
+     }
+    ]
+   }
+  },
+  {
+   "service_id": "identity/user",
+   "kind": "serves",
+   "method": "DELETE",
+   "path": "/{entity}/{id}",
+   "accepts": {
+    "status": "none",
+    "body": null,
+    "path_params": {
+     "entity": "cards",
+     "id": "57a98d98e4b00679b4a830ae"
+    },
+    "notes": [
+     "Exactly two path segments are required, otherwise ErrInvalidRequest gives 500.",
+     "The entity is used verbatim as the Mongo collection name: customers | addresses | cards.",
+     "Deleting a customer also deletes its addresses and cards. Deleting another entity first $pulls its id from every customer."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#request-decoding",
+      "code": "repo://api/transport.go#L138-L147"
+     },
+     {
+      "page": "openwiki/architecture/persistence.md#writes",
+      "code": "repo://db/mongodb/mongodb.go#L401-L431"
+     }
+    ]
+   },
+   "returns": {
+    "status": "complete",
+    "content_type": "application/hal+json",
+    "type_name": "delete response",
+    "body": {
+     "status": true
+    },
+    "fields": [
+     {
+      "path": "status",
+      "type": "boolean",
+      "source": "model"
+     }
+    ],
+    "notes": [
+     "On failure the endpoint returns {\"status\": false} together with the error; the error encoder then writes the 500 error body."
+    ],
+    "evidence": [
+     {
+      "page": "openwiki/architecture/http-api.md#endpoint-response-shaping"
+     }
+    ]
+   }
+  }
+ ],
+ "open_questions": [
+  "identity: users.User JSON tag names for FirstName/LastName/Username are not written in the wiki; samples use firstName/lastName/username from the /register field list.",
+  "identity: POST /customers is described as taking the 'full users.User JSON' with a password and embedded addresses/cards, but Password, Email, Addresses and Cards are json:\"-\" / not serialised. Can a client set the password or attributes through this endpoint at all?",
+  "identity: GET /login says addresses and cards are loaded and masked, but User.Addresses/Cards are not JSON-serialised. Does the login response actually contain any card or address data?",
+  "identity: GET /customers/{id}/addresses|cards: which _embedded key is used (address/card, as for the list endpoints)?",
+  "identity: is the owner field on POST /addresses and /cards spelled userID (http-api page) or userid (persistence page) in JSON?",
+  "identity: Href serialisation depends on the Go version (Go 1.7 gives {href}; Go >= 1.10 gives {}). Which toolchain builds the deployed image?",
+  "identity: the /register and /customers request examples (from apispec/hooks.js and apispec/mock.json) are not reproduced in the wiki, so the sample values are dummies."
+ ]
+}

@@ -1,0 +1,10 @@
+.env
+data/
+**/node_modules/
+frontend/dist/
+**/__pycache__/
+**/*.pyc
+.venv/
+skills/*/test-run/
+*.zip
+.git/

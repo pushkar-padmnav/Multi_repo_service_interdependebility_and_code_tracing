@@ -1,0 +1,2107 @@
+{
+  "generated_at": "2026-11-30T00:00:00Z",
+  "source": "openwiki-files",
+  "repos": [
+    "basket-svc",
+    "billing-svc",
+    "dispatch-svc",
+    "fulfil-worker",
+    "identity",
+    "inventory-svc",
+    "orders",
+    "storefront"
+  ],
+  "services": [
+    {
+      "id": "basket-svc/baskets",
+      "repo": "basket-svc",
+      "name": "baskets",
+      "kind": "http-api",
+      "language": "Java",
+      "framework": "Spring Boot 2.0.4 (Spring MVC + Spring Data REST)",
+      "hostnames": [],
+      "ports": [
+        {
+          "port": 8081,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/configuration-and-observability.md#configuration-properties",
+              "code": "repo://src/main/resources/application.properties#L1-L2"
+            }
+          ]
+        },
+        {
+          "port": 80,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#docker-images",
+              "code": "repo://docker/baskets/Dockerfile#L1-L24"
+            }
+          ]
+        },
+        {
+          "port": 8081,
+          "role": "published",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#local-run-with-zipkin",
+              "code": "repo://docker-compose-zipkin.yml#L1-L37"
+            }
+          ]
+        }
+      ],
+      "serves": [
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/baskets/{customerId}",
+          "summary": "Get basket (creates an empty one if missing)",
+          "evidence": [
+            {
+              "page": "openwiki/api/rest-endpoints.md#get-basketscustomerid",
+              "code": "repo://src/main/java/works/acme/lamps/basket/controllers/BasketsController.java#L22-L26"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "DELETE",
+          "path": "/baskets/{customerId}",
+          "summary": "Delete basket (202)",
+          "evidence": [
+            {
+              "page": "openwiki/api/rest-endpoints.md#delete-basketscustomerid"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/baskets/{customerId}/merge",
+          "summary": "Merge session basket (query sessionId) into customer basket, delete session basket (202)",
+          "evidence": [
+            {
+              "page": "openwiki/api/rest-endpoints.md#get-basketscustomeridmergesessionidsessionid",
+              "code": "repo://src/main/java/works/acme/lamps/basket/controllers/BasketsController.java#L34-L42"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/baskets/{customerId}/items",
+          "summary": "List basket items",
+          "evidence": [
+            {
+              "page": "openwiki/api/rest-endpoints.md#get-basketscustomeriditems"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/baskets/{customerId}/items/{itemId}",
+          "summary": "Get one basket item",
+          "evidence": [
+            {
+              "page": "openwiki/api/rest-endpoints.md#get-basketscustomeriditemsitemid",
+              "code": "repo://src/main/java/works/acme/lamps/basket/item/FoundItem.java#L21-L27"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/baskets/{customerId}/items",
+          "summary": "Add item (increments quantity if itemId already present) (201)",
+          "evidence": [
+            {
+              "page": "openwiki/api/rest-endpoints.md#post-basketscustomeriditems",
+              "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L44-L60"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "PATCH",
+          "path": "/baskets/{customerId}/items",
+          "summary": "Update item quantity (202)",
+          "evidence": [
+            {
+              "page": "openwiki/api/rest-endpoints.md#patch-basketscustomeriditems",
+              "code": "repo://src/main/java/works/acme/lamps/basket/controllers/ItemsController.java#L75-L82"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "DELETE",
+          "path": "/baskets/{customerId}/items/{itemId}",
+          "summary": "Remove item (202)",
+          "evidence": [
+            {
+              "page": "openwiki/api/rest-endpoints.md#delete-basketscustomeriditemsitemid",
+              "code": "repo://src/main/java/works/acme/lamps/basket/item/FoundItem.java#L21-L27"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "*",
+          "path": "/items/**",
+          "summary": "Spring Data REST HAL export of ItemRepository (internal/debug surface)",
+          "evidence": [
+            {
+              "page": "openwiki/api/rest-endpoints.md#spring-data-rest-export",
+              "code": "repo://src/main/java/works/acme/lamps/basket/repositories/ItemRepository.java#L7-L9"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      ],
+      "ops_endpoints": [
+        "GET /health",
+        "Prometheus endpoint under id 'metrics' (/metrics)"
+      ],
+      "calls": [],
+      "messaging": [],
+      "infra": [
+        {
+          "kind": "database",
+          "name": "baskets-db",
+          "technology": "MongoDB (mongodb://${db:baskets-db}:27017/data)",
+          "evidence": [
+            {
+              "page": "openwiki/operations/configuration-and-observability.md#configuration-properties",
+              "code": "repo://src/main/resources/application.properties#L2-L2"
+            }
+          ]
+        },
+        {
+          "kind": "tracing",
+          "name": "zipkin",
+          "technology": "Zipkin via Sleuth (http://${zipkin_host:zipkin}:9411/, disabled by default)",
+          "evidence": [
+            {
+              "page": "openwiki/operations/configuration-and-observability.md#distributed-tracing",
+              "code": "repo://src/main/resources/application.properties#L4-L6"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Listens on 8081 by default (server.port=${port:8081}); both Dockerfiles pass --port=80, and docker-compose-zipkin.yml publishes host 8081 -> container 80.",
+        "spring.application.name=baskets (metric/trace service name); image acmedemo/baskets. Neither is stated to be a network hostname.",
+        "Wiki states there are no outbound calls to other services (architecture/overview.md).",
+        "Swagger contract api-spec/baskets.json says PATCH returns 200; controller returns 202. Merge and /health are not in the spec."
+      ],
+      "evidence": [
+        {
+          "page": "openwiki/quickstart.md",
+          "code": "repo://pom.xml#L14-L79"
+        },
+        {
+          "page": "openwiki/architecture/overview.md",
+          "code": "repo://src/main/java/works/acme/lamps/basket/BasketApplication.java#L7-L13"
+        }
+      ]
+    },
+    {
+      "id": "billing-svc/billing",
+      "repo": "billing-svc",
+      "name": "billing",
+      "kind": "http-api",
+      "language": "Go",
+      "framework": "go-kit + gorilla/mux",
+      "hostnames": [
+        "billing"
+      ],
+      "ports": [
+        {
+          "port": 8080,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/runtime-and-deployment.md#configuration",
+              "code": "repo://cmd/billingsvc/main.go#L24-L30"
+            }
+          ]
+        },
+        {
+          "port": 80,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/runtime-and-deployment.md#docker-images-and-compose",
+              "code": "repo://docker-compose.yml#L1-L17"
+            }
+          ]
+        },
+        {
+          "port": 8082,
+          "role": "published",
+          "evidence": [
+            {
+              "page": "openwiki/operations/runtime-and-deployment.md#docker-images-and-compose",
+              "code": "repo://docker-compose.yml#L1-L17"
+            }
+          ]
+        }
+      ],
+      "serves": [
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/billingAuth",
+          "summary": "Authorise a billing amount; returns {authorised, message}",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/request-pipeline.md#routes",
+              "code": "repo://transport.go#L22-L45"
+            },
+            {
+              "page": "openwiki/concepts/billing-authorisation.md",
+              "code": "repo://service.go#L41-L69"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      ],
+      "ops_endpoints": [
+        "GET /health",
+        "/metrics"
+      ],
+      "calls": [],
+      "messaging": [],
+      "infra": [
+        {
+          "kind": "tracing",
+          "name": "zipkin",
+          "technology": "Zipkin HTTP collector from -zipkin flag / $ZIPKIN (compose: http://zipkin:9411/api/v1/spans); empty disables",
+          "evidence": [
+            {
+              "page": "openwiki/operations/runtime-and-deployment.md#configuration",
+              "code": "repo://cmd/billingsvc/main.go#L49-L70"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Hostname 'billing' is the compose service name stated on operations/runtime-and-deployment.md (docker-compose.yml 'builds and runs the billing service'); image is acmedemo/billing.",
+        "Port conflict: binary default -port=8080, but compose publishes host 8082 -> container 80, so the image must start with -port=80. The Dockerfiles are git-ignored and not in the repo, so the in-container port is inferred by the wiki, not shown.",
+        "Comments in service.go describe GET /billingAuth but only POST is registered.",
+        "Startup dials UDP 8.8.8.8:80 only to discover the local IP (not a service call); the process exits if that fails.",
+        "All errors are returned as HTTP 500, including bad input; a declined amount is a 200 with authorised=false. Decline threshold -decline defaults to 105."
+      ],
+      "evidence": [
+        {
+          "page": "openwiki/quickstart.md",
+          "code": "repo://service.go#L31-L60"
+        },
+        {
+          "page": "openwiki/operations/runtime-and-deployment.md#entrypoint",
+          "code": "repo://cmd/billingsvc/main.go#L77-L83"
+        }
+      ]
+    },
+    {
+      "id": "dispatch-svc/dispatch",
+      "repo": "dispatch-svc",
+      "name": "dispatch",
+      "kind": "http-api",
+      "language": "Java",
+      "framework": "Spring Boot 1.4",
+      "hostnames": [
+        "dispatch"
+      ],
+      "ports": [
+        {
+          "port": 8080,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/service-overview.md",
+              "code": "repo://src/main/resources/application.properties#L1-L1"
+            }
+          ]
+        },
+        {
+          "port": 80,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-release.md#runtime-image-dockerdispatchdockerfile",
+              "code": "repo://docker/dispatch/Dockerfile#L24-L24"
+            }
+          ]
+        },
+        {
+          "port": 8080,
+          "role": "published",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-release.md#local-stack-docker-compose-zipkinyml",
+              "code": "repo://docker-compose-zipkin.yml#L4-L37"
+            }
+          ]
+        }
+      ],
+      "serves": [
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/dispatch",
+          "summary": "Accept a Shipment {id,name}, publish to RabbitMQ, return 201 (even if publish fails)",
+          "evidence": [
+            {
+              "page": "openwiki/api/http-endpoints.md#post-dispatch--enqueue-a-shipment",
+              "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L36-L49"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/dispatch",
+          "summary": "Placeholder; returns fixed text",
+          "evidence": [
+            {
+              "page": "openwiki/api/http-endpoints.md#endpoints",
+              "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L26-L34"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/dispatch/{id}",
+          "summary": "Placeholder; returns fixed text with id",
+          "evidence": [
+            {
+              "page": "openwiki/api/http-endpoints.md#endpoints",
+              "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L26-L34"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      ],
+      "ops_endpoints": [
+        "GET /health",
+        "/metrics (Prometheus MetricsServlet, prometheus.metrics.path)"
+      ],
+      "calls": [],
+      "messaging": [
+        {
+          "direction": "publishes",
+          "broker": "RabbitMQ",
+          "destination": "dispatch-task",
+          "routing_key": "dispatch-task",
+          "message_type": "Shipment (JSON via Jackson2JsonMessageConverter)",
+          "evidence": [
+            {
+              "page": "openwiki/integrations/rabbitmq-messaging.md#publishing-path",
+              "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L43-L43"
+            },
+            {
+              "page": "openwiki/integrations/rabbitmq-messaging.md#publishing-path",
+              "code": "repo://src/main/java/works/acme/lamps/dispatch/configuration/RabbitMqConfiguration.java#L43-L48"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      ],
+      "infra": [
+        {
+          "kind": "broker",
+          "name": "rabbitmq",
+          "technology": "RabbitMQ (spring.rabbitmq.host, default rabbitmq; guest/guest hard-coded)",
+          "evidence": [
+            {
+              "page": "openwiki/integrations/rabbitmq-messaging.md#connection",
+              "code": "repo://src/main/java/works/acme/lamps/dispatch/configuration/RabbitMqConfiguration.java#L20-L31"
+            }
+          ]
+        },
+        {
+          "kind": "tracing",
+          "name": "zipkin",
+          "technology": "Zipkin via Sleuth (zipkin_host default zipkin, port 9411; disabled by default)",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/service-overview.md",
+              "code": "repo://src/main/resources/application.properties#L4-L6"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Publish destination: convertAndSend(\"dispatch-task\", shipment) on the template's default (nameless) exchange, so it lands directly in queue dispatch-task. The service also declares a non-durable queue dispatch-task bound to topic exchange dispatch-task-exchange with routing key dispatch-task, but does not publish through that exchange.",
+        "Hostname 'dispatch' is the service key in docker-compose-zipkin.yml as described on operations/build-and-release.md; image acmedemo/dispatch.",
+        "Listens on 8080 by default; Docker image passes --port=80; compose publishes host 8080 -> container 80.",
+        "The wiki says a separate consumer (not in this repository) processes the dispatch-task queue."
+      ],
+      "evidence": [
+        {
+          "page": "openwiki/quickstart.md",
+          "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L36-L49"
+        },
+        {
+          "page": "openwiki/architecture/service-overview.md",
+          "code": "repo://src/main/java/works/acme/lamps/dispatch/DispatchServiceApplication.java#L6-L11"
+        }
+      ]
+    },
+    {
+      "id": "fulfil-worker/fulfil-worker",
+      "repo": "fulfil-worker",
+      "name": "fulfil-worker",
+      "kind": "worker",
+      "language": "Java",
+      "framework": "Spring Boot 1.4 + Spring AMQP",
+      "hostnames": [],
+      "ports": [
+        {
+          "port": 8080,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/quickstart.md",
+              "code": "repo://src/main/resources/application.properties#L1-L2"
+            }
+          ]
+        },
+        {
+          "port": 80,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-release.md",
+              "code": "repo://docker/fulfil-worker/Dockerfile#L1-L6"
+            }
+          ]
+        }
+      ],
+      "serves": [],
+      "ops_endpoints": [
+        "GET /health",
+        "GET /prometheus"
+      ],
+      "calls": [],
+      "messaging": [
+        {
+          "direction": "consumes",
+          "broker": "RabbitMQ",
+          "destination": "dispatch-task",
+          "routing_key": "dispatch-task",
+          "message_type": "Shipment (JSON; default type works.acme.lamps.dispatch.entities.Shipment)",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/dispatch-queue-consumer.md#consumption-flow",
+              "code": "repo://src/main/java/works/acme/lamps/fulfilworker/configuration/DispatchConsumerConfiguration.java#L33-L46"
+            },
+            {
+              "page": "openwiki/architecture/dispatch-queue-consumer.md#broker-topology",
+              "code": "repo://src/main/java/works/acme/lamps/fulfilworker/configuration/RabbitMqConfiguration.java#L56-L69"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      ],
+      "infra": [
+        {
+          "kind": "broker",
+          "name": "rabbitmq",
+          "technology": "RabbitMQ (spring.rabbitmq.host=rabbitmq; guest/guest hard-coded)",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/dispatch-queue-consumer.md#connection",
+              "code": "repo://src/main/java/works/acme/lamps/fulfilworker/configuration/RabbitMqConfiguration.java#L20-L32"
+            }
+          ]
+        },
+        {
+          "kind": "other",
+          "name": "Docker daemon (dormant)",
+          "technology": "docker-java client; would run acmedemo/worker:latest on network acmedemo_backoffice; calls are commented out",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/docker-worker-spawner.md#current-status-dormant",
+              "code": "repo://src/main/java/works/acme/lamps/fulfilworker/DispatchTaskHandler.java#L10-L17"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Consumes queue dispatch-task, which it declares non-durable and binds to topic exchange dispatch-task-exchange with routing key dispatch-task; producers may publish to the queue via the default exchange or to the exchange with that key.",
+        "Does not publish messages; its RabbitTemplate is used only by the /health broker probe.",
+        "Listens on ${port:8080}; the CI image runs it with port 80.",
+        "DockerSpawner (dormant) would start containers running 'ping rabbitmq' - not an active dependency."
+      ],
+      "evidence": [
+        {
+          "page": "openwiki/quickstart.md",
+          "code": "repo://src/main/java/works/acme/lamps/fulfilworker/FulfilWorkerApplication.java#L6-L11"
+        }
+      ]
+    },
+    {
+      "id": "identity/user",
+      "repo": "identity",
+      "name": "user",
+      "kind": "http-api",
+      "language": "Go",
+      "framework": "go-kit + gorilla/mux",
+      "hostnames": [
+        "user"
+      ],
+      "ports": [
+        {
+          "port": 8084,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#runtime-configuration",
+              "code": "repo://main.go#L43-L48"
+            }
+          ]
+        },
+        {
+          "port": 8080,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#images",
+              "code": "repo://docker/user/Dockerfile-release"
+            }
+          ]
+        },
+        {
+          "port": 8080,
+          "role": "published",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#compose-stacks",
+              "code": "repo://docker-compose.yml#L1-L19"
+            }
+          ]
+        },
+        {
+          "port": 8084,
+          "role": "published",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#compose-stacks",
+              "code": "repo://docker-compose-zipkin.yml"
+            }
+          ]
+        }
+      ],
+      "serves": [
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/login",
+          "summary": "Login with HTTP Basic credentials; returns {user}",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#route-table",
+              "code": "repo://api/transport.go#L117-L127"
+            },
+            {
+              "page": "openwiki/concepts/authentication.md",
+              "code": "repo://api/service.go#L48-L60"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/register",
+          "summary": "Register a customer (JSON body); returns {id}",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#route-table",
+              "code": "repo://api/service.go#L62-L92"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/customers",
+          "summary": "List customers (_embedded.customer)",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#route-table",
+              "code": "repo://api/transport.go#L149-L159"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/customers/{id}",
+          "summary": "Get one customer",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+              "code": "repo://api/endpoints.go#L75-L111"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/customers/{id}/addresses",
+          "summary": "Customer's addresses (_embedded)",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+              "code": "repo://api/endpoints.go#L75-L111"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/customers/{id}/cards",
+          "summary": "Customer's cards (_embedded)",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#endpoint-response-shaping",
+              "code": "repo://api/endpoints.go#L75-L111"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/cards",
+          "summary": "List cards",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#route-table",
+              "code": "repo://api/transport.go#L149-L159"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/cards/{id}",
+          "summary": "Get one card",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#route-table",
+              "code": "repo://api/transport.go#L50-L67"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/addresses",
+          "summary": "List addresses",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#route-table",
+              "code": "repo://api/transport.go#L149-L159"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/addresses/{id}",
+          "summary": "Get one address",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#route-table",
+              "code": "repo://api/transport.go#L50-L67"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/customers",
+          "summary": "Create customer (full users.User JSON); returns {id}",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#route-table"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/addresses",
+          "summary": "Create address (+ optional userID); returns {id}",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#route-table",
+              "code": "repo://db/mongodb/mongodb.go#L319-L342"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/cards",
+          "summary": "Create card (+ optional userID); returns {id}",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#route-table",
+              "code": "repo://db/mongodb/mongodb.go#L375-L398"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "DELETE",
+          "path": "/{entity}/{id}",
+          "summary": "Delete a customer, address or card (entity = Mongo collection name)",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/http-api.md#request-decoding",
+              "code": "repo://api/transport.go#L138-L147"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      ],
+      "ops_endpoints": [
+        "GET /health",
+        "/metrics"
+      ],
+      "calls": [],
+      "messaging": [],
+      "infra": [
+        {
+          "kind": "database",
+          "name": "user-db",
+          "technology": "MongoDB, database 'users' (MONGO_HOST; release image default user-db; dev image mytestdb:27017); image acmedemo/user-db built from this repo",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#images",
+              "code": "repo://docker/user/Dockerfile-release"
+            },
+            {
+              "page": "openwiki/architecture/persistence.md",
+              "code": "repo://db/mongodb/mongodb.go#L26-L47"
+            }
+          ]
+        },
+        {
+          "kind": "tracing",
+          "name": "zipkin",
+          "technology": "Zipkin HTTP collector from -zipkin / $ZIPKIN (compose: http://zipkin:9411/api/v1/spans)",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#compose-stacks",
+              "code": "repo://docker-compose-zipkin.yml"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Repo folder is 'identity' but the service is named 'user'. Hostname 'user' is supported by the compose service name (docker-compose.yml builds 'user'), the Swagger spec host 'user' and HATEAOS=user in the images.",
+        "Port conflict: binary/dev image listen on 8084; release image (acmedemo/user) runs -port=8080; docker-compose.yml maps host 8080 -> container 80 (unreachable per the wiki); docker-compose-zipkin.yml maps 8084:8084.",
+        "Responses carry HATEOAS links http://<link-domain>/<collection>/<id> where link-domain defaults to $HATEAOS (images set 'user'). Consumers may follow these links.",
+        "Errors: ErrUnauthorized -> 401, everything else -> 500.",
+        "Startup dials UDP 8.8.8.8:80 only to find its own IP (not a service call)."
+      ],
+      "evidence": [
+        {
+          "page": "openwiki/quickstart.md",
+          "code": "repo://api/service.go#L22-L33"
+        },
+        {
+          "page": "openwiki/architecture/overview.md",
+          "code": "repo://main.go#L112-L141"
+        }
+      ]
+    },
+    {
+      "id": "inventory-svc/inventory",
+      "repo": "inventory-svc",
+      "name": "inventory",
+      "kind": "http-api",
+      "language": "Go",
+      "framework": "go-kit + gorilla/mux",
+      "hostnames": [
+        "inventory"
+      ],
+      "ports": [
+        {
+          "port": 80,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#runtime-configuration",
+              "code": "repo://cmd/inventorysvc/main.go#L45-L51"
+            }
+          ]
+        },
+        {
+          "port": 8080,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#application-image-dockerinventorydockerfile",
+              "code": "repo://docker/inventory/Dockerfile#L43-L44"
+            }
+          ]
+        },
+        {
+          "port": 8080,
+          "role": "published",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#docker-compose-stacks",
+              "code": "repo://docker-compose.yml#L4-L19"
+            }
+          ]
+        }
+      ],
+      "serves": [
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/inventory",
+          "summary": "List lamps (query page, size, sort, tags); bare JSON array",
+          "evidence": [
+            {
+              "page": "openwiki/reference/http-api.md#get-inventory--list-lamps",
+              "code": "repo://transport.go#L111-L134"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/inventory/size",
+          "summary": "Count lamps (query tags); {size, err}",
+          "evidence": [
+            {
+              "page": "openwiki/reference/http-api.md#get-inventorysize--count-lamps",
+              "code": "repo://transport.go#L144-L152"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/inventory/{id}",
+          "summary": "One lamp; 404 if not found",
+          "evidence": [
+            {
+              "page": "openwiki/reference/http-api.md#get-inventoryid--one-lamp",
+              "code": "repo://transport.go#L162-L169"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/tags",
+          "summary": "All tag names; {tags, err}",
+          "evidence": [
+            {
+              "page": "openwiki/reference/http-api.md#get-tags--all-tag-names",
+              "code": "repo://service.go#L15-L23"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/inventory/images/{file}",
+          "summary": "Static lamp images from the -images directory",
+          "evidence": [
+            {
+              "page": "openwiki/reference/http-api.md#get-inventoryimagesfile--static-images",
+              "code": "repo://transport.go#L78-L93"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      ],
+      "ops_endpoints": [
+        "GET /health",
+        "GET /metrics"
+      ],
+      "calls": [],
+      "messaging": [],
+      "infra": [
+        {
+          "kind": "database",
+          "name": "inventory-db",
+          "technology": "MySQL 5.7, database lampsdb (default -DSN inventory_user:default_password@tcp(inventory-db:3306)/lampsdb); image acmedemo/inventory-db built from this repo",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#runtime-configuration",
+              "code": "repo://cmd/inventorysvc/main.go#L46-L50"
+            }
+          ]
+        },
+        {
+          "kind": "tracing",
+          "name": "zipkin",
+          "technology": "Zipkin HTTP collector from -zipkin / $ZIPKIN (compose: http://zipkin:9411/api/v1/spans)",
+          "evidence": [
+            {
+              "page": "openwiki/operations/observability.md",
+              "code": "repo://cmd/inventorysvc/main.go#L73-L106"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Hostname 'inventory' is the docker-compose service name (docker-compose.yml runs 'inventory' and 'inventory-db') and the Swagger spec host.",
+        "Port conflict: binary default -port=80; image runs -port=8080 (EXPOSE 8080); both compose files publish 8080:80, so the published port does not reach the listener per the wiki.",
+        "Lamp imageUrl values are server-relative paths /inventory/images/... served by this service.",
+        "Registry: gcr.io/lamp-shop-releases/inventory (Cloud Build) and acmedemo/inventory."
+      ],
+      "evidence": [
+        {
+          "page": "openwiki/quickstart.md",
+          "code": "repo://service.go#L15-L23"
+        },
+        {
+          "page": "openwiki/architecture/request-pipeline.md",
+          "code": "repo://cmd/inventorysvc/main.go#L122-L143"
+        }
+      ]
+    },
+    {
+      "id": "orders/orders",
+      "repo": "orders",
+      "name": "orders",
+      "kind": "http-api",
+      "language": "Java",
+      "framework": "Spring Boot 1.4.4 (Spring MVC + Spring Data REST)",
+      "hostnames": [
+        "orders"
+      ],
+      "ports": [
+        {
+          "port": 8082,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/configuration-and-observability.md#runtime-properties",
+              "code": "repo://src/main/resources/application.properties#L1-L7"
+            }
+          ]
+        },
+        {
+          "port": 80,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/configuration-and-observability.md#build-image-and-release",
+              "code": "repo://docker/orders/Dockerfile"
+            }
+          ]
+        },
+        {
+          "port": 8082,
+          "role": "published",
+          "evidence": [
+            {
+              "page": "openwiki/operations/configuration-and-observability.md#build-image-and-release"
+            }
+          ]
+        }
+      ],
+      "serves": [
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/orders",
+          "summary": "Place an order from customer/address/card/items URIs; 201 with saved order, 406 on invalid order or declined billing",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/service-overview.md#http-surface",
+              "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L33-L53"
+            },
+            {
+              "page": "openwiki/workflows/order-placement.md",
+              "code": "repo://src/main/java/works/acme/lamps/orders/controllers/OrdersController.java#L162-L167"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/orders",
+          "summary": "List orders (Spring Data REST, HAL)",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/service-overview.md#http-surface",
+              "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/orders/{id}",
+          "summary": "One order (Spring Data REST, HAL)",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/service-overview.md#http-surface",
+              "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/orders/search/customerId",
+          "summary": "Orders for a customer (query custId)",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/service-overview.md#http-surface",
+              "code": "repo://src/main/java/works/acme/lamps/orders/repositories/CustomerOrderRepository.java#L11-L15"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      ],
+      "ops_endpoints": [
+        "GET /health",
+        "GET /metrics"
+      ],
+      "calls": [
+        {
+          "target": "http://billing[.domain]/billingAuth",
+          "url_source": "config",
+          "protocol": "http",
+          "method": "POST",
+          "path": "/billingAuth",
+          "purpose": "Authorise payment with BillingRequest(address, card, customer, amount); default (domain empty) http://billing/billingAuth",
+          "evidence": [
+            {
+              "page": "openwiki/integrations/downstream-services.md#billing-and-dispatch-uri-construction",
+              "code": "repo://src/main/java/works/acme/lamps/orders/config/OrdersConfigurationProperties.java#L9-L74"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://dispatch[.domain]/dispatch",
+          "url_source": "config",
+          "protocol": "http",
+          "method": "POST",
+          "path": "/dispatch",
+          "purpose": "Create shipment (Shipment name = customerId); default http://dispatch/dispatch",
+          "evidence": [
+            {
+              "page": "openwiki/integrations/downstream-services.md#billing-and-dispatch-uri-construction",
+              "code": "repo://src/main/java/works/acme/lamps/orders/config/OrdersConfigurationProperties.java#L9-L74"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "runtime",
+          "url_source": "runtime",
+          "protocol": "http",
+          "method": "GET",
+          "purpose": "Fetch customer, address and card HAL resources (Accept application/hal+json) from URIs supplied in the POST /orders body; example http://user/customers/{id}, http://user/addresses/{id}, http://user/cards/{id}; mock contract /customers/{id}, /addresses/{id}, /cards/{id}",
+          "evidence": [
+            {
+              "page": "openwiki/integrations/downstream-services.md",
+              "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+            },
+            {
+              "page": "openwiki/workflows/order-placement.md#request"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "runtime",
+          "url_source": "runtime",
+          "protocol": "http",
+          "method": "GET",
+          "purpose": "Fetch basket items list (Accept application/json) from the items URI in the POST /orders body; example http://carts/carts/{id}/items; mock contract /baskets/{id}/items",
+          "evidence": [
+            {
+              "page": "openwiki/integrations/downstream-services.md",
+              "code": "repo://src/main/java/works/acme/lamps/orders/services/AsyncGetService.java#L54-L92"
+            },
+            {
+              "page": "openwiki/workflows/order-placement.md#request"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      ],
+      "messaging": [],
+      "infra": [
+        {
+          "kind": "database",
+          "name": "orders-db",
+          "technology": "MongoDB (mongodb://${db:orders-db}:27017/data)",
+          "evidence": [
+            {
+              "page": "openwiki/concepts/order-data-model.md",
+              "code": "repo://src/main/resources/application.properties#L2-L2"
+            }
+          ]
+        },
+        {
+          "kind": "tracing",
+          "name": "zipkin",
+          "technology": "Zipkin via Sleuth (http://${zipkin_host:zipkin}:9411/, disabled unless zipkin_enabled=true)",
+          "evidence": [
+            {
+              "page": "openwiki/operations/configuration-and-observability.md#tracing",
+              "code": "repo://src/main/resources/application.properties#L1-L7"
+            }
+          ]
+        },
+        {
+          "kind": "other",
+          "name": "HTTP proxy (optional)",
+          "technology": "proxy.host / proxy.port for all outbound calls",
+          "evidence": [
+            {
+              "page": "openwiki/integrations/downstream-services.md#resttemplate-and-the-optional-http-proxy",
+              "code": "repo://src/main/java/works/acme/lamps/orders/config/RestProxyTemplate.java#L27-L50"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Hostname 'orders' is the service name in docker-compose-zipkin.yml (runs orders, orders-db and zipkin) as described on operations/configuration-and-observability.md.",
+        "Listens on 8082 by default; Docker image passes --port=80; compose maps host 8082 -> container 80.",
+        "Billing/dispatch hostnames are bare 'billing' and 'dispatch' unless --domain=<suffix> is set.",
+        "User/cart URIs come from the request body with no allow-list. The wiki's example items URI is http://carts/carts/{id}/items while the test mock serves /baskets/{id}/items - both recorded verbatim.",
+        "Each downstream Future waits http.timeout seconds (default 5)."
+      ],
+      "evidence": [
+        {
+          "page": "openwiki/quickstart.md",
+          "code": "repo://pom.xml#L8-L22"
+        },
+        {
+          "page": "openwiki/architecture/service-overview.md",
+          "code": "repo://src/main/java/works/acme/lamps/orders/OrderApplication.java#L7-L9"
+        }
+      ]
+    },
+    {
+      "id": "storefront/front-end",
+      "repo": "storefront",
+      "name": "front-end",
+      "kind": "web-frontend",
+      "language": "JavaScript (Node.js)",
+      "framework": "Express",
+      "hostnames": [
+        "front-end"
+      ],
+      "ports": [
+        {
+          "port": 8079,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#runtime-configuration",
+              "code": "repo://server.js#L55-L58"
+            },
+            {
+              "page": "openwiki/operations/build-and-deploy.md#production-image-dockerfile",
+              "code": "repo://Dockerfile"
+            }
+          ]
+        },
+        {
+          "port": 8080,
+          "role": "listen",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#local-development-makefile",
+              "code": "repo://Makefile#L25-L35"
+            }
+          ]
+        },
+        {
+          "port": 8080,
+          "role": "published",
+          "evidence": [
+            {
+              "page": "openwiki/operations/build-and-deploy.md#local-development-makefile",
+              "code": "repo://Makefile#L25-L35"
+            }
+          ]
+        }
+      ],
+      "serves": [
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/",
+          "summary": "Static storefront UI from public/ (index.html, category.html, detail.html, basket.html, customer-orders.html, ...)",
+          "evidence": [
+            {
+              "page": "openwiki/frontend/static-storefront-ui.md",
+              "code": "repo://server.js#L19-L53"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/inventory/images/{path}",
+          "summary": "Stream catalogue images from inventory",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#catalogue-routes-apiinventoryindexjs",
+              "code": "repo://api/inventory/index.js#L10-L19"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/inventory/{path}",
+          "summary": "Buffered proxy of /inventory* (list, /inventory/size, /inventory/{id}) to inventory; always 200",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#catalogue-routes-apiinventoryindexjs",
+              "code": "repo://api/inventory/index.js#L17-L23"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/tags",
+          "summary": "Proxy of inventory tags",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#catalogue-routes-apiinventoryindexjs"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/basket",
+          "summary": "Current basket items",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#basket-routes-apibasketindexjs",
+              "code": "repo://api/basket/index.js#L12-L22"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "DELETE",
+          "path": "/basket",
+          "summary": "Delete basket",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#basket-routes-apibasketindexjs",
+              "code": "repo://api/basket/index.js#L12-L22"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "DELETE",
+          "path": "/basket/{id}",
+          "summary": "Remove a basket line",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#basket-routes-apibasketindexjs",
+              "code": "repo://api/basket/index.js#L12-L22"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/basket",
+          "summary": "Add item {id}; price looked up in inventory",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#server-side-pricing",
+              "code": "repo://api/basket/index.js#L110-L155"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/basket/update",
+          "summary": "Update quantity {id, quantity}",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#server-side-pricing",
+              "code": "repo://api/basket/index.js#L65-L107"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/orders",
+          "summary": "Place order for logged-in customer (relays orders service status/body)",
+          "evidence": [
+            {
+              "page": "openwiki/api/orders-and-checkout.md#post-orders-on-the-server",
+              "code": "repo://api/orders/index.js#L58-L143"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/orders",
+          "summary": "Order history for logged-in customer (returns 201)",
+          "evidence": [
+            {
+              "page": "openwiki/api/orders-and-checkout.md#order-history",
+              "code": "repo://api/orders/index.js#L20-L40"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/orders/{path}",
+          "summary": "Stream an order resource from orders",
+          "evidence": [
+            {
+              "page": "openwiki/api/orders-and-checkout.md#order-history",
+              "code": "repo://api/orders/index.js#L43-L46"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/login",
+          "summary": "Login (forwards Basic auth to user), sets session + logged_in cookie, merges basket",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#login-get-login",
+              "code": "repo://api/user/index.js#L250-L276"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/register",
+          "summary": "Register (forwards to user), merges basket",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#registration-post-register",
+              "code": "repo://api/user/index.js#L278-L296"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/customers/{id}",
+          "summary": "Session customer's record (path id ignored)",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes",
+              "code": "repo://api/user/index.js#L7-L9"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/customers",
+          "summary": "Unfiltered proxy to user service",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/addresses",
+          "summary": "Unfiltered proxy to user service",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/cards",
+          "summary": "Unfiltered proxy to user service",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/cards/{id}",
+          "summary": "Single card proxy",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/card",
+          "summary": "Last 4 digits of first card, or {status_code:500}",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes",
+              "code": "repo://api/user/index.js#L65-L107"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "GET",
+          "path": "/address",
+          "summary": "First address, or {status_code:500}",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes",
+              "code": "repo://api/user/index.js#L65-L107"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/addresses",
+          "summary": "Save address for current customer/session",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/cards",
+          "summary": "Save card for current customer/session",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "protocol": "http",
+          "method": "POST",
+          "path": "/customers",
+          "summary": "Test-only: create customer (no auth)",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#test-only-routes",
+              "code": "repo://api/user/index.js#L129-L178"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "DELETE",
+          "path": "/customers/{id}",
+          "summary": "Test-only: delete customer (no auth)",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#test-only-routes",
+              "code": "repo://api/user/index.js#L24-L43"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "DELETE",
+          "path": "/addresses/{id}",
+          "summary": "Test-only: delete address (no auth)",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#test-only-routes",
+              "code": "repo://api/user/index.js#L24-L43"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "protocol": "http",
+          "method": "DELETE",
+          "path": "/cards/{id}",
+          "summary": "Test-only: delete card (no auth)",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#test-only-routes",
+              "code": "repo://api/user/index.js#L24-L43"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      ],
+      "ops_endpoints": [
+        "GET /metrics"
+      ],
+      "calls": [
+        {
+          "target": "http://inventory",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/inventory/images/{path}",
+          "purpose": "Stream images (inventoryUrl + req.url)",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#catalogue-routes-apiinventoryindexjs",
+              "code": "repo://api/inventory/index.js#L10-L19"
+            },
+            {
+              "page": "openwiki/architecture/backend-service-endpoints.md#url-construction",
+              "code": "repo://api/endpoints.js#L6-L27"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://inventory",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/inventory/{path}",
+          "purpose": "Pass-through catalogue reads incl. query string: /inventory, /inventory/size, /inventory/{id}",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#catalogue-routes-apiinventoryindexjs",
+              "code": "repo://api/inventory/index.js#L17-L23"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://inventory",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/inventory/{id}",
+          "purpose": "Price lookup before basket add/update (wiki text: 'GET inventory/inventory/<id>')",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#basket-routes-apibasketindexjs",
+              "code": "repo://api/basket/index.js#L110-L155"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://inventory/tags",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/tags",
+          "purpose": "Tag list",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/backend-service-endpoints.md#url-construction",
+              "code": "repo://test/api/endpoints_test.js#L7-L60"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://baskets/baskets",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/baskets/{custId}/items",
+          "purpose": "Read basket",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#basket-routes-apibasketindexjs",
+              "code": "repo://api/basket/index.js#L12-L22"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://baskets/baskets",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "DELETE",
+          "path": "/baskets/{custId}",
+          "purpose": "Delete basket",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#basket-routes-apibasketindexjs"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "target": "http://baskets/baskets",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "DELETE",
+          "path": "/baskets/{custId}/items/{id}",
+          "purpose": "Remove basket line",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#basket-routes-apibasketindexjs"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "target": "http://baskets/baskets",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "POST",
+          "path": "/baskets/{custId}/items",
+          "purpose": "Add item {itemId, unitPrice}; expects 201",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#basket-routes-apibasketindexjs",
+              "code": "repo://api/basket/index.js#L146-L154"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://baskets/baskets",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "PATCH",
+          "path": "/baskets/{custId}/items",
+          "purpose": "Update item {itemId, quantity, unitPrice}; expects 202",
+          "evidence": [
+            {
+              "page": "openwiki/api/catalogue-and-basket.md#basket-routes-apibasketindexjs",
+              "code": "repo://api/basket/index.js#L98-L106"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://baskets/baskets",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/baskets/{custId}/merge?sessionId={sessionId}",
+          "purpose": "Merge anonymous basket after login/register",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#login-get-login",
+              "code": "repo://api/user/index.js#L213-L247"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://orders",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "POST",
+          "path": "/orders",
+          "purpose": "Create order from customer/address/card links and baskets/<custId>/items",
+          "evidence": [
+            {
+              "page": "openwiki/api/orders-and-checkout.md#post-orders-on-the-server",
+              "code": "repo://api/orders/index.js#L58-L143"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://orders",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/orders/search/customerId?sort=date&custId={custId}",
+          "purpose": "Order history",
+          "evidence": [
+            {
+              "page": "openwiki/api/orders-and-checkout.md#order-history",
+              "code": "repo://api/orders/index.js#L20-L40"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://orders",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/orders/{path}",
+          "purpose": "Stream an order resource (ordersUrl + req.url)",
+          "evidence": [
+            {
+              "page": "openwiki/api/orders-and-checkout.md#order-history",
+              "code": "repo://api/orders/index.js#L43-L46"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://user/login",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/login",
+          "purpose": "Login; forwards Authorization header",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#login-get-login",
+              "code": "repo://api/user/index.js#L250-L276"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://user/register",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "POST",
+          "path": "/register",
+          "purpose": "Register",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#registration-post-register",
+              "code": "repo://api/user/index.js#L278-L296"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://user/customers",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/customers/{custId}",
+          "purpose": "Customer record (topbar, POST /orders customer lookup)",
+          "evidence": [
+            {
+              "page": "openwiki/api/orders-and-checkout.md#post-orders-on-the-server",
+              "code": "repo://api/orders/index.js#L58-L143"
+            },
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes",
+              "code": "repo://api/user/index.js#L7-L9"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://user/customers",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/customers/{custId}/cards",
+          "purpose": "First card for GET /card",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes",
+              "code": "repo://api/user/index.js#L65-L107"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://user/customers",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/customers/{custId}/addresses",
+          "purpose": "First address for GET /address",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes",
+              "code": "repo://api/user/index.js#L65-L107"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://user/customers",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/customers",
+          "purpose": "Unfiltered list proxy",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "target": "http://user/customers",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "POST",
+          "path": "/customers",
+          "purpose": "Test-only create customer",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#test-only-routes",
+              "code": "repo://api/user/index.js#L129-L178"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://user/customers",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "DELETE",
+          "path": "/customers/{id}",
+          "purpose": "Test-only delete customer",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#test-only-routes",
+              "code": "repo://api/user/index.js#L24-L43"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://user/addresses",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/addresses",
+          "purpose": "Unfiltered list proxy",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "target": "http://user/addresses",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "POST",
+          "path": "/addresses",
+          "purpose": "Save address with userID",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "target": "http://user/addresses",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "DELETE",
+          "path": "/addresses/{id}",
+          "purpose": "Test-only delete address",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#test-only-routes",
+              "code": "repo://api/user/index.js#L24-L43"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "http://user/cards",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/cards",
+          "purpose": "Unfiltered list proxy",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "target": "http://user/cards",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "GET",
+          "path": "/cards/{id}",
+          "purpose": "Single card proxy",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "target": "http://user/cards",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "POST",
+          "path": "/cards",
+          "purpose": "Save card with userID",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#customer-data-routes"
+            }
+          ],
+          "confidence": "wiki-only"
+        },
+        {
+          "target": "http://user/cards",
+          "url_source": "literal",
+          "protocol": "http",
+          "method": "DELETE",
+          "path": "/cards/{id}",
+          "purpose": "Test-only delete card",
+          "evidence": [
+            {
+              "page": "openwiki/api/user-accounts-and-auth.md#test-only-routes",
+              "code": "repo://api/user/index.js#L24-L43"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "runtime",
+          "url_source": "runtime",
+          "protocol": "http",
+          "method": "GET",
+          "purpose": "Follows the customer's HAL _links.addresses and _links.cards (from the user service response) during POST /orders",
+          "evidence": [
+            {
+              "page": "openwiki/api/orders-and-checkout.md#post-orders-on-the-server",
+              "code": "repo://api/orders/index.js#L58-L143"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      ],
+      "messaging": [],
+      "infra": [
+        {
+          "kind": "cache",
+          "name": "session-db",
+          "technology": "Redis session store (connect-redis) when SESSION_REDIS is set; otherwise in-memory",
+          "evidence": [
+            {
+              "page": "openwiki/architecture/server-composition.md",
+              "code": "repo://config.js#L7-L21"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "All backend base URLs come from api/endpoints.js: http://inventory, http://inventory/tags, http://baskets/baskets, http://orders, http://user/{customers,addresses,cards,login,register}; '--domain=<suffix>' appends '.<suffix>' to each hostname. No per-service env override.",
+        "Hostname 'front-end' comes from 'make e2e', which runs against http://front-end:8080 on the test_default network (dev setup). The image is ${GROUP}/front-end. The production hostname, and whether traffic arrives via the edge-router named in test/docker-compose.yml, is not stated.",
+        "Port: PORT env, default 8079 (production image EXPOSE 8079); 'make server' runs with PORT=8080 published on 8080.",
+        "The POST /orders body the front-end sends uses customer/address/card links from user and items = baskets/<custId>/items."
+      ],
+      "evidence": [
+        {
+          "page": "openwiki/quickstart.md",
+          "code": "repo://package.json#L6-L10"
+        },
+        {
+          "page": "openwiki/architecture/server-composition.md",
+          "code": "repo://server.js#L19-L53"
+        }
+      ]
+    }
+  ],
+  "libraries": [],
+  "unclassified": [],
+  "open_questions": [
+    "basket-svc: which hostname do other services use to reach the baskets service? The wiki names image acmedemo/baskets and spring.application.name=baskets but no compose service name or Kubernetes Service.",
+    "billing-svc: which port does the billing container actually listen on? Compose maps 8082 -> 80 but the binary defaults to 8080 and the Dockerfiles that would pass -port=80 are not in the repo.",
+    "dispatch-svc: is 'dispatch' (the docker-compose-zipkin.yml service key) the hostname other services use in the shared deployment? No Kubernetes Service or shared compose file is described.",
+    "fulfil-worker: what hostname / compose service name is it deployed under? The wiki does not say (it serves only /health and /prometheus, so this matters only for monitoring).",
+    "identity: which port does the deployed user service listen on - 8080 (release image) or 8084 (binary default / dev image)? docker-compose.yml maps to container port 80, which matches neither.",
+    "inventory-svc: which port does the deployed inventory service listen on - 8080 (image command) or 80 (binary default, and the compose/container-test target)?",
+    "orders: in production, which hosts/paths do the customer, address, card and items URIs point at? They are supplied at runtime in the POST /orders body; the wiki's example uses http://user/... and http://carts/carts/{id}/items, the test mock uses /baskets/{id}/items.",
+    "orders: is a non-empty 'domain' suffix used in any deployment (changing billing/dispatch hostnames)?",
+    "storefront: what hostname/port does the front-end use in production, and does it sit behind the edge-router listed in test/docker-compose.yml? Only the dev name front-end:8080 is stated.",
+    "storefront: the wiki's test/docker-compose.yml names hosts inventory, baskets, orders, user, dispatch, fulfil-worker, billing and edge-router. No wiki describes the edge-router; which repo, if any, builds it?",
+    "cross-repo: basket-svc's own wiki names no hostname, while storefront calls http://baskets/baskets and its test/docker-compose.yml runs a 'baskets' host; confirm in the matching step."
+  ]
+}

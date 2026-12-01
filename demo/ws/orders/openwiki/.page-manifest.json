@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/service-overview.md": {
+      "pageVersion": "sha256:63ded640751fda40dd082d15b6363e4449b97aa54fbd1532bb96316858fa234e",
+      "completedBy": "claude-code",
+      "completedRunId": "f9b915ee-f236-4148-b5be-753d5b756c15",
+      "gitHead": "d7a0d17d8bba5e586874547f9b38a282a82f5314",
+      "sourceFingerprint": "sha256:ff392520a805033b9d460759783ea8f78f94a5583fa68fa5af3ec16afecf9547"
+    },
+    "/openwiki/concepts/order-data-model.md": {
+      "pageVersion": "sha256:ef7a82ffc40a16fb5471f1d8f18860558ffd149350cf89425ae7bf0c8af74479",
+      "completedBy": "claude-code",
+      "completedRunId": "f9b915ee-f236-4148-b5be-753d5b756c15",
+      "gitHead": "d7a0d17d8bba5e586874547f9b38a282a82f5314",
+      "sourceFingerprint": "sha256:ff392520a805033b9d460759783ea8f78f94a5583fa68fa5af3ec16afecf9547"
+    },
+    "/openwiki/integrations/downstream-services.md": {
+      "pageVersion": "sha256:6611f43e7fc34e523bc99c0deeef93d54126c79d271e0bdb6ee3c4d521bc0953",
+      "completedBy": "claude-code",
+      "completedRunId": "f9b915ee-f236-4148-b5be-753d5b756c15",
+      "gitHead": "d7a0d17d8bba5e586874547f9b38a282a82f5314",
+      "sourceFingerprint": "sha256:ff392520a805033b9d460759783ea8f78f94a5583fa68fa5af3ec16afecf9547"
+    },
+    "/openwiki/operations/configuration-and-observability.md": {
+      "pageVersion": "sha256:e46974705d8d58611bd8baba5d31dcdda5d835112edc092b72692a69d01b3ebf",
+      "completedBy": "claude-code",
+      "completedRunId": "f9b915ee-f236-4148-b5be-753d5b756c15",
+      "gitHead": "d7a0d17d8bba5e586874547f9b38a282a82f5314",
+      "sourceFingerprint": "sha256:ff392520a805033b9d460759783ea8f78f94a5583fa68fa5af3ec16afecf9547"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:37c82fa52c9c2a2b2b86ca474554efdf11046438a50cfa1e12e39b940600827a",
+      "completedBy": "claude-code",
+      "completedRunId": "f9b915ee-f236-4148-b5be-753d5b756c15",
+      "gitHead": "d7a0d17d8bba5e586874547f9b38a282a82f5314",
+      "sourceFingerprint": "sha256:ff392520a805033b9d460759783ea8f78f94a5583fa68fa5af3ec16afecf9547"
+    },
+    "/openwiki/testing/test-strategy.md": {
+      "pageVersion": "sha256:835c77332b042e2dd71b4793a86c9585b31f384cfc58bcc2596527ad5fd652a0",
+      "completedBy": "claude-code",
+      "completedRunId": "f9b915ee-f236-4148-b5be-753d5b756c15",
+      "gitHead": "d7a0d17d8bba5e586874547f9b38a282a82f5314",
+      "sourceFingerprint": "sha256:ff392520a805033b9d460759783ea8f78f94a5583fa68fa5af3ec16afecf9547"
+    },
+    "/openwiki/workflows/order-placement.md": {
+      "pageVersion": "sha256:c9ba62c3ef8bc6dcd135680d47c6720e941a15597fa75309dc58e3ec67ffe514",
+      "completedBy": "claude-code",
+      "completedRunId": "f9b915ee-f236-4148-b5be-753d5b756c15",
+      "gitHead": "d7a0d17d8bba5e586874547f9b38a282a82f5314",
+      "sourceFingerprint": "sha256:ff392520a805033b9d460759783ea8f78f94a5583fa68fa5af3ec16afecf9547"
+    }
+  }
+}

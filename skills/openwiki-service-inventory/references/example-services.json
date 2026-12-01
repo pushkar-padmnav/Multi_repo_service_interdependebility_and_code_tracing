@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-01-15T10:00:00Z",
+  "source": "openwiki-files",
+  "repos": ["checkout-api", "pricing-engine", "common-models"],
+  "services": [
+    {
+      "id": "checkout-api/checkout-api",
+      "repo": "checkout-api",
+      "name": "checkout-api",
+      "kind": "http-api",
+      "language": "Kotlin",
+      "framework": "Ktor",
+      "hostnames": ["checkout"],
+      "ports": [{ "port": 8080, "role": "listen", "evidence": [{ "page": "openwiki/operations/deploy.md#ports", "code": "repo://Dockerfile#L12-L12" }] }],
+      "serves": [
+        {
+          "protocol": "http", "method": "POST", "path": "/checkouts", "summary": "Start a checkout",
+          "evidence": [{ "page": "openwiki/api/routes.md#post-checkouts", "code": "repo://src/Routes.kt#L20-L41" }],
+          "confidence": "evidenced"
+        }
+      ],
+      "ops_endpoints": ["/healthz"],
+      "calls": [
+        {
+          "target": "${PRICING_URL}/quote", "url_source": "env", "protocol": "http", "method": "POST", "path": "/quote",
+          "purpose": "Price the basket",
+          "evidence": [{ "page": "openwiki/integrations/pricing.md#quote-call", "code": "repo://src/PricingClient.kt#L8-L30" }],
+          "confidence": "evidenced"
+        },
+        {
+          "target": "runtime", "url_source": "runtime", "protocol": "http", "method": "GET",
+          "purpose": "Follows the receipt link returned by the payment provider",
+          "evidence": [{ "page": "openwiki/architecture/flow.md#receipts" }],
+          "confidence": "wiki-only"
+        }
+      ],
+      "messaging": [
+        {
+          "direction": "publishes", "broker": "Kafka", "destination": "checkout.completed", "message_type": "CheckoutCompleted",
+          "evidence": [{ "page": "openwiki/integrations/events.md#checkout-completed", "code": "repo://src/Events.kt#L5-L19" }],
+          "confidence": "evidenced"
+        }
+      ],
+      "infra": [{ "kind": "database", "name": "checkout-db", "technology": "Postgres" }],
+      "notes": ["PRICING_URL defaults to http://pricing:9000 in the compose file described on openwiki/operations/deploy.md"],
+      "evidence": [{ "page": "openwiki/index.md" }]
+    }
+  ],
+  "libraries": [{ "repo": "common-models", "name": "common-models", "notes": "Shared DTOs, no runtime" }],
+  "unclassified": [{ "repo": "pricing-engine", "reason": "Wiki describes the algorithm only; no deployment, port or endpoint information" }],
+  "open_questions": ["pricing-engine: which hostname and port does it listen on? The wiki does not say."]
+}

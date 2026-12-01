@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-11-30T00:00:00Z",
+  "items": [
+    {
+      "service_id": "dispatch-svc/dispatch",
+      "kind": "serves",
+      "method": "POST",
+      "path": "/dispatch",
+      "accepts": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "works.acme.lamps.dispatch.entities.Shipment",
+        "body": { "id": "3f0c2a8e-7d41-4b6a-9c3e-1a2b3c4d5e6f", "name": "lamp-order-42" },
+        "fields": [
+          { "path": "id", "type": "string", "source": "example", "note": "Optional. If omitted, the no-arg constructor generates a random UUID; if supplied, the setter overwrites the generated value." },
+          { "path": "name", "type": "string", "source": "example", "note": "Quickstart curl sends only {\"name\":\"lamp-1\"}. No validation described." }
+        ],
+        "notes": [
+          "Quickstart example request: curl -X POST localhost:8080/dispatch -H 'Content-Type: application/json' -d '{\"name\":\"lamp-1\"}'",
+          "Receiver adds a server-generated UUID id when the client omits id.",
+          "The wiki does not say whether unknown properties are rejected or ignored for Shipment (it states ignore-unknown only for HealthCheck)."
+        ],
+        "evidence": [
+          { "page": "openwiki/api/http-endpoints.md#post-dispatch--enqueue-a-shipment", "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L36-L49" },
+          { "page": "openwiki/api/http-endpoints.md#shipment", "code": "repo://src/main/java/works/acme/lamps/dispatch/entities/Shipment.java#L9-L44" },
+          { "page": "openwiki/quickstart.md" }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "works.acme.lamps.dispatch.entities.Shipment",
+        "body": { "id": "3f0c2a8e-7d41-4b6a-9c3e-1a2b3c4d5e6f", "name": "lamp-order-42" },
+        "fields": [
+          { "path": "id", "type": "string", "source": "example", "note": "Echo of the request id, or the server-generated UUID if the request omitted it." },
+          { "path": "name", "type": "string", "source": "example" }
+        ],
+        "notes": [
+          "HTTP 201 Created; the same Shipment instance is echoed back.",
+          "201 is returned even when publishing to RabbitMQ fails (exception swallowed), so it does not guarantee enqueueing."
+        ],
+        "evidence": [
+          { "page": "openwiki/api/http-endpoints.md#post-dispatch--enqueue-a-shipment", "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L36-L49" }
+        ]
+      }
+    },
+    {
+      "service_id": "dispatch-svc/dispatch",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/dispatch",
+      "accepts": {
+        "status": "none",
+        "body": null,
+        "notes": ["GET: no request body; no path or query parameters."],
+        "evidence": [
+          { "page": "openwiki/api/http-endpoints.md#endpoints", "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L26-L34" }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "type_name": "String",
+        "body": "GET ALL Dispatch Resource.",
+        "fields": [],
+        "notes": [
+          "HTTP 200 with a fixed plain string (placeholder; no lookup).",
+          "Response media type is not stated in the wiki."
+        ],
+        "evidence": [
+          { "page": "openwiki/api/http-endpoints.md#endpoints", "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L26-L34" }
+        ]
+      }
+    },
+    {
+      "service_id": "dispatch-svc/dispatch",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/dispatch/{id}",
+      "accepts": {
+        "status": "none",
+        "body": null,
+        "path_params": { "id": "42" },
+        "notes": ["GET: no request body. Path variable id is interpolated into the response text; its type is not stated in the wiki."],
+        "evidence": [
+          { "page": "openwiki/api/http-endpoints.md#endpoints", "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L26-L34" }
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "type_name": "String",
+        "body": "GET Dispatch Resource with id: 42",
+        "fields": [],
+        "notes": [
+          "HTTP 200 with fixed text interpolating the path id (placeholder; no lookup).",
+          "Response media type is not stated in the wiki."
+        ],
+        "evidence": [
+          { "page": "openwiki/api/http-endpoints.md#endpoints", "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L26-L34" }
+        ]
+      }
+    },
+    {
+      "service_id": "dispatch-svc/dispatch",
+      "kind": "messaging",
+      "direction": "publishes",
+      "destination": "dispatch-task",
+      "message": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "works.acme.lamps.dispatch.entities.Shipment",
+        "body": { "id": "3f0c2a8e-7d41-4b6a-9c3e-1a2b3c4d5e6f", "name": "lamp-order-42" },
+        "fields": [
+          { "path": "id", "type": "string", "source": "example", "note": "Traced: the Shipment bound from the POST /dispatch body; client-supplied id or server-generated UUID." },
+          { "path": "name", "type": "string", "source": "example", "note": "Traced from the POST /dispatch request name." }
+        ],
+        "notes": [
+          "Published with rabbitTemplate.convertAndSend(\"dispatch-task\", shipment): routing key dispatch-task on the default (nameless) exchange, so it lands directly in queue dispatch-task, not via dispatch-task-exchange.",
+          "Serialised by Jackson2JsonMessageConverter; the converter also sets type-id headers (e.g. __TypeId__) naming the Java class. The exact header value is not given in the wiki.",
+          "Queue dispatch-task is declared non-durable. No publisher confirms or retry; failed publishes are dropped silently.",
+          "The consumer is outside this repository."
+        ],
+        "evidence": [
+          { "page": "openwiki/integrations/rabbitmq-messaging.md#publishing-path", "code": "repo://src/main/java/works/acme/lamps/dispatch/controllers/DispatchController.java#L43-L43" },
+          { "page": "openwiki/integrations/rabbitmq-messaging.md#publishing-path", "code": "repo://src/main/java/works/acme/lamps/dispatch/configuration/RabbitMqConfiguration.java#L43-L48" }
+        ]
+      }
+    }
+  ],
+  "open_questions": [
+    "dispatch-svc POST /dispatch: does Shipment deserialisation reject or ignore unknown JSON properties? The wiki states ignore-unknown only for HealthCheck.",
+    "dispatch-svc GET /dispatch and GET /dispatch/{id}: what Content-Type do the plain-string responses carry, and what type is the {id} path variable?",
+    "dispatch-svc dispatch-task messages: what exact __TypeId__ header value does Jackson2JsonMessageConverter set? The fully qualified works.acme.lamps.dispatch.entities.Shipment is likely but not stated, and a consumer using a different class name may depend on it."
+  ]
+}
