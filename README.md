@@ -25,7 +25,7 @@ own API key (Claude by default), and every run can be traced in **LangSmith**.
 | 7 | Skill 4 `openwiki-map-verify`: check the map against the payloads, list what needs a human | `service-map/verification.json` |
 | 8 | Save everything to Postgres | `trace_results` table |
 
-**Skills 1 to 4** each run as one Deep Agents agent (`backend/app/agent.py`):
+**Skills 1 tclo 4** each run as one Deep Agents agent (`backend/app/agent.py`):
 
 - `create_deep_agent(model=..., skills=["/skills/"], backend=FilesystemBackend(root_dir=<workspace>, virtual_mode=True))`.
   The agent sees only that step's workspace and loads the skills from `skills/` the

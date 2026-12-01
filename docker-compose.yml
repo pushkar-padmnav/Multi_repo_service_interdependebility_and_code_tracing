@@ -25,7 +25,11 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-mri}:${POSTGRES_PASSWORD:-mri}@db:5432/${POSTGRES_DB:-mri}
+      # the app builds DATABASE_URL from POSTGRES_* (URL-escaped); set DATABASE_URL in .env to use another database
+      DB_HOST: db
+      POSTGRES_USER: ${POSTGRES_USER:-mri}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mri}
+      POSTGRES_DB: ${POSTGRES_DB:-mri}
       WORKER_MODE: external
     ports:
       - "${APP_PORT:-8000}:8000"
@@ -42,7 +46,11 @@ services:
     command: ["python", "-m", "app.worker"]
     env_file: .env
     environment:
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-mri}:${POSTGRES_PASSWORD:-mri}@db:5432/${POSTGRES_DB:-mri}
+      # the app builds DATABASE_URL from POSTGRES_* (URL-escaped); set DATABASE_URL in .env to use another database
+      DB_HOST: db
+      POSTGRES_USER: ${POSTGRES_USER:-mri}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mri}
+      POSTGRES_DB: ${POSTGRES_DB:-mri}
       WORKER_MODE: external
     volumes:
       - appdata:/data

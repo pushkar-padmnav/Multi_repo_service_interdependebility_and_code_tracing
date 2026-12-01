@@ -13,7 +13,20 @@ if _env.exists():
             _k, _v = _line.split("=", 1)
             os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+psycopg://mri:mri@localhost:5432/mri")
+def _database_url() -> str:
+    """DATABASE_URL if set; otherwise built from POSTGRES_* parts, URL-escaped so passwords may contain @ : / # etc."""
+    if os.getenv("DATABASE_URL"):
+        return os.environ["DATABASE_URL"]
+    from urllib.parse import quote
+    user = quote(os.getenv("POSTGRES_USER", "mri"), safe="")
+    password = quote(os.getenv("POSTGRES_PASSWORD", "mri"), safe="")
+    host = os.getenv("DB_HOST", "localhost")
+    port = os.getenv("DB_PORT", "5432")
+    name = quote(os.getenv("POSTGRES_DB", "mri"), safe="")
+    return f"postgresql+psycopg://{user}:{password}@{host}:{port}/{name}"
+
+
+DATABASE_URL = _database_url()
 SECRET_KEY = os.getenv("SECRET_KEY", "change-me-in-.env")
 SESSION_HOURS = int(os.getenv("SESSION_HOURS", "24"))
 DATA_DIR = Path(os.getenv("DATA_DIR", str(ROOT_DIR / "data"))).resolve()
