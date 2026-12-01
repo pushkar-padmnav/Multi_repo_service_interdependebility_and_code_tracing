@@ -60,6 +60,7 @@ You only need **Docker** (Docker Desktop on Windows/macOS).
 cp .env.example .env     # Windows: copy .env.example .env
 # edit .env: SECRET_KEY, ADMIN_PASSWORD, ANTHROPIC_API_KEY, optionally LANGSMITH_API_KEY
 docker compose up -d --build
+Also add the ANTHROPIC_API_KEY in UI under settings
 ```
 
 or `.\start.ps1` (Windows) / `./start.sh` (macOS, Linux). Open http://localhost:8000 and
