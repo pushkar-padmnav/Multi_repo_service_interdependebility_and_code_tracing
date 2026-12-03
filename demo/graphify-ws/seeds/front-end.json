@@ -1,0 +1,222 @@
+{
+ "repo": "front-end",
+ "generated_at": "2026-12-03T11:39:57+00:00",
+ "seeds": [
+  {
+   "id": "api_cart_index",
+   "label": "index.js",
+   "file": "api/cart/index.js",
+   "line": 1,
+   "why": "imports express,request",
+   "callables": [],
+   "whole_file": true
+  },
+  {
+   "id": "api_catalogue_index",
+   "label": "index.js",
+   "file": "api/catalogue/index.js",
+   "line": 1,
+   "why": "imports express,request",
+   "callables": [],
+   "whole_file": true
+  },
+  {
+   "id": "api_metrics_index",
+   "label": "index.js",
+   "file": "api/metrics/index.js",
+   "line": 1,
+   "why": "imports express",
+   "callables": [
+    "s()",
+    "observe()",
+    "middleware()"
+   ],
+   "whole_file": false
+  },
+  {
+   "id": "api_orders_index",
+   "label": "index.js",
+   "file": "api/orders/index.js",
+   "line": 1,
+   "why": "imports express,request",
+   "callables": [],
+   "whole_file": true
+  },
+  {
+   "id": "api_user_index",
+   "label": "index.js",
+   "file": "api/user/index.js",
+   "line": 1,
+   "why": "imports express,request",
+   "callables": [],
+   "whole_file": true
+  },
+  {
+   "id": "config",
+   "label": "config.js",
+   "file": "config.js",
+   "line": 1,
+   "why": "imports express-session",
+   "callables": [],
+   "whole_file": true
+  },
+  {
+   "id": "helpers_index",
+   "label": "index.js",
+   "file": "helpers/index.js",
+   "line": 1,
+   "why": "imports request",
+   "callables": [],
+   "whole_file": true
+  },
+  {
+   "id": "server",
+   "label": "server.js",
+   "file": "server.js",
+   "line": 1,
+   "why": "imports express,express-session,request",
+   "callables": [],
+   "whole_file": true
+  }
+ ],
+ "deployment": [
+  {
+   "file": "Dockerfile",
+   "line": 4,
+   "kind": "dockerfile-expose",
+   "port": 8079
+  },
+  {
+   "file": "test/docker-compose.yml",
+   "line": 4,
+   "kind": "compose-service",
+   "service": "edge-router",
+   "hostname": "edge-router",
+   "image": "weaveworksdemos/edge-router",
+   "ports": [
+    "80:80"
+   ],
+   "self": false
+  },
+  {
+   "file": "test/docker-compose.yml",
+   "line": 12,
+   "kind": "compose-service",
+   "service": "catalogue",
+   "hostname": "catalogue",
+   "image": "weaveworksdemos/catalogue",
+   "ports": [],
+   "self": false
+  },
+  {
+   "file": "test/docker-compose.yml",
+   "line": 18,
+   "kind": "compose-service",
+   "service": "catalogue-db",
+   "hostname": "catalogue-db",
+   "image": "weaveworksdemos/catalogue-db",
+   "ports": [],
+   "self": false
+  },
+  {
+   "file": "test/docker-compose.yml",
+   "line": 26,
+   "kind": "compose-service",
+   "service": "carts",
+   "hostname": "carts",
+   "image": "weaveworksdemos/carts",
+   "ports": [],
+   "self": false
+  },
+  {
+   "file": "test/docker-compose.yml",
+   "line": 32,
+   "kind": "compose-service",
+   "service": "carts-db",
+   "hostname": "carts-db",
+   "image": "mongo",
+   "ports": [],
+   "self": false
+  },
+  {
+   "file": "test/docker-compose.yml",
+   "line": 38,
+   "kind": "compose-service",
+   "service": "orders",
+   "hostname": "orders",
+   "image": "weaveworksdemos/orders",
+   "ports": [],
+   "self": false
+  },
+  {
+   "file": "test/docker-compose.yml",
+   "line": 44,
+   "kind": "compose-service",
+   "service": "orders-db",
+   "hostname": "orders-db",
+   "image": "mongo",
+   "ports": [],
+   "self": false
+  },
+  {
+   "file": "test/docker-compose.yml",
+   "line": 50,
+   "kind": "compose-service",
+   "service": "shipping",
+   "hostname": "shipping",
+   "image": "weaveworksdemos/shipping",
+   "ports": [],
+   "self": false
+  },
+  {
+   "file": "test/docker-compose.yml",
+   "line": 56,
+   "kind": "compose-service",
+   "service": "queue-master",
+   "hostname": "queue-master",
+   "image": "weaveworksdemos/queue-master",
+   "ports": [],
+   "self": false
+  },
+  {
+   "file": "test/docker-compose.yml",
+   "line": 64,
+   "kind": "compose-service",
+   "service": "rabbitmq",
+   "hostname": "rabbitmq",
+   "image": "rabbitmq:3",
+   "ports": [],
+   "self": false
+  },
+  {
+   "file": "test/docker-compose.yml",
+   "line": 70,
+   "kind": "compose-service",
+   "service": "payment",
+   "hostname": "payment",
+   "image": "weaveworksdemos/payment",
+   "ports": [],
+   "self": false
+  },
+  {
+   "file": "test/docker-compose.yml",
+   "line": 81,
+   "kind": "compose-service",
+   "service": "user",
+   "hostname": "user",
+   "image": "weaveworksdemos/user",
+   "ports": [],
+   "self": false
+  },
+  {
+   "file": "test/docker-compose.yml",
+   "line": 88,
+   "kind": "compose-service",
+   "service": "user-db",
+   "hostname": "user-db",
+   "image": "weaveworksdemos/user-db",
+   "ports": [],
+   "self": false
+  }
+ ]
+}

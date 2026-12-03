@@ -1,0 +1,106 @@
+{
+ "repo": "shipping",
+ "generated_at": "2026-12-03T11:39:57+00:00",
+ "seeds": [
+  {
+   "id": "src_main_java_works_weave_socks_shipping_configuration_prometheusautoconfiguration",
+   "label": "PrometheusAutoConfiguration.java",
+   "file": "src/main/java/works/weave/socks/shipping/configuration/PrometheusAutoConfiguration.java",
+   "line": 1,
+   "why": "imports org.springframework.boot.web.servlet.ServletRegistrationBean",
+   "callables": [
+    ".springBootMetricsCollector()",
+    ".prometheusMetricsServletRegistrationBean()"
+   ],
+   "whole_file": false
+  },
+  {
+   "id": "src_main_java_works_weave_socks_shipping_configuration_rabbitmqconfiguration_rabbitmqconfiguration_rabbittemplate",
+   "label": ".rabbitTemplate()",
+   "file": "src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java",
+   "line": 43,
+   "why": "network-client-call:RabbitTemplate"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_shipping_configuration_webmvcconfig",
+   "label": "WebMvcConfig.java",
+   "file": "src/main/java/works/weave/socks/shipping/configuration/WebMvcConfig.java",
+   "line": 1,
+   "why": "imports org.springframework.web.servlet.handler.MappedInterceptor",
+   "callables": [
+    ".httpMonitoringInterceptor()",
+    ".myMappedInterceptor()"
+   ],
+   "whole_file": false
+  },
+  {
+   "id": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_getshipping",
+   "label": ".getShipping()",
+   "file": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java",
+   "line": 26,
+   "why": "route-annotation:RequestMapping"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_getshippingbyid",
+   "label": ".getShippingById()",
+   "file": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java",
+   "line": 31,
+   "why": "route-annotation:RequestMapping"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_postshipping",
+   "label": ".postShipping()",
+   "file": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java",
+   "line": 36,
+   "why": "route-annotation:RequestMapping; network-client-call:RabbitTemplate"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_gethealth",
+   "label": ".getHealth()",
+   "file": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java",
+   "line": 51,
+   "why": "route-annotation:RequestMapping; network-client-call:RabbitTemplate"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_shipping_middleware_httpmonitoringinterceptor",
+   "label": "HTTPMonitoringInterceptor.java",
+   "file": "src/main/java/works/weave/socks/shipping/middleware/HTTPMonitoringInterceptor.java",
+   "line": 1,
+   "why": "imports org.springframework.data.rest.webmvc.support.JpaHelper,org.springframework.web.servlet.HandlerInterceptor,org.springframework.web.servlet.ModelAndView,org.springframework.web.servlet.mvc.condition.PatternsRequestCondition,org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping",
+   "callables": [
+    ".preHandle()",
+    ".postHandle()",
+    ".afterCompletion()",
+    ".getMatchingURLPattern()",
+    ".getUrlPatterns()"
+   ],
+   "whole_file": false
+  }
+ ],
+ "deployment": [
+  {
+   "file": "docker-compose-zipkin.yml",
+   "line": 4,
+   "kind": "compose-service",
+   "service": "shipping",
+   "hostname": "shipping",
+   "image": "weaveworksdemos/shipping",
+   "ports": [
+    "8080:80"
+   ],
+   "self": true
+  },
+  {
+   "file": "docker-compose-zipkin.yml",
+   "line": 21,
+   "kind": "compose-service",
+   "service": "zipkin",
+   "hostname": "zipkin",
+   "image": "openzipkin/zipkin",
+   "ports": [
+    "9411:9411"
+   ],
+   "self": false
+  }
+ ]
+}

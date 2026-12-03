@@ -1,0 +1,100 @@
+{
+ "repo": "payment",
+ "nodes": [
+  {
+   "id": "service:payment/payment",
+   "type": "service",
+   "repo": "payment",
+   "name": "payment",
+   "kind": "http-api",
+   "language": "go",
+   "framework": "gorilla-mux",
+   "hostnames": [
+    "payment"
+   ],
+   "ports": [
+    {
+     "port": 8080,
+     "role": "listen"
+    },
+    {
+     "port": 8082,
+     "role": "published"
+    },
+    {
+     "port": 80,
+     "role": "service"
+    }
+   ],
+   "evidence": [
+    {
+     "file": "cmd/paymentsvc/main.go",
+     "lines": "L26"
+    }
+   ],
+   "notes": [],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:payment:POST /paymentAuth",
+   "type": "route",
+   "repo": "payment",
+   "service": "payment",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/paymentAuth",
+   "handler": "transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "transport.go",
+     "lines": "L29"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "infra:payment:zipkin",
+   "type": "infra",
+   "repo": "payment",
+   "service": "payment",
+   "kind": "tracing",
+   "name": "zipkin",
+   "technology": "zipkin",
+   "evidence": [
+    {
+     "file": "cmd/paymentsvc/main.go",
+     "lines": "L54"
+    }
+   ],
+   "_origin": "llm-walk"
+  }
+ ],
+ "edges": [
+  {
+   "source": "transport",
+   "target": "route:payment:POST /paymentAuth",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  }
+ ],
+ "seed_verdicts": [
+  {
+   "seed": "cmd_paymentsvc_main",
+   "verdict": "network",
+   "note": "main: listens on :8080 (flag), optional Zipkin HTTP collector from ZIPKIN env"
+  },
+  {
+   "seed": "transport",
+   "verdict": "network",
+   "note": "serves POST /paymentAuth; /health and /metrics are ops"
+  },
+  {
+   "seed": "wiring",
+   "verdict": "none",
+   "note": "wires service, middleware and prometheus; no network calls"
+  }
+ ],
+ "updated_at": "2026-12-03T11:41:24+00:00"
+}

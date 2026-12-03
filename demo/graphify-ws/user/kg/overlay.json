@@ -1,0 +1,436 @@
+{
+ "repo": "user",
+ "nodes": [
+  {
+   "id": "service:user/user",
+   "type": "service",
+   "repo": "user",
+   "name": "user",
+   "kind": "http-api",
+   "language": "go",
+   "framework": "gorilla-mux/go-kit",
+   "hostnames": [
+    "user"
+   ],
+   "ports": [
+    {
+     "port": 8084,
+     "role": "listen"
+    },
+    {
+     "port": 8080,
+     "role": "published"
+    },
+    {
+     "port": 80,
+     "role": "service"
+    }
+   ],
+   "evidence": [
+    {
+     "file": "main.go",
+     "lines": "L46"
+    }
+   ],
+   "notes": [],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:GET /login",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/login",
+   "handler": "api_transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L38"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:POST /register",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/register",
+   "handler": "api_transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L44"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:GET /customers/{id}",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/customers/{id}",
+   "handler": "api_transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L50"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:GET /cards/{id}",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/cards/{id}",
+   "handler": "api_transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L56"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:GET /addresses/{id}",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/addresses/{id}",
+   "handler": "api_transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L62"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:POST /customers",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/customers",
+   "handler": "api_transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L68"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:POST /addresses",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/addresses",
+   "handler": "api_transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L74"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:POST /cards",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/cards",
+   "handler": "api_transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L80"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:DELETE /{entity}/{id}",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "DELETE",
+   "path": "/{entity}/{id}",
+   "handler": "api_transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L86"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "infra:user:user-db",
+   "type": "infra",
+   "repo": "user",
+   "service": "user",
+   "kind": "database",
+   "name": "user-db",
+   "technology": "mongodb",
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "lines": "L16"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "infra:user:zipkin",
+   "type": "infra",
+   "repo": "user",
+   "service": "user",
+   "kind": "tracing",
+   "name": "zipkin",
+   "technology": "zipkin",
+   "evidence": [
+    {
+     "file": "main.go",
+     "lines": "L45"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:GET /customers",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/customers",
+   "handler": "api_transport_makehttphandler",
+   "summary": "PathPrefix /customers: list customers",
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L50"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:GET /customers/{id}/addresses",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/customers/{id}/addresses",
+   "handler": "api_transport_makehttphandler",
+   "summary": "PathPrefix /customers; decodeGetRequest Attr=addresses",
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L50"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:GET /customers/{id}/cards",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/customers/{id}/cards",
+   "handler": "api_transport_makehttphandler",
+   "summary": "PathPrefix /customers; decodeGetRequest Attr=cards",
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L50"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:GET /cards",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/cards",
+   "handler": "api_transport_makehttphandler",
+   "summary": "PathPrefix /cards: list cards",
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L56"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:user:GET /addresses",
+   "type": "route",
+   "repo": "user",
+   "service": "user",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/addresses",
+   "handler": "api_transport_makehttphandler",
+   "summary": "PathPrefix /addresses: list addresses",
+   "evidence": [
+    {
+     "file": "api/transport.go",
+     "lines": "L62"
+    }
+   ],
+   "_origin": "llm-walk"
+  }
+ ],
+ "edges": [
+  {
+   "source": "api_transport",
+   "target": "route:user:GET /login",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_transport",
+   "target": "route:user:POST /register",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_transport",
+   "target": "route:user:GET /customers/{id}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_transport",
+   "target": "route:user:GET /cards/{id}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_transport",
+   "target": "route:user:GET /addresses/{id}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_transport",
+   "target": "route:user:POST /customers",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_transport",
+   "target": "route:user:POST /addresses",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_transport",
+   "target": "route:user:POST /cards",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_transport",
+   "target": "route:user:DELETE /{entity}/{id}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_transport_makehttphandler",
+   "target": "route:user:GET /customers",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_transport_makehttphandler",
+   "target": "route:user:GET /customers/{id}/addresses",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_transport_makehttphandler",
+   "target": "route:user:GET /customers/{id}/cards",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_transport_makehttphandler",
+   "target": "route:user:GET /cards",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_transport_makehttphandler",
+   "target": "route:user:GET /addresses",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  }
+ ],
+ "seed_verdicts": [
+  {
+   "seed": "api_transport",
+   "verdict": "network",
+   "note": "serves user routes; /health and /metrics skipped"
+  },
+  {
+   "seed": "main",
+   "verdict": "network",
+   "note": "listens on port 8084; mongo and zipkin infra"
+  }
+ ],
+ "updated_at": "2026-12-03T11:48:51+00:00"
+}

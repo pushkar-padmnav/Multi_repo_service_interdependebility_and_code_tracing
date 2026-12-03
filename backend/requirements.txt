@@ -11,3 +11,5 @@ langchain-anthropic>=1.7.13
 langchain-openai>=1.1
 langchain-google-genai>=4.4.3
 langsmith>=0.16.2
+# Graphify: tree-sitter code graphs for the "Graphify, no wiki" engine (no LLM)
+graphifyy==0.9.125

@@ -1,0 +1,103 @@
+{
+ "repo": "queue-master",
+ "nodes": [
+  {
+   "id": "service:queue-master/queue-master",
+   "type": "service",
+   "repo": "queue-master",
+   "name": "queue-master",
+   "kind": "worker",
+   "language": "java",
+   "framework": "spring-boot",
+   "hostnames": [],
+   "ports": [
+    {
+     "port": 8080,
+     "role": "listen"
+    },
+    {
+     "port": 80,
+     "role": "listen"
+    }
+   ],
+   "evidence": [
+    {
+     "file": "src/main/resources/application.properties",
+     "lines": "L1"
+    }
+   ],
+   "notes": [
+    "no hostname in this repo; port 80 set via --port=80 in Dockerfile ENTRYPOINT, default 8080"
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "queue:queue-master:consumes shipping-task",
+   "type": "queue",
+   "repo": "queue-master",
+   "service": "queue-master",
+   "direction": "consumes",
+   "broker": "rabbitmq",
+   "destination": "shipping-task",
+   "exchange": "shipping-task-exchange",
+   "routing_key": null,
+   "message_type": "Shipment",
+   "handler": "src_main_java_works_weave_socks_queuemaster_configuration_shippingconsumerconfiguration_shippingconsumerconfiguration_listenercontainer",
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java",
+     "lines": "L37"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "infra:queue-master:rabbitmq",
+   "type": "infra",
+   "repo": "queue-master",
+   "service": "queue-master",
+   "kind": "broker",
+   "name": "rabbitmq",
+   "technology": "rabbitmq",
+   "evidence": [
+    {
+     "file": "src/main/resources/application.properties",
+     "lines": "L2"
+    }
+   ],
+   "_origin": "llm-walk"
+  }
+ ],
+ "edges": [
+  {
+   "source": "src_main_java_works_weave_socks_queuemaster_configuration_shippingconsumerconfiguration_shippingconsumerconfiguration_listenercontainer",
+   "target": "queue:queue-master:consumes shipping-task",
+   "relation": "consumes",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  }
+ ],
+ "seed_verdicts": [
+  {
+   "seed": "src_main_java_works_weave_socks_queuemaster_configuration_rabbitmqconfiguration",
+   "verdict": "network",
+   "note": "declares shipping-task queue, shipping-task-exchange topic exchange, binding; connects to rabbitmq host"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_queuemaster_configuration_shippingconsumerconfiguration_shippingconsumerconfiguration_rabbittemplate",
+   "verdict": "network",
+   "note": "RabbitTemplate on shipping-task; same rabbitmq broker, consumer listener container reads shipping-task"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_queuemaster_controllers_healthcheckcontroller_healthcheckcontroller_gethealth",
+   "verdict": "test-or-ops",
+   "note": "GET /health check"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_queuemaster_controllers_prometheusmvcendpoint_prometheusmvcendpoint_invoke",
+   "verdict": "test-or-ops",
+   "note": "prometheus metrics endpoint"
+  }
+ ],
+ "updated_at": "2026-12-03T11:41:37+00:00"
+}

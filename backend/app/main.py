@@ -1,4 +1,5 @@
 import io
+import json
 import os
 import re
 import shutil
@@ -25,6 +26,7 @@ DEFAULT_PROJECT = "My Project"
 
 
 DEMO_PROJECT = "Sock Shop demo (8 repos)"
+GRAPHIFY_DEMO_PROJECT = "Sock Shop demo, Graphify (8 repos)"
 
 
 DEMO_GITHUB = "https://github.com/microservices-demo/{}.git"
@@ -64,6 +66,31 @@ def seed_demo_project(db: Session, user: User):
     pipeline.run_trace(t.id, p.id, [], "demo", True)   # copies demo/ws into the trace workspace and loads the results
 
 
+def seed_graphify_demo_project(db: Session, user: User):
+    """The same 8 repos traced the Graphify way (code graphs + knowledge graph, no wiki), loaded from
+    demo/graphify-ws. user.graphify_demo_seeded stops it coming back after a delete."""
+    gws = DEMO_DIR / "graphify-ws"
+    if user.graphify_demo_seeded or not gws.exists(): return
+    p = Project(owner_id=user.id, name=GRAPHIFY_DEMO_PROJECT)
+    db.add(p); db.flush()
+    names = []
+    for d in sorted(gws.iterdir()):
+        if not (d / "graphify-out" / "graph.json").exists(): continue
+        name, dest, src = d.name, pipeline.repo_src(p.id, d.name), DEMO_DIR / "src" / d.name
+        if dest.exists(): shutil.rmtree(dest)
+        if src.is_dir():
+            shutil.copytree(src, dest)
+            (dest / pipeline.BUNDLED_MARK).write_text(DEMO_GITHUB.format(name))
+        db.add(Repo(project_id=p.id, name=name, source_type="github", source=DEMO_GITHUB.format(name), status="graph ready"))
+        names.append(name)
+    t = Trace(project_id=p.id, mode="graphify-demo", status="running", step="Seeding", repos=names,
+              options={"engine": "graphify", "sources": [], "worker": "seed"})
+    db.add(t)
+    user.graphify_demo_seeded = True
+    db.commit()
+    pipeline.run_trace(t.id, p.id, [], "graphify-demo", True)
+
+
 @app.on_event("startup")
 def startup():
     init_schema()
@@ -79,6 +106,8 @@ def startup():
         db.commit()
         for u in db.scalars(select(User).where(User.demo_seeded.is_(False))).all():   # also backfills existing accounts
             seed_demo_project(db, u)
+        for u in db.scalars(select(User).where(User.graphify_demo_seeded.is_(False))).all():
+            seed_graphify_demo_project(db, u)
 
 
 # ------------------------------------------------------------------ auth
@@ -335,7 +364,12 @@ def delete_repo(pid: int, rid: int, user: User = Depends(current_user), db: Sess
 # ------------------------------------------------------------------ traces
 class TraceIn(BaseModel):
     mode: str = "real"          # real | demo
+    engine: str = "openwiki"    # openwiki | graphify (code graph + knowledge graph, no wiki)
     reuse_wikis: bool = True
+
+
+def engine_of(mode: str) -> str:
+    return "graphify" if (mode or "").startswith("graphify") else "openwiki"
 
 
 @app.post("/api/projects/{pid}/trace")
@@ -343,21 +377,26 @@ def start_trace(pid: int, body: TraceIn, user: User = Depends(current_user), db:
     p = _project(db, pid, user)
     running = db.scalar(select(Trace).where(Trace.project_id == pid, Trace.status.in_(["queued", "running"])))
     if running: raise HTTPException(409, "A trace is already running for this project")
-    if body.mode == "demo" and not (DEMO_DIR / "ws").exists():
+    if body.mode not in ("real", "demo") or body.engine not in ("openwiki", "graphify"):
+        raise HTTPException(400, "Unknown mode or engine")
+    demo = body.mode == "demo"
+    mode = {("real", "openwiki"): "real", ("demo", "openwiki"): "demo",
+            ("real", "graphify"): "graphify", ("demo", "graphify"): "graphify-demo"}[(body.mode, body.engine)]
+    if demo and not (DEMO_DIR / ("graphify-ws" if body.engine == "graphify" else "ws")).exists():
         raise HTTPException(400, "Demo data is not installed")
-    if body.mode != "demo" and not p.repos:
+    if not demo and not p.repos:
         raise HTTPException(400, "Add at least one repo first")
     llm = llm_settings.resolve(user)
-    if body.mode != "demo" and llm["key_source"] == "none":
+    if not demo and llm["key_source"] == "none":
         raise HTTPException(400, "No API key: add your Anthropic API key under Settings first")
     repos = [{"name": r.name, "source_type": r.source_type, "source": r.source} for r in p.repos]
-    t = Trace(project_id=pid, mode=body.mode, status="queued", step="Queued", repos=[r["name"] for r in repos],
-              options={"reuse_wikis": body.reuse_wikis, "sources": repos,
-                       "llm": None if body.mode == "demo" else {"provider": llm["provider"], "model": llm["model"],
-                                                                "key_source": llm["key_source"]}})
+    t = Trace(project_id=pid, mode=mode, status="queued", step="Queued", repos=[r["name"] for r in repos],
+              options={"reuse_wikis": body.reuse_wikis, "sources": repos, "engine": body.engine,
+                       "llm": None if demo else {"provider": llm["provider"], "model": llm["model"],
+                                                 "key_source": llm["key_source"]}})
     db.add(t); db.commit()
     if WORKER_MODE == "embedded":
-        pipeline.start_trace(t.id, pid, repos, body.mode, body.reuse_wikis)
+        pipeline.start_trace(t.id, pid, repos, mode, body.reuse_wikis)
     # otherwise the worker container picks up the queued trace
     return _trace_out(t)
 
@@ -396,6 +435,7 @@ def trace_view(tid: int, user: User = Depends(current_user), db: Session = Depen
     res = _results(db, tid)
     view = build_view(res, _decisions(db, tid))
     view["repos"] = t.repos
+    view["engine"] = engine_of(t.mode)
     view["reports"] = {"service_map_md": (res.get("service_map_md") or {}).get("text"),
                        "verification_md": (res.get("verification_md") or {}).get("text")}
     return view
@@ -462,6 +502,76 @@ def wiki_page(tid: int, repo: str, path: str = "index.md", user: User = Depends(
         return wiki.page(_wiki_root(tid, repo), path.split("#")[0] or "index.md")
     except (FileNotFoundError, ValueError):
         raise HTTPException(404, f"Page not found: {path}")
+
+
+# ------------------------------------------------------------------ code + knowledge graph (Graphify traces)
+CODE_EXT_SKIP = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".jar", ".class", ".woff", ".woff2", ".ttf", ".eot", ".zip",
+                 ".gz", ".pdf", ".svg", ".map", ".lock"}
+CODE_DIR_SKIP = {".git", "node_modules", "vendor", "graphify-out", "openwiki", "target", "build", "dist", "__pycache__"}
+
+
+def _code_root(db, t: Trace, repo: str) -> Path:
+    root = pipeline.repo_src(t.project_id, pipeline.safe_name(repo))
+    if not root.is_dir(): raise HTTPException(404, "The code for this repo is not on the server")
+    return root.resolve()
+
+
+@app.get("/api/traces/{tid}/repos/{repo}/code/tree")
+def code_tree(tid: int, repo: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    root = _code_root(db, _trace(db, tid, user), repo)
+    files = []
+    for dp, dns, fns in os.walk(root):
+        dns[:] = sorted(d for d in dns if d not in CODE_DIR_SKIP and not d.startswith("."))
+        for f in sorted(fns):
+            if Path(f).suffix.lower() in CODE_EXT_SKIP or f.startswith(".mri"): continue
+            files.append(str((Path(dp) / f).relative_to(root)).replace(os.sep, "/"))
+            if len(files) >= 3000: return {"files": files, "truncated": True}
+    return {"files": files, "truncated": False}
+
+
+@app.get("/api/traces/{tid}/repos/{repo}/code")
+def code_file(tid: int, repo: str, path: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    root = _code_root(db, _trace(db, tid, user), repo)
+    f = (root / path.split("#")[0]).resolve()
+    if root not in f.parents or not f.is_file(): raise HTTPException(404, f"File not found: {path}")
+    if f.stat().st_size > 2_000_000: raise HTTPException(413, "File too large to show")
+    return {"path": str(f.relative_to(root)).replace(os.sep, "/"), "text": f.read_text(errors="replace")}
+
+
+@app.get("/api/traces/{tid}/repos/{repo}/kg")
+def kg_overlay(tid: int, repo: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    _trace(db, tid, user)
+    ws, name = pipeline.workspace(tid), pipeline.safe_name(repo)
+    out = {"overlay": None, "seeds": None, "graph": None}
+    for k, p in (("overlay", ws / name / "kg" / "overlay.json"), ("seeds", ws / "seeds" / f"{name}.json")):
+        if p.exists(): out[k] = json.loads(p.read_text())
+    g = ws / name / "graphify-out" / "graph.json"
+    if g.exists():
+        d = json.loads(g.read_text())
+        out["graph"] = {"nodes": len(d.get("nodes", [])), "edges": len(d.get("edges", d.get("links", []))),
+                        "html": (ws / name / "graphify-out" / "graph.html").exists()}
+    if not any(out.values()): raise HTTPException(404, "No knowledge graph for this repo")
+    return out
+
+
+@app.get("/api/traces/{tid}/repos/{repo}/graph.html")
+def graph_html(tid: int, repo: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    _trace(db, tid, user)
+    f = pipeline.workspace(tid) / pipeline.safe_name(repo) / "graphify-out" / "graph.html"
+    if not f.exists(): raise HTTPException(404, "No code graph picture for this repo")
+    # Graphify's page loads vis-network from unpkg.com; point it at the copy bundled with the app so it works offline
+    html = VIS_CDN.sub("/api/vendor/vis-network.min.js", f.read_text(errors="replace"))
+    html = re.sub(r'\s+integrity="sha\d+-[^"]*"', "", html)   # the bundled copy may be a different build than the hash
+    return Response(html, media_type="text/html")
+
+
+VIS_CDN = re.compile(r"https?://[^\"' ]*/vis-network(@[^/\"']*)?/[^\"' ]*vis-network(\.min)?\.js")
+VIS_JS = Path(__file__).parent / "static" / "vis-network.min.js"   # vis-network 9.1.6 (MIT / Apache-2.0)
+
+
+@app.get("/api/vendor/vis-network.min.js", include_in_schema=False)
+def vis_network_js():
+    return FileResponse(VIS_JS, media_type="application/javascript", headers={"Cache-Control": "public, max-age=604800"})
 
 
 # ------------------------------------------------------------------ frontend

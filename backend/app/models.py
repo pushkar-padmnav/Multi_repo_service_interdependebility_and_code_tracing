@@ -17,6 +17,7 @@ class User(Base):
     username: Mapped[str] = mapped_column(String(64), unique=True, index=True)
     password_hash: Mapped[str] = mapped_column(String(128))
     demo_seeded: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())   # built-in demo project given once
+    graphify_demo_seeded: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     llm_model: Mapped[str | None] = mapped_column(String(64), nullable=True)      # chosen Claude model (None = server default)
     llm_key_enc: Mapped[str | None] = mapped_column(Text, nullable=True)          # Anthropic API key, Fernet-encrypted
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)

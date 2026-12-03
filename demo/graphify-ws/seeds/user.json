@@ -1,0 +1,124 @@
+{
+ "repo": "user",
+ "generated_at": "2026-12-03T11:39:57+00:00",
+ "seeds": [
+  {
+   "id": "api_transport",
+   "label": "transport.go",
+   "file": "api/transport.go",
+   "line": 1,
+   "why": "imports go_pkg_github_com_go_kit_kit_transport_http,go_pkg_github_com_gorilla_mux,go_pkg_net_http",
+   "callables": [
+    "MakeHTTPHandler()",
+    "encodeError()",
+    "decodeLoginRequest()",
+    "decodeRegisterRequest()",
+    "decodeDeleteRequest()",
+    "decodeGetRequest()",
+    "decodeUserRequest()",
+    "decodeAddressRequest()",
+    "decodeCardRequest()",
+    "decodeHealthRequest()",
+    "encodeHealthResponse()",
+    "encodeResponse()"
+   ],
+   "whole_file": false
+  },
+  {
+   "id": "main",
+   "label": "main.go",
+   "file": "main.go",
+   "line": 1,
+   "why": "imports go_pkg_net_http",
+   "callables": [
+    "init()",
+    "main()"
+   ],
+   "whole_file": false
+  }
+ ],
+ "deployment": [
+  {
+   "file": "Dockerfile",
+   "line": 13,
+   "kind": "dockerfile-expose",
+   "port": 8084
+  },
+  {
+   "file": "docker/user/Dockerfile-release",
+   "line": 26,
+   "kind": "dockerfile-expose",
+   "port": 8080
+  },
+  {
+   "file": "docker-compose-zipkin.yml",
+   "line": 4,
+   "kind": "compose-service",
+   "service": "user",
+   "hostname": "user",
+   "image": "weaveworksdemos/user",
+   "ports": [
+    "8084:8084"
+   ],
+   "self": true
+  },
+  {
+   "file": "docker-compose-zipkin.yml",
+   "line": 17,
+   "kind": "compose-service",
+   "service": "user-db",
+   "hostname": "user-db",
+   "image": "weaveworksdemos/user-db",
+   "ports": [
+    "27017:27017"
+   ],
+   "self": false
+  },
+  {
+   "file": "docker-compose-zipkin.yml",
+   "line": 36,
+   "kind": "compose-service",
+   "service": "zipkin",
+   "hostname": "zipkin",
+   "image": "openzipkin/zipkin",
+   "ports": [
+    "9411:9411"
+   ],
+   "self": false
+  },
+  {
+   "file": "docker-compose-zipkin.yml",
+   "line": 53,
+   "kind": "compose-service",
+   "service": "zipkinseed",
+   "hostname": "zipkinseed",
+   "image": "alpine",
+   "ports": [],
+   "self": false
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 4,
+   "kind": "compose-service",
+   "service": "user",
+   "hostname": "user",
+   "image": "weaveworksdemos/user",
+   "ports": [
+    "8080:80"
+   ],
+   "self": true
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 20,
+   "kind": "compose-service",
+   "service": "user-db",
+   "hostname": "user-db",
+   "image": "weaveworksdemos/user-db",
+   "ports": [
+    "27017:27017"
+   ],
+   "self": false
+  }
+ ]
+}

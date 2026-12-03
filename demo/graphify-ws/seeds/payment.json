@@ -1,0 +1,97 @@
+{
+ "repo": "payment",
+ "generated_at": "2026-12-03T11:39:57+00:00",
+ "seeds": [
+  {
+   "id": "cmd_paymentsvc_main",
+   "label": "main.go",
+   "file": "cmd/paymentsvc/main.go",
+   "line": 1,
+   "why": "imports go_pkg_net_http",
+   "callables": [
+    "main()"
+   ],
+   "whole_file": false
+  },
+  {
+   "id": "transport",
+   "label": "transport.go",
+   "file": "transport.go",
+   "line": 1,
+   "why": "imports go_pkg_github_com_go_kit_kit_transport_http,go_pkg_github_com_gorilla_mux,go_pkg_net_http",
+   "callables": [
+    "MakeHTTPHandler()",
+    "encodeError()",
+    "decodeAuthoriseRequest()",
+    ".Error()",
+    "encodeAuthoriseResponse()",
+    "decodeHealthRequest()",
+    "encodeHealthResponse()",
+    "encodeResponse()"
+   ],
+   "whole_file": false
+  },
+  {
+   "id": "wiring",
+   "label": "wiring.go",
+   "file": "wiring.go",
+   "line": 1,
+   "why": "imports go_pkg_net_http",
+   "callables": [
+    "init()",
+    "WireUp()"
+   ],
+   "whole_file": false
+  }
+ ],
+ "deployment": [
+  {
+   "file": "docker/payment/Dockerfile",
+   "line": 28,
+   "kind": "dockerfile-expose",
+   "port": 8080
+  },
+  {
+   "file": "docker/payment/Dockerfile-release",
+   "line": 19,
+   "kind": "dockerfile-expose",
+   "port": 8080
+  },
+  {
+   "file": "docker-compose-zipkin.yml",
+   "line": 4,
+   "kind": "compose-service",
+   "service": "payment",
+   "hostname": "payment",
+   "image": "weaveworksdemos/payment",
+   "ports": [
+    "8082:80"
+   ],
+   "self": true
+  },
+  {
+   "file": "docker-compose-zipkin.yml",
+   "line": 18,
+   "kind": "compose-service",
+   "service": "zipkin",
+   "hostname": "zipkin",
+   "image": "openzipkin/zipkin",
+   "ports": [
+    "9411:9411"
+   ],
+   "self": false
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 4,
+   "kind": "compose-service",
+   "service": "payment",
+   "hostname": "payment",
+   "image": "weaveworksdemos/payment",
+   "ports": [
+    "8082:80"
+   ],
+   "self": true
+  }
+ ]
+}

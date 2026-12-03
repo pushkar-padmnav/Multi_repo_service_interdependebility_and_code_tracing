@@ -1,0 +1,200 @@
+{
+  "generated_at": "2026-12-03T00:00:00Z",
+  "items": [
+    {
+      "service_id": "user/user", "kind": "serves", "method": "GET", "path": "/login",
+      "accepts": {
+        "status": "none", "body": null,
+        "notes": ["No body; credentials come from the HTTP Basic Authorization header (username:password); missing header -> 401 ErrUnauthorized."],
+        "evidence": [{"page": "api/transport.go#L117", "code": "repo://api/transport.go#L117"}]
+      },
+      "returns": {
+        "status": "complete", "content_type": "application/hal+json", "type_name": "userResponse",
+        "body": {"user": {"firstName": "Eve", "lastName": "Berger", "username": "eve", "id": "57a98d98e4b00679b4a830af", "_links": {"customer": {"href": "http://user/customers/57a98d98e4b00679b4a830af"}, "self": {"href": "http://user/customers/57a98d98e4b00679b4a830af"}, "addresses": {"href": "http://user/customers/57a98d98e4b00679b4a830af/addresses"}, "cards": {"href": "http://user/customers/57a98d98e4b00679b4a830af/cards"}}}},
+        "fields": [
+          {"path": "user", "type": "object", "source": "model", "note": "users.User"},
+          {"path": "user.firstName", "type": "string", "source": "model"},
+          {"path": "user.lastName", "type": "string", "source": "model"},
+          {"path": "user.username", "type": "string", "source": "model"},
+          {"path": "user.id", "type": "string", "source": "model"},
+          {"path": "user._links", "type": "object", "source": "model", "note": "map of name -> {href}"}
+        ],
+        "notes": ["Go json: Href embeds an unexported string field, so encoding/json may emit {} instead of {\"href\":...}; sample shows the tagged intent (users/links.go#L54).", "Email, password and salt are json:\"-\" and not returned."],
+        "evidence": [{"page": "api/endpoints.go#L232", "code": "repo://api/endpoints.go#L232"}]
+      }
+    },
+    {
+      "service_id": "user/user", "kind": "serves", "method": "POST", "path": "/register",
+      "accepts": {
+        "status": "complete", "content_type": "application/json", "type_name": "registerRequest",
+        "body": {"username": "eve", "password": "s3cret", "email": "eve@example.com", "firstName": "Eve", "lastName": "Berger"},
+        "fields": [
+          {"path": "username", "type": "string", "source": "model"},
+          {"path": "password", "type": "string", "source": "model"},
+          {"path": "email", "type": "string", "source": "model"},
+          {"path": "firstName", "type": "string", "source": "model"},
+          {"path": "lastName", "type": "string", "source": "model"}
+        ],
+        "evidence": [{"page": "api/endpoints.go#L258", "code": "repo://api/endpoints.go#L258"}]
+      },
+      "returns": {
+        "status": "complete", "content_type": "application/hal+json", "type_name": "postResponse",
+        "body": {"id": "57a98d98e4b00679b4a830af"},
+        "fields": [{"path": "id", "type": "string", "source": "model"}],
+        "evidence": [{"page": "api/endpoints.go#L270", "code": "repo://api/endpoints.go#L270"}]
+      }
+    },
+    {
+      "service_id": "user/user", "kind": "serves", "method": "GET", "path": "/customers/{id}",
+      "accepts": {
+        "status": "none", "body": null,
+        "path_params": {"id": "57a98d98e4b00679b4a830af"},
+        "notes": ["Optional attr segment after id: addresses or cards (decodeGetRequest)."],
+        "evidence": [{"page": "api/transport.go#L149", "code": "repo://api/transport.go#L149"}]
+      },
+      "returns": {
+        "status": "complete", "content_type": "application/hal+json", "type_name": "users.User",
+        "body": {"firstName": "Eve", "lastName": "Berger", "username": "eve", "id": "57a98d98e4b00679b4a830af", "_links": {"customer": {"href": "http://user/customers/57a98d98e4b00679b4a830af"}, "self": {"href": "http://user/customers/57a98d98e4b00679b4a830af"}, "addresses": {"href": "http://user/customers/57a98d98e4b00679b4a830af/addresses"}, "cards": {"href": "http://user/customers/57a98d98e4b00679b4a830af/cards"}}},
+        "fields": [
+          {"path": "firstName", "type": "string", "source": "model"},
+          {"path": "lastName", "type": "string", "source": "model"},
+          {"path": "username", "type": "string", "source": "model"},
+          {"path": "id", "type": "string", "source": "model"},
+          {"path": "_links", "type": "object", "source": "model", "note": "map of name -> {href}"}
+        ],
+        "notes": ["/customers/{id}/addresses or /cards returns {\"_embedded\":{\"address\":[...]}} / {\"_embedded\":{\"card\":[...]}}; /customers without id returns {\"_embedded\":{\"customer\":[...]}}. Unknown id returns an empty users.User.", "Go json: Href embeds an unexported string, links may serialize as {} (users/links.go#L54).", "Email, password and salt are json:\"-\" and not returned."],
+        "evidence": [{"page": "users/users.go#L17", "code": "repo://users/users.go#L17"}]
+      }
+    },
+    {
+      "service_id": "user/user", "kind": "serves", "method": "GET", "path": "/cards/{id}",
+      "accepts": {
+        "status": "none", "body": null,
+        "path_params": {"id": "57a98d98e4b00679b4a830b1"},
+        "evidence": [{"page": "api/transport.go#L149", "code": "repo://api/transport.go#L149"}]
+      },
+      "returns": {
+        "status": "complete", "content_type": "application/hal+json", "type_name": "users.Card",
+        "body": {"longNum": "************5918", "expires": "08/19", "ccv": "958", "id": "57a98d98e4b00679b4a830b1", "_links": {"card": {"href": "http://user/cards/57a98d98e4b00679b4a830b1"}, "self": {"href": "http://user/cards/57a98d98e4b00679b4a830b1"}}},
+        "fields": [
+          {"path": "longNum", "type": "string", "source": "model"},
+          {"path": "expires", "type": "string", "source": "model"},
+          {"path": "ccv", "type": "string", "source": "model"},
+          {"path": "id", "type": "string", "source": "model"},
+          {"path": "_links", "type": "object", "source": "model"}
+        ],
+        "notes": ["Without id returns {\"_embedded\":{\"card\":[Card,...]}} (cardsResponse). Unknown id returns empty Card.", "Go json: Href embeds an unexported string, links may serialize as {} (users/links.go#L54)."],
+        "evidence": [{"page": "users/cards.go#L8", "code": "repo://users/cards.go#L8"}]
+      }
+    },
+    {
+      "service_id": "user/user", "kind": "serves", "method": "GET", "path": "/addresses/{id}",
+      "accepts": {
+        "status": "none", "body": null,
+        "path_params": {"id": "57a98d98e4b00679b4a830b0"},
+        "evidence": [{"page": "api/transport.go#L149", "code": "repo://api/transport.go#L149"}]
+      },
+      "returns": {
+        "status": "complete", "content_type": "application/hal+json", "type_name": "users.Address",
+        "body": {"street": "Whitehall Road", "number": "246", "country": "United Kingdom", "city": "Gateshead", "postcode": "NE8 1XA", "id": "57a98d98e4b00679b4a830b0", "_links": {"address": {"href": "http://user/addresses/57a98d98e4b00679b4a830b0"}, "self": {"href": "http://user/addresses/57a98d98e4b00679b4a830b0"}}},
+        "fields": [
+          {"path": "street", "type": "string", "source": "model"},
+          {"path": "number", "type": "string", "source": "model"},
+          {"path": "country", "type": "string", "source": "model"},
+          {"path": "city", "type": "string", "source": "model"},
+          {"path": "postcode", "type": "string", "source": "model"},
+          {"path": "id", "type": "string", "source": "model"},
+          {"path": "_links", "type": "object", "source": "model"}
+        ],
+        "notes": ["Without id returns {\"_embedded\":{\"address\":[Address,...]}} (addressesResponse). Unknown id returns empty Address.", "Go json: Href embeds an unexported string, links may serialize as {} (users/links.go#L54)."],
+        "evidence": [{"page": "users/addresses.go#L3", "code": "repo://users/addresses.go#L3"}]
+      }
+    },
+    {
+      "service_id": "user/user", "kind": "serves", "method": "POST", "path": "/customers",
+      "accepts": {
+        "status": "complete", "content_type": "application/json", "type_name": "users.User",
+        "body": {"firstName": "Eve", "lastName": "Berger", "username": "eve"},
+        "fields": [
+          {"path": "firstName", "type": "string", "source": "model"},
+          {"path": "lastName", "type": "string", "source": "model"},
+          {"path": "username", "type": "string", "source": "model"},
+          {"path": "id", "type": "string", "source": "model", "note": "ignored/generated by the service"},
+          {"path": "_links", "type": "object", "source": "model", "note": "ignored"}
+        ],
+        "notes": ["Decoded into users.User, where password and email are json:\"-\" so they cannot be supplied; Validate() requires a non-empty Password (users/users.go#L36), so /register is the working path."],
+        "evidence": [{"page": "api/transport.go#L161", "code": "repo://api/transport.go#L161"}]
+      },
+      "returns": {
+        "status": "complete", "content_type": "application/hal+json", "type_name": "postResponse",
+        "body": {"id": "57a98d98e4b00679b4a830af"},
+        "fields": [{"path": "id", "type": "string", "source": "model"}],
+        "evidence": [{"page": "api/endpoints.go#L270", "code": "repo://api/endpoints.go#L270"}]
+      }
+    },
+    {
+      "service_id": "user/user", "kind": "serves", "method": "POST", "path": "/addresses",
+      "accepts": {
+        "status": "complete", "content_type": "application/json", "type_name": "addressPostRequest",
+        "body": {"street": "Whitehall Road", "number": "246", "country": "United Kingdom", "city": "Gateshead", "postcode": "NE8 1XA", "userID": "57a98d98e4b00679b4a830af"},
+        "fields": [
+          {"path": "street", "type": "string", "source": "model"},
+          {"path": "number", "type": "string", "source": "model"},
+          {"path": "country", "type": "string", "source": "model"},
+          {"path": "city", "type": "string", "source": "model"},
+          {"path": "postcode", "type": "string", "source": "model"},
+          {"path": "userID", "type": "string", "source": "model", "note": "customer the address belongs to"}
+        ],
+        "notes": ["Embeds users.Address (fields flattened) plus userID."],
+        "evidence": [{"page": "api/endpoints.go#L240", "code": "repo://api/endpoints.go#L240"}]
+      },
+      "returns": {
+        "status": "complete", "content_type": "application/hal+json", "type_name": "postResponse",
+        "body": {"id": "57a98d98e4b00679b4a830b0"},
+        "fields": [{"path": "id", "type": "string", "source": "model"}],
+        "evidence": [{"page": "api/endpoints.go#L270", "code": "repo://api/endpoints.go#L270"}]
+      }
+    },
+    {
+      "service_id": "user/user", "kind": "serves", "method": "POST", "path": "/cards",
+      "accepts": {
+        "status": "complete", "content_type": "application/json", "type_name": "cardPostRequest",
+        "body": {"longNum": "5544154011345918", "expires": "08/19", "ccv": "958", "userID": "57a98d98e4b00679b4a830af"},
+        "fields": [
+          {"path": "longNum", "type": "string", "source": "model"},
+          {"path": "expires", "type": "string", "source": "model"},
+          {"path": "ccv", "type": "string", "source": "model"},
+          {"path": "userID", "type": "string", "source": "model", "note": "customer the card belongs to"}
+        ],
+        "notes": ["Embeds users.Card (fields flattened) plus userID."],
+        "evidence": [{"page": "api/endpoints.go#L249", "code": "repo://api/endpoints.go#L249"}]
+      },
+      "returns": {
+        "status": "complete", "content_type": "application/hal+json", "type_name": "postResponse",
+        "body": {"id": "57a98d98e4b00679b4a830b1"},
+        "fields": [{"path": "id", "type": "string", "source": "model"}],
+        "evidence": [{"page": "api/endpoints.go#L270", "code": "repo://api/endpoints.go#L270"}]
+      }
+    },
+    {
+      "service_id": "user/user", "kind": "serves", "method": "DELETE", "path": "/{entity}/{id}",
+      "accepts": {
+        "status": "none", "body": null,
+        "path_params": {"entity": "cards", "id": "57a98d98e4b00679b4a830b1"},
+        "notes": ["Path must have exactly two segments, else ErrInvalidRequest."],
+        "evidence": [{"page": "api/transport.go#L138", "code": "repo://api/transport.go#L138"}]
+      },
+      "returns": {
+        "status": "complete", "content_type": "application/hal+json", "type_name": "statusResponse",
+        "body": {"status": true},
+        "fields": [{"path": "status", "type": "boolean", "source": "model", "note": "false when delete errored"}],
+        "evidence": [{"page": "api/endpoints.go#L266", "code": "repo://api/endpoints.go#L266"}]
+      }
+    }
+  ],
+  "open_questions": [
+    "users.Href embeds an unexported string; Go encoding/json would likely drop it, so _links values may serialize as {} rather than {\"href\":...}.",
+    "POST /customers decodes users.User whose Password/Email are json:\"-\"; unclear how it can ever pass Validate().",
+    "Router registers GET /customers, /cards, /addresses and DELETE / as PathPrefix, so services.json path templates are approximations of the real matching."
+  ]
+}

@@ -1,8 +1,8 @@
-import { useMemo, useState } from "react";
+import { useContext, useMemo, useState } from "react";
 import { Edge, EdgeCall, Evidence, ServiceNode, View } from "../api";
 import { PayloadBox, StatusPill, shortId } from "./bits";
 import ServiceGraph from "./ServiceGraph";
-import WikiBrowser from "./WikiBrowser";
+import DocBrowser, { EngineContext } from "./DocBrowser";
 
 type Sel = { kind: "node"; id: string } | { kind: "edge"; id: string } | null;
 type WikiTarget = { repo: string; page: string } | null;
@@ -13,6 +13,7 @@ export default function ServiceView({ traceId, view, onOpenRepo, onReview }:
   { traceId: number; view: View; onOpenRepo: (repo: string, page: string) => void; onReview: () => void }) {
   const [sel, setSel] = useState<Sel>(null);
   const [wiki, setWiki] = useState<WikiTarget>(null);
+  const graphify = useContext(EngineContext) === "graphify";
   const byId = useMemo(() => Object.fromEntries(view.nodes.map((n) => [n.id, n])), [view]);
 
   const openWiki = (repo: string | undefined, page: string | undefined) => { if (repo) setWiki({ repo, page: (page || "index.md").replace(/^openwiki\//, "") }); };
@@ -43,10 +44,10 @@ export default function ServiceView({ traceId, view, onOpenRepo, onReview }:
       </div>
       {wiki && (
         <div className="drawer">
-          <div className="drawer-head row"><b>Wiki</b><span className="muted small">{wiki.repo}</span><div className="spacer" />
+          <div className="drawer-head row"><b>{graphify ? "Code" : "Wiki"}</b><span className="muted small">{wiki.repo}</span><div className="spacer" />
             <button className="ghost small" onClick={() => onOpenRepo(wiki.repo, wiki.page)}>Open in repo view</button>
             <button className="ghost small" onClick={() => setWiki(null)}>Close ✕</button></div>
-          <WikiBrowser traceId={traceId} repo={wiki.repo} page={wiki.page} compact onNavigate={(p) => setWiki({ ...wiki, page: p })} />
+          <DocBrowser traceId={traceId} repo={wiki.repo} page={wiki.page} compact onNavigate={(p) => setWiki({ ...wiki, page: p })} />
         </div>
       )}
     </div>
@@ -57,7 +58,7 @@ function Intro({ view }: { view: View }) {
   return (
     <div>
       <h3>How to read this</h3>
-      <p className="muted small">Arrows point from the caller to the service it calls, top to bottom from the entry points. Click a service to see its URLs and endpoints, or an arrow to see each call with its sample payloads. Click any URL to open the wiki page behind it.</p>
+      <p className="muted small">Arrows point from the caller to the service it calls, top to bottom from the entry points. Click a service to see its URLs and endpoints, or an arrow to see each call with its sample payloads. Click any URL to open the evidence behind it (the wiki page, or the code line for Graphify traces).</p>
       {view.flows?.length > 0 && <><h3>Flows</h3>{view.flows.slice(0, 4).map((f) => (
         <details key={f.name}><summary>{f.name}</summary><ol className="small">{f.steps.map((s, i) => <li key={i}>{s}</li>)}</ol></details>))}</>}
     </div>
@@ -109,9 +110,9 @@ function CallCard({ c, queue, fromRepo, toRepo, openWiki }: { c: EdgeCall; queue
     <div className="call">
       <div className="call-head">
         {!queue && <code className="m">{c.method}</code>}
-        <a href="#" className="url" title="Open the caller's wiki page" onClick={(x) => { x.preventDefault(); fromRepo && openWiki(fromRepo, evPage(c.caller_evidence) || evPage(c.evidence)); }}>{url}</a>
+        <a href="#" className="url" title="Open the caller's wiki page" onClick={(x) => { x.preventDefault(); fromRepo && openWiki(fromRepo, evPage(c.caller_evidence) || c.evidence.find((v) => !v.repo || v.repo === fromRepo)?.page); }}>{url}</a>
       </div>
-      <div className="small">→ <a href="#" className="url" title="Open the callee's wiki page" onClick={(x) => { x.preventDefault(); toRepo && openWiki(toRepo, evPage(c.callee_evidence)); }}>{c.endpoint}</a></div>
+      <div className="small">→ <a href="#" className="url" title="Open the callee's wiki page" onClick={(x) => { x.preventDefault(); toRepo && openWiki(toRepo, evPage(c.callee_evidence) || c.evidence.find((v) => v.repo === toRepo)?.page); }}>{c.endpoint}</a></div>
       <div className="row wrap tags">
         {c.status && <StatusPill status={c.status} />}
         {c.verification && <span className="pill tiny">{c.verification}</span>}

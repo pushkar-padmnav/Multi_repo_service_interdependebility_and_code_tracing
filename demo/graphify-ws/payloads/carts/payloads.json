@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-12-03T00:00:00+00:00",
+  "items": [
+    {
+      "service_id": "carts/carts", "kind": "serves", "method": "GET", "path": "/carts/{customerId}",
+      "accepts": {"status": "none", "path_params": {"customerId": "57a98d"},
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/controllers/CartsController.java#L24", "code": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L24"}]},
+      "returns": {"status": "partial", "content_type": "application/json", "type_name": "Cart",
+        "body": {"customerId": "57a98d98e4b00679b4a830af"},
+        "fields": [{"path": "customerId", "type": "string", "source": "model", "note": "public field of Cart"}],
+        "notes": ["Cart.id and Cart.items are private with no getter, so Jackson omits them under default visibility; contents() is not a bean getter."],
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/entities/Cart.java#L14", "code": "repo://src/main/java/works/weave/socks/cart/entities/Cart.java#L14"}]}
+    },
+    {
+      "service_id": "carts/carts", "kind": "serves", "method": "DELETE", "path": "/carts/{customerId}",
+      "accepts": {"status": "none", "path_params": {"customerId": "57a98d"},
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/controllers/CartsController.java#L30", "code": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L30"}]},
+      "returns": {"status": "none", "notes": ["Empty body, HTTP 202"],
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/controllers/CartsController.java#L28", "code": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L28"}]}
+    },
+    {
+      "service_id": "carts/carts", "kind": "serves", "method": "GET", "path": "/carts/{customerId}/merge",
+      "accepts": {"status": "none", "path_params": {"customerId": "57a98d"}, "query_params": {"sessionId": "a1b2c3d4"},
+        "notes": ["sessionId is a required query parameter"],
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/controllers/CartsController.java#L36", "code": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L36"}]},
+      "returns": {"status": "none", "notes": ["Empty body, HTTP 202"],
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/controllers/CartsController.java#L34", "code": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L34"}]}
+    },
+    {
+      "service_id": "carts/carts", "kind": "serves", "method": "GET", "path": "/carts/{customerId}/items/{itemId}",
+      "accepts": {"status": "none", "path_params": {"customerId": "57a98d", "itemId": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b"},
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L34", "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L34"}]},
+      "returns": {"status": "complete", "content_type": "application/json", "type_name": "Item",
+        "body": {"id": "57a98d98e4b00679b4a830b2", "itemId": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b", "quantity": 1, "unitPrice": 99.99},
+        "fields": [
+          {"path": "id", "type": "string", "source": "model", "note": "Mongo id, generated"},
+          {"path": "itemId", "type": "string", "source": "model", "required": true, "note": "@NotNull"},
+          {"path": "quantity", "type": "integer", "source": "model"},
+          {"path": "unitPrice", "type": "number", "source": "model"}],
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/entities/Item.java#L9", "code": "repo://src/main/java/works/weave/socks/cart/entities/Item.java#L9"}]}
+    },
+    {
+      "service_id": "carts/carts", "kind": "serves", "method": "GET", "path": "/carts/{customerId}/items",
+      "accepts": {"status": "none", "path_params": {"customerId": "57a98d"},
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L40", "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L40"}]},
+      "returns": {"status": "complete", "content_type": "application/json", "type_name": "List<Item>",
+        "body": [{"id": "57a98d98e4b00679b4a830b2", "itemId": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b", "quantity": 1, "unitPrice": 99.99}],
+        "fields": [
+          {"path": "[].id", "type": "string", "source": "model", "note": "Mongo id, generated"},
+          {"path": "[].itemId", "type": "string", "source": "model", "required": true, "note": "@NotNull"},
+          {"path": "[].quantity", "type": "integer", "source": "model"},
+          {"path": "[].unitPrice", "type": "number", "source": "model"}],
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/entities/Item.java#L9", "code": "repo://src/main/java/works/weave/socks/cart/entities/Item.java#L9"}]}
+    },
+    {
+      "service_id": "carts/carts", "kind": "serves", "method": "POST", "path": "/carts/{customerId}/items",
+      "accepts": {"status": "complete", "content_type": "application/json", "type_name": "Item", "path_params": {"customerId": "57a98d"},
+        "body": {"itemId": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b", "quantity": 1, "unitPrice": 99.99},
+        "fields": [
+          {"path": "id", "type": "string", "source": "model", "note": "Mongo id, generated; sending it is not required"},
+          {"path": "itemId", "type": "string", "source": "model", "required": true, "note": "@NotNull"},
+          {"path": "quantity", "type": "integer", "source": "model"},
+          {"path": "unitPrice", "type": "number", "source": "model"}],
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/entities/Item.java#L9", "code": "repo://src/main/java/works/weave/socks/cart/entities/Item.java#L9"}]},
+      "returns": {"status": "complete", "content_type": "application/json", "type_name": "Item",
+        "body": {"id": "57a98d98e4b00679b4a830b2", "itemId": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b", "quantity": 1, "unitPrice": 99.99},
+        "fields": [
+          {"path": "id", "type": "string", "source": "model"},
+          {"path": "itemId", "type": "string", "source": "model"},
+          {"path": "quantity", "type": "integer", "source": "model"},
+          {"path": "unitPrice", "type": "number", "source": "model"}],
+        "notes": ["HTTP 201. If the item is already in the cart, the existing item is returned with quantity+1."],
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L46", "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L46"}]}
+    },
+    {
+      "service_id": "carts/carts", "kind": "serves", "method": "DELETE", "path": "/carts/{customerId}/items/{itemId}",
+      "accepts": {"status": "none", "path_params": {"customerId": "57a98d", "itemId": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b"},
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L64", "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L64"}]},
+      "returns": {"status": "none", "notes": ["Empty body, HTTP 202"],
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L62", "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L62"}]}
+    },
+    {
+      "service_id": "carts/carts", "kind": "serves", "method": "PATCH", "path": "/carts/{customerId}/items",
+      "accepts": {"status": "complete", "content_type": "application/json", "type_name": "Item", "path_params": {"customerId": "57a98d"},
+        "body": {"id": "57a98d98e4b00679b4a830b2", "itemId": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b", "quantity": 2, "unitPrice": 99.99},
+        "fields": [
+          {"path": "id", "type": "string", "source": "model"},
+          {"path": "itemId", "type": "string", "source": "model", "required": true, "note": "@NotNull; used to find the stored item to merge into"},
+          {"path": "quantity", "type": "integer", "source": "model"},
+          {"path": "unitPrice", "type": "number", "source": "model"}],
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/entities/Item.java#L9", "code": "repo://src/main/java/works/weave/socks/cart/entities/Item.java#L9"}]},
+      "returns": {"status": "none", "notes": ["Empty body, HTTP 202"],
+        "evidence": [{"page": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L75", "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L75"}]}
+    }
+  ],
+  "open_questions": [
+    "Cart JSON likely contains only customerId: id and items have no getters. Confirm whether a Jackson mixin or config exposes items (none found in code read).",
+    "Item.unitPrice is a float; serialized precision may differ from the sample."
+  ]
+}

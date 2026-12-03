@@ -1,0 +1,207 @@
+{
+ "repo": "catalogue",
+ "nodes": [
+  {
+   "id": "service:catalogue/catalogue",
+   "type": "service",
+   "repo": "catalogue",
+   "name": "catalogue",
+   "kind": "http-api",
+   "language": "go",
+   "framework": "go-kit",
+   "hostnames": [
+    "catalogue"
+   ],
+   "ports": [
+    {
+     "port": 80,
+     "role": "listen"
+    },
+    {
+     "port": 8080,
+     "role": "published"
+    }
+   ],
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "lines": "L4"
+    }
+   ],
+   "notes": [],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:catalogue:GET /catalogue",
+   "type": "route",
+   "repo": "catalogue",
+   "service": "catalogue",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/catalogue",
+   "handler": "transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "transport.go",
+     "lines": "L38"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:catalogue:GET /catalogue/size",
+   "type": "route",
+   "repo": "catalogue",
+   "service": "catalogue",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/catalogue/size",
+   "handler": "transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "transport.go",
+     "lines": "L48"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:catalogue:GET /catalogue/{id}",
+   "type": "route",
+   "repo": "catalogue",
+   "service": "catalogue",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/catalogue/{id}",
+   "handler": "transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "transport.go",
+     "lines": "L58"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:catalogue:GET /tags",
+   "type": "route",
+   "repo": "catalogue",
+   "service": "catalogue",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/tags",
+   "handler": "transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "transport.go",
+     "lines": "L68"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:catalogue:GET /catalogue/images/",
+   "type": "route",
+   "repo": "catalogue",
+   "service": "catalogue",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/catalogue/images/",
+   "handler": "transport",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "transport.go",
+     "lines": "L78"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "infra:catalogue:catalogue-db",
+   "type": "infra",
+   "repo": "catalogue",
+   "service": "catalogue",
+   "kind": "database",
+   "name": "catalogue-db",
+   "technology": "mysql",
+   "evidence": [
+    {
+     "file": "cmd/cataloguesvc/main.go",
+     "lines": "L48"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "infra:catalogue:zipkin",
+   "type": "infra",
+   "repo": "catalogue",
+   "service": "catalogue",
+   "kind": "tracing",
+   "name": "zipkin",
+   "technology": "zipkin",
+   "evidence": [
+    {
+     "file": "cmd/cataloguesvc/main.go",
+     "lines": "L89"
+    }
+   ],
+   "_origin": "llm-walk"
+  }
+ ],
+ "edges": [
+  {
+   "source": "transport",
+   "target": "route:catalogue:GET /catalogue",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "transport",
+   "target": "route:catalogue:GET /catalogue/size",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "transport",
+   "target": "route:catalogue:GET /catalogue/{id}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "transport",
+   "target": "route:catalogue:GET /tags",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "transport",
+   "target": "route:catalogue:GET /catalogue/images/",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  }
+ ],
+ "seed_verdicts": [
+  {
+   "seed": "transport",
+   "verdict": "network",
+   "note": "serves catalogue routes; health/metrics skipped"
+  },
+  {
+   "seed": "cmd_cataloguesvc_main",
+   "verdict": "network",
+   "note": "listens :80; mysql catalogue-db:3306; zipkin via ZIPKIN env; no outbound HTTP"
+  }
+ ],
+ "updated_at": "2026-12-03T11:41:29+00:00"
+}

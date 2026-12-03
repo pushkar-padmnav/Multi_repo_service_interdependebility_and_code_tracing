@@ -1,0 +1,1885 @@
+{
+ "generated_at": "2026-12-03T11:43:19+00:00",
+ "source": "graphify-kg",
+ "repos": [
+  "carts",
+  "catalogue",
+  "front-end",
+  "orders",
+  "payment",
+  "queue-master",
+  "shipping",
+  "user"
+ ],
+ "services": [
+  {
+   "id": "carts/carts",
+   "repo": "carts",
+   "name": "carts",
+   "kind": "http-api",
+   "language": "java",
+   "framework": "spring-boot",
+   "hostnames": [
+    "carts"
+   ],
+   "ports": [
+    {
+     "port": 80,
+     "role": "listen"
+    },
+    {
+     "port": 8081,
+     "role": "published"
+    }
+   ],
+   "serves": [
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/carts/{customerId}",
+     "summary": "",
+     "handler": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_get",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/cart/controllers/CartsController.java#L23",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L23"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "DELETE",
+     "path": "/carts/{customerId}",
+     "summary": "",
+     "handler": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_delete",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/cart/controllers/CartsController.java#L29",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L29"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/carts/{customerId}/merge",
+     "summary": "",
+     "handler": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_mergecarts",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/cart/controllers/CartsController.java#L35",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/CartsController.java#L35"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/carts/{customerId}/items/{itemId}",
+     "summary": "",
+     "handler": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_get",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L33",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L33"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/carts/{customerId}/items",
+     "summary": "",
+     "handler": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_getitems",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L39",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L39"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/carts/{customerId}/items",
+     "summary": "",
+     "handler": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_addtocart",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L45",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L45"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "DELETE",
+     "path": "/carts/{customerId}/items/{itemId}",
+     "summary": "",
+     "handler": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_removeitem",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L63",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L63"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "PATCH",
+     "path": "/carts/{customerId}/items",
+     "summary": "",
+     "handler": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_updateitem",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L76",
+       "code": "repo://src/main/java/works/weave/socks/cart/controllers/ItemsController.java#L76"
+      }
+     ],
+     "confidence": "evidenced"
+    }
+   ],
+   "ops_endpoints": [],
+   "calls": [],
+   "messaging": [],
+   "infra": [
+    {
+     "kind": "database",
+     "name": "carts-db",
+     "technology": "mongodb",
+     "evidence": [
+      {
+       "page": "src/main/resources/application.properties#L2",
+       "code": "repo://src/main/resources/application.properties#L2"
+      }
+     ]
+    },
+    {
+     "kind": "tracing",
+     "name": "zipkin",
+     "technology": "zipkin",
+     "evidence": [
+      {
+       "page": "src/main/resources/application.properties#L4",
+       "code": "repo://src/main/resources/application.properties#L4"
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "evidence": [
+    {
+     "page": "docker-compose-zipkin.yml#L6",
+     "code": "repo://docker-compose-zipkin.yml#L6"
+    }
+   ]
+  },
+  {
+   "id": "catalogue/catalogue",
+   "repo": "catalogue",
+   "name": "catalogue",
+   "kind": "http-api",
+   "language": "go",
+   "framework": "go-kit",
+   "hostnames": [
+    "catalogue"
+   ],
+   "ports": [
+    {
+     "port": 80,
+     "role": "listen"
+    },
+    {
+     "port": 8080,
+     "role": "published"
+    }
+   ],
+   "serves": [
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/catalogue",
+     "summary": "",
+     "handler": "transport",
+     "evidence": [
+      {
+       "page": "transport.go#L38",
+       "code": "repo://transport.go#L38"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/catalogue/size",
+     "summary": "",
+     "handler": "transport",
+     "evidence": [
+      {
+       "page": "transport.go#L48",
+       "code": "repo://transport.go#L48"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/catalogue/{id}",
+     "summary": "",
+     "handler": "transport",
+     "evidence": [
+      {
+       "page": "transport.go#L58",
+       "code": "repo://transport.go#L58"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/tags",
+     "summary": "",
+     "handler": "transport",
+     "evidence": [
+      {
+       "page": "transport.go#L68",
+       "code": "repo://transport.go#L68"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/catalogue/images/",
+     "summary": "",
+     "handler": "transport",
+     "evidence": [
+      {
+       "page": "transport.go#L78",
+       "code": "repo://transport.go#L78"
+      }
+     ],
+     "confidence": "evidenced"
+    }
+   ],
+   "ops_endpoints": [],
+   "calls": [],
+   "messaging": [],
+   "infra": [
+    {
+     "kind": "database",
+     "name": "catalogue-db",
+     "technology": "mysql",
+     "evidence": [
+      {
+       "page": "cmd/cataloguesvc/main.go#L48",
+       "code": "repo://cmd/cataloguesvc/main.go#L48"
+      }
+     ]
+    },
+    {
+     "kind": "tracing",
+     "name": "zipkin",
+     "technology": "zipkin",
+     "evidence": [
+      {
+       "page": "cmd/cataloguesvc/main.go#L89",
+       "code": "repo://cmd/cataloguesvc/main.go#L89"
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "evidence": [
+    {
+     "page": "docker-compose.yml#L4",
+     "code": "repo://docker-compose.yml#L4"
+    }
+   ]
+  },
+  {
+   "id": "front-end/front-end",
+   "repo": "front-end",
+   "name": "front-end",
+   "kind": "web-frontend",
+   "language": "javascript",
+   "framework": "express",
+   "hostnames": [],
+   "ports": [
+    {
+     "port": 8079,
+     "role": "listen"
+    }
+   ],
+   "serves": [
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/cart",
+     "summary": "",
+     "handler": "api_cart_index",
+     "evidence": [
+      {
+       "page": "api/cart/index.js#L12",
+       "code": "repo://api/cart/index.js#L12"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "DELETE",
+     "path": "/cart",
+     "summary": "",
+     "handler": "api_cart_index",
+     "evidence": [
+      {
+       "page": "api/cart/index.js#L25",
+       "code": "repo://api/cart/index.js#L25"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "DELETE",
+     "path": "/cart/{id}",
+     "summary": "",
+     "handler": "api_cart_index",
+     "evidence": [
+      {
+       "page": "api/cart/index.js#L42",
+       "code": "repo://api/cart/index.js#L42"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/cart",
+     "summary": "",
+     "handler": "api_cart_index",
+     "evidence": [
+      {
+       "page": "api/cart/index.js#L65",
+       "code": "repo://api/cart/index.js#L65"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/cart/update",
+     "summary": "",
+     "handler": "api_cart_index",
+     "evidence": [
+      {
+       "page": "api/cart/index.js#L110",
+       "code": "repo://api/cart/index.js#L110"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/catalogue/images*",
+     "summary": "",
+     "handler": "api_catalogue_index",
+     "evidence": [
+      {
+       "page": "api/catalogue/index.js#L10",
+       "code": "repo://api/catalogue/index.js#L10"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/catalogue*",
+     "summary": "",
+     "handler": "api_catalogue_index",
+     "evidence": [
+      {
+       "page": "api/catalogue/index.js#L17",
+       "code": "repo://api/catalogue/index.js#L17"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/tags",
+     "summary": "",
+     "handler": "api_catalogue_index",
+     "evidence": [
+      {
+       "page": "api/catalogue/index.js#L21",
+       "code": "repo://api/catalogue/index.js#L21"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/orders",
+     "summary": "",
+     "handler": "api_orders_index",
+     "evidence": [
+      {
+       "page": "api/orders/index.js#L11",
+       "code": "repo://api/orders/index.js#L11"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/orders/*",
+     "summary": "",
+     "handler": "api_orders_index",
+     "evidence": [
+      {
+       "page": "api/orders/index.js#L43",
+       "code": "repo://api/orders/index.js#L43"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/orders",
+     "summary": "",
+     "handler": "api_orders_index",
+     "evidence": [
+      {
+       "page": "api/orders/index.js#L48",
+       "code": "repo://api/orders/index.js#L48"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/customers/{id}",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L7",
+       "code": "repo://api/user/index.js#L7"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/cards/{id}",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L10",
+       "code": "repo://api/user/index.js#L10"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/customers",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L14",
+       "code": "repo://api/user/index.js#L14"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/addresses",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L17",
+       "code": "repo://api/user/index.js#L17"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/cards",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L20",
+       "code": "repo://api/user/index.js#L20"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/customers",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L25",
+       "code": "repo://api/user/index.js#L25"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/addresses",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L45",
+       "code": "repo://api/user/index.js#L45"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/card",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L65",
+       "code": "repo://api/user/index.js#L65"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/address",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L88",
+       "code": "repo://api/user/index.js#L88"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/cards",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L109",
+       "code": "repo://api/user/index.js#L109"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "DELETE",
+     "path": "/customers/{id}",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L130",
+       "code": "repo://api/user/index.js#L130"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "DELETE",
+     "path": "/addresses/{id}",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L147",
+       "code": "repo://api/user/index.js#L147"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "DELETE",
+     "path": "/cards/{id}",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L164",
+       "code": "repo://api/user/index.js#L164"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/register",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L180",
+       "code": "repo://api/user/index.js#L180"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/login",
+     "summary": "",
+     "handler": "api_user_index",
+     "evidence": [
+      {
+       "page": "api/user/index.js#L250",
+       "code": "repo://api/user/index.js#L250"
+      }
+     ],
+     "confidence": "evidenced"
+    }
+   ],
+   "ops_endpoints": [],
+   "calls": [
+    {
+     "target": "http://carts/carts/{custId}/items",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/carts/{custId}/items",
+     "purpose": "",
+     "handler": "api_cart_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L20",
+       "code": "repo://api/endpoints.js#L20"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://carts/carts/{custId}",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "DELETE",
+     "path": "/carts/{custId}",
+     "purpose": "",
+     "handler": "api_cart_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L20",
+       "code": "repo://api/endpoints.js#L20"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://carts/carts/{custId}/items/{id}",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "DELETE",
+     "path": "/carts/{custId}/items/{id}",
+     "purpose": "",
+     "handler": "api_cart_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L20",
+       "code": "repo://api/endpoints.js#L20"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://carts/carts/{custId}/items",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "POST",
+     "path": "/carts/{custId}/items",
+     "purpose": "",
+     "handler": "api_cart_index",
+     "chain": [
+      "POST /cart"
+     ],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L20",
+       "code": "repo://api/endpoints.js#L20"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://catalogue/catalogue/{id}",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/catalogue/{id}",
+     "purpose": "",
+     "handler": "api_cart_index",
+     "chain": [
+      "POST /cart/update"
+     ],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L18",
+       "code": "repo://api/endpoints.js#L18"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://carts/carts/{custId}/items",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "PATCH",
+     "path": "/carts/{custId}/items",
+     "purpose": "",
+     "handler": "api_cart_index",
+     "chain": [
+      "POST /cart/update"
+     ],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L20",
+       "code": "repo://api/endpoints.js#L20"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://catalogue/catalogue/images*",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/catalogue/images*",
+     "purpose": "",
+     "handler": "api_catalogue_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L18",
+       "code": "repo://api/endpoints.js#L18"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://catalogue/catalogue*",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/catalogue*",
+     "purpose": "",
+     "handler": "api_catalogue_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L18",
+       "code": "repo://api/endpoints.js#L18"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://catalogue/tags",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/tags",
+     "purpose": "",
+     "handler": "api_catalogue_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L19",
+       "code": "repo://api/endpoints.js#L19"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://orders/orders/search/customerId",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/orders/search/customerId",
+     "purpose": "",
+     "handler": "api_orders_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L21",
+       "code": "repo://api/endpoints.js#L21"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://orders/orders/*",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/orders/*",
+     "purpose": "",
+     "handler": "api_orders_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L21",
+       "code": "repo://api/endpoints.js#L21"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "runtime",
+     "url_source": "runtime",
+     "protocol": "http",
+     "method": "GET",
+     "path": null,
+     "purpose": "",
+     "handler": "api_orders_index",
+     "chain": [
+      "POST /orders"
+     ],
+     "evidence": [
+      {
+       "page": "api/orders/index.js#L83",
+       "code": "repo://api/orders/index.js#L83"
+      }
+     ],
+     "confidence": "evidenced",
+     "request_field": "_links.addresses.href"
+    },
+    {
+     "target": "runtime",
+     "url_source": "runtime",
+     "protocol": "http",
+     "method": "GET",
+     "path": null,
+     "purpose": "",
+     "handler": "api_orders_index",
+     "chain": [
+      "POST /orders"
+     ],
+     "evidence": [
+      {
+       "page": "api/orders/index.js#L98",
+       "code": "repo://api/orders/index.js#L98"
+      }
+     ],
+     "confidence": "evidenced",
+     "request_field": "_links.cards.href"
+    },
+    {
+     "target": "http://orders/orders",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "POST",
+     "path": "/orders",
+     "purpose": "",
+     "handler": "api_orders_index",
+     "chain": [
+      "POST /orders"
+     ],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L21",
+       "code": "repo://api/endpoints.js#L21"
+      }
+     ],
+     "confidence": "evidenced",
+     "body_urls": {
+      "items": "http://carts/carts/{custId}/items",
+      "customer": "runtime:_links.customer.href"
+     }
+    },
+    {
+     "target": "http://user/customers",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/customers",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L22",
+       "code": "repo://api/endpoints.js#L22"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/customers/{custId}",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/customers/{custId}",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L22",
+       "code": "repo://api/endpoints.js#L22"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/cards/{id}",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/cards/{id}",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L24",
+       "code": "repo://api/endpoints.js#L24"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/addresses",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/addresses",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L23",
+       "code": "repo://api/endpoints.js#L23"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/cards",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/cards",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L24",
+       "code": "repo://api/endpoints.js#L24"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/customers",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "POST",
+     "path": "/customers",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L22",
+       "code": "repo://api/endpoints.js#L22"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/addresses",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "POST",
+     "path": "/addresses",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L23",
+       "code": "repo://api/endpoints.js#L23"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/customers/{custId}/cards",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/customers/{custId}/cards",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L22",
+       "code": "repo://api/endpoints.js#L22"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/customers/{custId}/addresses",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/customers/{custId}/addresses",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L22",
+       "code": "repo://api/endpoints.js#L22"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/cards",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "POST",
+     "path": "/cards",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L24",
+       "code": "repo://api/endpoints.js#L24"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/customers/{id}",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "DELETE",
+     "path": "/customers/{id}",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L22",
+       "code": "repo://api/endpoints.js#L22"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/addresses/{id}",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "DELETE",
+     "path": "/addresses/{id}",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L23",
+       "code": "repo://api/endpoints.js#L23"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/cards/{id}",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "DELETE",
+     "path": "/cards/{id}",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L24",
+       "code": "repo://api/endpoints.js#L24"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/register",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "POST",
+     "path": "/register",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [
+      "register"
+     ],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L26",
+       "code": "repo://api/endpoints.js#L26"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://carts/carts/{custId}/merge",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/carts/{custId}/merge",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [
+      "register"
+     ],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L20",
+       "code": "repo://api/endpoints.js#L20"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://user/login",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "GET",
+     "path": "/login",
+     "purpose": "",
+     "handler": "api_user_index",
+     "chain": [
+      "login"
+     ],
+     "evidence": [
+      {
+       "page": "api/endpoints.js#L25",
+       "code": "repo://api/endpoints.js#L25"
+      }
+     ],
+     "confidence": "evidenced"
+    }
+   ],
+   "messaging": [],
+   "infra": [
+    {
+     "kind": "cache",
+     "name": "session-db",
+     "technology": "redis",
+     "evidence": [
+      {
+       "page": "config.js#L16",
+       "code": "repo://config.js#L16"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "no hostname in this repo"
+   ],
+   "evidence": [
+    {
+     "page": "server.js#L55",
+     "code": "repo://server.js#L55"
+    }
+   ]
+  },
+  {
+   "id": "orders/orders",
+   "repo": "orders",
+   "name": "orders",
+   "kind": "http-api",
+   "language": "java",
+   "framework": "spring-boot",
+   "hostnames": [
+    "orders"
+   ],
+   "ports": [
+    {
+     "port": 80,
+     "role": "listen"
+    },
+    {
+     "port": 8082,
+     "role": "published"
+    }
+   ],
+   "serves": [
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/orders",
+     "summary": "",
+     "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L50",
+       "code": "repo://src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L50"
+      }
+     ],
+     "confidence": "evidenced"
+    }
+   ],
+   "ops_endpoints": [
+    "GET /health"
+   ],
+   "calls": [
+    {
+     "target": "runtime",
+     "url_source": "runtime",
+     "protocol": "http",
+     "method": "GET",
+     "path": null,
+     "purpose": "",
+     "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+     "chain": [
+      "newOrder",
+      "getResource"
+     ],
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L57",
+       "code": "repo://src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L57"
+      }
+     ],
+     "confidence": "evidenced",
+     "request_field": "address"
+    },
+    {
+     "target": "runtime",
+     "url_source": "runtime",
+     "protocol": "http",
+     "method": "GET",
+     "path": null,
+     "purpose": "",
+     "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+     "chain": [
+      "newOrder",
+      "getResource"
+     ],
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L57",
+       "code": "repo://src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L57"
+      }
+     ],
+     "confidence": "evidenced",
+     "request_field": "customer"
+    },
+    {
+     "target": "runtime",
+     "url_source": "runtime",
+     "protocol": "http",
+     "method": "GET",
+     "path": null,
+     "purpose": "",
+     "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+     "chain": [
+      "newOrder",
+      "getResource"
+     ],
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L57",
+       "code": "repo://src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L57"
+      }
+     ],
+     "confidence": "evidenced",
+     "request_field": "card"
+    },
+    {
+     "target": "runtime",
+     "url_source": "runtime",
+     "protocol": "http",
+     "method": "GET",
+     "path": null,
+     "purpose": "",
+     "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+     "chain": [
+      "newOrder",
+      "getDataList"
+     ],
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L77",
+       "code": "repo://src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L77"
+      }
+     ],
+     "confidence": "evidenced",
+     "request_field": "items"
+    },
+    {
+     "target": "http://payment/paymentAuth",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "POST",
+     "path": "/paymentAuth",
+     "purpose": "",
+     "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+     "chain": [
+      "newOrder",
+      "postResource",
+      "getPaymentUri"
+     ],
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java#L12",
+       "code": "repo://src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java#L12"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "target": "http://shipping/shipping",
+     "url_source": "config",
+     "protocol": "http",
+     "method": "POST",
+     "path": "/shipping",
+     "purpose": "",
+     "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+     "chain": [
+      "newOrder",
+      "postResource",
+      "getShippingUri"
+     ],
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java#L16",
+       "code": "repo://src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java#L16"
+      }
+     ],
+     "confidence": "evidenced"
+    }
+   ],
+   "messaging": [],
+   "infra": [
+    {
+     "kind": "database",
+     "name": "orders-db",
+     "technology": "mongodb",
+     "evidence": [
+      {
+       "page": "docker-compose-zipkin.yml#L20",
+       "code": "repo://docker-compose-zipkin.yml#L20"
+      }
+     ]
+    },
+    {
+     "kind": "tracing",
+     "name": "zipkin",
+     "technology": "zipkin",
+     "evidence": [
+      {
+       "page": "docker-compose-zipkin.yml#L17",
+       "code": "repo://docker-compose-zipkin.yml#L17"
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "evidence": [
+    {
+     "page": "docker-compose-zipkin.yml#L4",
+     "code": "repo://docker-compose-zipkin.yml#L4"
+    }
+   ]
+  },
+  {
+   "id": "payment/payment",
+   "repo": "payment",
+   "name": "payment",
+   "kind": "http-api",
+   "language": "go",
+   "framework": "gorilla-mux",
+   "hostnames": [
+    "payment"
+   ],
+   "ports": [
+    {
+     "port": 8080,
+     "role": "listen"
+    },
+    {
+     "port": 8082,
+     "role": "published"
+    },
+    {
+     "port": 80,
+     "role": "service"
+    }
+   ],
+   "serves": [
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/paymentAuth",
+     "summary": "",
+     "handler": "transport",
+     "evidence": [
+      {
+       "page": "transport.go#L29",
+       "code": "repo://transport.go#L29"
+      }
+     ],
+     "confidence": "evidenced"
+    }
+   ],
+   "ops_endpoints": [],
+   "calls": [],
+   "messaging": [],
+   "infra": [
+    {
+     "kind": "tracing",
+     "name": "zipkin",
+     "technology": "zipkin",
+     "evidence": [
+      {
+       "page": "cmd/paymentsvc/main.go#L54",
+       "code": "repo://cmd/paymentsvc/main.go#L54"
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "evidence": [
+    {
+     "page": "cmd/paymentsvc/main.go#L26",
+     "code": "repo://cmd/paymentsvc/main.go#L26"
+    }
+   ]
+  },
+  {
+   "id": "queue-master/queue-master",
+   "repo": "queue-master",
+   "name": "queue-master",
+   "kind": "worker",
+   "language": "java",
+   "framework": "spring-boot",
+   "hostnames": [],
+   "ports": [
+    {
+     "port": 8080,
+     "role": "listen"
+    },
+    {
+     "port": 80,
+     "role": "listen"
+    }
+   ],
+   "serves": [],
+   "ops_endpoints": [],
+   "calls": [],
+   "messaging": [
+    {
+     "direction": "consumes",
+     "broker": "rabbitmq",
+     "destination": "shipping-task",
+     "routing_key": null,
+     "exchange": "shipping-task-exchange",
+     "message_type": "Shipment",
+     "handler": "src_main_java_works_weave_socks_queuemaster_configuration_shippingconsumerconfiguration_shippingconsumerconfiguration_listenercontainer",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java#L37",
+       "code": "repo://src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java#L37"
+      }
+     ],
+     "confidence": "evidenced"
+    }
+   ],
+   "infra": [
+    {
+     "kind": "broker",
+     "name": "rabbitmq",
+     "technology": "rabbitmq",
+     "evidence": [
+      {
+       "page": "src/main/resources/application.properties#L2",
+       "code": "repo://src/main/resources/application.properties#L2"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "no hostname in this repo; port 80 set via --port=80 in Dockerfile ENTRYPOINT, default 8080"
+   ],
+   "evidence": [
+    {
+     "page": "src/main/resources/application.properties#L1",
+     "code": "repo://src/main/resources/application.properties#L1"
+    }
+   ]
+  },
+  {
+   "id": "shipping/shipping",
+   "repo": "shipping",
+   "name": "shipping",
+   "kind": "http-api",
+   "language": "java",
+   "framework": "spring-boot",
+   "hostnames": [
+    "shipping"
+   ],
+   "ports": [
+    {
+     "port": 80,
+     "role": "published"
+    },
+    {
+     "port": 8080,
+     "role": "listen"
+    }
+   ],
+   "serves": [
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/shipping",
+     "summary": "",
+     "handler": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_getshipping",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L26",
+       "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L26"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/shipping/{id}",
+     "summary": "",
+     "handler": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_getshippingbyid",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L31",
+       "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L31"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/shipping",
+     "summary": "",
+     "handler": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_postshipping",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L37",
+       "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L37"
+      }
+     ],
+     "confidence": "evidenced"
+    }
+   ],
+   "ops_endpoints": [],
+   "calls": [],
+   "messaging": [
+    {
+     "direction": "publishes",
+     "broker": "rabbitmq",
+     "destination": "shipping-task",
+     "routing_key": null,
+     "exchange": null,
+     "message_type": "Shipment",
+     "handler": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_postshipping",
+     "evidence": [
+      {
+       "page": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L43",
+       "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L43"
+      }
+     ],
+     "confidence": "evidenced"
+    }
+   ],
+   "infra": [
+    {
+     "kind": "broker",
+     "name": "rabbitmq",
+     "technology": "rabbitmq",
+     "evidence": [
+      {
+       "page": "src/main/resources/application.properties#L2",
+       "code": "repo://src/main/resources/application.properties#L2"
+      }
+     ]
+    },
+    {
+     "kind": "tracing",
+     "name": "zipkin",
+     "technology": "zipkin",
+     "evidence": [
+      {
+       "page": "src/main/resources/application.properties#L4",
+       "code": "repo://src/main/resources/application.properties#L4"
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "evidence": [
+    {
+     "page": "docker-compose-zipkin.yml#L4",
+     "code": "repo://docker-compose-zipkin.yml#L4"
+    }
+   ]
+  },
+  {
+   "id": "user/user",
+   "repo": "user",
+   "name": "user",
+   "kind": "http-api",
+   "language": "go",
+   "framework": "gorilla-mux/go-kit",
+   "hostnames": [
+    "user"
+   ],
+   "ports": [
+    {
+     "port": 8084,
+     "role": "listen"
+    },
+    {
+     "port": 8080,
+     "role": "published"
+    },
+    {
+     "port": 80,
+     "role": "service"
+    }
+   ],
+   "serves": [
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/login",
+     "summary": "",
+     "handler": "api_transport",
+     "evidence": [
+      {
+       "page": "api/transport.go#L38",
+       "code": "repo://api/transport.go#L38"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/register",
+     "summary": "",
+     "handler": "api_transport",
+     "evidence": [
+      {
+       "page": "api/transport.go#L44",
+       "code": "repo://api/transport.go#L44"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/customers/{id}",
+     "summary": "",
+     "handler": "api_transport",
+     "evidence": [
+      {
+       "page": "api/transport.go#L50",
+       "code": "repo://api/transport.go#L50"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/cards/{id}",
+     "summary": "",
+     "handler": "api_transport",
+     "evidence": [
+      {
+       "page": "api/transport.go#L56",
+       "code": "repo://api/transport.go#L56"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "GET",
+     "path": "/addresses/{id}",
+     "summary": "",
+     "handler": "api_transport",
+     "evidence": [
+      {
+       "page": "api/transport.go#L62",
+       "code": "repo://api/transport.go#L62"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/customers",
+     "summary": "",
+     "handler": "api_transport",
+     "evidence": [
+      {
+       "page": "api/transport.go#L68",
+       "code": "repo://api/transport.go#L68"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/addresses",
+     "summary": "",
+     "handler": "api_transport",
+     "evidence": [
+      {
+       "page": "api/transport.go#L74",
+       "code": "repo://api/transport.go#L74"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "POST",
+     "path": "/cards",
+     "summary": "",
+     "handler": "api_transport",
+     "evidence": [
+      {
+       "page": "api/transport.go#L80",
+       "code": "repo://api/transport.go#L80"
+      }
+     ],
+     "confidence": "evidenced"
+    },
+    {
+     "protocol": "http",
+     "method": "DELETE",
+     "path": "/{entity}/{id}",
+     "summary": "",
+     "handler": "api_transport",
+     "evidence": [
+      {
+       "page": "api/transport.go#L86",
+       "code": "repo://api/transport.go#L86"
+      }
+     ],
+     "confidence": "evidenced"
+    }
+   ],
+   "ops_endpoints": [],
+   "calls": [],
+   "messaging": [],
+   "infra": [
+    {
+     "kind": "database",
+     "name": "user-db",
+     "technology": "mongodb",
+     "evidence": [
+      {
+       "page": "docker-compose.yml#L16",
+       "code": "repo://docker-compose.yml#L16"
+      }
+     ]
+    },
+    {
+     "kind": "tracing",
+     "name": "zipkin",
+     "technology": "zipkin",
+     "evidence": [
+      {
+       "page": "main.go#L45",
+       "code": "repo://main.go#L45"
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "evidence": [
+    {
+     "page": "main.go#L46",
+     "code": "repo://main.go#L46"
+    }
+   ]
+  }
+ ],
+ "libraries": [],
+ "unclassified": [],
+ "open_questions": []
+}

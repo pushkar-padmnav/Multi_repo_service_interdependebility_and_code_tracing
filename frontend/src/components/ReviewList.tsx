@@ -123,7 +123,7 @@ function RelationRow({ r, view, traceId, selected, onSelect, onChanged, onOpenRe
       )}
       {r.decided?.note && <div className="muted small">Note: {r.decided.note}</div>}
       {r.reason && r.state === "needs_review" && <div className="small reason">{r.question_reason || r.reason}</div>}
-      {evPage && <div className="small"><a href="#" onClick={(e) => { e.preventDefault(); const repo = repoOf(r.from); if (repo) onOpenRepo(repo, evPage.replace(/^[^/]+\/openwiki\//, "").replace(/^openwiki\//, "")); }}>evidence: {evPage}</a></div>}
+      {evPage && <div className="small"><a href="#" onClick={(e) => { e.preventDefault(); const repo = r.evidence?.[0]?.repo || repoOf(r.from); if (repo) onOpenRepo(repo, evPage.replace(/^[^/]+\/openwiki\//, "").replace(/^openwiki\//, "")); }}>evidence: {evPage}</a></div>}
 
       {r.state === "needs_review" && r.options.length > 1 && !editing && (
         <div className="options" onClick={(e) => e.stopPropagation()}>

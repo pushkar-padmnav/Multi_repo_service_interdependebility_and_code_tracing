@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-12-03T00:00:00Z",
+  "items": [
+    {
+      "service_id": "shipping/shipping",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/shipping",
+      "accepts": {
+        "status": "none",
+        "body": null,
+        "evidence": [{"page": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L26", "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L26"}]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "text/plain",
+        "body": "GET ALL Shipping Resource.",
+        "fields": [],
+        "notes": ["Plain string, not JSON."],
+        "evidence": [{"page": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L28", "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L28"}]
+      }
+    },
+    {
+      "service_id": "shipping/shipping",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/shipping/{id}",
+      "accepts": {
+        "status": "none",
+        "body": null,
+        "path_params": {"id": "3f1c2a9e-7b1d-4c55-9a0e-1d2b3c4d5e6f"},
+        "evidence": [{"page": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L32", "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L32"}]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "text/plain",
+        "body": "GET Shipping Resource with id: 3f1c2a9e-7b1d-4c55-9a0e-1d2b3c4d5e6f",
+        "fields": [],
+        "notes": ["Plain string, not JSON."],
+        "evidence": [{"page": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L33", "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L33"}]
+      }
+    },
+    {
+      "service_id": "shipping/shipping",
+      "kind": "serves",
+      "method": "POST",
+      "path": "/shipping",
+      "accepts": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Shipment",
+        "body": {"id": "3f1c2a9e-7b1d-4c55-9a0e-1d2b3c4d5e6f", "name": "user-order-1042"},
+        "fields": [
+          {"path": "id", "type": "string", "source": "model", "note": "Defaults to a random UUID with the no-arg constructor; Jackson overwrites via setId if supplied."},
+          {"path": "name", "type": "string", "source": "model"}
+        ],
+        "notes": ["@RequestBody Shipment; no validation, nothing required."],
+        "evidence": [{"page": "src/main/java/works/weave/socks/shipping/entities/Shipment.java#L5", "code": "repo://src/main/java/works/weave/socks/shipping/entities/Shipment.java#L5"}]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Shipment",
+        "body": {"id": "3f1c2a9e-7b1d-4c55-9a0e-1d2b3c4d5e6f", "name": "user-order-1042"},
+        "fields": [
+          {"path": "id", "type": "string", "source": "model"},
+          {"path": "name", "type": "string", "source": "model"}
+        ],
+        "notes": ["Echo of the request shipment; HTTP 201 Created."],
+        "evidence": [{"page": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L48", "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L48"}]
+      }
+    },
+    {
+      "service_id": "shipping/shipping",
+      "kind": "messaging",
+      "direction": "publishes",
+      "destination": "shipping-task",
+      "message": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Shipment",
+        "body": {"id": "3f1c2a9e-7b1d-4c55-9a0e-1d2b3c4d5e6f", "name": "user-order-1042"},
+        "fields": [
+          {"path": "id", "type": "string", "source": "model"},
+          {"path": "name", "type": "string", "source": "model"}
+        ],
+        "notes": ["Sent via rabbitTemplate.convertAndSend to shipping-task; wire format depends on the RabbitTemplate message converter (not read)."],
+        "evidence": [{"page": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L43", "code": "repo://src/main/java/works/weave/socks/shipping/controllers/ShippingController.java#L43"}]
+      }
+    }
+  ],
+  "open_questions": ["RabbitTemplate message converter not inspected; AMQP wire format (JSON vs Java serialization) unconfirmed."]
+}

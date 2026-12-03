@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-03T00:00:00Z",
+  "items": [
+    {
+      "service_id": "payment/payment",
+      "kind": "serves",
+      "method": "POST",
+      "path": "/paymentAuth",
+      "accepts": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "AuthoriseRequest",
+        "body": {"amount": 40.5},
+        "fields": [
+          {"path": "amount", "type": "number", "source": "model", "required": true, "note": "float32; decoder rejects the body when amount is 0 or missing (UnmarshalKeyError); service also rejects negative amounts"}
+        ],
+        "evidence": [
+          {"page": "endpoints.go#L52", "code": "repo://endpoints.go#L52"},
+          {"page": "transport.go#L58", "code": "repo://transport.go#L58"}
+        ]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json; charset=utf-8",
+        "type_name": "Authorisation",
+        "body": {"authorised": true, "message": "Payment authorised"},
+        "fields": [
+          {"path": "authorised", "type": "boolean", "source": "model"},
+          {"path": "message", "type": "string", "source": "model", "note": "e.g. 'Payment declined: amount exceeds 100.00' when over the decline limit"}
+        ],
+        "notes": [
+          "Only the Authorisation is encoded (the AuthoriseResponse wrapper is not).",
+          "On error (e.g. invalid amount) the response is HTTP 500 with {error, status_code, status_text}."
+        ],
+        "evidence": [
+          {"page": "service.go#L17", "code": "repo://service.go#L17"},
+          {"page": "transport.go#L98", "code": "repo://transport.go#L98"}
+        ]
+      }
+    }
+  ],
+  "open_questions": []
+}

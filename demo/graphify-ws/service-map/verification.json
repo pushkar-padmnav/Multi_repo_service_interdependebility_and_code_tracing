@@ -1,0 +1,1528 @@
+{
+  "mapped": [
+    {
+      "caller": "front-end/front-end",
+      "callee": "carts/carts",
+      "type": "http",
+      "method": "GET",
+      "path": "/carts/{custId}/items",
+      "target": "http://carts/carts/{custId}/items",
+      "endpoint": "GET /carts/{customerId}/items",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "carts/carts",
+      "type": "http",
+      "method": "DELETE",
+      "path": "/carts/{custId}",
+      "target": "http://carts/carts/{custId}",
+      "endpoint": "DELETE /carts/{customerId}",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "carts/carts",
+      "type": "http",
+      "method": "DELETE",
+      "path": "/carts/{custId}/items/{id}",
+      "target": "http://carts/carts/{custId}/items/{id}",
+      "endpoint": "DELETE /carts/{customerId}/items/{itemId}",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "carts/carts",
+      "type": "http",
+      "method": "POST",
+      "path": "/carts/{custId}/items",
+      "target": "http://carts/carts/{custId}/items",
+      "endpoint": "POST /carts/{customerId}/items",
+      "status": "proven",
+      "name_fit": 1.0,
+      "weight": 3.58,
+      "best": {
+        "service": "carts/carts",
+        "endpoint": "POST /carts/{customerId}/items",
+        "fit": 1.0,
+        "weight": 3.58
+      },
+      "alternatives": [
+        {
+          "service": "user/user",
+          "endpoint": "POST /addresses",
+          "fit": 0.0,
+          "weight": 9.73
+        },
+        {
+          "service": "orders/orders",
+          "endpoint": "POST /orders",
+          "fit": 0.0,
+          "weight": 7.17
+        }
+      ],
+      "scenario": "S1 aligned",
+      "decision": "kept",
+      "verification": "verified",
+      "reason": "Name and payload evidence pick the same service."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "carts/carts",
+      "type": "http",
+      "method": "PATCH",
+      "path": "/carts/{custId}/items",
+      "target": "http://carts/carts/{custId}/items",
+      "endpoint": "PATCH /carts/{customerId}/items",
+      "status": "proven",
+      "name_fit": 1.0,
+      "weight": 4.86,
+      "best": {
+        "service": "carts/carts",
+        "endpoint": "PATCH /carts/{customerId}/items",
+        "fit": 1.0,
+        "weight": 4.86
+      },
+      "alternatives": [],
+      "scenario": "S1 aligned",
+      "decision": "kept",
+      "verification": "verified",
+      "reason": "Name and payload evidence pick the same service."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "carts/carts",
+      "type": "http",
+      "method": "GET",
+      "path": "/carts/{custId}/merge",
+      "target": "http://carts/carts/{custId}/merge",
+      "endpoint": "GET /carts/{customerId}/merge",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "catalogue/catalogue",
+      "type": "http",
+      "method": "GET",
+      "path": "/catalogue/{id}",
+      "target": "http://catalogue/catalogue/{id}",
+      "endpoint": "GET /catalogue/{id}",
+      "status": "proven",
+      "name_fit": 1.0,
+      "weight": 1.97,
+      "best": {
+        "service": "catalogue/catalogue",
+        "endpoint": "GET /catalogue",
+        "fit": 1.0,
+        "weight": 1.97
+      },
+      "alternatives": [
+        {
+          "service": "user/user",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.09,
+          "weight": 1.97
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}/items/{itemId}",
+          "fit": 0.09,
+          "weight": 1.97
+        }
+      ],
+      "scenario": "S1 aligned",
+      "decision": "kept",
+      "verification": "verified",
+      "reason": "Name and payload evidence pick the same service."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "catalogue/catalogue",
+      "type": "http",
+      "method": "GET",
+      "path": "/catalogue/images*",
+      "target": "http://catalogue/catalogue/images*",
+      "endpoint": "GET /catalogue/images/",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "catalogue/catalogue",
+      "type": "http",
+      "method": "GET",
+      "path": "/catalogue*",
+      "target": "http://catalogue/catalogue*",
+      "endpoint": "GET /catalogue",
+      "status": "candidate",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "catalogue/catalogue",
+      "type": "http",
+      "method": "GET",
+      "path": "/tags",
+      "target": "http://catalogue/tags",
+      "endpoint": "GET /tags",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "orders/orders",
+      "type": "http",
+      "method": "GET",
+      "path": "/orders/search/customerId",
+      "target": "http://orders/orders/search/customerId",
+      "endpoint": "GET /orders/search/customerId",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /login",
+        "fit": 0.0,
+        "weight": 2.89
+      },
+      "alternatives": [
+        {
+          "service": "user/user",
+          "endpoint": "GET /login",
+          "fit": 0.0,
+          "weight": 2.89
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}",
+          "fit": 0.0,
+          "weight": 2.89
+        },
+        {
+          "service": "catalogue/catalogue",
+          "endpoint": "GET /catalogue",
+          "fit": 0.0,
+          "weight": 2.89
+        }
+      ],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "orders/orders",
+      "type": "http",
+      "method": "GET",
+      "path": "/orders/*",
+      "target": "http://orders/orders/*",
+      "endpoint": "GET /orders/{id}",
+      "status": "likely",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "orders/orders",
+      "type": "http",
+      "method": "POST",
+      "path": "/orders",
+      "target": "http://orders/orders",
+      "endpoint": "POST /orders",
+      "status": "proven",
+      "name_fit": 1.0,
+      "weight": 7.17,
+      "best": {
+        "service": "orders/orders",
+        "endpoint": "POST /orders",
+        "fit": 1.0,
+        "weight": 7.17
+      },
+      "alternatives": [
+        {
+          "service": "user/user",
+          "endpoint": "POST /addresses",
+          "fit": 0.0,
+          "weight": 9.73
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "POST /carts/{customerId}/items",
+          "fit": 0.0,
+          "weight": 5.05
+        }
+      ],
+      "scenario": "S1 aligned",
+      "decision": "kept",
+      "verification": "verified",
+      "reason": "Name and payload evidence pick the same service."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": "/customers",
+      "target": "http://user/customers",
+      "endpoint": "GET /customers",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": "/customers/{custId}",
+      "target": "http://user/customers/{custId}",
+      "endpoint": "GET /customers/{id}",
+      "status": "proven",
+      "name_fit": 0.0,
+      "weight": 1.79,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /login",
+        "fit": 0.0,
+        "weight": 1.79
+      },
+      "alternatives": [
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}",
+          "fit": 0.0,
+          "weight": 1.79
+        },
+        {
+          "service": "catalogue/catalogue",
+          "endpoint": "GET /catalogue",
+          "fit": 0.0,
+          "weight": 1.79
+        }
+      ],
+      "scenario": "S3b payload contradicts, no better home",
+      "decision": "needs-human",
+      "verification": "needs-human",
+      "reason": "Name and path match exactly. The checker's 0.0 fit is real: front-end reads _links.customer/addresses/cards.href, the user sample returns only _links.self. Cause unclear: a stale user sample, or users.Href serialising as {}. Code cannot settle it without a live response. Edge kept, not re-pointed (every alternative also fits 0.0).",
+      "evidence": [
+        {
+          "repo": "user",
+          "page": "api/transport.go#L50",
+          "code": "r.Methods(\"GET\").PathPrefix(\"/customers\") -> UserGetEndpoint"
+        },
+        {
+          "repo": "front-end",
+          "page": "api/endpoints.js#L22",
+          "code": "customers url"
+        }
+      ],
+      "options": [
+        {
+          "service": "user/user",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.0,
+          "why": "Keep. Host and path match exactly; only the _links part of the response disagrees. Recommended."
+        },
+        {
+          "service": "user/user",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.0,
+          "why": "Keep, and treat the two runtime _links calls (addresses, cards) as unconfirmed until a live response shows the links."
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}",
+          "fit": 0.0,
+          "why": "Checker alternative with the same 0.0 fit; no name evidence. Not supported."
+        }
+      ]
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": "/cards/{id}",
+      "target": "http://user/cards/{id}",
+      "endpoint": "GET /cards/{id}",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": "/addresses",
+      "target": "http://user/addresses",
+      "endpoint": "GET /addresses",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": "/cards",
+      "target": "http://user/cards",
+      "endpoint": "GET /cards",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "POST",
+      "path": "/customers",
+      "target": "http://user/customers",
+      "endpoint": "POST /customers",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "POST",
+      "path": "/addresses",
+      "target": "http://user/addresses",
+      "endpoint": "POST /addresses",
+      "status": "proven",
+      "name_fit": 1.0,
+      "weight": 1.28,
+      "best": {
+        "service": "user/user",
+        "endpoint": "POST /register",
+        "fit": 0.0,
+        "weight": 8.96
+      },
+      "alternatives": [
+        {
+          "service": "orders/orders",
+          "endpoint": "POST /orders",
+          "fit": 0.0,
+          "weight": 7.17
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "POST /carts/{customerId}/items",
+          "fit": 0.0,
+          "weight": 5.05
+        }
+      ],
+      "scenario": "S1 aligned",
+      "decision": "kept",
+      "verification": "verified",
+      "reason": "Name and payload evidence pick the same service."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": "/customers/{custId}/cards",
+      "target": "http://user/customers/{custId}/cards",
+      "endpoint": "GET /customers/{id}/cards",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /login",
+        "fit": 0.0,
+        "weight": 2.89
+      },
+      "alternatives": [
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}",
+          "fit": 0.0,
+          "weight": 2.89
+        },
+        {
+          "service": "catalogue/catalogue",
+          "endpoint": "GET /catalogue",
+          "fit": 0.0,
+          "weight": 2.89
+        }
+      ],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": "/customers/{custId}/addresses",
+      "target": "http://user/customers/{custId}/addresses",
+      "endpoint": "GET /customers/{id}/addresses",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /login",
+        "fit": 0.0,
+        "weight": 2.89
+      },
+      "alternatives": [
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}",
+          "fit": 0.0,
+          "weight": 2.89
+        },
+        {
+          "service": "catalogue/catalogue",
+          "endpoint": "GET /catalogue",
+          "fit": 0.0,
+          "weight": 2.89
+        }
+      ],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "POST",
+      "path": "/cards",
+      "target": "http://user/cards",
+      "endpoint": "POST /cards",
+      "status": "proven",
+      "name_fit": 1.0,
+      "weight": 1.28,
+      "best": {
+        "service": "user/user",
+        "endpoint": "POST /register",
+        "fit": 0.0,
+        "weight": 8.96
+      },
+      "alternatives": [
+        {
+          "service": "orders/orders",
+          "endpoint": "POST /orders",
+          "fit": 0.0,
+          "weight": 7.17
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "POST /carts/{customerId}/items",
+          "fit": 0.0,
+          "weight": 5.05
+        }
+      ],
+      "scenario": "S1 aligned",
+      "decision": "kept",
+      "verification": "verified",
+      "reason": "Name and payload evidence pick the same service."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "DELETE",
+      "path": "/customers/{id}",
+      "target": "http://user/customers/{id}",
+      "endpoint": "DELETE /{entity}/{id}",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "DELETE",
+      "path": "/addresses/{id}",
+      "target": "http://user/addresses/{id}",
+      "endpoint": "DELETE /{entity}/{id}",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "DELETE",
+      "path": "/cards/{id}",
+      "target": "http://user/cards/{id}",
+      "endpoint": "DELETE /{entity}/{id}",
+      "status": "proven",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": null,
+      "alternatives": [],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "POST",
+      "path": "/register",
+      "target": "http://user/register",
+      "endpoint": "POST /register",
+      "status": "proven",
+      "name_fit": 0.06,
+      "weight": 3.07,
+      "best": {
+        "service": "orders/orders",
+        "endpoint": "POST /orders",
+        "fit": 0.06,
+        "weight": 3.07
+      },
+      "alternatives": [
+        {
+          "service": "orders/orders",
+          "endpoint": "POST /orders",
+          "fit": 0.06,
+          "weight": 3.07
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "POST /carts/{customerId}/items",
+          "fit": 0.06,
+          "weight": 3.07
+        }
+      ],
+      "scenario": "S3b payload contradicts, no better home",
+      "decision": "kept",
+      "verification": "warning",
+      "reason": "Common-field case (S13 in practice): the caller forwards req.body unchanged and reads only the common field id; user returns {id}. The 0.06 fit rests on common fields, so it neither confirms nor refutes. Alternatives (orders POST /orders, carts POST items) share the same 0.06 and are not better homes. Host and path match.",
+      "evidence": [
+        {
+          "repo": "user",
+          "page": "api/transport.go#L44",
+          "code": "r.Methods(\"POST\").Path(\"/register\") -> RegisterEndpoint"
+        },
+        {
+          "repo": "front-end",
+          "page": "api/endpoints.js#L26",
+          "code": "register url"
+        }
+      ],
+      "options": [
+        {
+          "service": "user/user",
+          "endpoint": "POST /register",
+          "fit": 0.06,
+          "why": "Keep. Exact host and path; response {id} agrees on both sides."
+        },
+        {
+          "service": "orders/orders",
+          "endpoint": "POST /orders",
+          "fit": 0.06,
+          "why": "Same common-field overlap only; host and path say no."
+        }
+      ]
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": "/login",
+      "target": "http://user/login",
+      "endpoint": "GET /login",
+      "status": "proven",
+      "name_fit": 1.0,
+      "weight": 1.79,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /login",
+        "fit": 1.0,
+        "weight": 1.79
+      },
+      "alternatives": [
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}",
+          "fit": 0.0,
+          "weight": 1.79
+        },
+        {
+          "service": "catalogue/catalogue",
+          "endpoint": "GET /catalogue",
+          "fit": 0.0,
+          "weight": 1.79
+        }
+      ],
+      "scenario": "S1 aligned",
+      "decision": "kept",
+      "verification": "verified",
+      "reason": "Name and payload evidence pick the same service."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": null,
+      "target": "runtime",
+      "endpoint": "GET /customers/{id}/addresses",
+      "status": "likely",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /login",
+        "fit": 0.0,
+        "weight": 2.89
+      },
+      "alternatives": [
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}",
+          "fit": 0.0,
+          "weight": 2.89
+        },
+        {
+          "service": "catalogue/catalogue",
+          "endpoint": "GET /catalogue",
+          "fit": 0.0,
+          "weight": 2.89
+        }
+      ],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": null,
+      "target": "runtime",
+      "endpoint": "GET /customers/{id}/cards",
+      "status": "likely",
+      "name_fit": null,
+      "weight": 0.0,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /login",
+        "fit": 0.0,
+        "weight": 2.89
+      },
+      "alternatives": [
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}",
+          "fit": 0.0,
+          "weight": 2.89
+        },
+        {
+          "service": "catalogue/catalogue",
+          "endpoint": "GET /catalogue",
+          "fit": 0.0,
+          "weight": 2.89
+        }
+      ],
+      "scenario": "S2 name-only (no payload to compare)",
+      "decision": "kept",
+      "verification": "not-payload-checked",
+      "reason": "No body on either side to compare; the map status is unchanged."
+    },
+    {
+      "caller": "orders/orders",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": null,
+      "target": "runtime",
+      "endpoint": "GET /addresses/{id}",
+      "status": "likely",
+      "name_fit": 0.83,
+      "weight": 10.42,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /addresses/{id}",
+        "fit": 0.83,
+        "weight": 10.42
+      },
+      "alternatives": [
+        {
+          "service": "front-end/front-end",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.17,
+          "weight": 10.42
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}/items/{itemId}",
+          "fit": 0.02,
+          "weight": 10.42
+        }
+      ],
+      "scenario": "S1 aligned",
+      "decision": "kept",
+      "verification": "verified",
+      "reason": "Name and payload evidence pick the same service."
+    },
+    {
+      "caller": "orders/orders",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": null,
+      "target": "runtime",
+      "endpoint": "GET /customers/{id}",
+      "status": "likely",
+      "name_fit": 0.02,
+      "weight": 10.42,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /addresses/{id}",
+        "fit": 0.83,
+        "weight": 10.42
+      },
+      "alternatives": [
+        {
+          "service": "front-end/front-end",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.17,
+          "weight": 10.42
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}/items/{itemId}",
+          "fit": 0.02,
+          "weight": 10.42
+        }
+      ],
+      "scenario": "S3b payload contradicts, no better home",
+      "decision": "needs-human",
+      "verification": "needs-human",
+      "reason": "The checker pooled the fields of all four runtime reads in OrdersController.newOrder (address, customer, card, items), so its best home (user GET /addresses/{id}, 0.83) belongs to the address read. This call is getResource(item.customer, ResourceType<Customer>); the URL is the _links.customer.href the front-end sends and names host user. Edge stays on user. Open point is the same as front-end GET /customers/{id}: orders expects addresses and cards on Customer, the user sample has only id, names, username and _links.self (fit 0.42).",
+      "evidence": [
+        {
+          "repo": "orders",
+          "page": "src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L65",
+          "code": "asyncGetService.getResource(item.customer, new TypeReferences.ResourceType<Customer>()"
+        },
+        {
+          "repo": "orders",
+          "page": "src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L54",
+          "code": "getResource(URI url, TypeReferences.ResourceType<T> type)"
+        },
+        {
+          "repo": "user",
+          "page": "api/transport.go#L50",
+          "code": "GET PathPrefix(\"/customers\")"
+        }
+      ],
+      "options": [
+        {
+          "service": "user/user",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.42,
+          "why": "Keep. Host from the runtime URL sample, Customer fields mostly fit. Recommended."
+        },
+        {
+          "service": "user/user",
+          "endpoint": "GET /addresses/{id}",
+          "fit": 0.83,
+          "why": "Checker's best, but it belongs to the address read; the customer field carries a /customers URL."
+        }
+      ]
+    },
+    {
+      "caller": "orders/orders",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": null,
+      "target": "runtime",
+      "endpoint": "GET /cards/{id}",
+      "status": "likely",
+      "name_fit": 0.02,
+      "weight": 10.42,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /addresses/{id}",
+        "fit": 0.83,
+        "weight": 10.42
+      },
+      "alternatives": [
+        {
+          "service": "front-end/front-end",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.17,
+          "weight": 10.42
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}/items/{itemId}",
+          "fit": 0.02,
+          "weight": 10.42
+        }
+      ],
+      "scenario": "S3b payload contradicts, no better home",
+      "decision": "kept",
+      "verification": "warning",
+      "reason": "Checker artefact: it scored the pooled fields of the four reads. This call is getResource(item.card, ResourceType<Card>) on a /cards/{id} URL, and the user sample for GET /cards/{id} has longNum, expires, ccv, id (graph fit 0.76). Edge stays on user GET /cards/{id}; payload alone never moves an edge. Warning only: the orders Card class was not read in this pass.",
+      "evidence": [
+        {
+          "repo": "orders",
+          "page": "src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L68",
+          "code": "asyncGetService.getResource(item.card, new TypeReferences.ResourceType<Card>()"
+        },
+        {
+          "repo": "user",
+          "page": "api/transport.go#L56",
+          "code": "GET PathPrefix(\"/cards\")"
+        }
+      ],
+      "options": [
+        {
+          "service": "user/user",
+          "endpoint": "GET /cards/{id}",
+          "fit": 0.76,
+          "why": "Keep. URL path and host name it; Card fields fit."
+        },
+        {
+          "service": "user/user",
+          "endpoint": "GET /addresses/{id}",
+          "fit": 0.83,
+          "why": "Pooled-field artefact; the body field is card and the URL has /cards/."
+        }
+      ]
+    },
+    {
+      "caller": "orders/orders",
+      "callee": "carts/carts",
+      "type": "http",
+      "method": "GET",
+      "path": null,
+      "target": "runtime",
+      "endpoint": "GET /carts/{customerId}/items",
+      "status": "likely",
+      "name_fit": 0.02,
+      "weight": 10.42,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /addresses/{id}",
+        "fit": 0.83,
+        "weight": 10.42
+      },
+      "alternatives": [
+        {
+          "service": "user/user",
+          "endpoint": "GET /addresses/{id}",
+          "fit": 0.83,
+          "weight": 10.42
+        },
+        {
+          "service": "front-end/front-end",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.17,
+          "weight": 10.42
+        }
+      ],
+      "scenario": "S4 name says one service, payload says another",
+      "decision": "needs-human",
+      "verification": "needs-human",
+      "reason": "S4 as scored (carts 0.02 vs user GET /addresses/{id} 0.83), but the score is a pooling artefact: the call is getDataList(item.items, List<Item>) and carts GET /carts/{customerId}/items returns exactly List<Item> (id, itemId, quantity, unitPrice). The only name evidence is the sample items URL http://carts/carts/{custId}/items in the front-end body; the real URL is set by the client at runtime, so no code fact ties the host. Not re-pointed: nothing supports user for this call.",
+      "evidence": [
+        {
+          "repo": "orders",
+          "page": "src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L71",
+          "code": "asyncGetService.getDataList(item.items, new ParameterizedTypeReference<List<Item>>()"
+        },
+        {
+          "repo": "orders",
+          "page": "src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L74",
+          "code": "getDataList(URI url, ParameterizedTypeReference<List<T>> type)"
+        },
+        {
+          "repo": "carts",
+          "page": "payloads/carts/payloads.md#L26",
+          "code": "GET /carts/{customerId}/items returns List<Item>"
+        }
+      ],
+      "options": [
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}/items",
+          "fit": 1.0,
+          "why": "Keep. Return type List<Item> matches exactly; sample URL host is carts. Recommended."
+        },
+        {
+          "service": "user/user",
+          "endpoint": "GET /addresses/{id}",
+          "fit": 0.83,
+          "why": "Pooled address-read score; this call reads a list of Items, which user does not return."
+        },
+        {
+          "service": "front-end/front-end",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.17,
+          "why": "Weak overlap on common fields only."
+        }
+      ]
+    },
+    {
+      "caller": "orders/orders",
+      "callee": "payment/payment",
+      "type": "http",
+      "method": "POST",
+      "path": "/paymentAuth",
+      "target": "http://payment/paymentAuth",
+      "endpoint": "POST /paymentAuth",
+      "status": "proven",
+      "name_fit": 1.0,
+      "weight": 5.38,
+      "best": {
+        "service": "payment/payment",
+        "endpoint": "POST /paymentAuth",
+        "fit": 1.0,
+        "weight": 5.38
+      },
+      "alternatives": [
+        {
+          "service": "user/user",
+          "endpoint": "POST /addresses",
+          "fit": 0.0,
+          "weight": 13.31
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "POST /carts/{customerId}/items",
+          "fit": 0.0,
+          "weight": 8.63
+        }
+      ],
+      "scenario": "S1 aligned",
+      "decision": "kept",
+      "verification": "verified",
+      "reason": "Name and payload evidence pick the same service."
+    },
+    {
+      "caller": "orders/orders",
+      "callee": "shipping/shipping",
+      "type": "http",
+      "method": "POST",
+      "path": "/shipping",
+      "target": "http://shipping/shipping",
+      "endpoint": "POST /shipping",
+      "status": "proven",
+      "name_fit": 1.0,
+      "weight": 2.07,
+      "best": {
+        "service": "shipping/shipping",
+        "endpoint": "POST /shipping",
+        "fit": 1.0,
+        "weight": 2.07
+      },
+      "alternatives": [
+        {
+          "service": "carts/carts",
+          "endpoint": "POST /carts/{customerId}/items",
+          "fit": 0.03,
+          "weight": 6.17
+        },
+        {
+          "service": "user/user",
+          "endpoint": "POST /addresses",
+          "fit": 0.02,
+          "weight": 10.86
+        }
+      ],
+      "scenario": "S1 aligned",
+      "decision": "kept",
+      "verification": "verified",
+      "reason": "Name and payload evidence pick the same service."
+    },
+    {
+      "caller": "shipping/shipping",
+      "callee": "queue-master/queue-master",
+      "type": "queue",
+      "method": null,
+      "path": null,
+      "target": "shipping-task",
+      "endpoint": "shipping-task",
+      "status": "proven",
+      "name_fit": 1.0,
+      "weight": 1.13,
+      "alternatives": [],
+      "scenario": "S1 aligned",
+      "decision": "kept",
+      "verification": "verified",
+      "reason": "Name and payload evidence pick the same service."
+    }
+  ],
+  "unresolved": [],
+  "swaps": [],
+  "uncalled_endpoints": [
+    "front-end/front-end POST /cart",
+    "front-end/front-end POST /cart/update",
+    "front-end/front-end GET /orders",
+    "front-end/front-end GET /customers/{id}",
+    "front-end/front-end POST /addresses",
+    "front-end/front-end GET /card",
+    "front-end/front-end POST /cards",
+    "front-end/front-end POST /register",
+    "catalogue/catalogue GET /catalogue/size"
+  ],
+  "queue_name_mismatches": [],
+  "human_review": [
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": "/customers/{custId}",
+      "target": "http://user/customers/{custId}",
+      "endpoint": "GET /customers/{id}",
+      "status": "proven",
+      "name_fit": 0.0,
+      "weight": 1.79,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /login",
+        "fit": 0.0,
+        "weight": 1.79
+      },
+      "alternatives": [
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}",
+          "fit": 0.0,
+          "weight": 1.79
+        },
+        {
+          "service": "catalogue/catalogue",
+          "endpoint": "GET /catalogue",
+          "fit": 0.0,
+          "weight": 1.79
+        }
+      ],
+      "scenario": "S3b payload contradicts, no better home",
+      "decision": "needs-human",
+      "verification": "needs-human",
+      "reason": "Name and path match exactly. The checker's 0.0 fit is real: front-end reads _links.customer/addresses/cards.href, the user sample returns only _links.self. Cause unclear: a stale user sample, or users.Href serialising as {}. Code cannot settle it without a live response. Edge kept, not re-pointed (every alternative also fits 0.0).",
+      "evidence": [
+        {
+          "repo": "user",
+          "page": "api/transport.go#L50",
+          "code": "r.Methods(\"GET\").PathPrefix(\"/customers\") -> UserGetEndpoint"
+        },
+        {
+          "repo": "front-end",
+          "page": "api/endpoints.js#L22",
+          "code": "customers url"
+        }
+      ],
+      "options": [
+        {
+          "service": "user/user",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.0,
+          "why": "Keep. Host and path match exactly; only the _links part of the response disagrees. Recommended."
+        },
+        {
+          "service": "user/user",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.0,
+          "why": "Keep, and treat the two runtime _links calls (addresses, cards) as unconfirmed until a live response shows the links."
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}",
+          "fit": 0.0,
+          "why": "Checker alternative with the same 0.0 fit; no name evidence. Not supported."
+        }
+      ]
+    },
+    {
+      "caller": "front-end/front-end",
+      "callee": "user/user",
+      "type": "http",
+      "method": "POST",
+      "path": "/register",
+      "target": "http://user/register",
+      "endpoint": "POST /register",
+      "status": "proven",
+      "name_fit": 0.06,
+      "weight": 3.07,
+      "best": {
+        "service": "orders/orders",
+        "endpoint": "POST /orders",
+        "fit": 0.06,
+        "weight": 3.07
+      },
+      "alternatives": [
+        {
+          "service": "orders/orders",
+          "endpoint": "POST /orders",
+          "fit": 0.06,
+          "weight": 3.07
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "POST /carts/{customerId}/items",
+          "fit": 0.06,
+          "weight": 3.07
+        }
+      ],
+      "scenario": "S3b payload contradicts, no better home",
+      "decision": "kept",
+      "verification": "warning",
+      "reason": "Common-field case (S13 in practice): the caller forwards req.body unchanged and reads only the common field id; user returns {id}. The 0.06 fit rests on common fields, so it neither confirms nor refutes. Alternatives (orders POST /orders, carts POST items) share the same 0.06 and are not better homes. Host and path match.",
+      "evidence": [
+        {
+          "repo": "user",
+          "page": "api/transport.go#L44",
+          "code": "r.Methods(\"POST\").Path(\"/register\") -> RegisterEndpoint"
+        },
+        {
+          "repo": "front-end",
+          "page": "api/endpoints.js#L26",
+          "code": "register url"
+        }
+      ],
+      "options": [
+        {
+          "service": "user/user",
+          "endpoint": "POST /register",
+          "fit": 0.06,
+          "why": "Keep. Exact host and path; response {id} agrees on both sides."
+        },
+        {
+          "service": "orders/orders",
+          "endpoint": "POST /orders",
+          "fit": 0.06,
+          "why": "Same common-field overlap only; host and path say no."
+        }
+      ]
+    },
+    {
+      "caller": "orders/orders",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": null,
+      "target": "runtime",
+      "endpoint": "GET /customers/{id}",
+      "status": "likely",
+      "name_fit": 0.02,
+      "weight": 10.42,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /addresses/{id}",
+        "fit": 0.83,
+        "weight": 10.42
+      },
+      "alternatives": [
+        {
+          "service": "front-end/front-end",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.17,
+          "weight": 10.42
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}/items/{itemId}",
+          "fit": 0.02,
+          "weight": 10.42
+        }
+      ],
+      "scenario": "S3b payload contradicts, no better home",
+      "decision": "needs-human",
+      "verification": "needs-human",
+      "reason": "The checker pooled the fields of all four runtime reads in OrdersController.newOrder (address, customer, card, items), so its best home (user GET /addresses/{id}, 0.83) belongs to the address read. This call is getResource(item.customer, ResourceType<Customer>); the URL is the _links.customer.href the front-end sends and names host user. Edge stays on user. Open point is the same as front-end GET /customers/{id}: orders expects addresses and cards on Customer, the user sample has only id, names, username and _links.self (fit 0.42).",
+      "evidence": [
+        {
+          "repo": "orders",
+          "page": "src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L65",
+          "code": "asyncGetService.getResource(item.customer, new TypeReferences.ResourceType<Customer>()"
+        },
+        {
+          "repo": "orders",
+          "page": "src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L54",
+          "code": "getResource(URI url, TypeReferences.ResourceType<T> type)"
+        },
+        {
+          "repo": "user",
+          "page": "api/transport.go#L50",
+          "code": "GET PathPrefix(\"/customers\")"
+        }
+      ],
+      "options": [
+        {
+          "service": "user/user",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.42,
+          "why": "Keep. Host from the runtime URL sample, Customer fields mostly fit. Recommended."
+        },
+        {
+          "service": "user/user",
+          "endpoint": "GET /addresses/{id}",
+          "fit": 0.83,
+          "why": "Checker's best, but it belongs to the address read; the customer field carries a /customers URL."
+        }
+      ]
+    },
+    {
+      "caller": "orders/orders",
+      "callee": "user/user",
+      "type": "http",
+      "method": "GET",
+      "path": null,
+      "target": "runtime",
+      "endpoint": "GET /cards/{id}",
+      "status": "likely",
+      "name_fit": 0.02,
+      "weight": 10.42,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /addresses/{id}",
+        "fit": 0.83,
+        "weight": 10.42
+      },
+      "alternatives": [
+        {
+          "service": "front-end/front-end",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.17,
+          "weight": 10.42
+        },
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}/items/{itemId}",
+          "fit": 0.02,
+          "weight": 10.42
+        }
+      ],
+      "scenario": "S3b payload contradicts, no better home",
+      "decision": "kept",
+      "verification": "warning",
+      "reason": "Checker artefact: it scored the pooled fields of the four reads. This call is getResource(item.card, ResourceType<Card>) on a /cards/{id} URL, and the user sample for GET /cards/{id} has longNum, expires, ccv, id (graph fit 0.76). Edge stays on user GET /cards/{id}; payload alone never moves an edge. Warning only: the orders Card class was not read in this pass.",
+      "evidence": [
+        {
+          "repo": "orders",
+          "page": "src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L68",
+          "code": "asyncGetService.getResource(item.card, new TypeReferences.ResourceType<Card>()"
+        },
+        {
+          "repo": "user",
+          "page": "api/transport.go#L56",
+          "code": "GET PathPrefix(\"/cards\")"
+        }
+      ],
+      "options": [
+        {
+          "service": "user/user",
+          "endpoint": "GET /cards/{id}",
+          "fit": 0.76,
+          "why": "Keep. URL path and host name it; Card fields fit."
+        },
+        {
+          "service": "user/user",
+          "endpoint": "GET /addresses/{id}",
+          "fit": 0.83,
+          "why": "Pooled-field artefact; the body field is card and the URL has /cards/."
+        }
+      ]
+    },
+    {
+      "caller": "orders/orders",
+      "callee": "carts/carts",
+      "type": "http",
+      "method": "GET",
+      "path": null,
+      "target": "runtime",
+      "endpoint": "GET /carts/{customerId}/items",
+      "status": "likely",
+      "name_fit": 0.02,
+      "weight": 10.42,
+      "best": {
+        "service": "user/user",
+        "endpoint": "GET /addresses/{id}",
+        "fit": 0.83,
+        "weight": 10.42
+      },
+      "alternatives": [
+        {
+          "service": "user/user",
+          "endpoint": "GET /addresses/{id}",
+          "fit": 0.83,
+          "weight": 10.42
+        },
+        {
+          "service": "front-end/front-end",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.17,
+          "weight": 10.42
+        }
+      ],
+      "scenario": "S4 name says one service, payload says another",
+      "decision": "needs-human",
+      "verification": "needs-human",
+      "reason": "S4 as scored (carts 0.02 vs user GET /addresses/{id} 0.83), but the score is a pooling artefact: the call is getDataList(item.items, List<Item>) and carts GET /carts/{customerId}/items returns exactly List<Item> (id, itemId, quantity, unitPrice). The only name evidence is the sample items URL http://carts/carts/{custId}/items in the front-end body; the real URL is set by the client at runtime, so no code fact ties the host. Not re-pointed: nothing supports user for this call.",
+      "evidence": [
+        {
+          "repo": "orders",
+          "page": "src/main/java/works/weave/socks/orders/controllers/OrdersController.java#L71",
+          "code": "asyncGetService.getDataList(item.items, new ParameterizedTypeReference<List<Item>>()"
+        },
+        {
+          "repo": "orders",
+          "page": "src/main/java/works/weave/socks/orders/services/AsyncGetService.java#L74",
+          "code": "getDataList(URI url, ParameterizedTypeReference<List<T>> type)"
+        },
+        {
+          "repo": "carts",
+          "page": "payloads/carts/payloads.md#L26",
+          "code": "GET /carts/{customerId}/items returns List<Item>"
+        }
+      ],
+      "options": [
+        {
+          "service": "carts/carts",
+          "endpoint": "GET /carts/{customerId}/items",
+          "fit": 1.0,
+          "why": "Keep. Return type List<Item> matches exactly; sample URL host is carts. Recommended."
+        },
+        {
+          "service": "user/user",
+          "endpoint": "GET /addresses/{id}",
+          "fit": 0.83,
+          "why": "Pooled address-read score; this call reads a list of Items, which user does not return."
+        },
+        {
+          "service": "front-end/front-end",
+          "endpoint": "GET /customers/{id}",
+          "fit": 0.17,
+          "why": "Weak overlap on common fields only."
+        }
+      ]
+    }
+  ],
+  "decisions_summary": {
+    "corrected": 0,
+    "note": "No edge re-pointed: no wiki or code fact ties any host to a different service.",
+    "needs_human": 3,
+    "kept_with_warning": 2
+  }
+}

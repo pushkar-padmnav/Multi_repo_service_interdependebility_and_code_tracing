@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenWiki service inventory",
+  "type": "object",
+  "required": ["generated_at", "source", "repos", "services", "libraries", "unclassified", "open_questions"],
+  "$defs": {
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["page"],
+        "properties": {
+          "page": { "type": "string", "description": "Wiki page and heading, e.g. openwiki/api/http-endpoints.md#create-order" },
+          "code": { "type": "string", "description": "repo://path#Lx-Ly from a supporting Claim, if any" }
+        }
+      }
+    },
+    "confidence": { "enum": ["evidenced", "wiki-only"] }
+  },
+  "properties": {
+    "generated_at": { "type": "string", "format": "date-time" },
+    "source": { "enum": ["openwiki-mcp", "openwiki-files"] },
+    "repos": { "type": "array", "items": { "type": "string" } },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "repo", "name", "kind", "hostnames", "ports", "serves", "calls", "messaging", "infra", "evidence"],
+        "properties": {
+          "id": { "type": "string", "description": "repo/name, unique" },
+          "repo": { "type": "string" },
+          "name": { "type": "string" },
+          "kind": { "enum": ["http-api", "web-frontend", "worker", "grpc-service", "other"] },
+          "language": { "type": "string" },
+          "framework": { "type": "string" },
+          "hostnames": { "type": "array", "items": { "type": "string" }, "description": "Names other services use to reach this one" },
+          "ports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["port"],
+              "properties": {
+                "port": { "type": "integer" },
+                "role": { "enum": ["listen", "published", "service"] },
+                "evidence": { "$ref": "#/$defs/evidence" }
+              }
+            }
+          },
+          "serves": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["protocol", "path", "evidence", "confidence"],
+              "properties": {
+                "protocol": { "enum": ["http", "grpc", "graphql", "websocket"] },
+                "method": { "type": "string" },
+                "path": { "type": "string", "description": "Parameters normalised to {name}; for gRPC use Service/Method" },
+                "summary": { "type": "string" },
+                "evidence": { "$ref": "#/$defs/evidence" },
+                "confidence": { "$ref": "#/$defs/confidence" }
+              }
+            }
+          },
+          "ops_endpoints": { "type": "array", "items": { "type": "string" } },
+          "calls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["target", "url_source", "evidence", "confidence"],
+              "properties": {
+                "target": { "type": "string", "description": "Exactly as the wiki states: hostname, URL template, env var name, or 'runtime'" },
+                "url_source": { "enum": ["literal", "config", "env", "runtime", "unknown"] },
+                "protocol": { "enum": ["http", "grpc", "graphql", "websocket", "unknown"] },
+                "method": { "type": "string" },
+                "path": { "type": "string" },
+                "purpose": { "type": "string" },
+                "evidence": { "$ref": "#/$defs/evidence" },
+                "confidence": { "$ref": "#/$defs/confidence" }
+              }
+            }
+          },
+          "messaging": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["direction", "broker", "destination", "evidence", "confidence"],
+              "properties": {
+                "direction": { "enum": ["publishes", "consumes"] },
+                "broker": { "type": "string" },
+                "destination": { "type": "string", "description": "Queue, topic or exchange name exactly as stated" },
+                "routing_key": { "type": "string" },
+                "message_type": { "type": "string" },
+                "evidence": { "$ref": "#/$defs/evidence" },
+                "confidence": { "$ref": "#/$defs/confidence" }
+              }
+            }
+          },
+          "infra": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kind", "name"],
+              "properties": {
+                "kind": { "enum": ["database", "cache", "broker", "tracing", "storage", "other"] },
+                "name": { "type": "string" },
+                "technology": { "type": "string" },
+                "evidence": { "$ref": "#/$defs/evidence" }
+              }
+            }
+          },
+          "notes": { "type": "array", "items": { "type": "string" } },
+          "evidence": { "$ref": "#/$defs/evidence" }
+        }
+      }
+    },
+    "libraries": {
+      "type": "array",
+      "items": { "type": "object", "required": ["repo", "name"], "properties": { "repo": { "type": "string" }, "name": { "type": "string" }, "notes": { "type": "string" } } }
+    },
+    "unclassified": {
+      "type": "array",
+      "items": { "type": "object", "required": ["repo", "reason"], "properties": { "repo": { "type": "string" }, "reason": { "type": "string" } } }
+    },
+    "open_questions": { "type": "array", "items": { "type": "string" } }
+  }
+}

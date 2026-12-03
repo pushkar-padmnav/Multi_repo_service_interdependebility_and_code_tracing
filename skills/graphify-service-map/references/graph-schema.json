@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenWiki service map graph",
+  "type": "object",
+  "required": ["generated_at", "nodes", "edges", "open_questions"],
+  "$defs": {
+    "evidence": { "type": "array", "items": { "type": "object", "required": ["page"], "properties": { "repo": {"type": "string"}, "page": {"type": "string"}, "code": {"type": "string"} } } },
+    "status": { "enum": ["proven", "likely", "candidate"] }
+  },
+  "properties": {
+    "generated_at": { "type": "string" },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "kind"],
+        "properties": {
+          "id": { "type": "string", "description": "service id from services.json, or external:<name>" },
+          "repo": { "type": "string" },
+          "kind": { "enum": ["http-api", "web-frontend", "worker", "grpc-service", "external", "other"] },
+          "hostnames": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["from", "to", "type", "status", "calls"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "type": { "enum": ["http", "grpc", "graphql", "websocket", "queue"] },
+          "status": { "$ref": "#/$defs/status", "description": "Strongest status among its calls" },
+          "calls": {
+            "type": "array",
+            "items": {
+              "type": "object", "required": ["status", "checks", "evidence"],
+              "properties": {
+                "method": { "type": "string" },
+                "caller_target": { "type": "string", "description": "Target as the caller states it" },
+                "caller_path": { "type": "string" },
+                "endpoint": { "type": "string", "description": "Matched endpoint on the callee, or queue name" },
+                "status": { "$ref": "#/$defs/status" },
+                "checks": { "type": "array", "items": { "type": "string" }, "description": "host, alias, runtime-url-in-payload, path:exact|suffix|generic, payload, queue-name, wiki-review" },
+                "payload_check": { "enum": ["confirms", "weak", "contradicts", "not comparable"] },
+                "reason": { "type": "string", "description": "Why, especially for anything settled in review" },
+                "warning": { "type": "string" },
+                "evidence": { "$ref": "#/$defs/evidence" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "flows": {
+      "type": "array",
+      "items": { "type": "object", "required": ["name", "steps"], "properties": { "name": {"type": "string"}, "entry": {"type": "string"}, "steps": { "type": "array", "items": {"type": "string"} } } }
+    },
+    "open_questions": { "type": "array", "items": { "type": "string" } }
+  }
+}

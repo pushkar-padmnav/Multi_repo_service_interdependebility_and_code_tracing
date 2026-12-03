@@ -1,0 +1,327 @@
+{
+ "repo": "carts",
+ "nodes": [
+  {
+   "id": "service:carts/carts",
+   "type": "service",
+   "repo": "carts",
+   "name": "carts",
+   "kind": "http-api",
+   "language": "java",
+   "framework": "spring-boot",
+   "hostnames": [
+    "carts"
+   ],
+   "ports": [
+    {
+     "port": 80,
+     "role": "listen"
+    },
+    {
+     "port": 8081,
+     "role": "published"
+    }
+   ],
+   "evidence": [
+    {
+     "file": "docker-compose-zipkin.yml",
+     "lines": "L6"
+    }
+   ],
+   "notes": [],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:carts:GET /carts/{customerId}",
+   "type": "route",
+   "repo": "carts",
+   "service": "carts",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/carts/{customerId}",
+   "handler": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_get",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/cart/controllers/CartsController.java",
+     "lines": "L23"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:carts:DELETE /carts/{customerId}",
+   "type": "route",
+   "repo": "carts",
+   "service": "carts",
+   "protocol": "http",
+   "method": "DELETE",
+   "path": "/carts/{customerId}",
+   "handler": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_delete",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/cart/controllers/CartsController.java",
+     "lines": "L29"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:carts:GET /carts/{customerId}/merge",
+   "type": "route",
+   "repo": "carts",
+   "service": "carts",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/carts/{customerId}/merge",
+   "handler": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_mergecarts",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/cart/controllers/CartsController.java",
+     "lines": "L35"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:carts:GET /carts/{customerId}/items/{itemId}",
+   "type": "route",
+   "repo": "carts",
+   "service": "carts",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/carts/{customerId}/items/{itemId}",
+   "handler": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_get",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java",
+     "lines": "L33"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:carts:GET /carts/{customerId}/items",
+   "type": "route",
+   "repo": "carts",
+   "service": "carts",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/carts/{customerId}/items",
+   "handler": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_getitems",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java",
+     "lines": "L39"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:carts:POST /carts/{customerId}/items",
+   "type": "route",
+   "repo": "carts",
+   "service": "carts",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/carts/{customerId}/items",
+   "handler": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_addtocart",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java",
+     "lines": "L45"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:carts:DELETE /carts/{customerId}/items/{itemId}",
+   "type": "route",
+   "repo": "carts",
+   "service": "carts",
+   "protocol": "http",
+   "method": "DELETE",
+   "path": "/carts/{customerId}/items/{itemId}",
+   "handler": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_removeitem",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java",
+     "lines": "L63"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:carts:PATCH /carts/{customerId}/items",
+   "type": "route",
+   "repo": "carts",
+   "service": "carts",
+   "protocol": "http",
+   "method": "PATCH",
+   "path": "/carts/{customerId}/items",
+   "handler": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_updateitem",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java",
+     "lines": "L76"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "infra:carts:carts-db",
+   "type": "infra",
+   "repo": "carts",
+   "service": "carts",
+   "kind": "database",
+   "name": "carts-db",
+   "technology": "mongodb",
+   "evidence": [
+    {
+     "file": "src/main/resources/application.properties",
+     "lines": "L2"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "infra:carts:zipkin",
+   "type": "infra",
+   "repo": "carts",
+   "service": "carts",
+   "kind": "tracing",
+   "name": "zipkin",
+   "technology": "zipkin",
+   "evidence": [
+    {
+     "file": "src/main/resources/application.properties",
+     "lines": "L4"
+    }
+   ],
+   "_origin": "llm-walk"
+  }
+ ],
+ "edges": [
+  {
+   "source": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_get",
+   "target": "route:carts:GET /carts/{customerId}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_delete",
+   "target": "route:carts:DELETE /carts/{customerId}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_mergecarts",
+   "target": "route:carts:GET /carts/{customerId}/merge",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_get",
+   "target": "route:carts:GET /carts/{customerId}/items/{itemId}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_getitems",
+   "target": "route:carts:GET /carts/{customerId}/items",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_addtocart",
+   "target": "route:carts:POST /carts/{customerId}/items",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_removeitem",
+   "target": "route:carts:DELETE /carts/{customerId}/items/{itemId}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_updateitem",
+   "target": "route:carts:PATCH /carts/{customerId}/items",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  }
+ ],
+ "seed_verdicts": [
+  {
+   "seed": "src_main_java_works_weave_socks_cart_configuration_webmvcconfig",
+   "verdict": "none",
+   "note": "registers Prometheus monitoring interceptor, no network"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_cart_middleware_httpmonitoringinterceptor",
+   "verdict": "none",
+   "note": "Prometheus histogram only"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_cart_controllers_healthcheckcontroller_healthcheckcontroller_gethealth",
+   "verdict": "test-or-ops",
+   "note": "/health check"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_get",
+   "verdict": "network",
+   "note": "serves route; mongo only"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_delete",
+   "verdict": "network",
+   "note": "serves route; mongo only"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_mergecarts",
+   "verdict": "network",
+   "note": "serves route; mongo only"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_get",
+   "verdict": "network",
+   "note": "serves route; mongo only"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_getitems",
+   "verdict": "network",
+   "note": "serves route; mongo only"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_addtocart",
+   "verdict": "network",
+   "note": "serves route; mongo only"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_removeitem",
+   "verdict": "network",
+   "note": "serves route; mongo only"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_updateitem",
+   "verdict": "network",
+   "note": "serves route; mongo only"
+  }
+ ],
+ "updated_at": "2026-12-03T11:41:41+00:00"
+}

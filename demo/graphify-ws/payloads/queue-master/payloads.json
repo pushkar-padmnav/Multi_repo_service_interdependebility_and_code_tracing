@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-03",
+  "items": [
+    {
+      "service_id": "queue-master/queue-master",
+      "kind": "messaging",
+      "destination": "shipping-task",
+      "direction": "consumes",
+      "message": {
+        "status": "complete",
+        "content_type": "application/json",
+        "type_name": "Shipment",
+        "body": {"id": "3f2b8c1e-7a4d-4e0b-9c55-1d2a6b7e8f90", "name": "57a98d98e4b00679b4a830af"},
+        "fields": [
+          {"path": "id", "type": "string", "source": "model", "note": "defaults to a random UUID when the producer uses the one-argument constructor; handler does not read it"},
+          {"path": "name", "type": "string", "source": "model", "note": "only field the handler reads (printed in handleMessage)"}
+        ],
+        "notes": [
+          "Deserialized by the Jackson JSON message converter via MessageListenerAdapter into works.weave.socks.shipping.entities.Shipment; handleMessage(Shipment) is the delegate method.",
+          "Exchange shipping-task-exchange per services.json; queue declared non-durable."
+        ],
+        "evidence": [
+          {"page": "src/main/java/works/weave/socks/shipping/entities/Shipment.java#L5", "code": "repo://src/main/java/works/weave/socks/shipping/entities/Shipment.java#L5"},
+          {"page": "src/main/java/works/weave/socks/queuemaster/ShippingTaskHandler.java#L13", "code": "repo://src/main/java/works/weave/socks/queuemaster/ShippingTaskHandler.java#L13"}
+        ]
+      }
+    }
+  ],
+  "open_questions": []
+}

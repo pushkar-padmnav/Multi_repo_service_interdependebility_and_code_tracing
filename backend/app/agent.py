@@ -99,8 +99,19 @@ the script name and the arguments instead; give paths relative to the working fo
 Write every output file the skill asks for before you finish."""
 
 
-def run_skill(prompt: str, workdir: Path, logfile: Path, *, step: str, trace_id: int, llm: dict | None = None) -> None:
-    """Run one skill step. Skills must already be in <workdir>/skills/<name>/."""
+GRAPH_SYSTEM = """
+
+Graphify mode: you see source code only through two extra tools. When a skill writes a command such as
+`gw code <id>` or `gw -r orders node <id>`, call the gw tool with command="code <id>" (or "-r orders node <id>").
+When it writes `kg route --method ...`, call the kg tool with command="route --method ...". When it writes
+`skill-script <skill> <script> <args...>`, call run_skill_script with that skill, script and arguments.
+Call one command per tool call."""
+
+
+def run_skill(prompt: str, workdir: Path, logfile: Path, *, step: str, trace_id: int, llm: dict | None = None,
+              graph: dict | None = None) -> None:
+    """Run one skill step. Skills must already be in <workdir>/skills/<name>/.
+    graph = {"src": <source root>, "repo": <default repo or None>} adds the Graphify gw / kg tools."""
     from deepagents import create_deep_agent
     from deepagents.backends import CompositeBackend, FilesystemBackend, StateBackend
 
@@ -111,10 +122,14 @@ def run_skill(prompt: str, workdir: Path, logfile: Path, *, step: str, trace_id:
         # keep Deep Agents' own scratch data (large tool results, history offload) out of the working folder
         backend = CompositeBackend(default=fs, routes={"/large_tool_results/": StateBackend(),
                                                        "/conversation_history/": StateBackend()})
+        tools = [_script_tool(workdir, workdir / "skills", logf)]
+        if graph:
+            from .graphify.tools import graph_tools
+            tools += graph_tools(workdir, graph["src"], graph.get("repo"), logf)
         agent = create_deep_agent(
             model=make_model(llm),
-            tools=[_script_tool(workdir, workdir / "skills", logf)],
-            system_prompt=SYSTEM,
+            tools=tools,
+            system_prompt=SYSTEM + (GRAPH_SYSTEM if graph else ""),
             skills=["/skills/"],
             backend=backend,
             name=f"mri-{step}",

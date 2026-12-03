@@ -73,6 +73,7 @@ export type View = {
   flows: { name: string; entry?: string; steps: string[] }[];
   summary: { services: number; edges: number; review: number; relations: number; review_open: number };
   reports: { service_map_md?: string; verification_md?: string };
+  engine?: "openwiki" | "graphify";
 };
 export type WikiNode = { type: "page" | "folder"; path: string; title: string; children?: WikiNode[] };
 export type ModelChoice = { id: string; label: string; note: string };

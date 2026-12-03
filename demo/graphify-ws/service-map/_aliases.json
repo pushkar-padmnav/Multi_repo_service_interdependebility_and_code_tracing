@@ -1,0 +1,7 @@
+[
+ {
+  "host": "queue-master",
+  "service": "queue-master/queue-master",
+  "evidence": "front-end: test/docker-compose.yml:56 compose service 'queue-master' runs image weaveworksdemos/queue-master"
+ }
+]

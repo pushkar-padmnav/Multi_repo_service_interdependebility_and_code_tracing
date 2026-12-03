@@ -6,6 +6,7 @@ import TracePanel from "../components/TracePanel";
 import ServiceView from "../components/ServiceView";
 import ReviewList from "../components/ReviewList";
 import RepoView from "../components/RepoView";
+import { EngineContext } from "../components/DocBrowser";
 
 const TABS = [["sources", "Sources"], ["trace", "Trace"], ["services", "Service view"], ["review", "Needs confirmation"], ["repos", "Repo view"]] as const;
 
@@ -49,6 +50,7 @@ export default function ProjectPage() {
   const reviewOpen = view?.summary.review_open || 0;
 
   return (
+    <EngineContext.Provider value={view?.engine || "openwiki"}>
     <div className="page wide">
       <div className="project-head">
         <button className="ghost small" onClick={() => nav("/")}>← Projects</button>
@@ -70,12 +72,13 @@ export default function ProjectPage() {
         ))}
       </nav>
       {tab === "sources" && <Sources project={project} onChange={loadProject} onTrace={() => setTab("trace")} />}
-      {tab === "trace" && <TracePanel pid={pid} trace={trace} hasRepos={(project.repos || []).length > 0} hasDemoRepos={(project.repos || []).some((r) => r.source_type === "demo")}onFinished={refresh} onOpen={() => setTab("services")} />}
+      {tab === "trace" && <TracePanel pid={pid} trace={trace} hasRepos={(project.repos || []).length > 0} hasDemoRepos={(project.repos || []).some((r) => r.source_type === "demo")} onFinished={refresh} onOpen={() => setTab("services")} />}
       {tab === "services" && (view && doneId ? <ServiceView traceId={doneId} view={view} onOpenRepo={(repo, page) => setTab("repos", { repo, page })} onReview={() => setTab("review")} /> : <Empty />)}
       {tab === "review" && (view && doneId ? <ReviewList traceId={doneId} view={view} onChanged={async () => { await loadTraces(); }} onOpenRepo={(repo, page) => setTab("repos", { repo, page })} /> : <Empty />)}
       {tab === "repos" && (view && doneId ? <RepoView traceId={doneId} repos={view.repos} repo={sp.get("repo") || view.repos[0]} page={sp.get("page") || "index.md"}
         onNavigate={(repo, page) => setTab("repos", { repo, page })} /> : <Empty />)}
     </div>
+    </EngineContext.Provider>
   );
 }
 

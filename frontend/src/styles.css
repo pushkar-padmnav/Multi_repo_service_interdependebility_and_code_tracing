@@ -134,7 +134,7 @@ ul.tree summary { cursor: pointer; font-size: 13px; color: var(--muted); padding
 .tree-page { border: none; background: none; text-align: left; padding: 3px 6px; width: 100%; font-size: 13px; border-radius: 6px; color: var(--text); }
 .tree-page:hover { background: var(--soft); } .tree-page.active { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 600; }
 .repo-view { display: flex; flex-direction: column; gap: 10px; }
-.repo-view .wiki { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.repo-view .wiki { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; flex: none; }
 .repo-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 .repo-tabs button.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 @media (max-width: 760px) { .wiki { grid-template-columns: 1fr; height: auto; } .wiki-nav { max-height: 220px; border-right: none; border-bottom: 1px solid var(--line); } .pl2 { grid-template-columns: 1fr; } }
@@ -184,3 +184,17 @@ select { font: inherit; color: inherit; background: var(--card); border: 1px sol
 .run-cfg { margin-top: 8px; }
 .warn-text { color: #b45309; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .warn-text { color: #fbbf24; } }
+
+/* Graphify traces: code view instead of wiki */
+.engine-pick { margin-bottom: 10px; gap: 14px; }
+.code-files-head { margin: 12px 0 4px; text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
+ul.tree summary.code-dir { text-transform: none; }
+.code-body { padding: 8px 0 40px; }
+.code-body .crumbs { padding: 10px 16px 6px; }
+.code-view { margin: 0; background: var(--code); padding: 8px 0; border-radius: 0; font-size: 12.5px; line-height: 1.5; overflow: visible; }
+.code-line { display: flex; white-space: pre; }
+.code-line .ln { flex: none; width: 4.5em; padding-right: 12px; text-align: right; color: var(--muted); user-select: none; }
+.code-line .lc { flex: 1; padding-right: 16px; }
+.code-line.hl { background: color-mix(in srgb, var(--accent) 24%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+.code-graph { width: 100%; height: calc(100vh - 300px); min-height: 420px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.engine-select { width: auto; min-width: 160px; padding: 6px 10px; }

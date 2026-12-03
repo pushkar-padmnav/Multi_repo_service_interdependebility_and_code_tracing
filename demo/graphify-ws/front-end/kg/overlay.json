@@ -1,0 +1,1700 @@
+{
+ "repo": "front-end",
+ "nodes": [
+  {
+   "id": "service:front-end/front-end",
+   "type": "service",
+   "repo": "front-end",
+   "name": "front-end",
+   "kind": "web-frontend",
+   "language": "javascript",
+   "framework": "express",
+   "hostnames": [],
+   "ports": [
+    {
+     "port": 8079,
+     "role": "listen"
+    }
+   ],
+   "evidence": [
+    {
+     "file": "server.js",
+     "lines": "L55"
+    }
+   ],
+   "notes": [
+    "no hostname in this repo"
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /cart",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/cart",
+   "handler": "api_cart_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/cart/index.js",
+     "lines": "L12"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:DELETE /cart",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "DELETE",
+   "path": "/cart",
+   "handler": "api_cart_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/cart/index.js",
+     "lines": "L25"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:DELETE /cart/{id}",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "DELETE",
+   "path": "/cart/{id}",
+   "handler": "api_cart_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/cart/index.js",
+     "lines": "L42"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:POST /cart",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/cart",
+   "handler": "api_cart_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/cart/index.js",
+     "lines": "L65"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:POST /cart/update",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/cart/update",
+   "handler": "api_cart_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/cart/index.js",
+     "lines": "L110"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://carts/carts/{custId}/items",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "carts",
+   "path": "/carts/{custId}/items",
+   "target": "http://carts/carts/{custId}/items",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_cart_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L20"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:DELETE http://carts/carts/{custId}",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "DELETE",
+   "calls_host": "carts",
+   "path": "/carts/{custId}",
+   "target": "http://carts/carts/{custId}",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_cart_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L20"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:DELETE http://carts/carts/{custId}/items/{id}",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "DELETE",
+   "calls_host": "carts",
+   "path": "/carts/{custId}/items/{id}",
+   "target": "http://carts/carts/{custId}/items/{id}",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_cart_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L20"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:POST http://carts/carts/{custId}/items",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "POST",
+   "calls_host": "carts",
+   "path": "/carts/{custId}/items",
+   "target": "http://carts/carts/{custId}/items",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_cart_index",
+   "chain": [
+    "POST /cart"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L20"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://catalogue/catalogue/{id}",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "catalogue",
+   "path": "/catalogue/{id}",
+   "target": "http://catalogue/catalogue/{id}",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_cart_index",
+   "chain": [
+    "POST /cart/update"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L18"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:PATCH http://carts/carts/{custId}/items",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "PATCH",
+   "calls_host": "carts",
+   "path": "/carts/{custId}/items",
+   "target": "http://carts/carts/{custId}/items",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_cart_index",
+   "chain": [
+    "POST /cart/update"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L20"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /catalogue/images*",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/catalogue/images*",
+   "handler": "api_catalogue_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/catalogue/index.js",
+     "lines": "L10"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /catalogue*",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/catalogue*",
+   "handler": "api_catalogue_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/catalogue/index.js",
+     "lines": "L17"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /tags",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/tags",
+   "handler": "api_catalogue_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/catalogue/index.js",
+     "lines": "L21"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://catalogue/catalogue/images*",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "catalogue",
+   "path": "/catalogue/images*",
+   "target": "http://catalogue/catalogue/images*",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_catalogue_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L18"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://catalogue/catalogue*",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "catalogue",
+   "path": "/catalogue*",
+   "target": "http://catalogue/catalogue*",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_catalogue_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L18"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://catalogue/tags",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "catalogue",
+   "path": "/tags",
+   "target": "http://catalogue/tags",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_catalogue_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L19"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /orders",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/orders",
+   "handler": "api_orders_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/orders/index.js",
+     "lines": "L11"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /orders/*",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/orders/*",
+   "handler": "api_orders_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/orders/index.js",
+     "lines": "L43"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:POST /orders",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/orders",
+   "handler": "api_orders_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/orders/index.js",
+     "lines": "L48"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://orders/orders/search/customerId",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "orders",
+   "path": "/orders/search/customerId",
+   "target": "http://orders/orders/search/customerId",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_orders_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L21"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://orders/orders/*",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "orders",
+   "path": "/orders/*",
+   "target": "http://orders/orders/*",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_orders_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L21"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET runtime:_links.addresses.href",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": null,
+   "path": null,
+   "target": "runtime:_links.addresses.href",
+   "url_source": "runtime",
+   "request_field": "_links.addresses.href",
+   "handler": "api_orders_index",
+   "chain": [
+    "POST /orders"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/orders/index.js",
+     "lines": "L83"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET runtime:_links.cards.href",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": null,
+   "path": null,
+   "target": "runtime:_links.cards.href",
+   "url_source": "runtime",
+   "request_field": "_links.cards.href",
+   "handler": "api_orders_index",
+   "chain": [
+    "POST /orders"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/orders/index.js",
+     "lines": "L98"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:POST http://orders/orders",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "POST",
+   "calls_host": "orders",
+   "path": "/orders",
+   "target": "http://orders/orders",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_orders_index",
+   "chain": [
+    "POST /orders"
+   ],
+   "body_urls": {
+    "items": "http://carts/carts/{custId}/items",
+    "customer": "runtime:_links.customer.href"
+   },
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L21"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /customers/{id}",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/customers/{id}",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L7"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /cards/{id}",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/cards/{id}",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L10"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /customers",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/customers",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L14"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /addresses",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/addresses",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L17"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /cards",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/cards",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L20"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:POST /customers",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/customers",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L25"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:POST /addresses",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/addresses",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L45"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /card",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/card",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L65"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /address",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/address",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L88"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:POST /cards",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/cards",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L109"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:DELETE /customers/{id}",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "DELETE",
+   "path": "/customers/{id}",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L130"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:DELETE /addresses/{id}",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "DELETE",
+   "path": "/addresses/{id}",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L147"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:DELETE /cards/{id}",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "DELETE",
+   "path": "/cards/{id}",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L164"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:POST /register",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/register",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L180"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:front-end:GET /login",
+   "type": "route",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/login",
+   "handler": "api_user_index",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "api/user/index.js",
+     "lines": "L250"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://user/customers",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "user",
+   "path": "/customers",
+   "target": "http://user/customers",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L22"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://user/customers/{custId}",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "user",
+   "path": "/customers/{custId}",
+   "target": "http://user/customers/{custId}",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L22"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://user/cards/{id}",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "user",
+   "path": "/cards/{id}",
+   "target": "http://user/cards/{id}",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L24"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://user/addresses",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "user",
+   "path": "/addresses",
+   "target": "http://user/addresses",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L23"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://user/cards",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "user",
+   "path": "/cards",
+   "target": "http://user/cards",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L24"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:POST http://user/customers",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "POST",
+   "calls_host": "user",
+   "path": "/customers",
+   "target": "http://user/customers",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L22"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:POST http://user/addresses",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "POST",
+   "calls_host": "user",
+   "path": "/addresses",
+   "target": "http://user/addresses",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L23"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://user/customers/{custId}/cards",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "user",
+   "path": "/customers/{custId}/cards",
+   "target": "http://user/customers/{custId}/cards",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L22"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://user/customers/{custId}/addresses",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "user",
+   "path": "/customers/{custId}/addresses",
+   "target": "http://user/customers/{custId}/addresses",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L22"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:POST http://user/cards",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "POST",
+   "calls_host": "user",
+   "path": "/cards",
+   "target": "http://user/cards",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L24"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:DELETE http://user/customers/{id}",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "DELETE",
+   "calls_host": "user",
+   "path": "/customers/{id}",
+   "target": "http://user/customers/{id}",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L22"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:DELETE http://user/addresses/{id}",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "DELETE",
+   "calls_host": "user",
+   "path": "/addresses/{id}",
+   "target": "http://user/addresses/{id}",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L23"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:DELETE http://user/cards/{id}",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "DELETE",
+   "calls_host": "user",
+   "path": "/cards/{id}",
+   "target": "http://user/cards/{id}",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L24"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:POST http://user/register",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "POST",
+   "calls_host": "user",
+   "path": "/register",
+   "target": "http://user/register",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [
+    "register"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L26"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://carts/carts/{custId}/merge",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "carts",
+   "path": "/carts/{custId}/merge",
+   "target": "http://carts/carts/{custId}/merge",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [
+    "register"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L20"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:front-end:GET http://user/login",
+   "type": "call",
+   "repo": "front-end",
+   "service": "front-end",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": "user",
+   "path": "/login",
+   "target": "http://user/login",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "api_user_index",
+   "chain": [
+    "login"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "api/endpoints.js",
+     "lines": "L25"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "infra:front-end:session-db",
+   "type": "infra",
+   "repo": "front-end",
+   "service": "front-end",
+   "kind": "cache",
+   "name": "session-db",
+   "technology": "redis",
+   "evidence": [
+    {
+     "file": "config.js",
+     "lines": "L16"
+    }
+   ],
+   "_origin": "llm-walk"
+  }
+ ],
+ "edges": [
+  {
+   "source": "api_cart_index",
+   "target": "route:front-end:GET /cart",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_cart_index",
+   "target": "route:front-end:DELETE /cart",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_cart_index",
+   "target": "route:front-end:DELETE /cart/{id}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_cart_index",
+   "target": "route:front-end:POST /cart",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_cart_index",
+   "target": "route:front-end:POST /cart/update",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_cart_index",
+   "target": "call:front-end:GET http://carts/carts/{custId}/items",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_cart_index",
+   "target": "call:front-end:DELETE http://carts/carts/{custId}",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_cart_index",
+   "target": "call:front-end:DELETE http://carts/carts/{custId}/items/{id}",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_cart_index",
+   "target": "call:front-end:POST http://carts/carts/{custId}/items",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_cart_index",
+   "target": "call:front-end:GET http://catalogue/catalogue/{id}",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_cart_index",
+   "target": "call:front-end:PATCH http://carts/carts/{custId}/items",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_catalogue_index",
+   "target": "route:front-end:GET /catalogue/images*",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_catalogue_index",
+   "target": "route:front-end:GET /catalogue*",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_catalogue_index",
+   "target": "route:front-end:GET /tags",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_catalogue_index",
+   "target": "call:front-end:GET http://catalogue/catalogue/images*",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_catalogue_index",
+   "target": "call:front-end:GET http://catalogue/catalogue*",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_catalogue_index",
+   "target": "call:front-end:GET http://catalogue/tags",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_orders_index",
+   "target": "route:front-end:GET /orders",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_orders_index",
+   "target": "route:front-end:GET /orders/*",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_orders_index",
+   "target": "route:front-end:POST /orders",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_orders_index",
+   "target": "call:front-end:GET http://orders/orders/search/customerId",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_orders_index",
+   "target": "call:front-end:GET http://orders/orders/*",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_orders_index",
+   "target": "call:front-end:GET http://user/customers/{custId}",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_orders_index",
+   "target": "call:front-end:GET runtime:_links.addresses.href",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_orders_index",
+   "target": "call:front-end:GET runtime:_links.cards.href",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_orders_index",
+   "target": "call:front-end:POST http://orders/orders",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:GET /customers/{id}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:GET /cards/{id}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:GET /customers",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:GET /addresses",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:GET /cards",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:POST /customers",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:POST /addresses",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:GET /card",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:GET /address",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:POST /cards",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:DELETE /customers/{id}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:DELETE /addresses/{id}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:DELETE /cards/{id}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:POST /register",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "route:front-end:GET /login",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:GET http://user/customers",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:GET http://user/customers/{custId}",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:GET http://user/cards/{id}",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:GET http://user/addresses",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:GET http://user/cards",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:POST http://user/customers",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:POST http://user/addresses",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:GET http://user/customers/{custId}/cards",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:GET http://user/customers/{custId}/addresses",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:POST http://user/cards",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:DELETE http://user/customers/{id}",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:DELETE http://user/addresses/{id}",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:DELETE http://user/cards/{id}",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:POST http://user/register",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:GET http://carts/carts/{custId}/merge",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "api_user_index",
+   "target": "call:front-end:GET http://user/login",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  }
+ ],
+ "seed_verdicts": [
+  {
+   "seed": "api_cart_index",
+   "verdict": "network",
+   "note": "cart routes proxy to carts and catalogue"
+  },
+  {
+   "seed": "api_catalogue_index",
+   "verdict": "network",
+   "note": "proxies catalogue and tags"
+  },
+  {
+   "seed": "api_orders_index",
+   "verdict": "network",
+   "note": "orders, user, carts calls"
+  },
+  {
+   "seed": "api_user_index",
+   "verdict": "network",
+   "note": "user and carts calls"
+  },
+  {
+   "seed": "api_metrics_index",
+   "verdict": "test-or-ops",
+   "note": "prometheus /metrics"
+  },
+  {
+   "seed": "config",
+   "verdict": "none",
+   "note": "session config; redis session-db recorded as infra"
+  },
+  {
+   "seed": "helpers_index",
+   "verdict": "none",
+   "note": "simpleHttpRequest helper; URLs supplied by callers, recorded there"
+  },
+  {
+   "seed": "server",
+   "verdict": "none",
+   "note": "mounts routers, no direct calls"
+  }
+ ],
+ "updated_at": "2026-12-03T11:42:30+00:00"
+}

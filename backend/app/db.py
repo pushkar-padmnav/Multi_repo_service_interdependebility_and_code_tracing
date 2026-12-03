@@ -21,6 +21,7 @@ def init_schema():
         Base.metadata.create_all(conn)
         conn.execute(text("ALTER TABLE traces ADD COLUMN IF NOT EXISTS options JSONB DEFAULT '{}'::jsonb"))
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS demo_seeded BOOLEAN NOT NULL DEFAULT false"))
+        conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS graphify_demo_seeded BOOLEAN NOT NULL DEFAULT false"))
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS llm_model VARCHAR(64)"))
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS llm_key_enc TEXT"))
 

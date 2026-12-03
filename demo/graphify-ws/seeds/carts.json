@@ -1,0 +1,122 @@
+{
+ "repo": "carts",
+ "generated_at": "2026-12-03T11:39:57+00:00",
+ "seeds": [
+  {
+   "id": "src_main_java_works_weave_socks_cart_configuration_webmvcconfig",
+   "label": "WebMvcConfig.java",
+   "file": "src/main/java/works/weave/socks/cart/configuration/WebMvcConfig.java",
+   "line": 1,
+   "why": "imports org.springframework.web.servlet.handler.MappedInterceptor",
+   "callables": [
+    ".httpMonitoringInterceptor()",
+    ".myMappedInterceptor()"
+   ],
+   "whole_file": false
+  },
+  {
+   "id": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_get",
+   "label": ".get()",
+   "file": "src/main/java/works/weave/socks/cart/controllers/CartsController.java",
+   "line": 22,
+   "why": "route-annotation:RequestMapping"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_delete",
+   "label": ".delete()",
+   "file": "src/main/java/works/weave/socks/cart/controllers/CartsController.java",
+   "line": 28,
+   "why": "route-annotation:RequestMapping"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_cart_controllers_cartscontroller_cartscontroller_mergecarts",
+   "label": ".mergeCarts()",
+   "file": "src/main/java/works/weave/socks/cart/controllers/CartsController.java",
+   "line": 34,
+   "why": "route-annotation:RequestMapping"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_cart_controllers_healthcheckcontroller_healthcheckcontroller_gethealth",
+   "label": ".getHealth()",
+   "file": "src/main/java/works/weave/socks/cart/controllers/HealthCheckController.java",
+   "line": 22,
+   "why": "route-annotation:RequestMapping"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_get",
+   "label": ".get()",
+   "file": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java",
+   "line": 32,
+   "why": "route-annotation:RequestMapping"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_getitems",
+   "label": ".getItems()",
+   "file": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java",
+   "line": 38,
+   "why": "route-annotation:RequestMapping"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_addtocart",
+   "label": ".addToCart()",
+   "file": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java",
+   "line": 44,
+   "why": "route-annotation:RequestMapping"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_removeitem",
+   "label": ".removeItem()",
+   "file": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java",
+   "line": 62,
+   "why": "route-annotation:RequestMapping"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_cart_controllers_itemscontroller_itemscontroller_updateitem",
+   "label": ".updateItem()",
+   "file": "src/main/java/works/weave/socks/cart/controllers/ItemsController.java",
+   "line": 75,
+   "why": "route-annotation:RequestMapping"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_cart_middleware_httpmonitoringinterceptor",
+   "label": "HTTPMonitoringInterceptor.java",
+   "file": "src/main/java/works/weave/socks/cart/middleware/HTTPMonitoringInterceptor.java",
+   "line": 1,
+   "why": "imports org.springframework.data.rest.webmvc.support.JpaHelper,org.springframework.web.servlet.HandlerInterceptor,org.springframework.web.servlet.ModelAndView,org.springframework.web.servlet.mvc.condition.PatternsRequestCondition,org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping",
+   "callables": [
+    ".preHandle()",
+    ".postHandle()",
+    ".afterCompletion()",
+    ".getMatchingURLPattern()",
+    ".getUrlPatterns()"
+   ],
+   "whole_file": false
+  }
+ ],
+ "deployment": [
+  {
+   "file": "docker-compose-zipkin.yml",
+   "line": 4,
+   "kind": "compose-service",
+   "service": "carts",
+   "hostname": "carts",
+   "image": "weaveworksdemos/carts",
+   "ports": [
+    "8081:80"
+   ],
+   "self": true
+  },
+  {
+   "file": "docker-compose-zipkin.yml",
+   "line": 21,
+   "kind": "compose-service",
+   "service": "zipkin",
+   "hostname": "zipkin",
+   "image": "openzipkin/zipkin",
+   "ports": [
+    "9411:9411"
+   ],
+   "self": false
+  }
+ ]
+}

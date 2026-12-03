@@ -1,0 +1,214 @@
+{
+ "repo": "shipping",
+ "nodes": [
+  {
+   "id": "service:shipping/shipping",
+   "type": "service",
+   "repo": "shipping",
+   "name": "shipping",
+   "kind": "http-api",
+   "language": "java",
+   "framework": "spring-boot",
+   "hostnames": [
+    "shipping"
+   ],
+   "ports": [
+    {
+     "port": 80,
+     "role": "published"
+    },
+    {
+     "port": 8080,
+     "role": "listen"
+    }
+   ],
+   "evidence": [
+    {
+     "file": "docker-compose-zipkin.yml",
+     "lines": "L4"
+    }
+   ],
+   "notes": [],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:shipping:GET /shipping",
+   "type": "route",
+   "repo": "shipping",
+   "service": "shipping",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/shipping",
+   "handler": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_getshipping",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java",
+     "lines": "L26"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:shipping:GET /shipping/{id}",
+   "type": "route",
+   "repo": "shipping",
+   "service": "shipping",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/shipping/{id}",
+   "handler": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_getshippingbyid",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java",
+     "lines": "L31"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:shipping:POST /shipping",
+   "type": "route",
+   "repo": "shipping",
+   "service": "shipping",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/shipping",
+   "handler": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_postshipping",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java",
+     "lines": "L37"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "queue:shipping:publishes shipping-task",
+   "type": "queue",
+   "repo": "shipping",
+   "service": "shipping",
+   "direction": "publishes",
+   "broker": "rabbitmq",
+   "destination": "shipping-task",
+   "exchange": null,
+   "routing_key": null,
+   "message_type": "Shipment",
+   "handler": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_postshipping",
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/shipping/controllers/ShippingController.java",
+     "lines": "L43"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "infra:shipping:rabbitmq",
+   "type": "infra",
+   "repo": "shipping",
+   "service": "shipping",
+   "kind": "broker",
+   "name": "rabbitmq",
+   "technology": "rabbitmq",
+   "evidence": [
+    {
+     "file": "src/main/resources/application.properties",
+     "lines": "L2"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "infra:shipping:zipkin",
+   "type": "infra",
+   "repo": "shipping",
+   "service": "shipping",
+   "kind": "tracing",
+   "name": "zipkin",
+   "technology": "zipkin",
+   "evidence": [
+    {
+     "file": "src/main/resources/application.properties",
+     "lines": "L4"
+    }
+   ],
+   "_origin": "llm-walk"
+  }
+ ],
+ "edges": [
+  {
+   "source": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_getshipping",
+   "target": "route:shipping:GET /shipping",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_getshippingbyid",
+   "target": "route:shipping:GET /shipping/{id}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_postshipping",
+   "target": "route:shipping:POST /shipping",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_postshipping",
+   "target": "queue:shipping:publishes shipping-task",
+   "relation": "publishes",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  }
+ ],
+ "seed_verdicts": [
+  {
+   "seed": "src_main_java_works_weave_socks_shipping_configuration_rabbitmqconfiguration_rabbitmqconfiguration_rabbittemplate",
+   "verdict": "network",
+   "note": "RabbitTemplate to rabbitmq host; publishes shipping-task"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_shipping_configuration_webmvcconfig",
+   "verdict": "test-or-ops",
+   "note": "registers monitoring interceptor"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_getshipping",
+   "verdict": "network",
+   "note": "GET /shipping route"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_getshippingbyid",
+   "verdict": "network",
+   "note": "GET /shipping/{id} route"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_postshipping",
+   "verdict": "network",
+   "note": "POST /shipping, publishes to shipping-task"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_shipping_controllers_shippingcontroller_shippingcontroller_gethealth",
+   "verdict": "test-or-ops",
+   "note": "health check"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_shipping_middleware_httpmonitoringinterceptor",
+   "verdict": "test-or-ops",
+   "note": "Prometheus latency histogram, no network"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_shipping_configuration_prometheusautoconfiguration",
+   "verdict": "test-or-ops",
+   "note": "Prometheus /metrics servlet config"
+  }
+ ],
+ "updated_at": "2026-12-03T11:41:49+00:00"
+}

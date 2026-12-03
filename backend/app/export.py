@@ -144,6 +144,8 @@ def build_zip(view: dict, ws: Path, project: str, trace_id: int) -> bytes:
         for f in sorted((ws / "payloads").glob("*/payloads.json")):
             z.write(f, f"{root}/payloads/{f.parent.name}/payloads.json")
         for repo in view.get("repos") or []:
+            kg = ws / repo / "kg" / "overlay.json"   # Graphify traces: routes, calls, queues and hostnames per repo
+            if kg.is_file(): z.write(kg, f"{root}/knowledge-graph/{repo}.json")
             wiki = ws / repo / "openwiki"
             if not wiki.is_dir(): continue
             for f in sorted(wiki.rglob("*.md")):

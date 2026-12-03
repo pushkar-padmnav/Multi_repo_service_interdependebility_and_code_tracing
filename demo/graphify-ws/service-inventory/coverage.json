@@ -1,0 +1,42 @@
+{
+ "carts": {
+  "seeds": 11,
+  "with_verdict": 11,
+  "missing": []
+ },
+ "catalogue": {
+  "seeds": 2,
+  "with_verdict": 2,
+  "missing": []
+ },
+ "front-end": {
+  "seeds": 8,
+  "with_verdict": 8,
+  "missing": []
+ },
+ "orders": {
+  "seeds": 7,
+  "with_verdict": 7,
+  "missing": []
+ },
+ "payment": {
+  "seeds": 3,
+  "with_verdict": 3,
+  "missing": []
+ },
+ "queue-master": {
+  "seeds": 4,
+  "with_verdict": 4,
+  "missing": []
+ },
+ "shipping": {
+  "seeds": 8,
+  "with_verdict": 8,
+  "missing": []
+ },
+ "user": {
+  "seeds": 2,
+  "with_verdict": 2,
+  "missing": []
+ }
+}

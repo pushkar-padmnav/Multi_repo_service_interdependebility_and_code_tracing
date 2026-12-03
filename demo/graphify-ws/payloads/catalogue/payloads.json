@@ -1,0 +1,154 @@
+{
+  "generated_at": "2026-12-03T12:00:00+00:00",
+  "items": [
+    {
+      "service_id": "catalogue/catalogue",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/catalogue",
+      "accepts": {
+        "status": "none",
+        "body": null,
+        "query_params": {"page": "1", "size": "10", "sort": "id", "tags": "magic,action"},
+        "notes": ["All query params optional; defaults page=1, size=10, sort=id (lowercased), tags empty (comma-separated)."],
+        "evidence": [{"page": "transport.go#L111", "code": "repo://transport.go#L111"}]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json; charset=utf-8",
+        "type_name": "[]Sock",
+        "body": [
+          {
+            "id": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b",
+            "name": "Holy",
+            "description": "Socks, as modern as...",
+            "imageUrl": ["/catalogue/images/holy_1.jpeg", "/catalogue/images/holy_2.jpeg"],
+            "price": 99.99,
+            "count": 1,
+            "tag": ["action", "magic"]
+          }
+        ],
+        "fields": [
+          {"path": "[]", "type": "array", "source": "model", "note": "Bare array of Sock"},
+          {"path": "[].id", "type": "string", "source": "model"},
+          {"path": "[].name", "type": "string", "source": "model"},
+          {"path": "[].description", "type": "string", "source": "model"},
+          {"path": "[].imageUrl[]", "type": "array", "source": "model", "note": "Built from image_url_1/image_url_2 columns; example values illustrative."},
+          {"path": "[].price", "type": "number", "source": "model"},
+          {"path": "[].count", "type": "integer", "source": "model"},
+          {"path": "[].tag[]", "type": "array", "source": "model"}
+        ],
+        "notes": [
+          "Bare array: encodeListResponse unwraps listResponse.Socks.",
+          "ImageURL_1/2 and TagString are json:\"-\" and not serialized."
+        ],
+        "evidence": [{"page": "service.go#L29", "code": "repo://service.go#L29"}]
+      }
+    },
+    {
+      "service_id": "catalogue/catalogue",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/catalogue/size",
+      "accepts": {
+        "status": "none",
+        "body": null,
+        "query_params": {"tags": "magic,action"},
+        "notes": ["tags optional, comma-separated."],
+        "evidence": [{"page": "transport.go#L144", "code": "repo://transport.go#L144"}]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json; charset=utf-8",
+        "type_name": "countResponse",
+        "body": {"size": 9, "err": null},
+        "fields": [
+          {"path": "size", "type": "integer", "source": "model"},
+          {"path": "err", "type": "null", "source": "model", "note": "error interface; null on success"}
+        ],
+        "evidence": [{"page": "endpoints.go#L94", "code": "repo://endpoints.go#L94"}]
+      }
+    },
+    {
+      "service_id": "catalogue/catalogue",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/catalogue/{id}",
+      "accepts": {
+        "status": "none",
+        "body": null,
+        "path_params": {"id": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b"},
+        "evidence": [{"page": "transport.go#L154", "code": "repo://transport.go#L154"}]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json; charset=utf-8",
+        "type_name": "Sock",
+        "body": {
+          "id": "03fef6ac-1896-4ce8-bd69-b798f85c6e0b",
+          "name": "Holy",
+          "description": "Socks, as modern as...",
+          "imageUrl": ["/catalogue/images/holy_1.jpeg", "/catalogue/images/holy_2.jpeg"],
+          "price": 99.99,
+          "count": 1,
+          "tag": ["action", "magic"]
+        },
+        "fields": [
+          {"path": "id", "type": "string", "source": "model"},
+          {"path": "name", "type": "string", "source": "model"},
+          {"path": "description", "type": "string", "source": "model"},
+          {"path": "imageUrl[]", "type": "array", "source": "model", "note": "Built from image_url_1/image_url_2 columns; example values illustrative."},
+          {"path": "price", "type": "number", "source": "model"},
+          {"path": "count", "type": "integer", "source": "model"},
+          {"path": "tag[]", "type": "array", "source": "model"}
+        ],
+        "notes": ["Unknown id returns HTTP 404 with {\"error\":\"not found\",\"status_code\":404,\"status_text\":\"Not Found\"}."],
+        "evidence": [{"page": "service.go#L29", "code": "repo://service.go#L29"}]
+      }
+    },
+    {
+      "service_id": "catalogue/catalogue",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/tags",
+      "accepts": {
+        "status": "none",
+        "body": null,
+        "evidence": [{"page": "transport.go#L171", "code": "repo://transport.go#L171"}]
+      },
+      "returns": {
+        "status": "complete",
+        "content_type": "application/json; charset=utf-8",
+        "type_name": "tagsResponse",
+        "body": {"tags": ["brown", "geek", "formal", "blue", "skin", "red", "action", "sport", "black", "magic", "green"], "err": null},
+        "fields": [
+          {"path": "tags[]", "type": "array", "source": "model"},
+          {"path": "err", "type": "null", "source": "model", "note": "null on success"}
+        ],
+        "evidence": [{"page": "endpoints.go#L112", "code": "repo://endpoints.go#L112"}]
+      }
+    },
+    {
+      "service_id": "catalogue/catalogue",
+      "kind": "serves",
+      "method": "GET",
+      "path": "/catalogue/images/",
+      "accepts": {
+        "status": "none",
+        "body": null,
+        "notes": ["Path prefix; remainder is the file name, e.g. /catalogue/images/holy_1.jpeg."],
+        "evidence": [{"page": "transport.go#L78", "code": "repo://transport.go#L78"}]
+      },
+      "returns": {
+        "status": "none",
+        "body": null,
+        "content_type": "image (static file server)",
+        "notes": ["http.FileServer over the imagePath directory; not JSON."],
+        "evidence": [{"page": "transport.go#L78", "code": "repo://transport.go#L78"}]
+      }
+    }
+  ],
+  "open_questions": [
+    "Actual imageUrl values and tag names come from the database seed, not from code read via gw; sample values are illustrative."
+  ]
+}

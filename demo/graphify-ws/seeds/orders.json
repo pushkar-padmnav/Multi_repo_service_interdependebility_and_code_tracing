@@ -1,0 +1,109 @@
+{
+ "repo": "orders",
+ "generated_at": "2026-12-03T11:39:57+00:00",
+ "seeds": [
+  {
+   "id": "src_main_java_works_weave_socks_orders_config_prometheusautoconfiguration",
+   "label": "PrometheusAutoConfiguration.java",
+   "file": "src/main/java/works/weave/socks/orders/config/PrometheusAutoConfiguration.java",
+   "line": 1,
+   "why": "imports org.springframework.boot.web.servlet.ServletRegistrationBean",
+   "callables": [
+    ".springBootMetricsCollector()",
+    ".prometheusMetricsServletRegistrationBean()"
+   ],
+   "whole_file": false
+  },
+  {
+   "id": "src_main_java_works_weave_socks_orders_config_restproxytemplate_restproxytemplate_init",
+   "label": ".init()",
+   "file": "src/main/java/works/weave/socks/orders/config/RestProxyTemplate.java",
+   "line": 33,
+   "why": "network-client-call:RestTemplate"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_orders_config_webmvcconfig",
+   "label": "WebMvcConfig.java",
+   "file": "src/main/java/works/weave/socks/orders/config/WebMvcConfig.java",
+   "line": 1,
+   "why": "imports org.springframework.web.servlet.handler.MappedInterceptor",
+   "callables": [
+    ".httpMonitoringInterceptor()",
+    ".myMappedInterceptor()"
+   ],
+   "whole_file": false
+  },
+  {
+   "id": "src_main_java_works_weave_socks_orders_controllers_healthcheckcontroller_healthcheckcontroller_gethealth",
+   "label": ".getHealth()",
+   "file": "src/main/java/works/weave/socks/orders/controllers/HealthCheckController.java",
+   "line": 22,
+   "why": "route-annotation:RequestMapping"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "label": ".newOrder()",
+   "file": "src/main/java/works/weave/socks/orders/controllers/OrdersController.java",
+   "line": 49,
+   "why": "route-annotation:RequestMapping"
+  },
+  {
+   "id": "src_main_java_works_weave_socks_orders_middleware_httpmonitoringinterceptor",
+   "label": "HTTPMonitoringInterceptor.java",
+   "file": "src/main/java/works/weave/socks/orders/middleware/HTTPMonitoringInterceptor.java",
+   "line": 1,
+   "why": "imports org.springframework.data.rest.webmvc.support.JpaHelper,org.springframework.web.servlet.HandlerInterceptor,org.springframework.web.servlet.ModelAndView,org.springframework.web.servlet.mvc.condition.PatternsRequestCondition,org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping",
+   "callables": [
+    ".preHandle()",
+    ".postHandle()",
+    ".afterCompletion()",
+    ".getMatchingURLPattern()",
+    ".getUrlPatterns()"
+   ],
+   "whole_file": false
+  },
+  {
+   "id": "src_main_java_works_weave_socks_orders_services_asyncgetservice_asyncgetservice_asyncgetservice",
+   "label": ".AsyncGetService()",
+   "file": "src/main/java/works/weave/socks/orders/services/AsyncGetService.java",
+   "line": 40,
+   "why": "network-client-call:RestTemplate"
+  }
+ ],
+ "deployment": [
+  {
+   "file": "docker-compose-zipkin.yml",
+   "line": 4,
+   "kind": "compose-service",
+   "service": "orders",
+   "hostname": "orders",
+   "image": "weaveworksdemos/orders",
+   "ports": [
+    "8082:80"
+   ],
+   "self": true
+  },
+  {
+   "file": "docker-compose-zipkin.yml",
+   "line": 20,
+   "kind": "compose-service",
+   "service": "orders-db",
+   "hostname": "orders-db",
+   "image": "mongo",
+   "ports": [],
+   "self": false
+  },
+  {
+   "file": "docker-compose-zipkin.yml",
+   "line": 35,
+   "kind": "compose-service",
+   "service": "zipkin",
+   "hostname": "zipkin",
+   "image": "openzipkin/zipkin",
+   "ports": [
+    "9411:9411"
+   ],
+   "self": false
+  }
+ ]
+}

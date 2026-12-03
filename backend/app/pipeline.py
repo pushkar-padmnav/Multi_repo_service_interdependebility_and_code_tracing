@@ -96,8 +96,8 @@ OPENWIKI_REFUSED = re.compile(r"(authentication_error|invalid x-api-key|rejected
 _LLM: dict[int, dict] = {}   # trace id -> model settings for that run (from llm_settings.resolve); never put in os.environ
 
 
-def skill(prompt, cwd, logfile, step, tid):
-    agent.run_skill(prompt, cwd, logfile, step=step, trace_id=tid, llm=_LLM.get(tid))
+def skill(prompt, cwd, logfile, step, tid, graph=None):
+    agent.run_skill(prompt, cwd, logfile, step=step, trace_id=tid, llm=_LLM.get(tid), graph=graph)
 
 
 def _resolve_llm(tid, pid):
@@ -303,7 +303,10 @@ def run_trace(tid: int, pid: int, repos: list[dict], mode: str, reuse_wikis: boo
     try:
         _update(tid, status="running")
         names = [r["name"] for r in repos]
-        if mode == "demo":
+        if mode in ("graphify", "graphify-demo"):
+            from . import pipeline_graphify
+            pipeline_graphify.run(tid, pid, repos, mode)
+        elif mode == "demo":
             _update(tid, step="Loading demo results", progress=50)
             log(tid, "Demo mode: loading stored results for the 8 demo repos (no model calls)")
             ws = workspace(tid)
@@ -349,7 +352,7 @@ def run_trace(tid: int, pid: int, repos: list[dict], mode: str, reuse_wikis: boo
             skill_verify(tid, ws)
             _update(tid, repos=ok)
 
-        _update(tid, step="8/8 Saving results", progress=96)
+        _update(tid, step="Saving results", progress=96)
         load_results(tid, workspace(tid))
         log(tid, "done")
         _update(tid, status="done", step="Done", progress=100, finished_at=datetime.now(timezone.utc))

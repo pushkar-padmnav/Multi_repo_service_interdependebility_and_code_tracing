@@ -1,0 +1,413 @@
+{
+ "repo": "orders",
+ "nodes": [
+  {
+   "id": "service:orders/orders",
+   "type": "service",
+   "repo": "orders",
+   "name": "orders",
+   "kind": "http-api",
+   "language": "java",
+   "framework": "spring-boot",
+   "hostnames": [
+    "orders"
+   ],
+   "ports": [
+    {
+     "port": 80,
+     "role": "listen"
+    },
+    {
+     "port": 8082,
+     "role": "published"
+    }
+   ],
+   "evidence": [
+    {
+     "file": "docker-compose-zipkin.yml",
+     "lines": "L4"
+    }
+   ],
+   "notes": [],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:orders:POST /orders",
+   "type": "route",
+   "repo": "orders",
+   "service": "orders",
+   "protocol": "http",
+   "method": "POST",
+   "path": "/orders",
+   "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/orders/controllers/OrdersController.java",
+     "lines": "L50"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:orders:GET /health",
+   "type": "route",
+   "repo": "orders",
+   "service": "orders",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/health",
+   "handler": "src_main_java_works_weave_socks_orders_controllers_healthcheckcontroller_healthcheckcontroller_gethealth",
+   "summary": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/orders/controllers/HealthCheckController.java",
+     "lines": "L23"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:orders:GET runtime:address",
+   "type": "call",
+   "repo": "orders",
+   "service": "orders",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": null,
+   "path": null,
+   "target": "runtime:address",
+   "url_source": "runtime",
+   "request_field": "address",
+   "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "chain": [
+    "newOrder",
+    "getResource"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/orders/services/AsyncGetService.java",
+     "lines": "L57"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:orders:GET runtime:customer",
+   "type": "call",
+   "repo": "orders",
+   "service": "orders",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": null,
+   "path": null,
+   "target": "runtime:customer",
+   "url_source": "runtime",
+   "request_field": "customer",
+   "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "chain": [
+    "newOrder",
+    "getResource"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/orders/services/AsyncGetService.java",
+     "lines": "L57"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:orders:GET runtime:card",
+   "type": "call",
+   "repo": "orders",
+   "service": "orders",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": null,
+   "path": null,
+   "target": "runtime:card",
+   "url_source": "runtime",
+   "request_field": "card",
+   "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "chain": [
+    "newOrder",
+    "getResource"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/orders/services/AsyncGetService.java",
+     "lines": "L57"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:orders:GET runtime:items",
+   "type": "call",
+   "repo": "orders",
+   "service": "orders",
+   "protocol": "http",
+   "method": "GET",
+   "calls_host": null,
+   "path": null,
+   "target": "runtime:items",
+   "url_source": "runtime",
+   "request_field": "items",
+   "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "chain": [
+    "newOrder",
+    "getDataList"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/orders/services/AsyncGetService.java",
+     "lines": "L77"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:orders:POST http://payment/paymentAuth",
+   "type": "call",
+   "repo": "orders",
+   "service": "orders",
+   "protocol": "http",
+   "method": "POST",
+   "calls_host": "payment",
+   "path": "/paymentAuth",
+   "target": "http://payment/paymentAuth",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "chain": [
+    "newOrder",
+    "postResource",
+    "getPaymentUri"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java",
+     "lines": "L12"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "call:orders:POST http://shipping/shipping",
+   "type": "call",
+   "repo": "orders",
+   "service": "orders",
+   "protocol": "http",
+   "method": "POST",
+   "calls_host": "shipping",
+   "path": "/shipping",
+   "target": "http://shipping/shipping",
+   "url_source": "config",
+   "request_field": null,
+   "handler": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "chain": [
+    "newOrder",
+    "postResource",
+    "getShippingUri"
+   ],
+   "body_urls": {},
+   "purpose": null,
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java",
+     "lines": "L16"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "infra:orders:orders-db",
+   "type": "infra",
+   "repo": "orders",
+   "service": "orders",
+   "kind": "database",
+   "name": "orders-db",
+   "technology": "mongodb",
+   "evidence": [
+    {
+     "file": "docker-compose-zipkin.yml",
+     "lines": "L20"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "infra:orders:zipkin",
+   "type": "infra",
+   "repo": "orders",
+   "service": "orders",
+   "kind": "tracing",
+   "name": "zipkin",
+   "technology": "zipkin",
+   "evidence": [
+    {
+     "file": "docker-compose-zipkin.yml",
+     "lines": "L17"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:orders:GET /orders/search/customerId",
+   "type": "route",
+   "repo": "orders",
+   "service": "orders",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/orders/search/customerId",
+   "handler": "src_main_java_works_weave_socks_orders_repositories_customerorderrepository_customerorderrepository_findbycustomerid",
+   "summary": "Spring Data REST search resource for findByCustomerId(custId)",
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java",
+     "lines": "L13"
+    }
+   ],
+   "_origin": "llm-walk"
+  },
+  {
+   "id": "route:orders:GET /orders/{id}",
+   "type": "route",
+   "repo": "orders",
+   "service": "orders",
+   "protocol": "http",
+   "method": "GET",
+   "path": "/orders/{id}",
+   "handler": "src_main_java_works_weave_socks_orders_repositories_customerorderrepository_customerorderrepository",
+   "summary": "Spring Data REST item resource of CustomerOrderRepository (path=orders)",
+   "evidence": [
+    {
+     "file": "src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java",
+     "lines": "L11"
+    }
+   ],
+   "_origin": "llm-walk"
+  }
+ ],
+ "edges": [
+  {
+   "source": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "target": "route:orders:POST /orders",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_orders_controllers_healthcheckcontroller_healthcheckcontroller_gethealth",
+   "target": "route:orders:GET /health",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "target": "call:orders:GET runtime:address",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "target": "call:orders:GET runtime:customer",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "target": "call:orders:GET runtime:card",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "target": "call:orders:GET runtime:items",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "target": "call:orders:POST http://payment/paymentAuth",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "target": "call:orders:POST http://shipping/shipping",
+   "relation": "calls_out",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_orders_repositories_customerorderrepository_customerorderrepository_findbycustomerid",
+   "target": "route:orders:GET /orders/search/customerId",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  },
+  {
+   "source": "src_main_java_works_weave_socks_orders_repositories_customerorderrepository_customerorderrepository",
+   "target": "route:orders:GET /orders/{id}",
+   "relation": "serves",
+   "confidence": "INFERRED",
+   "_origin": "llm-walk"
+  }
+ ],
+ "seed_verdicts": [
+  {
+   "seed": "src_main_java_works_weave_socks_orders_controllers_orderscontroller_orderscontroller_neworder",
+   "verdict": "network",
+   "note": "POST /orders; calls payment, shipping, runtime URIs"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_orders_services_asyncgetservice_asyncgetservice_asyncgetservice",
+   "verdict": "covered-elsewhere",
+   "note": "RestTemplate wrapper; calls recorded under newOrder"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_orders_config_restproxytemplate_restproxytemplate_init",
+   "verdict": "none",
+   "note": "configures outbound proxy only"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_orders_controllers_healthcheckcontroller_healthcheckcontroller_gethealth",
+   "verdict": "test-or-ops",
+   "note": "health check"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_orders_config_prometheusautoconfiguration",
+   "verdict": "test-or-ops",
+   "note": "metrics"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_orders_config_webmvcconfig",
+   "verdict": "test-or-ops",
+   "note": "monitoring interceptor"
+  },
+  {
+   "seed": "src_main_java_works_weave_socks_orders_middleware_httpmonitoringinterceptor",
+   "verdict": "test-or-ops",
+   "note": "metrics interceptor"
+  }
+ ],
+ "updated_at": "2026-12-03T11:48:46+00:00"
+}
